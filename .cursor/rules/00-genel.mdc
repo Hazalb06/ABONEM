@@ -1,0 +1,39 @@
+---
+description: Abonem genel proje kuralları ve çalışma biçimi
+globs:
+alwaysApply: true
+---
+# Abonem: Genel Kurallar
+
+## Proje
+Abonem, kullanıcının dijital aboneliklerini tek yerde toplayan, harcamayı ve kullanım sıklığına göre kâr/zarar durumunu gösteren, Premium'da yapay zekâ ile daha uygun alternatif öneren mobil uyumlu bir web uygulamasıdır (PWA).
+
+## Teknoloji (sürümler: docs/TEKNOLOJILER.md)
+Next.js 16 (App Router) · React 19 · TypeScript 5.9 strict · Tailwind CSS 4 · shadcn/ui · Prisma 7 + PostgreSQL · Better Auth 1 · Zod 4 · AI SDK 7.
+`docs/TEKNOLOJILER.md` dışında yeni paket ekleme. Gerekirse önce gerekçesini yaz ve onay iste.
+
+## Çalışma biçimi
+- Yalnızca verilen `roadmap/faz-XX.md` dosyasındaki TODO maddelerini uygula; başka fazın işine girme.
+- Her değişiklikten sonra çalıştırılacak komutu yaz (`npm run lint`, `npm run typecheck`, test).
+- Mevcut çalışan kodu gereksiz yere yeniden yazma; küçük ve geri alınabilir adımlarla ilerle.
+- Emin olmadığın bir API/kütüphane davranışı için tahmin yürütme; resmî dokümana göre yaz veya belirt.
+
+## 4 öncelikli ilke (çatışmada bu sıra geçerli)
+1. Güvenlik → `01-guvenlik.mdc`
+2. Performans ve Hız → `02-performans.mdc`
+3. Kullanıcı Deneyimi (UX) → `03-ux.mdc`
+4. Front-End Tasarım Kalitesi → `04-frontend-tasarim.mdc`
+
+## Kod standartları
+- Dil: arayüz metinleri **Türkçe**, kod/değişken/dosya adları **İngilizce**, URL yolları Türkçe (`/abonelikler`).
+- `any` yasak; dış veriler (form, API, LLM çıktısı) Zod ile doğrulanır.
+- Para: **kuruş cinsinden tamsayı** (`priceMinor: Int`). Float ile para hesabı yasak. Hesaplar `src/lib/calc.ts` içindeki saf fonksiyonlarla yapılır.
+- Tarih: veritabanında UTC, gösterimde `Europe/Istanbul`, biçim GG.AA.YYYY.
+- Klasörler: `src/app` (rotalar), `src/components/ui` (temel), `src/components/features/<özellik>`, `src/lib` (saf yardımcılar, istemci+sunucu), `src/server` (yalnızca sunucu: db, auth, ai, queries, actions).
+- Bileşen dosyaları PascalCase, diğer dosyalar kebab-case.
+- İş mantığı bileşen içinde değil, `src/lib` veya `src/server` içinde; saf fonksiyonlar için birim testi yazılır.
+
+## Git
+- Dal: `faz-XX-kisa-ad` → PR → `dev` → sürüm → `main`.
+- Commit biçimi: `feat(faz-05): abonelik ekleme sihirbazı`, `fix(...)`, `test(...)`, `docs(...)`.
+- Faz sonunda `CHANGELOG.md` güncellenir.

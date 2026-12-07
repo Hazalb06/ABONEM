@@ -1,0 +1,44 @@
+---
+description: (i) Güvenlik - en yüksek öncelik (öncelik 1)
+globs:
+alwaysApply: true
+---
+# (i) Güvenlik: Öncelik 1
+
+## Gizli bilgiler
+- Anahtarlar yalnızca `.env` / Vercel ortam değişkenlerinde. Koda, commit'e, loga, hata mesajına yazılmaz.
+- `NEXT_PUBLIC_` önekini yalnızca gerçekten herkese açık değerler alabilir (uygulama URL'si gibi). API anahtarı asla.
+- Sunucuya özel dosyalar (`src/server/**`) `import 'server-only'` ile başlar.
+
+## Kimlik doğrulama ve yetki
+- Her Server Action ve API rotası ilk satırda `requireUser()` çağırır; yalnızca `proxy.ts` korumasına güvenilmez.
+- Her sorgu `where: { userId: user.id }` ile filtrelenir. Başka kullanıcının kaydı istenirse **404** döner (varlığı sızdırılmaz).
+- Premium özellikleri `hasFeature()` ile **sunucuda** kontrol edilir; arayüzde gizlemek yeterli değildir.
+- Yönetici sayfaları rolü sunucuda kontrol eder.
+- Oturum çerezleri: httpOnly, secure, sameSite=lax. Şifreler Better Auth ile hash'lenir, düz metin hiçbir yerde tutulmaz.
+
+## Girdi doğrulama
+- Tüm girdiler sunucuda Zod ile doğrulanır (istemci doğrulaması yalnızca UX içindir).
+- Sınırlar: tutar 0–100.000.000 kuruş, metin alanları uzunluk sınırlı, tarih aralıkları mantıklı.
+- `dangerouslySetInnerHTML` kullanılmaz. Ham SQL gerekiyorsa yalnızca Prisma'nın parametreli `$queryRaw` biçimi.
+- CSV dışa aktarmada `= + - @` ile başlayan hücreler kaçışlanır (CSV enjeksiyonu).
+
+## Hassas veri ve KVKK
+- **Kart numarası, IBAN, CVV gibi ödeme bilgileri hiçbir şekilde istenmez ve saklanmaz.** Ödeme yöntemi yalnızca kullanıcı etiketi ("Kredi kartı") olarak tutulur. Premium ödemesi iyzico formunda yapılır.
+- Kullanıcı hesabını ve tüm verisini silebilir (cascade); verisini JSON olarak indirebilir.
+- Loglarda e-posta, token, şifre bulunmaz.
+
+## Yapay zekâ güvenliği
+- Modele kişisel veri (ad, e-posta, notlar) gönderilmez; yalnızca anonim abonelik verisi (servis, plan, tutar, sıklık).
+- Kullanıcının serbest metinleri prompt'a talimat olarak eklenmez (prompt enjeksiyonu).
+- LLM çıktısı Zod şemasıyla doğrulanır; fiyat/servis önerileri katalogla sunucuda karşılaştırılır, eşleşmeyen atılır.
+- Kullanıcı başı günlük kota ve dakikalık hız sınırı zorunludur.
+
+## Altyapı
+- Hız sınırı: giriş/kayıt 5/dk, şifre sıfırlama 3/saat, YZ 10/dk + günlük kota.
+- Cron ve webhook uç noktaları gizli anahtar / imza doğrulaması yapar; ödeme sonucu sunucudan doğrulanır, callback idempotenttir.
+- Güvenlik başlıkları: CSP, HSTS, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, frame-ancestors 'none'.
+- Hata sayfaları yığın izi göstermez. Bağımlılıklar Dependabot ve `npm audit` ile izlenir.
+
+## Kontrol sorusu (her değişiklikte)
+"Bu kodu başka bir kullanıcı, oturumsuz biri veya kötü niyetli bir girdi kötüye kullanabilir mi?"

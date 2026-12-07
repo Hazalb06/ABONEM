@@ -1,0 +1,37 @@
+---
+description: (ii) Performans ve Hız - öncelik 2
+globs:
+alwaysApply: true
+---
+# (ii) Performans ve Hız: Öncelik 2
+
+## Hedefler (mobil, Lighthouse)
+Performance ≥ 90 · LCP < 2,5 sn · CLS < 0,1 · INP < 200 ms · sayfa başı istemci JS mümkün olduğunca küçük.
+
+## Render
+- Varsayılan **Server Component**. `"use client"` yalnızca etkileşim (form, düğme durumu, grafik) gereken en küçük bileşende kullanılır.
+- Veri sunucuda çekilir; istemciye yalnızca gereken alanlar gönderilir (tüm Prisma nesnesi değil).
+- Uzun sayfalarda `Suspense` + Skeleton ile akışlı (streaming) yükleme.
+
+## Veri
+- Bir sayfadaki bağımsız sorgular `Promise.all` ile paralel. N+1 sorgu yasak (`include`/`groupBy` kullan).
+- Sık filtrelenen alanlara index (userId, status, nextRenewalDate, usedAt).
+- Prisma `select` ile yalnızca gereken kolonlar. PrismaClient tek örnek (singleton).
+
+## Önbellek
+- Herkese ortak veriler (servis kataloğu, döviz kurları) önbelleklenir (1 saat / günlük).
+- Kişisel veriler paylaşımlı önbelleğe **konmaz**. Değişiklik sonrası `revalidatePath`/`revalidateTag`.
+- YZ sonuçları girdi hash'iyle `AiInsight` tablosunda saklanır; girdi değişmedikçe LLM yeniden çağrılmaz.
+- Dış servisler (TCMB) kullanıcı isteği sırasında değil, cron ile çağrılır.
+
+## Paket boyutu
+- Grafikler (Recharts) ve ağır bileşenler `next/dynamic` ile tembel yüklenir.
+- İkonlar tek tek import edilir. Büyük yardımcı kütüphane eklemeden önce yerleşik çözüm (Intl, date-fns alt modülleri) tercih edilir.
+- Görseller `next/image`; yazı tipleri `next/font` (display: swap).
+
+## Etkileşim hızı
+- Sık işlemler (check-in, durum değiştirme) iyimser (optimistic) güncelleme ile anında tepki verir.
+- Arama kutuları 200 ms debounce.
+
+## Kontrol sorusu
+"Bu değişiklik gereksiz bir istek, gereksiz istemci kodu veya tekrar eden bir hesap/LLM çağrısı ekliyor mu?"

@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main, dev, "faz-*"]
+  pull_request:
+    branches: [main, dev]
+
+jobs:
+  kalite:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Uygulama kodu var mı? (Faz 01 öncesi CI atlanır)
+        id: kontrol
+        run: |
+          if [ -f package.json ]; then echo "var=true" >> "$GITHUB_OUTPUT"; else echo "var=false" >> "$GITHUB_OUTPUT"; fi
+
+      - uses: actions/setup-node@v4
+        if: steps.kontrol.outputs.var == 'true'
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Bağımlılıklar
+        if: steps.kontrol.outputs.var == 'true'
+        run: npm ci
+
+      - name: Lint
+        if: steps.kontrol.outputs.var == 'true'
+        run: npm run lint
+
+      - name: Tip kontrolü
+        if: steps.kontrol.outputs.var == 'true'
+        run: npm run typecheck
+
+      - name: Testler
+        if: steps.kontrol.outputs.var == 'true'
+        run: npm test --if-present
+
+      - name: Build
+        if: steps.kontrol.outputs.var == 'true'
+        env:
+          SKIP_ENV_VALIDATION: "true"
+        run: npm run build

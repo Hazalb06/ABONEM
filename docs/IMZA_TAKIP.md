@@ -1,0 +1,27 @@
+# Abonem: Faz Takip ve Kanıt Tablosu
+
+> Her faz bitince bir satır doldurulur. Danışman D aşamasında (D-a: her faz ayrı sohbette, D-b: sırayla, D-c: test) bu tabloya bakar.
+> "Sohbet" sütununa o fazın yapıldığı yapay zekâ sohbetinin adı veya bağlantısı yazılır.
+
+| Faz | Başlık | Bitiş tarihi | Sohbet (ayrı) | Commit / PR | Testler geçti mi? | Danışman onayı |
+|---|---|---|---|---|---|---|
+| 01 | Proje Kurulumu ve Geliştirme Ortamı | | | | ☐ | ☐ |
+| 02 | Tasarım Sistemi ve Ana Yerleşim | | | | ☐ | ☐ |
+| 03 | Veritabanı Şeması | | | | ☐ | ☐ |
+| 04 | Kimlik Doğrulama ve Hesap | | | | ☐ | ☐ |
+| 05 | Abonelik Ekleme, Düzenleme, Silme ve Hazır Şablonlar | | | | ☐ | ☐ |
+| 06 | Kategori ve Döviz Desteği | | | | ☐ | ☐ |
+| 07 | Ana Panel (Dashboard) | | | | ☐ | ☐ |
+| 08 | Grafikler ve Harcama Geçmişi | | | | ☐ | ☐ |
+| 09 | Yenileme Takvimi ve Hatırlatmalar | | | | ☐ | ☐ |
+| 10 | Kullanım Takibi | | | | ☐ | ☐ |
+| 11 | Kâr/Zarar Şeması ve Karar Matrisi | | | | ☐ | ☐ |
+| 12 | Bütçe ve Uyarılar | | | | ☐ | ☐ |
+| 13 | Ortak Abonelik Bölüşümü | | | | ☐ | ☐ |
+| 14 | Premium Üyelik Altyapısı | | | | ☐ | ☐ |
+| 15 | Yapay Zekâ: Alternatif Abonelik Önerisi | | | | ☐ | ☐ |
+| 16 | Yapay Zekâ: Detaylı Tasarruf Raporu ve Dışa Aktarma | | | | ☐ | ☐ |
+| 17 | PWA, Mobil Uyum ve Erişilebilirlik | | | | ☐ | ☐ |
+| 18 | Güvenlik ve Performans Sertleştirme | | | | ☐ | ☐ |
+| 19 | Test ve Production Hazırlığı | | | | ☐ | ☐ |
+| 20 | Canlı Yayın (Sunucu, Alan Adı, SSL) | | | | ☐ | ☐ |

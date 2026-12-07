@@ -1,0 +1,39 @@
+---
+description: (iii) Kullanıcı Deneyimi (UX) - öncelik 3
+globs:
+alwaysApply: true
+---
+# (iii) Kullanıcı Deneyimi (UX): Öncelik 3
+
+## Temel ilke
+Kullanıcı 10 saniyede "ayda ne kadar ödüyorum?" sorusunun cevabını, 30 saniyede yeni bir abonelik eklemeyi başarmalıdır.
+
+## Akışlar
+- **Mobil öncelikli:** her ekran önce 360 px genişlikte tasarlanır; ana işlemler başparmakla erişilebilir (alt gezinme, büyük "+" düğmesi).
+- Abonelik ekleme en fazla **3 adım**: servis seç → plan seç → tarih/ayrıntı. Katalog verisi alanları önceden doldurur.
+- Kullanım verisi tek dokunuşla girilir ("Bugün kullandım"); kullanıcı veri girmese de tahmini sıklıkla hesaplar çalışır.
+
+## Durumlar
+- Her veri ekranında 4 durum tasarlanır: **yükleniyor** (Skeleton), **boş** (ne yapacağını söyleyen çağrı), **hata** (Türkçe, çözüm öneren mesaj + tekrar dene), **başarılı**.
+- İşlem sonuçları kısa bildirimle (toast) onaylanır.
+- Geri alınamaz işlemler (silme, hesap silme) onay ister; mümkünse 5 sn "Geri al" sunulur.
+
+## Dil ve biçim
+- Sade Türkçe, sen dili, teknik terim yok ("Sunucu hatası 500" değil, "Bir sorun oluştu, lütfen tekrar dene").
+- Tutarlar `tr-TR`: **1.249,90 ₺**; dövizli tutarlarda TL karşılığı: "$20,00 ≈ 690,40 ₺". Tarih: GG.AA.YYYY veya "3 gün sonra".
+- Form hataları ilgili alanın altında, alan adını içerecek şekilde.
+
+## Öneriler ve yapay zekâ
+- Her önerinin yanında **"Neden?"** açıklaması ve somut tasarruf tutarı bulunur.
+- Dil yargılayıcı değil, önerici ("İptal etmeyi düşünebilirsin"). Son karar her zaman kullanıcıdadır (Uygula / Yoksay).
+- YZ başarısız olursa kullanıcı boş ekran görmez; kural tabanlı önerilere düşülür.
+- Premium kilitli özellikler gizlenmez; önizleme + "Premium ile aç" açıklaması gösterilir.
+
+## Erişilebilirlik (WCAG 2.2 AA)
+- Klavye ile tam gezinme, görünür odak halkası, Dialog içinde odak tuzağı + Esc ile kapanma.
+- Tüm form alanlarında `label`; ikon düğmelerde `aria-label`.
+- Bilgi yalnızca renkle verilmez (renk + ikon + metin).
+- Dokunma hedefleri ≥ 44×44 px; `prefers-reduced-motion` desteklenir.
+
+## Kontrol sorusu
+"İlk kez gelen bir kullanıcı bu ekranda ne yapacağını yardım almadan anlar mı?"

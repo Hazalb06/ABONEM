@@ -1,0 +1,38 @@
+---
+description: (iv) Front-End Tasarım Kalitesi - öncelik 4
+globs:
+alwaysApply: true
+---
+# (iv) Front-End Tasarım Kalitesi: Öncelik 4
+
+## Tasarım sistemi
+- Renk, yazı tipi, boşluk, köşe yarıçapı ve gölgeler **yalnızca token'lardan** (`globals.css` → Tailwind 4 `@theme`) gelir. Bileşen içinde sabit `#hex`, `rgb()` veya rastgele `px` değeri yazılmaz.
+- Anlamsal renkler: `primary` (marka), `success` (tasarruf/kâr), `danger` (zarar/gecikme/iptal), `warning` (yaklaşan ödeme/deneme), `muted`. Aynı anlam her yerde aynı renktir.
+- Kategori renkleri sabit bir haritadan gelir (Video, Müzik, YZ… her ekranda aynı renk).
+- Boşluk ölçeği 4 px katları; tipografi ölçeği 12/14/16/20/24/32.
+
+## Bileşenler
+- Temel bileşenler yalnızca `src/components/ui` (shadcn/ui) içinden; aynı işi yapan ikinci bir bileşen yazılmaz.
+- Para gösterimi her yerde `MoneyText`, servis görseli her yerde `ServiceAvatar`, boş durum `EmptyState`.
+- Marka logoları izinsiz kopyalanmaz; logo yoksa `ServiceAvatar` harf avatarı + `brandColor` kullanılır.
+
+## Tema ve duyarlılık
+- Açık ve koyu tema birlikte desteklenir; her yeni ekran iki temada kontrol edilir.
+- Her ekran **360 px, 768 px, 1280 px** genişlikte kontrol edilir; yatay kaydırma olmaz, metin kesilmez.
+- Mobilde alt gezinme, masaüstünde kenar menü; içerik genişliği masaüstünde en fazla ~1200 px.
+
+## Görsel hiyerarşi
+- Her ekranda tek bir ana bilgi en büyük ve en üstte (panelde aylık toplam).
+- Kartlar tutarlı iç boşluk ve köşe yarıçapı kullanır; gereksiz çerçeve/gölge yığılması yok.
+- Grafiklerde eksen etiketi, legend ve ipucu bulunur; renk körlüğüne uygun palet; koyu temada okunur.
+
+## Hareket
+- Geçişler kısa (150–250 ms) ve amaçlı (açılır menü, toast, sayfa içi geçiş); dekoratif animasyon yok.
+- `prefers-reduced-motion` açıksa animasyonlar kapanır.
+
+## Tutarlılık kontrol listesi (her ekran)
+- [ ] Sabit renk/boyut yok, yalnızca token
+- [ ] Açık + koyu tema
+- [ ] 360 / 768 / 1280 px
+- [ ] Yükleniyor / boş / hata durumları tasarlandı
+- [ ] Mevcut bileşenler yeniden kullanıldı
