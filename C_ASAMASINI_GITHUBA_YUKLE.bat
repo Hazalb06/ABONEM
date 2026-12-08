@@ -26,12 +26,17 @@ echo  [2/5] Depo adresi: https://github.com/Hazalb06/ABONEM
 git add -A
 git commit -m "docs(asama-c): 20 fazlik yol haritasi, teknoloji surumleri ve AI kurallari" >nul 2>nul
 echo  [3/5] Degisiklikler commit edildi.
-git pull origin main --allow-unrelated-histories --no-edit -X ours
+git ls-remote --exit-code --heads origin main >nul 2>nul
 if errorlevel 1 (
-  echo  HATA: GitHub'dan cekme basarisiz. Bu pencerenin ekran goruntusunu Claude'a at.
-  goto son
+  echo  [4/5] GitHub deposu bos, birlestirme gerekmiyor.
+) else (
+  git pull origin main --allow-unrelated-histories --no-edit -X ours
+  if errorlevel 1 (
+    echo  HATA: GitHub'dan cekme basarisiz. Bu pencerenin ekran goruntusunu Claude'a at.
+    goto son
+  )
+  echo  [4/5] GitHub'daki dosyalarla birlestirildi.
 )
-echo  [4/5] GitHub'daki dosyalarla birlestirildi.
 git push -u origin main
 if errorlevel 1 (
   echo  HATA: Gonderme basarisiz. GitHub girisi istendiyse giris yapip tekrar calistir.
