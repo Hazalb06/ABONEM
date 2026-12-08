@@ -53,7 +53,7 @@ Her fazda 4 ilke önceliklidir: **(i) Güvenlik · (ii) Performans ve Hız · (i
 ## Klasör yapısı
 
 ```text
-ABONEMM/
+ABONEM/
 ├── .cursor/rules/          # AI kural dosyaları (genel + 4 ilke)
 ├── .github/                # CI iş akışı ve Pull Request şablonu
 ├── docs/
@@ -76,7 +76,7 @@ Uygulama henüz geliştirilmedi. Kurulum ve çalıştırma yönergeleri uygulama
 
 ## Bağlantılar
 
-- **GitHub deposu:** https://github.com/Hazalb06/ABONEMM
+- **GitHub deposu:** https://github.com/Hazalb06/ABONEM
 - **Canlı demo:** Henüz yayınlanmadı
 
 ## Ders aşamalarındaki durum

@@ -2,7 +2,7 @@
 chcp 65001 >nul
 cd /d "%~dp0"
 echo.
-echo  ===== Abonem - C asamasini GitHub'a (ABONEMM) yukle =====
+echo  ===== Abonem - C asamasini GitHub'a (ABONEM) yukle =====
 echo.
 where git >nul 2>nul
 if errorlevel 1 (
@@ -20,9 +20,9 @@ if exist "github-gecici" (
 if exist "GITHUB_KLASORUNU_TAMAMLA.bat" del "GITHUB_KLASORUNU_TAMAMLA.bat"
 git config user.name >nul 2>nul || git config user.name "Hazal Bozan"
 git config user.email >nul 2>nul || git config user.email "Hazalb06@users.noreply.github.com"
-git remote get-url origin >nul 2>nul && git remote set-url origin https://github.com/Hazalb06/ABONEMM.git || git remote add origin https://github.com/Hazalb06/ABONEMM.git
+git remote get-url origin >nul 2>nul && git remote set-url origin https://github.com/Hazalb06/ABONEM.git || git remote add origin https://github.com/Hazalb06/ABONEM.git
 git branch -M main
-echo  [2/5] Depo adresi: https://github.com/Hazalb06/ABONEMM
+echo  [2/5] Depo adresi: https://github.com/Hazalb06/ABONEM
 git add -A
 git commit -m "docs(asama-c): 20 fazlik yol haritasi, teknoloji surumleri ve AI kurallari" >nul 2>nul
 echo  [3/5] Degisiklikler commit edildi.
@@ -38,7 +38,7 @@ if errorlevel 1 (
   goto son
 )
 echo.
-echo  [5/5] TAMAM! C asamasi GitHub'a yuklendi: https://github.com/Hazalb06/ABONEMM
+echo  [5/5] TAMAM! C asamasi GitHub'a yuklendi: https://github.com/Hazalb06/ABONEM
 :son
 echo.
 pause
