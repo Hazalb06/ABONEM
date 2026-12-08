@@ -22,7 +22,7 @@ Veritabanı, giriş sistemi ve herhangi bir sayfa tasarımı.
 - [ ] Repo kökü boş olmadığı için projeyi geçici klasörde oluştur: `npx create-next-app@16 gecici --ts --tailwind --eslint --app --src-dir --import-alias "@/*" --use-npm`
 - [ ] `gecici/` içindeki dosyaları (README hariç) repo köküne taşı, `gecici/` klasörünü sil
 - [ ] `package.json` → `name: "abonem"`, `engines: { "node": ">=24 <25" }` ekle
-- [ ] `npm i -E next@16 react@19 react-dom@19` ile en güncel **16.x yamasını** kur (Next.js 15 Aralık 2026'da güvenlik yaması yayımlıyor; o tarihten sonra başlıyorsan yamalı sürüm gelir) → `npm audit` temiz
+- [ ] `npm i -E next@16 react@19 react-dom@19` ile en güncel **16.x yamasını** kur (eski 16.x yamalarında güvenlik açığı olabileceği için her zaman en son yama kurulur) → `npm audit` temiz
 - [ ] Bağımlılık sürümlerini `docs/TEKNOLOJILER.md` ile karşılaştır; `^` yerine tam sürüm yaz (`npm config set save-exact true`)
 
 ### Kalite araçları

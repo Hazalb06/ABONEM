@@ -2,7 +2,7 @@
 
 > Aşama C-b: Projede kullanılacak teknolojiler ve sürümleri.
 > Kural: **Major sürüm bu tabloda sabittir.** Tam sürüm (ör. 16.3.4) Faz 01'de `package.json` dosyasına yazılır ve `package-lock.json` ile kilitlenir. Major sürüm yükseltmesi ancak danışman onayıyla ve ayrı bir commit ile yapılır.
-> Son kontrol tarihi: 07.12.2026
+> Son kontrol tarihi: 08.12.2026
 
 ## Çalışma ortamı
 
