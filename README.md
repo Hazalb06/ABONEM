@@ -63,6 +63,13 @@ ABONEM/
 ├── roadmap/
 │   ├── ROADMAP.md          # 20 fazın genel listesi
 │   └── faz-01.md … faz-20.md
+├── src/
+│   ├── app/                # Sayfalar
+│   ├── components/ui/      # Temel bileşenler
+│   ├── components/features/# Özellik bileşenleri
+│   ├── lib/                # Yardımcılar
+│   ├── server/             # Sunucu tarafı servisler
+│   └── types/              # Paylaşılan tipler
 ├── AGENTS.md               # Yapay zekâ asistanları için talimat
 ├── CHANGELOG.md            # Faz faz yapılan değişiklikler
 ├── .env.example            # Ortam değişkeni şablonu
@@ -72,7 +79,17 @@ ABONEM/
 
 ## Kurulum ve çalıştırma
 
-Uygulama henüz geliştirilmedi. Kurulum ve çalıştırma yönergeleri uygulama kodu eklendiğinde hazırlanacaktır.
+Gereksinim: Node.js 24 LTS ve npm 11.
+
+```bash
+cp .env.example .env
+npm install
+npm run dev
+```
+
+Uygulama http://localhost:3000 adresinde açılır. `.env` yoksa komut, yığın izi olmadan ortam dosyasını kopyalamanı söyleyen bir mesajla durur.
+
+Diğer komutlar: `npm run lint`, `npm run typecheck`, `npm run build`, `npm run format`.
 
 ## Bağlantılar
 
