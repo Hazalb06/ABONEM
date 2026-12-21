@@ -2,7 +2,14 @@
 
 Her faz bitince buraya bir kayıt eklenir. En yeni kayıt en üstte.
 
+## [Faz 01] Proje kurulumu ve geliştirme ortamı (21.12.2026)
+
+- Next.js 16.5.3, React 19.3.1 ve TypeScript 5.9.3 ile proje iskeleti kuruldu
+- ESLint 9, Prettier 3, `typecheck` ve GitHub Actions adımları (`lint`, `typecheck`, `build`) bağlandı
+- Ana sayfa sade bir "Abonem — yakında" ekranı; `poweredByHeader` kapalı, `.env` yoksa anlaşılır durma mesajı
+
 ## [Aşama C] Yol haritası, teknolojiler ve AI kuralları (08.12.2026)
+
 - 20 fazlık yol haritası: `roadmap/ROADMAP.md` + `roadmap/faz-01.md` … `faz-20.md` (TODO, 4 ilke kontrolü, kabul kriterleri, sohbet promptu)
 - Teknolojiler ve sürümler: `docs/TEKNOLOJILER.md`
 - AI kural dosyaları: `.cursor/rules/00-genel.mdc`, `01-guvenlik.mdc`, `02-performans.mdc`, `03-ux.mdc`, `04-frontend-tasarim.mdc`

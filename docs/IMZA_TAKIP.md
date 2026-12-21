@@ -5,7 +5,7 @@
 
 | Faz | Başlık | Bitiş tarihi | Sohbet (ayrı) | Commit / PR | Testler geçti mi? | Danışman onayı |
 |---|---|---|---|---|---|---|
-| 01 | Proje Kurulumu ve Geliştirme Ortamı | | | | ☐ | ☐ |
+| 01 | Proje Kurulumu ve Geliştirme Ortamı | 21.12.2026 | Faz 01 ayrı sohbet | `84c9ee6` (yerel; GitHub'a henüz push edilmedi) | Yerel testler geçti; GitHub CI ve Dependabot bekliyor | ☐ |
 | 02 | Tasarım Sistemi ve Ana Yerleşim | | | | ☐ | ☐ |
 | 03 | Veritabanı Şeması | | | | ☐ | ☐ |
 | 04 | Kimlik Doğrulama ve Hesap | | | | ☐ | ☐ |
