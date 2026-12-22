@@ -21,8 +21,9 @@ Better Auth 1.x ile e-posta/şifre ve Google ile giriş; korumalı sayfalar, şi
 
 ### Sayfalar
 - [x] `/giris`, `/kayit`, `/sifremi-unuttum`, `/sifre-sifirla` sayfaları (React Hook Form + Zod)
+- [ ] Şifre sıfırlama e-postası — anahtar bekliyor
 - [x] Şifre kuralları: en az 8 karakter, büyük/küçük harf + rakam; canlı güç göstergesi
-- [x] Google ile giriş düğmesi
+- [x] Google ile giriş düğmesi — anahtar bekliyor
 - [x] Kayıttan sonra kısa karşılama: varsayılan para birimi ve aylık bütçe (isteğe bağlı) sor → `UserSettings`
 
 ### Koruma
@@ -43,7 +44,7 @@ Better Auth 1.x ile e-posta/şifre ve Google ile giriş; korumalı sayfalar, şi
 | **(iv) Front-End Tasarım Kalitesi** | Giriş/kayıt ekranları marka renkleriyle, ortalanmış kart; mobilde tam ekran. | ☑ |
 
 ## 🧪 Kabul Kriterleri ve Testler
-- [ ] Kayıt → çıkış → giriş akışı çalışıyor; Google ile giriş çalışıyor
+- [ ] Kayıt → çıkış → giriş akışı çalışıyor; Google ile giriş — anahtar bekliyor
 - [x] Oturumsuz `/panel` isteği `/giris`'e yönlendiriyor
 - [x] Başka kullanıcının verisine URL ile erişim denemesi 404 veriyor
 - [x] Uç durumlar: aynı e-postayla ikinci kayıt reddediliyor; boşluklu/büyük harfli e-posta normalize ediliyor; 6 hatalı girişte geçici engel
