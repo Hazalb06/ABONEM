@@ -24,6 +24,7 @@ export type DashboardCalcItem = CalcSubscription & {
   nextRenewalDate: Date;
   trialEndsAt: Date | null;
   lastUsedAt: Date | null;
+  frequency?: "DAILY" | "WEEKLY_FEW" | "MONTHLY_FEW" | "RARELY" | "NEVER" | null;
 };
 
 const DAY_MS = 86_400_000;
@@ -172,10 +173,10 @@ export function unusedSubscriptions<T extends DashboardCalcItem>(
   unusedDays: number = UNUSED_DAYS,
 ): T[] {
   return spendingItems(items).filter((item) => {
-    if (!item.lastUsedAt) {
-      return false;
+    if (item.lastUsedAt) {
+      return daysUntil(item.lastUsedAt, now) <= -unusedDays;
     }
-    return daysUntil(item.lastUsedAt, now) <= -unusedDays;
+    return item.frequency === "NEVER";
   });
 }
 

@@ -2,6 +2,16 @@
 
 Her faz bitince buraya bir kayıt eklenir. En yeni kayıt en üstte.
 
+## [Faz 10] Kullanım takibi (22.12.2026)
+
+- Abonelik kartında "Bugün kullandım" check-in'i günde bir kez sayılır ve kullanım başı maliyeti anında günceller
+- Check-in yoksa "Ne sıklıkla kullanıyorsun?" tahmini ve 1–5 önem derecesi hesabı çalıştırır
+- Panelde "Bu hafta hangilerini kullandın?" çoklu seçim kartı
+- Son 30 gün kullanımı, kullanım başı maliyet (ucuz / makul / pahalı) ve 30+ gün kullanılmayanlar Dikkat kutusunda
+- 0 kullanım "Bu ay hiç kullanılmadı" der; deneme aboneliğinde maliyet 0
+- Abonelik ayrıntısında son 8 haftanın kullanım şeridi
+- `usage.ts` birim testleri; check-in hız sınırlı ve gelecekteki tarihi reddeder
+
 ## [Faz 09] Yenileme takvimi ve hatırlatmalar (22.12.2026)
 
 - `/takvim` aylık ızgara, mobilde varsayılan liste, gün ayrıntısı ve `.ics` dışa aktarma

@@ -259,6 +259,22 @@ describe("unusedSubscriptions", () => {
     );
     expect(result.map((entry) => entry.id)).toEqual(["old"]);
   });
+
+  it("hiç kullanılmadığını söyleyen tahmini seçer", () => {
+    const result = unusedSubscriptions(
+      [
+        item({
+          id: "never",
+          priceMinor: 1000,
+          currency: "TRY",
+          billingCycle: "MONTHLY",
+          frequency: "NEVER",
+        }),
+      ],
+      now,
+    );
+    expect(result.map((entry) => entry.id)).toEqual(["never"]);
+  });
 });
 
 describe("topExpensive", () => {

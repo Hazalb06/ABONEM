@@ -8,6 +8,7 @@ import { ExpensiveList } from "@/components/features/dashboard/expensive-list";
 import { SummaryCards } from "@/components/features/dashboard/summary-cards";
 import { UpcomingPayments } from "@/components/features/dashboard/upcoming-payments";
 import { WelcomePanel } from "@/components/features/dashboard/welcome-panel";
+import { WeeklySurvey } from "@/components/features/usage/weekly-survey";
 import { FxRateNote } from "@/components/features/fx-rate-note";
 import {
   dashboardMonthlyTotal,
@@ -20,6 +21,11 @@ import {
   upcomingPayments,
 } from "@/lib/dashboard";
 import { getDashboardData } from "@/server/queries/dashboard";
+import {
+  getUsageSnapshots,
+  getWeeklySurveyItems,
+  snapshotFor,
+} from "@/server/queries/usage";
 import { requireUser } from "@/server/session";
 
 export const metadata: Metadata = {
@@ -28,15 +34,28 @@ export const metadata: Metadata = {
 
 async function PanelContent() {
   const user = await requireUser();
-  const data = await getDashboardData(user.id);
+  const [data, snapshots, surveyItems] = await Promise.all([
+    getDashboardData(user.id),
+    getUsageSnapshots(user.id),
+    getWeeklySurveyItems(user.id),
+  ]);
 
   if (data.subscriptions.length === 0) {
     return <WelcomePanel services={data.popularServices} />;
   }
 
-  const monthly = dashboardMonthlyTotal(data.subscriptions, data.rates);
-  const yearly = dashboardYearlyTotal(data.subscriptions, data.rates);
-  const remaining = remainingThisMonth(data.subscriptions, data.rates);
+  const subscriptions = data.subscriptions.map((item) => {
+    const snapshot = snapshotFor(snapshots, item.id);
+    return {
+      ...item,
+      lastUsedAt: snapshot.lastUsedAt,
+      frequency: snapshot.frequency,
+    };
+  });
+
+  const monthly = dashboardMonthlyTotal(subscriptions, data.rates);
+  const yearly = dashboardYearlyTotal(subscriptions, data.rates);
+  const remaining = remainingThisMonth(subscriptions, data.rates);
 
   return (
     <div className="flex flex-col gap-6">
@@ -49,7 +68,7 @@ async function PanelContent() {
         monthly={monthly}
         yearly={yearly}
         remaining={remaining}
-        activeCount={spendingItems(data.subscriptions).length}
+        activeCount={spendingItems(subscriptions).length}
       />
       {data.monthlyBudgetMinor !== null ? (
         <BudgetProgress
@@ -57,18 +76,19 @@ async function PanelContent() {
           budgetMinor={data.monthlyBudgetMinor}
         />
       ) : null}
+      <WeeklySurvey items={surveyItems} />
       <div className="grid gap-4 lg:grid-cols-2">
         <UpcomingPayments
-          items={upcomingPayments(data.subscriptions)}
+          items={upcomingPayments(subscriptions)}
           rates={data.rates}
         />
         <AttentionBox
-          trials={endingTrials(data.subscriptions)}
-          unused={unusedSubscriptions(data.subscriptions)}
+          trials={endingTrials(subscriptions)}
+          unused={unusedSubscriptions(subscriptions)}
         />
       </div>
       <ExpensiveList
-        items={topExpensive(data.subscriptions, data.rates)}
+        items={topExpensive(subscriptions, data.rates)}
         ratesMissing={data.rates.missing}
       />
     </div>

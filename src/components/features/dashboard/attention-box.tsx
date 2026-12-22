@@ -26,8 +26,8 @@ export function AttentionBox({ trials, unused }: AttentionBoxProps) {
       </p>
       {empty ? (
         <p className="mt-4 text-sm text-muted-foreground">
-          Şu an dikkat etmen gereken bir deneme yok. Kullanım takibi başlayınca
-          uzun süredir kullanmadıkların da burada görünür.
+          Şu an dikkat etmen gereken bir deneme veya uzun süredir
+          kullanılmayan abonelik yok.
         </p>
       ) : (
         <ul className="mt-4 flex flex-col gap-3">

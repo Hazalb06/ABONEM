@@ -118,6 +118,7 @@ model UsageLog {
   subscription   Subscription @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
   usedAt         DateTime
 
+  @@unique([subscriptionId, usedAt])
   @@index([subscriptionId, usedAt])
 }
 

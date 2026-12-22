@@ -14,7 +14,7 @@
 | 07 | Ana Panel (Dashboard) | 22.12.2026 | Faz 07 ayrı sohbet | `3eeeb89` | lint, typecheck, test, build, kabul testleri ve mobil Lighthouse Performance 100 geçti | ☐ |
 | 08 | Grafikler ve Harcama Geçmişi | 22.12.2026 | Faz 08 ayrı sohbet | `797ebca` | lint, typecheck, test, build ve kabul testleri geçti | ☐ |
 | 09 | Yenileme Takvimi ve Hatırlatmalar | 22.12.2026 | Faz 09 ayrı sohbet | `adb54e7` | lint, typecheck, test, build geçti; cron kopya/tarih/kapatma doğrulandı; RESEND_API_KEY ve Google Takvim denemesi bekliyor | ☐ |
-| 10 | Kullanım Takibi | | | | ☐ | ☐ |
+| 10 | Kullanım Takibi | 22.12.2026 | Faz 10 ayrı sohbet | | lint, typecheck, test, build ve kabul testleri geçti; check-in hız sınırı yük testi bekliyor | ☐ |
 | 11 | Kâr/Zarar Şeması ve Karar Matrisi | | | | ☐ | ☐ |
 | 12 | Bütçe ve Uyarılar | | | | ☐ | ☐ |
 | 13 | Ortak Abonelik Bölüşümü | | | | ☐ | ☐ |

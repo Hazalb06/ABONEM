@@ -23,11 +23,6 @@ const dashboardSelect = {
       brandColor: true,
     },
   },
-  usageLogs: {
-    orderBy: { usedAt: "desc" as const },
-    take: 1,
-    select: { usedAt: true },
-  },
 } as const;
 
 export type DashboardSubscription = {
@@ -42,6 +37,7 @@ export type DashboardSubscription = {
   status: "ACTIVE" | "TRIAL" | "PAUSED" | "CANCELLED";
   trialEndsAt: Date | null;
   lastUsedAt: Date | null;
+  frequency: "DAILY" | "WEEKLY_FEW" | "MONTHLY_FEW" | "RARELY" | "NEVER" | null;
 };
 
 export type DashboardData = {
@@ -91,7 +87,8 @@ export const getDashboardData = cache(
         nextRenewalDate: row.nextRenewalDate,
         status: row.status,
         trialEndsAt: row.trialEndsAt,
-        lastUsedAt: row.usageLogs[0]?.usedAt ?? null,
+        lastUsedAt: null,
+        frequency: null,
       })),
       monthlyBudgetMinor: settings?.monthlyBudgetMinor ?? null,
       rates,

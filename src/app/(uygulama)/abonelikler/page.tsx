@@ -15,6 +15,7 @@ import { STATUSES, subscriptionCategory } from "@/lib/subscription";
 import { getCatalog } from "@/server/queries/catalog";
 import { getLatestFxRates } from "@/server/queries/fx";
 import { listOwnedSubscriptions } from "@/server/queries/subscription";
+import { getUsageSnapshots } from "@/server/queries/usage";
 import { requireUser } from "@/server/session";
 import type { SubscriptionStatus } from "@/generated/prisma/enums";
 
@@ -46,10 +47,11 @@ async function SubscriptionsContent({
     params.sirala === "tutar" || params.sirala === "ad"
       ? params.sirala
       : "tarih";
-  const [items, catalog, rates] = await Promise.all([
+  const [items, catalog, rates, snapshots] = await Promise.all([
     listOwnedSubscriptions(user.id, status),
     getCatalog(),
     getLatestFxRates(),
+    getUsageSnapshots(user.id),
   ]);
   const categorySlug = catalog.categories.some(
     (item) => item.slug === params.kategori,
@@ -115,7 +117,11 @@ async function SubscriptionsContent({
               description="Başka bir durum veya kategori seç, ya da yeni abonelik ekle."
             />
           ) : (
-            <SubscriptionList items={sorted} rates={rates} />
+            <SubscriptionList
+              items={sorted}
+              rates={rates}
+              usage={{ snapshots }}
+            />
           )}
         </>
       )}

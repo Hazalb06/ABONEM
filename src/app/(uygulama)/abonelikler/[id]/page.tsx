@@ -10,17 +10,33 @@ import { ServiceAvatar } from "@/components/features/service-avatar";
 import { EditSubscriptionForm } from "@/components/features/subscriptions/edit-subscription-form";
 import { SubscriptionDetailActions } from "@/components/features/subscriptions/subscription-detail-actions";
 import { SubscriptionStatusBadge } from "@/components/features/subscriptions/subscription-status-badge";
-import { toIsoDateUtc, toTRY } from "@/lib/calc";
+import { SubscriptionUsagePanel } from "@/components/features/usage/subscription-usage-panel";
+import { UsageEstimateForm } from "@/components/features/usage/usage-estimate-form";
+import { UsageStrip } from "@/components/features/usage/usage-strip";
+import { istanbulTodayUtc, toIsoDateUtc, toTRY } from "@/lib/calc";
 import { formatDate, formatRelative } from "@/lib/format";
 import {
   CATEGORY_TONE_CLASS,
   CYCLE_LABELS,
   subscriptionCategory,
 } from "@/lib/subscription";
+import {
+  addUtcDays,
+  monthlyCostTryMinor,
+  STRIP_DAYS,
+  usageStripDays,
+  type UsageFrequencyValue,
+  type UsageStatus,
+} from "@/lib/usage";
 import { cn } from "@/lib/utils";
 import { getCatalog } from "@/server/queries/catalog";
 import { getLatestFxRates } from "@/server/queries/fx";
 import { getOwnedSubscriptionDetail } from "@/server/queries/subscription";
+import {
+  getOwnedUsageLogs,
+  getUsageSnapshots,
+  snapshotFor,
+} from "@/server/queries/usage";
 import { requireUser } from "@/server/session";
 
 export const metadata: Metadata = {
@@ -34,15 +50,22 @@ async function SubscriptionDetailContent({
 }) {
   const user = await requireUser();
   const { id } = await params;
-  const [subscription, catalog, rates] = await Promise.all([
-    getOwnedSubscriptionDetail(user.id, id),
-    getCatalog(),
-    getLatestFxRates(),
-  ]);
+  const stripStart = addUtcDays(istanbulTodayUtc(), -(STRIP_DAYS - 1));
+  const [subscription, catalog, rates, snapshots, usageLogs] = await Promise.all(
+    [
+      getOwnedSubscriptionDetail(user.id, id),
+      getCatalog(),
+      getLatestFxRates(),
+      getUsageSnapshots(user.id),
+      getOwnedUsageLogs(user.id, id, stripStart),
+    ],
+  );
 
   if (!subscription) {
     notFound();
   }
+
+  const snapshot = snapshotFor(snapshots, subscription.id);
 
   const name =
     subscription.customName ??
@@ -50,6 +73,16 @@ async function SubscriptionDetailContent({
     subscription.planName;
   const category = subscriptionCategory(subscription);
   const tryMinor = toTRY(subscription.priceMinor, subscription.currency, rates);
+  const monthlyMinor = monthlyCostTryMinor(
+    {
+      priceMinor: subscription.priceMinor,
+      currency: subscription.currency,
+      billingCycle: subscription.billingCycle,
+      status: subscription.status as UsageStatus,
+    },
+    rates,
+  );
+  const strip = usageStripDays(usageLogs);
 
   return (
     <div className="flex flex-col gap-6">
@@ -119,11 +152,38 @@ async function SubscriptionDetailContent({
             <dd>{subscription.autoRenew ? "Açık" : "Kapalı"}</dd>
           </div>
         </dl>
+        <SubscriptionUsagePanel
+          subscriptionId={subscription.id}
+          status={subscription.status as UsageStatus}
+          monthlyMinor={monthlyMinor}
+          checkInCount30={snapshot.checkInCount30}
+          hasAnyCheckIn={snapshot.hasAnyCheckIn}
+          frequency={snapshot.frequency as UsageFrequencyValue | null}
+          checkedInToday={snapshot.checkedInToday}
+        />
+        {snapshot.lastUsedAt ? (
+          <p className="text-muted-foreground text-sm">
+            Son kullanım {formatDate(snapshot.lastUsedAt)} (
+            {formatRelative(snapshot.lastUsedAt)})
+          </p>
+        ) : (
+          <p className="text-muted-foreground text-sm">
+            Henüz kullanım kaydı yok. Sıklık tahminin hesapta kullanılır.
+          </p>
+        )}
         <SubscriptionDetailActions
           id={subscription.id}
           status={subscription.status}
         />
       </section>
+
+      <UsageEstimateForm
+        subscriptionId={subscription.id}
+        frequency={snapshot.frequency as UsageFrequencyValue | null}
+        importance={snapshot.importance}
+      />
+
+      <UsageStrip days={strip} />
 
       {subscription.service?.cancelUrl || subscription.service?.cancelSteps ? (
         <section className="bg-card ring-foreground/10 flex flex-col gap-3 rounded-xl p-4 ring-1">
