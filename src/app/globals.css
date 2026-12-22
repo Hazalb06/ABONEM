@@ -1,25 +1,209 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
+@custom-variant colorblind (&:is(.colorblind *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-danger: var(--danger);
+  --color-danger-foreground: var(--danger-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand: var(--brand);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5rem;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.75rem;
+  --text-xl: 1.5rem;
+  --text-xl--line-height: 2rem;
+  --text-2xl: 2rem;
+  --text-2xl--line-height: 2.5rem;
+  --text-3xl: 2rem;
+  --text-3xl--line-height: 2.5rem;
+  --text-4xl: 2rem;
+  --text-4xl--line-height: 2.5rem;
+  --shadow-sm: 0 1px 2px rgb(43 21 25 / 0.06);
+  --shadow-md: 0 8px 24px rgb(43 21 25 / 0.08);
+  --shadow-lg: 0 16px 40px rgb(43 21 25 / 0.12);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --background: #f3ecdc;
+  --foreground: #2b1519;
+  --card: #fcf8ee;
+  --card-foreground: #2b1519;
+  --popover: #fcf8ee;
+  --popover-foreground: #2b1519;
+  --brand: #6e1a2e;
+  --brand-foreground: #fff6ef;
+  --primary: #6e1a2e;
+  --primary-foreground: #fff6ef;
+  --secondary: #a9cbe6;
+  --secondary-foreground: #14293b;
+  --muted: #eae1cd;
+  --muted-foreground: #63524d;
+  --accent: #cfe2f1;
+  --accent-foreground: #1c3a52;
+  --success: #1f6b45;
+  --success-foreground: #fff6ef;
+  --warning: #8a4b08;
+  --warning-foreground: #fff6ef;
+  --danger: #c02a12;
+  --danger-foreground: #fff6ef;
+  --destructive: var(--danger);
+  --border: #dccfb6;
+  --input: #dccfb6;
+  --ring: #6e1a2e;
+  --chart-1: #6e1a2e;
+  --chart-2: #7fb0d6;
+  --chart-3: #b89b6a;
+  --chart-4: #3f6f94;
+  --chart-5: #63524d;
+  --radius: 0.75rem;
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--card-foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+}
+
+.dark {
+  --background: #1a0f12;
+  --foreground: #f4ebdc;
+  --card: #281a1e;
+  --card-foreground: #f4ebdc;
+  --popover: #281a1e;
+  --popover-foreground: #f4ebdc;
+  --brand: #6a1a2d;
+  --brand-foreground: #f8efe2;
+  --primary: #a9cbe6;
+  --primary-foreground: #10212f;
+  --secondary: #4f1f2b;
+  --secondary-foreground: #f4ebdc;
+  --muted: #35252a;
+  --muted-foreground: #cfc0b4;
+  --accent: #243544;
+  --accent-foreground: #cfe3f3;
+  --success: #7ddba4;
+  --success-foreground: #082116;
+  --warning: #f5c16c;
+  --warning-foreground: #2a1a04;
+  --danger: #ffb4a8;
+  --danger-foreground: #3b0a06;
+  --destructive: var(--danger);
+  --border: #473237;
+  --input: #473237;
+  --ring: #a9cbe6;
+  --chart-1: #d0647b;
+  --chart-2: #a9cbe6;
+  --chart-3: #e0d0ad;
+  --chart-4: #6fa3cc;
+  --chart-5: #cfc0b4;
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--card-foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+}
+
+.colorblind {
+  --success: #1f5fa8;
+  --success-foreground: #fff6ef;
+  --warning: #5f5200;
+  --warning-foreground: #fff6ef;
+  --danger: #a84a00;
+  --danger-foreground: #fff6ef;
+  --destructive: var(--danger);
+}
+
+.dark.colorblind {
+  --success: #8fc4ff;
+  --success-foreground: #1a0f12;
+  --warning: #f4e08a;
+  --warning-foreground: #1a0f12;
+  --danger: #ffa45c;
+  --danger-foreground: #1a0f12;
+  --destructive: var(--danger);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-background text-foreground;
+    overflow-x: clip;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans), sans-serif;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

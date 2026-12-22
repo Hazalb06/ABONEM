@@ -15,7 +15,7 @@ YZ önerileri.
 ## ✅ Yapılacaklar (TODO)
 
 ### Bütçe
-- [ ] Profil/panelde aylık bütçe belirleme; panelde ilerleme çubuğu (%80'de sarı, %100'de kırmızı)
+- [ ] Profil/panelde aylık bütçe belirleme; panelde ilerleme çubuğu (%80'de warning, %100'de danger token'ı; ikon ve metinle)
 - [ ] Yeni abonelik eklerken "Bu abonelikle bütçeni X ₺ aşacaksın" ön uyarısı
 - [ ] Bütçe aşımında bildirim (Faz 09 altyapısı)
 
@@ -31,10 +31,10 @@ YZ önerileri.
 | **(i) Güvenlik** | Yönetici sayfası rol kontrolü sunucuda (`role === 'ADMIN'`); normal kullanıcı 404 görür. | ☐ |
 | **(ii) Performans ve Hız** | Bütçe hesabı mevcut aylık toplamı yeniden kullanır, ek sorgu yok. | ☐ |
 | **(iii) Kullanıcı Deneyimi (UX)** | Uyarılar engelleyici değil, bilgilendirici; bütçe isteğe bağlı. | ☐ |
-| **(iv) Front-End Tasarım Kalitesi** | İlerleme çubuğu durum renklerini token'lardan alır; yüzdesi metinle de yazılı. | ☐ |
+| **(iv) Front-End Tasarım Kalitesi** | İlerleme çubuğu warning ve danger token'larını kullanır; durum ikon ve metinle de belirtilir, yüzdesi metinle yazılıdır. | ☐ |
 
 ## 🧪 Kabul Kriterleri ve Testler
-- [ ] Bütçe %80 ve %100 eşiklerinde doğru renk ve bildirim
+- [ ] Bütçe %80 ve %100 eşiklerinde warning ve danger token'ları, ikon ve metinle bildirim
 - [ ] Fiyat güncellemesi geçmişe ve bildirime yansıyor
 - [ ] Uç durumlar: bütçe 0 veya boş → uyarı sistemi kapalı; fiyat düşüşü "indirim" olarak gösteriliyor; normal kullanıcı `/yonetim` → 404
 

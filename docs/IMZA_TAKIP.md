@@ -6,7 +6,7 @@
 | Faz | Başlık | Bitiş tarihi | Sohbet (ayrı) | Commit / PR | Testler geçti mi? | Danışman onayı |
 |---|---|---|---|---|---|---|
 | 01 | Proje Kurulumu ve Geliştirme Ortamı | 21.12.2026 | Faz 01 ayrı sohbet | `84c9ee6` (yerel; GitHub'a henüz push edilmedi) | Yerel testler geçti; GitHub CI ve Dependabot bekliyor | ☐ |
-| 02 | Tasarım Sistemi ve Ana Yerleşim | | | | ☐ | ☐ |
+| 02 | Tasarım Sistemi ve Ana Yerleşim | 22.12.2026 | Faz 02 ayrı sohbet | `feee103` · [PR #2](https://github.com/Hazalb06/ABONEM/pull/2) | lint, typecheck, test, build ve Lighthouse erişilebilirlik 100 geçti | ☐ |
 | 03 | Veritabanı Şeması | | | | ☐ | ☐ |
 | 04 | Kimlik Doğrulama ve Hesap | | | | ☐ | ☐ |
 | 05 | Abonelik Ekleme, Düzenleme, Silme ve Hazır Şablonlar | | | | ☐ | ☐ |
