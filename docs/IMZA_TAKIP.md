@@ -12,7 +12,7 @@
 | 05 | Abonelik Ekleme, Düzenleme, Silme ve Hazır Şablonlar | 22.12.2026 | Faz 05 ayrı sohbet | | lint, typecheck, test, build ve kabul testleri geçti | ☐ |
 | 06 | Kategori ve Döviz Desteği | 22.12.2026 | Faz 06 ayrı sohbet | `558a48c` | lint, typecheck, test, build ve kabul testleri geçti; CRON_SECRET anahtar bekliyor | ☐ |
 | 07 | Ana Panel (Dashboard) | 22.12.2026 | Faz 07 ayrı sohbet | `3eeeb89` | lint, typecheck, test, build, kabul testleri ve mobil Lighthouse Performance 100 geçti | ☐ |
-| 08 | Grafikler ve Harcama Geçmişi | 22.12.2026 | Faz 08 ayrı sohbet | | lint, typecheck, test, build ve kabul testleri geçti | ☐ |
+| 08 | Grafikler ve Harcama Geçmişi | 22.12.2026 | Faz 08 ayrı sohbet | `797ebca` | lint, typecheck, test, build ve kabul testleri geçti | ☐ |
 | 09 | Yenileme Takvimi ve Hatırlatmalar | | | | ☐ | ☐ |
 | 10 | Kullanım Takibi | | | | ☐ | ☐ |
 | 11 | Kâr/Zarar Şeması ve Karar Matrisi | | | | ☐ | ☐ |
