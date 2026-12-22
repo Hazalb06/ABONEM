@@ -2,10 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 
-import {
-  computeNextRenewalDate,
-  parseIsoDateUtc,
-} from "@/lib/calc";
+import { computeNextRenewalDate, parseIsoDateUtc } from "@/lib/calc";
 import {
   firstZodError,
   statusSchema,
@@ -30,9 +27,9 @@ function refreshSubscriptionPages(id?: string) {
   }
 }
 
-function parseWriteInput(input: unknown):
-  | { ok: true; data: SubscriptionWriteInput }
-  | { ok: false; error: string } {
+function parseWriteInput(
+  input: unknown,
+): { ok: true; data: SubscriptionWriteInput } | { ok: false; error: string } {
   const parsed = subscriptionWriteSchema.safeParse(input);
   if (!parsed.success) {
     return { ok: false, error: firstZodError(parsed.error) };
@@ -42,7 +39,24 @@ function parseWriteInput(input: unknown):
 
 async function resolveCatalogLink(data: SubscriptionWriteInput) {
   if (!data.serviceId) {
-    return { serviceId: null as string | null, customName: data.customName };
+    if (!data.categoryId) {
+      return null;
+    }
+
+    const category = await prisma.category.findUnique({
+      where: { id: data.categoryId },
+      select: { id: true },
+    });
+
+    if (!category) {
+      return null;
+    }
+
+    return {
+      serviceId: null as string | null,
+      customName: data.customName,
+      categoryId: category.id,
+    };
   }
 
   const service = await prisma.service.findUnique({
@@ -54,7 +68,11 @@ async function resolveCatalogLink(data: SubscriptionWriteInput) {
     return null;
   }
 
-  return { serviceId: service.id, customName: null as string | null };
+  return {
+    serviceId: service.id,
+    customName: null as string | null,
+    categoryId: null as string | null,
+  };
 }
 
 function toStoredDates(data: SubscriptionWriteInput) {
@@ -76,7 +94,8 @@ function toStoredDates(data: SubscriptionWriteInput) {
   const nextRenewalDate = computeNextRenewalDate({
     startDate,
     cycle: data.billingCycle,
-    nextRenewalDate: data.isTrial && trialEndsAt ? trialEndsAt : requestedRenewal,
+    nextRenewalDate:
+      data.isTrial && trialEndsAt ? trialEndsAt : requestedRenewal,
   });
 
   return { startDate, nextRenewalDate, trialEndsAt };
@@ -93,7 +112,11 @@ export async function createSubscription(
 
   const catalog = await resolveCatalogLink(parsed.data);
   if (!catalog) {
-    return { error: "Seçilen servis bulunamadı." };
+    return {
+      error: parsed.data.serviceId
+        ? "Seçilen servis bulunamadı."
+        : "Seçilen kategori bulunamadı.",
+    };
   }
 
   const dates = toStoredDates(parsed.data);
@@ -105,6 +128,7 @@ export async function createSubscription(
     data: {
       userId: user.id,
       serviceId: catalog.serviceId,
+      categoryId: catalog.categoryId,
       customName: catalog.customName,
       planName: parsed.data.planName,
       priceMinor: parsed.data.priceMinor,
@@ -150,7 +174,11 @@ export async function updateSubscription(
 
   const catalog = await resolveCatalogLink(parsed.data);
   if (!catalog) {
-    return { error: "Seçilen servis bulunamadı." };
+    return {
+      error: parsed.data.serviceId
+        ? "Seçilen servis bulunamadı."
+        : "Seçilen kategori bulunamadı.",
+    };
   }
 
   const dates = toStoredDates(parsed.data);
@@ -179,6 +207,7 @@ export async function updateSubscription(
       where: { id: existing.id, userId: user.id },
       data: {
         serviceId: catalog.serviceId,
+        categoryId: catalog.categoryId,
         customName: catalog.customName ?? parsed.data.customName,
         planName: parsed.data.planName,
         priceMinor: parsed.data.priceMinor,

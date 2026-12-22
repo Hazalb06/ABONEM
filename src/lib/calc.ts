@@ -68,10 +68,7 @@ export function istanbulTodayUtc(now: Date = new Date()): Date {
   return parsed;
 }
 
-export function addBillingCycle(
-  date: Date,
-  cycle: BillingCycleValue,
-): Date {
+export function addBillingCycle(date: Date, cycle: BillingCycleValue): Date {
   const local = localCalendarFromUtc(date);
 
   switch (cycle) {
@@ -112,13 +109,215 @@ export function computeNextRenewalDate(options: {
   const now = options.now ?? new Date();
 
   if (options.nextRenewalDate) {
-    return advanceRenewalToFuture(
-      options.nextRenewalDate,
-      options.cycle,
-      now,
-    );
+    return advanceRenewalToFuture(options.nextRenewalDate, options.cycle, now);
   }
 
   const firstRenewal = addBillingCycle(options.startDate, options.cycle);
   return advanceRenewalToFuture(firstRenewal, options.cycle, now);
+}
+
+export const CURRENCY_CODES = ["TRY", "USD", "EUR"] as const;
+export type CurrencyCode = (typeof CURRENCY_CODES)[number];
+
+export type FxRates = {
+  USD: string | null;
+  EUR: string | null;
+};
+
+export type CalcSubscription = {
+  priceMinor: number;
+  currency: CurrencyCode;
+  billingCycle: BillingCycleValue;
+  categorySlug?: string;
+};
+
+export type MoneyTotal = {
+  totalMinor: number;
+  missingRate: boolean;
+};
+
+export type CategoryTotals = {
+  totals: Record<string, number>;
+  missingRate: boolean;
+};
+
+const RATE_SCALE = BigInt(1_000_000);
+const RATE_PATTERN = /^\d+(?:[.,]\d{1,6})?$/;
+
+function assertMinorInteger(amountMinor: number): void {
+  if (!Number.isInteger(amountMinor)) {
+    throw new Error("Tutar kuruş cinsinden tam sayı olmalı.");
+  }
+}
+
+export function roundRatio(numerator: bigint, denominator: bigint): number {
+  if (denominator <= BigInt(0)) {
+    throw new Error("Yuvarlama böleni geçersiz.");
+  }
+
+  const negative = numerator < BigInt(0);
+  const absolute = negative ? -numerator : numerator;
+  const rounded = (absolute + denominator / BigInt(2)) / denominator;
+  const signed = negative ? -rounded : rounded;
+
+  if (
+    signed > BigInt(Number.MAX_SAFE_INTEGER) ||
+    signed < BigInt(Number.MIN_SAFE_INTEGER)
+  ) {
+    throw new Error("Tutar izin verilen aralığın dışında.");
+  }
+
+  return Number(signed);
+}
+
+export function parseRateScaled(rate: string): bigint | null {
+  const trimmed = rate.trim();
+  if (!RATE_PATTERN.test(trimmed)) {
+    return null;
+  }
+
+  const normalized = trimmed.replace(",", ".");
+  const [wholePart, fractionPart = ""] = normalized.split(".");
+  if (!wholePart) {
+    return null;
+  }
+
+  const fraction = fractionPart.padEnd(6, "0");
+  const scaled = BigInt(wholePart) * RATE_SCALE + BigInt(fraction);
+  if (scaled <= BigInt(0)) {
+    return null;
+  }
+
+  return scaled;
+}
+
+export function toMonthly(
+  priceMinor: number,
+  cycle: BillingCycleValue,
+): number {
+  assertMinorInteger(priceMinor);
+
+  switch (cycle) {
+    case "WEEKLY":
+      return roundRatio(BigInt(priceMinor) * BigInt(52), BigInt(12));
+    case "MONTHLY":
+      return priceMinor;
+    case "QUARTERLY":
+      return roundRatio(BigInt(priceMinor), BigInt(3));
+    case "YEARLY":
+      return roundRatio(BigInt(priceMinor), BigInt(12));
+  }
+}
+
+export function toYearly(priceMinor: number, cycle: BillingCycleValue): number {
+  assertMinorInteger(priceMinor);
+
+  switch (cycle) {
+    case "WEEKLY":
+      return roundRatio(BigInt(priceMinor) * BigInt(52), BigInt(1));
+    case "MONTHLY":
+      return roundRatio(BigInt(priceMinor) * BigInt(12), BigInt(1));
+    case "QUARTERLY":
+      return roundRatio(BigInt(priceMinor) * BigInt(4), BigInt(1));
+    case "YEARLY":
+      return priceMinor;
+  }
+}
+
+export function toTRY(
+  amountMinor: number,
+  currency: CurrencyCode,
+  rates: FxRates,
+): number | null {
+  assertMinorInteger(amountMinor);
+
+  if (currency === "TRY") {
+    return amountMinor;
+  }
+
+  const rate = rates[currency];
+  if (!rate) {
+    return null;
+  }
+
+  const scaled = parseRateScaled(rate);
+  if (scaled === null) {
+    return null;
+  }
+
+  return roundRatio(BigInt(amountMinor) * scaled, RATE_SCALE);
+}
+
+function sumConverted(amounts: Array<number | null>): MoneyTotal {
+  let totalMinor = 0;
+  let missingRate = false;
+
+  for (const amount of amounts) {
+    if (amount === null) {
+      missingRate = true;
+      continue;
+    }
+    totalMinor += amount;
+    if (!Number.isSafeInteger(totalMinor)) {
+      throw new Error("Tutar izin verilen aralığın dışında.");
+    }
+  }
+
+  return { totalMinor, missingRate };
+}
+
+export function monthlyTotal(
+  subs: CalcSubscription[],
+  rates: FxRates,
+): MoneyTotal {
+  return sumConverted(
+    subs.map((item) =>
+      toTRY(
+        toMonthly(item.priceMinor, item.billingCycle),
+        item.currency,
+        rates,
+      ),
+    ),
+  );
+}
+
+export function yearlyTotal(
+  subs: CalcSubscription[],
+  rates: FxRates,
+): MoneyTotal {
+  return sumConverted(
+    subs.map((item) =>
+      toTRY(toYearly(item.priceMinor, item.billingCycle), item.currency, rates),
+    ),
+  );
+}
+
+export function byCategory(
+  subs: CalcSubscription[],
+  rates: FxRates,
+): CategoryTotals {
+  const totals: Record<string, number> = {};
+  let missingRate = false;
+
+  for (const item of subs) {
+    const slug = item.categorySlug?.trim() || "diger";
+    const converted = toTRY(
+      toMonthly(item.priceMinor, item.billingCycle),
+      item.currency,
+      rates,
+    );
+
+    if (converted === null) {
+      missingRate = true;
+      continue;
+    }
+
+    const next = (totals[slug] ?? 0) + converted;
+    if (!Number.isSafeInteger(next)) {
+      throw new Error("Tutar izin verilen aralığın dışında.");
+    }
+    totals[slug] = next;
+  }
+
+  return { totals, missingRate };
 }

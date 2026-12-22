@@ -4,6 +4,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
+import type { CatalogCategory } from "@/server/queries/catalog";
 
 const STATUS_FILTERS = [
   { value: "", label: "Tümü" },
@@ -19,16 +20,26 @@ const SORTS = [
   { value: "ad", label: "Ad" },
 ] as const;
 
-export function SubscriptionFilters() {
+export function SubscriptionFilters({
+  categories,
+}: {
+  categories: CatalogCategory[];
+}) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const status = searchParams.get("durum") ?? "";
   const sort = searchParams.get("sirala") ?? "tarih";
+  const category = searchParams.get("kategori") ?? "";
 
-  function update(next: { durum?: string; sirala?: string }) {
+  function update(next: {
+    durum?: string;
+    sirala?: string;
+    kategori?: string;
+  }) {
     const params = new URLSearchParams(searchParams.toString());
     const durum = next.durum ?? status;
     const sirala = next.sirala ?? sort;
+    const kategori = next.kategori ?? category;
 
     if (durum) {
       params.set("durum", durum);
@@ -42,13 +53,23 @@ export function SubscriptionFilters() {
       params.delete("sirala");
     }
 
+    if (kategori) {
+      params.set("kategori", kategori);
+    } else {
+      params.delete("kategori");
+    }
+
     const query = params.toString();
     router.push(query ? `/abonelikler?${query}` : "/abonelikler");
   }
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Durum filtresi">
+      <div
+        className="flex flex-wrap gap-2"
+        role="group"
+        aria-label="Durum filtresi"
+      >
         {STATUS_FILTERS.map((item) => (
           <Button
             key={item.label}
@@ -60,11 +81,34 @@ export function SubscriptionFilters() {
           </Button>
         ))}
       </div>
+      <div
+        className="flex flex-wrap gap-2"
+        role="group"
+        aria-label="Kategori filtresi"
+      >
+        <Button
+          type="button"
+          variant={category === "" ? "default" : "outline"}
+          onClick={() => update({ kategori: "" })}
+        >
+          Tüm kategoriler
+        </Button>
+        {categories.map((item) => (
+          <Button
+            key={item.slug}
+            type="button"
+            variant={category === item.slug ? "default" : "outline"}
+            onClick={() => update({ kategori: item.slug })}
+          >
+            {item.name}
+          </Button>
+        ))}
+      </div>
       <div className="flex max-w-xs flex-col gap-2">
         <Label htmlFor="siralama">Sıralama</Label>
         <select
           id="siralama"
-          className="h-11 w-full rounded-lg border border-input bg-transparent px-3 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+          className="border-input focus-visible:border-ring focus-visible:ring-ring/50 h-11 w-full rounded-lg border bg-transparent px-3 text-base outline-none focus-visible:ring-3"
           value={sort}
           onChange={(event) => update({ sirala: event.target.value })}
         >

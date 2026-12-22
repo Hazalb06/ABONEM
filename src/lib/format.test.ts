@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 
-import { formatDate, formatMoney, formatRelative } from "@/lib/format";
+import {
+  formatDate,
+  formatFxMoney,
+  formatMoney,
+  formatRelative,
+} from "@/lib/format";
 
 describe("formatMoney", () => {
   it("kuruşu Türk lirası biçiminde yazar", () => {
@@ -15,6 +20,16 @@ describe("formatMoney", () => {
     expect(() => formatMoney(1.5, "TRY")).toThrow(
       "Tutar kuruş cinsinden tam sayı olmalı.",
     );
+  });
+});
+
+describe("formatFxMoney", () => {
+  it("dövizli tutarı TL karşılığıyla yazar", () => {
+    expect(formatFxMoney(2000, "USD", 69040)).toBe("$20,00 ≈ 690,40 ₺");
+  });
+
+  it("kur yoksa yalnızca orijinal tutarı yazar", () => {
+    expect(formatFxMoney(2000, "USD", null)).toBe("$20,00");
   });
 });
 
@@ -48,8 +63,8 @@ describe("formatRelative", () => {
 
   it("İstanbul gün değişimini kullanır", () => {
     const lateEvening = new Date("2026-06-15T21:30:00.000Z");
-    expect(formatRelative(new Date("2026-06-15T12:00:00.000Z"), lateEvening)).toBe(
-      "dün",
-    );
+    expect(
+      formatRelative(new Date("2026-06-15T12:00:00.000Z"), lateEvening),
+    ).toBe("dün");
   });
 });

@@ -25,6 +25,7 @@ export type CatalogService = {
 };
 
 export type CatalogCategory = {
+  id: string;
   slug: string;
   name: string;
 };
@@ -39,7 +40,7 @@ export async function getCatalog(): Promise<{
   const [categories, services] = await Promise.all([
     prisma.category.findMany({
       orderBy: { name: "asc" },
-      select: { slug: true, name: true },
+      select: { id: true, slug: true, name: true },
     }),
     prisma.service.findMany({
       orderBy: { name: "asc" },

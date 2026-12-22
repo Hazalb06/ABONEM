@@ -102,10 +102,7 @@ const nameSchema = z
 const paymentLabelSchema = z
   .string()
   .trim()
-  .max(
-    PAYMENT_LABEL_MAX_LENGTH,
-    "Ödeme etiketi en fazla 40 karakter olabilir.",
-  )
+  .max(PAYMENT_LABEL_MAX_LENGTH, "Ödeme etiketi en fazla 40 karakter olabilir.")
   .refine(
     (value) => value.length === 0 || !looksLikePaymentCard(value),
     "Kart numarası yazma. Yalnızca etiket kullan, örneğin Kredi kartı.",
@@ -119,6 +116,7 @@ export const subscriptionWriteSchema = z
     priceMinor: priceMinorSchema,
     currency: z.enum(CURRENCIES),
     billingCycle: z.enum(CYCLES),
+    categoryId: z.string().trim().min(1).max(64).nullable(),
     startDate: isoDateSchema,
     nextRenewalDate: isoDateSchema.optional().or(z.literal("")),
     autoRenew: z.boolean(),
@@ -132,6 +130,14 @@ export const subscriptionWriteSchema = z
         code: "custom",
         path: ["customName"],
         message: "Özel abonelik için bir ad yaz.",
+      });
+    }
+
+    if (!value.serviceId && !value.categoryId) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["categoryId"],
+        message: "Özel abonelik için bir kategori seç.",
       });
     }
 
@@ -164,6 +170,15 @@ export type SubscriptionWriteInput = z.infer<typeof subscriptionWriteSchema>;
 
 export function firstZodError(error: z.ZodError): string {
   return error.issues[0]?.message ?? "Bilgileri kontrol et.";
+}
+
+export function subscriptionCategory(item: {
+  service: { category: { slug: string; name: string } } | null;
+  category: { slug: string; name: string } | null;
+}): { slug: string; name: string } {
+  return (
+    item.service?.category ?? item.category ?? { slug: "diger", name: "Diğer" }
+  );
 }
 
 export { PRICE_MINOR_MAX };

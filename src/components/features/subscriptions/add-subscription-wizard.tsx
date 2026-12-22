@@ -70,6 +70,11 @@ export function AddSubscriptionWizard({
   const [category, setCategory] = useState<string>("all");
   const [custom, setCustom] = useState(false);
   const [customName, setCustomName] = useState("");
+  const [customCategoryId, setCustomCategoryId] = useState(
+    categories.find((item) => item.slug === "diger")?.id ??
+      categories[0]?.id ??
+      "",
+  );
   const [service, setService] = useState<CatalogService | null>(null);
   const [details, setDetails] = useState(() => emptyDetails(defaultCurrency));
   const [error, setError] = useState<string | null>(null);
@@ -142,6 +147,10 @@ export function AddSubscriptionWizard({
       setError("Plan adı yaz.");
       return;
     }
+    if (!customCategoryId) {
+      setError("Özel abonelik için bir kategori seç.");
+      return;
+    }
     const priceMinor = parsePriceInput(details.priceInput);
     if (priceMinor === null) {
       setError("Tutarı 229,99 gibi yaz.");
@@ -164,6 +173,7 @@ export function AddSubscriptionWizard({
     const result = await createSubscription({
       serviceId: custom ? null : (service?.id ?? null),
       customName: custom ? customName.trim() : null,
+      categoryId: custom ? customCategoryId : null,
       planName: details.planName.trim(),
       priceMinor,
       currency: details.currency,
@@ -215,7 +225,7 @@ export function AddSubscriptionWizard({
             <Label htmlFor="servis-ara">Servis ara</Label>
             <div className="relative">
               <SearchIcon
-                className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
+                className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2"
                 aria-hidden="true"
               />
               <Input
@@ -258,7 +268,7 @@ export function AddSubscriptionWizard({
           <section className="flex flex-col gap-3">
             <h2 className="text-base font-medium">Tüm servisler</h2>
             {filtered.length === 0 ? (
-              <p className="text-sm text-muted-foreground">
+              <p className="text-muted-foreground text-sm">
                 Eşleşen servis yok. Özel abonelik ekleyebilirsin.
               </p>
             ) : (
@@ -275,10 +285,13 @@ export function AddSubscriptionWizard({
       {step === 2 && !custom && service ? (
         <div className="flex flex-col gap-4">
           <div className="flex items-center gap-3">
-            <ServiceAvatar name={service.name} brandColor={service.brandColor} />
+            <ServiceAvatar
+              name={service.name}
+              brandColor={service.brandColor}
+            />
             <div>
               <h2 className="text-lg font-semibold">{service.name}</h2>
-              <p className="text-sm text-muted-foreground">Planını seç.</p>
+              <p className="text-muted-foreground text-sm">Planını seç.</p>
             </div>
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
@@ -287,7 +300,7 @@ export function AddSubscriptionWizard({
                 key={item.id}
                 type="button"
                 onClick={() => choosePlan(item)}
-                className="flex min-h-11 flex-col gap-2 rounded-xl bg-card p-4 text-left ring-1 ring-foreground/10 hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
+                className="bg-card ring-foreground/10 hover:bg-muted focus-visible:ring-ring flex min-h-11 flex-col gap-2 rounded-xl p-4 text-left ring-1 focus-visible:ring-3 focus-visible:outline-none"
               >
                 <span className="font-medium">{item.name}</span>
                 <MoneyText
@@ -334,6 +347,21 @@ export function AddSubscriptionWizard({
               maxLength={NAME_MAX_LENGTH + 20}
               onChange={(event) => setCustomName(event.target.value)}
             />
+          </div>
+          <div className="flex flex-col gap-2">
+            <Label htmlFor="ozel-kategori">Kategori</Label>
+            <select
+              id="ozel-kategori"
+              className="border-input focus-visible:border-ring focus-visible:ring-ring/50 h-11 w-full rounded-lg border bg-transparent px-3 text-base outline-none focus-visible:ring-3"
+              value={customCategoryId}
+              onChange={(event) => setCustomCategoryId(event.target.value)}
+            >
+              {categories.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.name}
+                </option>
+              ))}
+            </select>
           </div>
           <div className="flex flex-col gap-2">
             <Label htmlFor="ozel-plan">Plan adı</Label>
@@ -394,7 +422,7 @@ export function AddSubscriptionWizard({
       ) : null}
 
       {error ? (
-        <p role="alert" className="text-sm text-danger">
+        <p role="alert" className="text-danger text-sm">
           {error}
         </p>
       ) : null}
@@ -416,7 +444,7 @@ function ServiceGrid({
           key={item.id}
           type="button"
           onClick={() => onSelect(item)}
-          className="flex min-h-11 flex-col items-start gap-3 rounded-xl bg-card p-4 text-left ring-1 ring-foreground/10 hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
+          className="bg-card ring-foreground/10 hover:bg-muted focus-visible:ring-ring flex min-h-11 flex-col items-start gap-3 rounded-xl p-4 text-left ring-1 focus-visible:ring-3 focus-visible:outline-none"
         >
           <ServiceAvatar name={item.name} brandColor={item.brandColor} />
           <span className="font-medium">{item.name}</span>

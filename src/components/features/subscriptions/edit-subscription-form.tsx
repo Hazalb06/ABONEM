@@ -17,10 +17,13 @@ import {
   parsePriceInput,
 } from "@/lib/subscription";
 import { updateSubscription } from "@/server/actions/subscription";
+import type { CatalogCategory } from "@/server/queries/catalog";
 
 type EditSubscriptionFormProps = {
   id: string;
   serviceId: string | null;
+  categoryId: string | null;
+  categories: CatalogCategory[];
   customName: string | null;
   planName: string;
   priceMinor: number;
@@ -37,6 +40,12 @@ type EditSubscriptionFormProps = {
 export function EditSubscriptionForm(props: EditSubscriptionFormProps) {
   const router = useRouter();
   const [customName, setCustomName] = useState(props.customName ?? "");
+  const [categoryId, setCategoryId] = useState(
+    props.categoryId ??
+      props.categories.find((item) => item.slug === "diger")?.id ??
+      props.categories[0]?.id ??
+      "",
+  );
   const [details, setDetails] = useState<SubscriptionDetailsValue>({
     startDate: props.startDate,
     nextRenewalDate: props.nextRenewalDate,
@@ -70,6 +79,7 @@ export function EditSubscriptionForm(props: EditSubscriptionFormProps) {
     const result = await updateSubscription(props.id, {
       serviceId: props.serviceId,
       customName: props.serviceId ? null : customName.trim(),
+      categoryId: props.serviceId ? null : categoryId,
       planName: details.planName.trim(),
       priceMinor,
       currency: details.currency,
@@ -102,18 +112,35 @@ export function EditSubscriptionForm(props: EditSubscriptionFormProps) {
       }}
     >
       {!props.serviceId ? (
-        <div className="flex flex-col gap-2">
-          <Label htmlFor="duzenle-ad">Abonelik adı</Label>
-          <Input
-            id="duzenle-ad"
-            value={customName}
-            onChange={(event) => setCustomName(event.target.value)}
-          />
-        </div>
+        <>
+          <div className="flex flex-col gap-2">
+            <Label htmlFor="duzenle-ad">Abonelik adı</Label>
+            <Input
+              id="duzenle-ad"
+              value={customName}
+              onChange={(event) => setCustomName(event.target.value)}
+            />
+          </div>
+          <div className="flex flex-col gap-2">
+            <Label htmlFor="duzenle-kategori">Kategori</Label>
+            <select
+              id="duzenle-kategori"
+              className="border-input focus-visible:border-ring focus-visible:ring-ring/50 h-11 w-full rounded-lg border bg-transparent px-3 text-base outline-none focus-visible:ring-3"
+              value={categoryId}
+              onChange={(event) => setCategoryId(event.target.value)}
+            >
+              {props.categories.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.name}
+                </option>
+              ))}
+            </select>
+          </div>
+        </>
       ) : null}
       <SubscriptionFields value={details} onChange={setDetails} showPlanPrice />
       {error ? (
-        <p role="alert" className="text-sm text-danger">
+        <p role="alert" className="text-danger text-sm">
           {error}
         </p>
       ) : null}

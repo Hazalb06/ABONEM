@@ -38,11 +38,12 @@ enum UsageFrequency {
 }
 
 model Category {
-  id       String    @id @default(cuid())
-  slug     String    @unique
-  name     String
-  icon     String
-  services Service[]
+  id            String         @id @default(cuid())
+  slug          String         @unique
+  name          String
+  icon          String
+  services      Service[]
+  subscriptions Subscription[]
 }
 
 model Service {
@@ -83,6 +84,8 @@ model Subscription {
   user            User               @relation(fields: [userId], references: [id], onDelete: Cascade)
   serviceId       String?
   service         Service?           @relation(fields: [serviceId], references: [id], onDelete: SetNull)
+  categoryId      String?
+  category        Category?          @relation(fields: [categoryId], references: [id], onDelete: SetNull)
   customName      String?
   planName        String
   priceMinor      Int
@@ -105,6 +108,7 @@ model Subscription {
   @@index([userId, status])
   @@index([nextRenewalDate])
   @@index([serviceId])
+  @@index([categoryId])
 }
 
 model UsageLog {

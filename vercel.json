@@ -1,0 +1,8 @@
+{
+  "crons": [
+    {
+      "path": "/api/cron/fx",
+      "schedule": "45 12 * * 1-5"
+    }
+  ]
+}

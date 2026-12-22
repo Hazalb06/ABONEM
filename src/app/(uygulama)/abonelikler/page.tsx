@@ -4,12 +4,16 @@ import { Suspense } from "react";
 import { RepeatIcon } from "lucide-react";
 
 import { EmptyState } from "@/components/features/empty-state";
+import { FxRateNote } from "@/components/features/fx-rate-note";
 import { PageFallback } from "@/components/features/page-fallback";
 import { PageHeader } from "@/components/features/page-header";
 import { SubscriptionFilters } from "@/components/features/subscriptions/subscription-filters";
 import { SubscriptionList } from "@/components/features/subscriptions/subscription-list";
 import { buttonVariants } from "@/components/ui/button";
-import { STATUSES } from "@/lib/subscription";
+import { toTRY } from "@/lib/calc";
+import { STATUSES, subscriptionCategory } from "@/lib/subscription";
+import { getCatalog } from "@/server/queries/catalog";
+import { getLatestFxRates } from "@/server/queries/fx";
 import { listOwnedSubscriptions } from "@/server/queries/subscription";
 import { requireUser } from "@/server/session";
 import type { SubscriptionStatus } from "@/generated/prisma/enums";
@@ -33,23 +37,44 @@ function displayName(item: {
 async function SubscriptionsContent({
   searchParams,
 }: {
-  searchParams: Promise<{ durum?: string; sirala?: string }>;
+  searchParams: Promise<{ durum?: string; sirala?: string; kategori?: string }>;
 }) {
   const user = await requireUser();
   const params = await searchParams;
   const status = isStatus(params.durum) ? params.durum : undefined;
-  const sort = params.sirala === "tutar" || params.sirala === "ad" ? params.sirala : "tarih";
-  const items = await listOwnedSubscriptions(user.id, status);
+  const sort =
+    params.sirala === "tutar" || params.sirala === "ad"
+      ? params.sirala
+      : "tarih";
+  const [items, catalog, rates] = await Promise.all([
+    listOwnedSubscriptions(user.id, status),
+    getCatalog(),
+    getLatestFxRates(),
+  ]);
+  const categorySlug = catalog.categories.some(
+    (item) => item.slug === params.kategori,
+  )
+    ? params.kategori
+    : undefined;
+  const filtered = categorySlug
+    ? items.filter((item) => subscriptionCategory(item).slug === categorySlug)
+    : items;
 
-  const sorted = [...items].sort((left, right) => {
+  const sorted = [...filtered].sort((left, right) => {
     if (sort === "tutar") {
-      return right.priceMinor - left.priceMinor;
+      const leftTry =
+        toTRY(left.priceMinor, left.currency, rates) ?? left.priceMinor;
+      const rightTry =
+        toTRY(right.priceMinor, right.currency, rates) ?? right.priceMinor;
+      return rightTry - leftTry;
     }
     if (sort === "ad") {
       return displayName(left).localeCompare(displayName(right), "tr");
     }
     return left.nextRenewalDate.getTime() - right.nextRenewalDate.getTime();
   });
+
+  const hasAny = items.length > 0 || Boolean(status) || Boolean(categorySlug);
 
   return (
     <div className="flex flex-col gap-6">
@@ -62,7 +87,12 @@ async function SubscriptionsContent({
           </Link>
         }
       />
-      {items.length === 0 && !status ? (
+      <FxRateNote
+        missing={rates.missing}
+        stale={rates.stale}
+        dateIso={rates.dateIso}
+      />
+      {!hasAny ? (
         <EmptyState
           icon={<RepeatIcon className="size-8" />}
           title="İlk aboneliğini ekle"
@@ -76,16 +106,16 @@ async function SubscriptionsContent({
       ) : (
         <>
           <Suspense fallback={null}>
-            <SubscriptionFilters />
+            <SubscriptionFilters categories={catalog.categories} />
           </Suspense>
           {sorted.length === 0 ? (
             <EmptyState
               icon={<RepeatIcon className="size-8" />}
               title="Bu filtrede kayıt yok"
-              description="Başka bir durum seç veya yeni abonelik ekle."
+              description="Başka bir durum veya kategori seç, ya da yeni abonelik ekle."
             />
           ) : (
-            <SubscriptionList items={sorted} />
+            <SubscriptionList items={sorted} rates={rates} />
           )}
         </>
       )}
@@ -96,7 +126,7 @@ async function SubscriptionsContent({
 export default function SubscriptionsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ durum?: string; sirala?: string }>;
+  searchParams: Promise<{ durum?: string; sirala?: string; kategori?: string }>;
 }) {
   return (
     <Suspense fallback={<PageFallback />}>

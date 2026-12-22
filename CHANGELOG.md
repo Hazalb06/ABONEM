@@ -2,6 +2,15 @@
 
 Her faz bitince buraya bir kayıt eklenir. En yeni kayıt en üstte.
 
+## [Faz 06] Kategori ve döviz desteği (22.12.2026)
+
+- TCMB `today.xml` içinden USD/EUR ForexSelling okunur ve `ExchangeRate` tablosuna yazılır
+- `/api/cron/fx` `Authorization: Bearer CRON_SECRET` ister; anahtarsız çağrı 401 döner. `CRON_SECRET` anahtar bekliyor
+- Kur her istekte çekilmez; veritabanından okunur ve 1 saat önbelleklenir. Eski kurda "Kur: GG.AA.YYYY", kur yoksa "kur bilgisi yok"
+- `toMonthly`, `toTRY`, `monthlyTotal`, `yearlyTotal`, `byCategory`; yuvarlama kuruşta, gösterim 2 basamak
+- Abonelik listesinde kategori filtresi; özel aboneliklere kategori seçimi
+- Dövizli tutarlar `$20,00 ≈ 1.029,34 ₺` biçiminde ve USD/EUR rozetiyle gösterilir
+
 ## [Faz 05] Abonelik ekleme, düzenleme, silme ve hazır şablonlar (22.12.2026)
 
 - 3 adımlı sihirbaz: katalog araması (200 ms debounce), kategori filtreleri, popüler servisler ve özel abonelik

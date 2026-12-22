@@ -14,6 +14,7 @@ const valid = {
   priceMinor: 22999,
   currency: "TRY" as const,
   billingCycle: "MONTHLY" as const,
+  categoryId: null,
   startDate: "2026-01-31",
   nextRenewalDate: "",
   autoRenew: true,
@@ -52,6 +53,7 @@ describe("subscriptionWriteSchema", () => {
       ...valid,
       serviceId: null,
       customName: "A".repeat(101),
+      categoryId: "cat_diger",
       planName: "Özel",
     });
     expect(result.success).toBe(false);
@@ -61,6 +63,16 @@ describe("subscriptionWriteSchema", () => {
     const result = subscriptionWriteSchema.safeParse({
       ...valid,
       paymentLabel: "4111 1111 1111 1111",
+    });
+    expect(result.success).toBe(false);
+  });
+
+  it("özel abonelikte kategori ister", () => {
+    const result = subscriptionWriteSchema.safeParse({
+      ...valid,
+      serviceId: null,
+      customName: "Spor salonu",
+      categoryId: null,
     });
     expect(result.success).toBe(false);
   });

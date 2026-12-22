@@ -26,6 +26,19 @@ export function formatMoney(amountMinor: number, currency: string): string {
   }).format(amount);
 }
 
+export function formatFxMoney(
+  amountMinor: number,
+  currency: string,
+  tryMinor: number | null,
+): string {
+  const original = formatMoney(amountMinor, currency);
+  if (currency === "TRY" || tryMinor === null) {
+    return original;
+  }
+
+  return `${original} ≈ ${formatMoney(tryMinor, "TRY")}`;
+}
+
 function datePart(date: Date, type: Intl.DateTimeFormatPartTypes): string {
   const part = new Intl.DateTimeFormat("tr-TR", {
     timeZone: "Europe/Istanbul",

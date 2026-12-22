@@ -13,12 +13,15 @@ const listSelect = {
   nextRenewalDate: true,
   status: true,
   trialEndsAt: true,
+  categoryId: true,
   service: {
     select: {
       name: true,
       brandColor: true,
+      category: { select: { slug: true, name: true } },
     },
   },
+  category: { select: { slug: true, name: true } },
 } as const;
 
 export async function getOwnedSubscription(userId: string, id: string) {
@@ -53,6 +56,7 @@ export async function getOwnedSubscriptionDetail(userId: string, id: string) {
     select: {
       id: true,
       serviceId: true,
+      categoryId: true,
       customName: true,
       planName: true,
       priceMinor: true,
@@ -70,8 +74,10 @@ export async function getOwnedSubscriptionDetail(userId: string, id: string) {
           brandColor: true,
           cancelUrl: true,
           cancelSteps: true,
+          category: { select: { slug: true, name: true } },
         },
       },
+      category: { select: { slug: true, name: true } },
       priceHistory: {
         orderBy: { changedAt: "desc" },
         take: 8,
