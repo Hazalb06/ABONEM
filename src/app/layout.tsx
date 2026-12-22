@@ -33,10 +33,10 @@ export default function RootLayout({
       className={`${sans.variable} h-full antialiased`}
       suppressHydrationWarning
     >
-      <Script id="abonem-colorblind" strategy="beforeInteractive">
-        {`try{if(localStorage.getItem("abonem-colorblind")==="1")document.documentElement.classList.add("colorblind")}catch(e){}`}
-      </Script>
       <body className="flex min-h-full flex-col font-sans">
+        <Script id="abonem-colorblind" strategy="beforeInteractive">
+          {`try{if(localStorage.getItem("abonem-colorblind")==="1")document.documentElement.classList.add("colorblind")}catch(e){}`}
+        </Script>
         <ThemeProvider>
           <TooltipProvider>
             <a
