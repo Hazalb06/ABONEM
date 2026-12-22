@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { PlusIcon } from "lucide-react";
 
-import { EmptyState } from "@/components/features/empty-state";
 import { PageFallback } from "@/components/features/page-fallback";
 import { PageHeader } from "@/components/features/page-header";
+import { AddSubscriptionWizard } from "@/components/features/subscriptions/add-subscription-wizard";
+import { getCatalog } from "@/server/queries/catalog";
+import { getUserSettings } from "@/server/queries/settings";
 import { requireUser } from "@/server/session";
 
 export const metadata: Metadata = {
@@ -12,18 +13,22 @@ export const metadata: Metadata = {
 };
 
 async function AddSubscriptionContent() {
-  await requireUser();
+  const user = await requireUser();
+  const [catalog, settings] = await Promise.all([
+    getCatalog(),
+    getUserSettings(user.id),
+  ]);
 
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
         title="Abonelik ekle"
-        description="Servis, plan ve tarih adımları birazdan bu ekranda olacak."
+        description="Üç adımda servis, plan ve ödeme ayrıntısını kaydet."
       />
-      <EmptyState
-        icon={<PlusIcon className="size-8" />}
-        title="Ekleme adımı hazırlanıyor"
-        description="Şimdilik yerleşimi görüyorsun. Servis seçimi sonraki fazda açılacak."
+      <AddSubscriptionWizard
+        categories={catalog.categories}
+        services={catalog.services}
+        defaultCurrency={settings?.defaultCurrency ?? "TRY"}
       />
     </div>
   );

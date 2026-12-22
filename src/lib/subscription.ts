@@ -1,0 +1,169 @@
+import { z } from "zod";
+
+import { parseIsoDateUtc } from "@/lib/calc";
+import { parseBudgetToMinor } from "@/lib/auth-rules";
+import { PRICE_MINOR_MAX, priceMinorSchema } from "@/lib/money";
+
+export const NAME_MAX_LENGTH = 100;
+export const PAYMENT_LABEL_MAX_LENGTH = 40;
+export const PLAN_NAME_MAX_LENGTH = 100;
+
+export const CURRENCIES = ["TRY", "USD", "EUR"] as const;
+export const STATUSES = ["ACTIVE", "TRIAL", "PAUSED", "CANCELLED"] as const;
+export const CYCLES = ["WEEKLY", "MONTHLY", "QUARTERLY", "YEARLY"] as const;
+
+export const PAYMENT_LABELS = [
+  "Kredi kartı",
+  "Banka kartı",
+  "Havale",
+  "Diğer",
+] as const;
+
+export const STATUS_LABELS = {
+  ACTIVE: "Aktif",
+  TRIAL: "Deneme",
+  PAUSED: "Durduruldu",
+  CANCELLED: "İptal",
+} as const;
+
+export const CYCLE_LABELS = {
+  WEEKLY: "Haftalık",
+  MONTHLY: "Aylık",
+  QUARTERLY: "3 aylık",
+  YEARLY: "Yıllık",
+} as const;
+
+export const CURRENCY_LABELS = {
+  TRY: "Türk lirası (₺)",
+  USD: "ABD doları ($)",
+  EUR: "Euro (€)",
+} as const;
+
+export const POPULAR_SERVICE_SLUGS = [
+  "netflix",
+  "spotify",
+  "youtube-premium",
+  "disney-plus",
+  "amazon-prime",
+  "chatgpt-plus",
+  "apple-music",
+  "icloud-plus",
+] as const;
+
+export const CATEGORY_TONE_CLASS = {
+  video: "bg-primary/15 text-primary",
+  muzik: "bg-secondary text-secondary-foreground",
+  "yapay-zeka": "bg-accent text-accent-foreground",
+  bulut: "bg-muted text-foreground",
+  oyun: "bg-success/15 text-success",
+  yazilim: "bg-warning/15 text-warning",
+  egitim: "bg-primary/10 text-primary",
+  haber: "bg-danger/10 text-danger",
+  diger: "bg-muted text-muted-foreground",
+} as const;
+
+const cardLike = /(?:\d[ -]*?){13,19}/;
+
+export function looksLikePaymentCard(value: string): boolean {
+  return cardLike.test(value.replace(/\s+/g, " "));
+}
+
+export function parsePriceInput(input: string): number | null {
+  const trimmed = input.trim();
+  if (!trimmed) {
+    return null;
+  }
+
+  if (trimmed === "0" || trimmed === "0,0" || trimmed === "0,00") {
+    return 0;
+  }
+
+  return parseBudgetToMinor(trimmed);
+}
+
+export function formatPriceInput(amountMinor: number): string {
+  const lira = Math.trunc(amountMinor / 100);
+  const kurus = Math.abs(amountMinor % 100);
+  return `${lira},${String(kurus).padStart(2, "0")}`;
+}
+
+const isoDateSchema = z
+  .string()
+  .trim()
+  .regex(/^\d{4}-\d{2}-\d{2}$/, "Tarihi GG.AA.YYYY için takvimden seç.")
+  .refine((value) => parseIsoDateUtc(value) !== null, "Geçerli bir tarih seç.");
+
+const nameSchema = z
+  .string()
+  .trim()
+  .min(1, "Ad yaz.")
+  .max(NAME_MAX_LENGTH, "Ad en fazla 100 karakter olabilir.");
+
+const paymentLabelSchema = z
+  .string()
+  .trim()
+  .max(
+    PAYMENT_LABEL_MAX_LENGTH,
+    "Ödeme etiketi en fazla 40 karakter olabilir.",
+  )
+  .refine(
+    (value) => value.length === 0 || !looksLikePaymentCard(value),
+    "Kart numarası yazma. Yalnızca etiket kullan, örneğin Kredi kartı.",
+  );
+
+export const subscriptionWriteSchema = z
+  .object({
+    serviceId: z.string().trim().min(1).max(64).nullable(),
+    customName: z.string().trim().max(NAME_MAX_LENGTH).nullable(),
+    planName: nameSchema,
+    priceMinor: priceMinorSchema,
+    currency: z.enum(CURRENCIES),
+    billingCycle: z.enum(CYCLES),
+    startDate: isoDateSchema,
+    nextRenewalDate: isoDateSchema.optional().or(z.literal("")),
+    autoRenew: z.boolean(),
+    paymentLabel: paymentLabelSchema,
+    isTrial: z.boolean(),
+    trialEndsAt: isoDateSchema.optional().or(z.literal("")),
+  })
+  .superRefine((value, ctx) => {
+    if (!value.serviceId && !value.customName) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["customName"],
+        message: "Özel abonelik için bir ad yaz.",
+      });
+    }
+
+    if (value.customName && value.customName.length > NAME_MAX_LENGTH) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["customName"],
+        message: "Ad en fazla 100 karakter olabilir.",
+      });
+    }
+
+    if (value.isTrial && !value.trialEndsAt) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["trialEndsAt"],
+        message: "Deneme bitiş tarihini seç.",
+      });
+    }
+  });
+
+export const subscriptionIdSchema = z
+  .string()
+  .trim()
+  .min(8, "Abonelik bulunamadı.")
+  .max(64, "Abonelik bulunamadı.");
+
+export const statusSchema = z.enum(STATUSES);
+
+export type SubscriptionWriteInput = z.infer<typeof subscriptionWriteSchema>;
+
+export function firstZodError(error: z.ZodError): string {
+  return error.issues[0]?.message ?? "Bilgileri kontrol et.";
+}
+
+export { PRICE_MINOR_MAX };

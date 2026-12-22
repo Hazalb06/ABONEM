@@ -2,6 +2,15 @@
 
 Her faz bitince buraya bir kayıt eklenir. En yeni kayıt en üstte.
 
+## [Faz 05] Abonelik ekleme, düzenleme, silme ve hazır şablonlar (22.12.2026)
+
+- 3 adımlı sihirbaz: katalog araması (200 ms debounce), kategori filtreleri, popüler servisler ve özel abonelik
+- Plan kartları fiyat, kişi sayısı ve öğrenci etiketi gösterir; tutar elle değiştirilebilir
+- `nextRenewalDate` date-fns ile hesaplanır; 31 Ocak + 1 ay → 28/29 Şubat; geçmiş yenileme geleceğe ilerler
+- `/abonelikler` kart listesi, durum filtreleri ve sıralama; boş listede "İlk aboneliğini ekle"
+- `/abonelikler/[id]` ayrıntı, düzenleme, durdur/devam, iptal, silme (onay + 5 sn geri al) ve iptal rehberi
+- Fiyat değişince `PriceHistory` kaydı; tüm action'lar `requireUser()`, Zod ve `userId` filtresi kullanır
+
 ## [Faz 04] Kimlik doğrulama ve hesap (22.12.2026)
 
 - Better Auth 1 ile e-posta/şifre girişi; Google sağlayıcısı anahtar varsa açılır

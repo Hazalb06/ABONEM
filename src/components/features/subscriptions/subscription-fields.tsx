@@ -1,0 +1,196 @@
+"use client";
+
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  CURRENCIES,
+  CURRENCY_LABELS,
+  CYCLE_LABELS,
+  CYCLES,
+  PAYMENT_LABELS,
+} from "@/lib/subscription";
+
+export type SubscriptionDetailsValue = {
+  startDate: string;
+  nextRenewalDate: string;
+  billingCycle: (typeof CYCLES)[number];
+  currency: (typeof CURRENCIES)[number];
+  paymentLabel: string;
+  autoRenew: boolean;
+  isTrial: boolean;
+  trialEndsAt: string;
+  priceInput: string;
+  planName: string;
+};
+
+type SubscriptionFieldsProps = {
+  value: SubscriptionDetailsValue;
+  onChange: (next: SubscriptionDetailsValue) => void;
+  showPlanPrice?: boolean;
+};
+
+const selectClassName =
+  "h-11 w-full rounded-lg border border-input bg-transparent px-3 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50";
+
+export function SubscriptionFields({
+  value,
+  onChange,
+  showPlanPrice = false,
+}: SubscriptionFieldsProps) {
+  function patch(partial: Partial<SubscriptionDetailsValue>) {
+    onChange({ ...value, ...partial });
+  }
+
+  return (
+    <div className="flex flex-col gap-4">
+      {showPlanPrice ? (
+        <>
+          <div className="flex flex-col gap-2">
+            <Label htmlFor="plan-adi">Plan adı</Label>
+            <Input
+              id="plan-adi"
+              value={value.planName}
+              maxLength={100}
+              onChange={(event) => patch({ planName: event.target.value })}
+            />
+          </div>
+          <div className="flex flex-col gap-2">
+            <Label htmlFor="plan-tutar">Tutar</Label>
+            <Input
+              id="plan-tutar"
+              inputMode="decimal"
+              value={value.priceInput}
+              onChange={(event) => patch({ priceInput: event.target.value })}
+              placeholder="229,99"
+            />
+            <p className="text-sm text-muted-foreground">
+              Tutarı 229,99 gibi yaz. Ücretsiz plan için 0 girebilirsin.
+            </p>
+          </div>
+        </>
+      ) : null}
+
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div className="flex flex-col gap-2">
+          <Label htmlFor="baslangic-tarihi">Başlangıç tarihi</Label>
+          <Input
+            id="baslangic-tarihi"
+            type="date"
+            value={value.startDate}
+            onChange={(event) => patch({ startDate: event.target.value })}
+          />
+        </div>
+        <div className="flex flex-col gap-2">
+          <Label htmlFor="sonraki-odeme">Sonraki ödeme tarihi</Label>
+          <Input
+            id="sonraki-odeme"
+            type="date"
+            value={value.nextRenewalDate}
+            onChange={(event) => patch({ nextRenewalDate: event.target.value })}
+          />
+          <p className="text-sm text-muted-foreground">
+            Boş bırakırsan döngüye göre otomatik hesaplanır.
+          </p>
+        </div>
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div className="flex flex-col gap-2">
+          <Label htmlFor="dongu">Döngü</Label>
+          <select
+            id="dongu"
+            className={selectClassName}
+            value={value.billingCycle}
+            onChange={(event) =>
+              patch({
+                billingCycle: event.target.value as SubscriptionDetailsValue["billingCycle"],
+              })
+            }
+          >
+            {CYCLES.map((cycle) => (
+              <option key={cycle} value={cycle}>
+                {CYCLE_LABELS[cycle]}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className="flex flex-col gap-2">
+          <Label htmlFor="para-birimi">Para birimi</Label>
+          <select
+            id="para-birimi"
+            className={selectClassName}
+            value={value.currency}
+            onChange={(event) =>
+              patch({
+                currency: event.target.value as SubscriptionDetailsValue["currency"],
+              })
+            }
+          >
+            {CURRENCIES.map((currency) => (
+              <option key={currency} value={currency}>
+                {CURRENCY_LABELS[currency]}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      <div className="flex flex-col gap-2">
+        <Label htmlFor="odeme-etiketi">Ödeme etiketi</Label>
+        <select
+          id="odeme-etiketi"
+          className={selectClassName}
+          value={
+            PAYMENT_LABELS.includes(
+              value.paymentLabel as (typeof PAYMENT_LABELS)[number],
+            )
+              ? value.paymentLabel
+              : "Diğer"
+          }
+          onChange={(event) => patch({ paymentLabel: event.target.value })}
+        >
+          {PAYMENT_LABELS.map((label) => (
+            <option key={label} value={label}>
+              {label}
+            </option>
+          ))}
+        </select>
+        <p className="text-sm text-muted-foreground">
+          Kart numarası istenmez. Yalnızca Kredi kartı gibi bir etiket seç.
+        </p>
+      </div>
+
+      <label className="flex min-h-11 items-center gap-3 text-sm">
+        <input
+          type="checkbox"
+          checked={value.autoRenew}
+          onChange={(event) => patch({ autoRenew: event.target.checked })}
+          className="size-5 accent-primary"
+        />
+        Otomatik yenileme
+      </label>
+
+      <label className="flex min-h-11 items-center gap-3 text-sm">
+        <input
+          type="checkbox"
+          checked={value.isTrial}
+          onChange={(event) => patch({ isTrial: event.target.checked })}
+          className="size-5 accent-primary"
+        />
+        Ücretsiz deneme
+      </label>
+
+      {value.isTrial ? (
+        <div className="flex flex-col gap-2">
+          <Label htmlFor="deneme-bitis">Deneme bitiş tarihi</Label>
+          <Input
+            id="deneme-bitis"
+            type="date"
+            value={value.trialEndsAt}
+            onChange={(event) => patch({ trialEndsAt: event.target.value })}
+          />
+        </div>
+      ) : null}
+    </div>
+  );
+}
