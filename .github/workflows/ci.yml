@@ -27,6 +27,10 @@ jobs:
         if: steps.kontrol.outputs.var == 'true'
         run: npm ci
 
+      - name: Prisma istemcisi
+        if: steps.kontrol.outputs.var == 'true'
+        run: npx prisma generate
+
       - name: Lint
         if: steps.kontrol.outputs.var == 'true'
         run: npm run lint

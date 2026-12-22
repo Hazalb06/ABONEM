@@ -1,0 +1,194 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  importFileExtension = "ts"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Currency {
+  TRY
+  USD
+  EUR
+}
+
+enum BillingCycle {
+  WEEKLY
+  MONTHLY
+  QUARTERLY
+  YEARLY
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  TRIAL
+  PAUSED
+  CANCELLED
+}
+
+enum UsageFrequency {
+  DAILY
+  WEEKLY_FEW
+  MONTHLY_FEW
+  RARELY
+  NEVER
+}
+
+model Category {
+  id       String    @id @default(cuid())
+  slug     String    @unique
+  name     String
+  icon     String
+  services Service[]
+}
+
+model Service {
+  id            String         @id @default(cuid())
+  slug          String         @unique
+  name          String
+  categoryId    String
+  category      Category       @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  website       String
+  cancelUrl     String?
+  cancelSteps   String?
+  brandColor    String
+  plans         ServicePlan[]
+  subscriptions Subscription[]
+
+  @@index([categoryId])
+}
+
+model ServicePlan {
+  id             String       @id @default(cuid())
+  serviceId      String
+  service        Service      @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+  name           String
+  priceMinor     Int
+  currency       Currency
+  billingCycle   BillingCycle
+  maxMembers     Int          @default(1)
+  isStudent      Boolean      @default(false)
+  priceUpdatedAt DateTime
+
+  @@unique([serviceId, name])
+  @@index([serviceId])
+}
+
+model Subscription {
+  id              String             @id @default(cuid())
+  userId          String
+  serviceId       String?
+  service         Service?           @relation(fields: [serviceId], references: [id], onDelete: SetNull)
+  customName      String?
+  planName        String
+  priceMinor      Int
+  currency        Currency
+  billingCycle    BillingCycle
+  startDate       DateTime
+  nextRenewalDate DateTime
+  status          SubscriptionStatus
+  trialEndsAt     DateTime?
+  autoRenew       Boolean            @default(true)
+  paymentLabel    String?
+  notes           String?
+  createdAt       DateTime           @default(now())
+  updatedAt       DateTime           @updatedAt
+  usageLogs       UsageLog[]
+  usageEstimate   UsageEstimate?
+  priceHistory    PriceHistory[]
+  sharedMembers   SharedMember[]
+
+  @@index([userId, status])
+  @@index([nextRenewalDate])
+  @@index([serviceId])
+}
+
+model UsageLog {
+  id             String       @id @default(cuid())
+  subscriptionId String
+  subscription   Subscription @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+  usedAt         DateTime
+
+  @@index([subscriptionId, usedAt])
+}
+
+model UsageEstimate {
+  subscriptionId String         @id
+  subscription   Subscription   @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+  frequency      UsageFrequency
+  importance     Int
+}
+
+model PriceHistory {
+  id             String       @id @default(cuid())
+  subscriptionId String
+  subscription   Subscription @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+  oldPriceMinor  Int
+  newPriceMinor  Int
+  changedAt      DateTime     @default(now())
+
+  @@index([subscriptionId, changedAt])
+}
+
+model ExchangeRate {
+  id       String   @id @default(cuid())
+  currency Currency
+  rate     Decimal  @db.Decimal(18, 6)
+  date     DateTime @db.Date
+
+  @@unique([currency, date])
+}
+
+model SharedMember {
+  id             String       @id @default(cuid())
+  subscriptionId String
+  subscription   Subscription @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+  name           String
+  shareMinor     Int
+  isPaid         Boolean      @default(false)
+
+  @@index([subscriptionId])
+}
+
+model Notification {
+  id             String    @id @default(cuid())
+  userId         String
+  subscriptionId String?
+  type           String
+  title          String
+  body           String?
+  scheduledFor   DateTime?
+  readAt         DateTime?
+  createdAt      DateTime  @default(now())
+
+  @@unique([subscriptionId, type, scheduledFor])
+  @@index([userId, createdAt])
+}
+
+model UserSettings {
+  id                 String   @id @default(cuid())
+  userId             String   @unique
+  monthlyBudgetMinor Int?
+  defaultCurrency    Currency @default(TRY)
+  notifyRenewals     Boolean  @default(true)
+  notifyPriceChanges Boolean  @default(true)
+  reminderDaysBefore Int      @default(3)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+}
+
+model AiInsight {
+  id        String   @id @default(cuid())
+  userId    String
+  inputHash String
+  payload   Json
+  createdAt DateTime @default(now())
+
+  @@unique([userId, inputHash])
+  @@index([userId])
+}
+
+// Prisma 7 şemada CHECK kısıtı tanımlamaz.
+// priceMinor / shareMinor / monthlyBudgetMinor için CHECK'ler init migration SQL'indedir.
