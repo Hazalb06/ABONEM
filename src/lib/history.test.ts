@@ -1,0 +1,302 @@
+import { describe, expect, it } from "vitest";
+
+import { monthlyTotal, parseIsoDateUtc, type FxRates } from "@/lib/calc";
+import {
+  currentMonthlyCategorySpend,
+  hasPastSpendHistory,
+  monthlySpendHistory,
+  monthlySpendProjection,
+  periodCategorySpend,
+  priceAtDate,
+  type HistorySubscription,
+  type PriceHistoryEntry,
+} from "@/lib/history";
+
+const rates: FxRates = {
+  USD: "34.52",
+  EUR: "37.10",
+};
+
+const now = new Date("2026-12-22T12:00:00.000Z");
+
+function sub(
+  overrides: Partial<HistorySubscription> &
+    Pick<HistorySubscription, "id" | "priceMinor" | "billingCycle" | "startDate">,
+): HistorySubscription {
+  return {
+    currency: "TRY",
+    status: "ACTIVE",
+    endedAt: null,
+    categorySlug: "video",
+    categoryName: "Video",
+    ...overrides,
+  };
+}
+
+describe("priceAtDate", () => {
+  it("fiyat geçmişinden o günkü tutarı seçer", () => {
+    const subscription = sub({
+      id: "netflix",
+      priceMinor: 22999,
+      billingCycle: "MONTHLY",
+      startDate: parseIsoDateUtc("2026-01-10")!,
+    });
+    const history: PriceHistoryEntry[] = [
+      {
+        subscriptionId: "netflix",
+        oldPriceMinor: 19999,
+        newPriceMinor: 22999,
+        changedAt: new Date("2026-06-15T00:00:00.000Z"),
+      },
+    ];
+
+    expect(
+      priceAtDate(subscription, history, parseIsoDateUtc("2026-06-10")!),
+    ).toBe(19999);
+    expect(
+      priceAtDate(subscription, history, parseIsoDateUtc("2026-06-15")!),
+    ).toBe(22999);
+  });
+});
+
+describe("monthlySpendHistory", () => {
+  it("son 12 ay için en fazla 12 nokta döner", () => {
+    const series = monthlySpendHistory(
+      [
+        sub({
+          id: "month",
+          priceMinor: 10000,
+          billingCycle: "MONTHLY",
+          startDate: parseIsoDateUtc("2025-01-05")!,
+        }),
+      ],
+      [],
+      12,
+      rates,
+      now,
+    );
+
+    expect(series).toHaveLength(12);
+    expect(series[0]?.key).toBe("2026-01");
+    expect(series[11]?.key).toBe("2026-12");
+    expect(series.every((item) => item.totalMinor === 10000)).toBe(true);
+  });
+
+  it("yıllık ödemeyi yalnızca yenileme ayına yazar", () => {
+    const series = monthlySpendHistory(
+      [
+        sub({
+          id: "year",
+          priceMinor: 120000,
+          billingCycle: "YEARLY",
+          startDate: parseIsoDateUtc("2026-03-08")!,
+        }),
+      ],
+      [],
+      12,
+      rates,
+      now,
+    );
+
+    const march = series.find((item) => item.key === "2026-03");
+    const april = series.find((item) => item.key === "2026-04");
+    expect(march?.totalMinor).toBe(120000);
+    expect(april?.totalMinor).toBe(0);
+  });
+
+  it("iptal tarihinden sonraki ödemeleri saymaz", () => {
+    const series = monthlySpendHistory(
+      [
+        sub({
+          id: "old",
+          priceMinor: 5000,
+          billingCycle: "MONTHLY",
+          startDate: parseIsoDateUtc("2026-08-10")!,
+          status: "CANCELLED",
+          endedAt: parseIsoDateUtc("2026-10-10")!,
+        }),
+      ],
+      [],
+      12,
+      rates,
+      now,
+    );
+
+    expect(series.find((item) => item.key === "2026-10")?.totalMinor).toBe(5000);
+    expect(series.find((item) => item.key === "2026-11")?.totalMinor).toBe(0);
+  });
+
+  it("dövizli tutarı güncel kurla TL'ye çevirir", () => {
+    const series = monthlySpendHistory(
+      [
+        sub({
+          id: "usd",
+          priceMinor: 2000,
+          currency: "USD",
+          billingCycle: "MONTHLY",
+          startDate: parseIsoDateUtc("2026-12-01")!,
+        }),
+      ],
+      [],
+      12,
+      rates,
+      now,
+    );
+
+    expect(series.find((item) => item.key === "2026-12")?.totalMinor).toBe(69040);
+  });
+});
+
+describe("monthlySpendProjection", () => {
+  it("gelecek 12 ayda yıllık ödemenin olduğu ayda tepe yapar", () => {
+    const series = monthlySpendProjection(
+      [
+        sub({
+          id: "year",
+          priceMinor: 120000,
+          billingCycle: "YEARLY",
+          startDate: parseIsoDateUtc("2026-03-08")!,
+        }),
+        sub({
+          id: "month",
+          priceMinor: 10000,
+          billingCycle: "MONTHLY",
+          startDate: parseIsoDateUtc("2026-01-08")!,
+        }),
+      ],
+      12,
+      rates,
+      now,
+    );
+
+    expect(series).toHaveLength(12);
+    expect(series[0]?.key).toBe("2027-01");
+    const march = series.find((item) => item.key === "2027-03");
+    const april = series.find((item) => item.key === "2027-04");
+    expect(march?.totalMinor).toBe(130000);
+    expect(april?.totalMinor).toBe(10000);
+  });
+});
+
+describe("currentMonthlyCategorySpend", () => {
+  it("bu ay kategori toplamı panel aylık toplamıyla aynıdır", () => {
+    const items = [
+      sub({
+        id: "netflix",
+        priceMinor: 22999,
+        billingCycle: "MONTHLY",
+        startDate: parseIsoDateUtc("2026-01-01")!,
+        categorySlug: "video",
+      }),
+      sub({
+        id: "spotify",
+        priceMinor: 5999,
+        billingCycle: "MONTHLY",
+        startDate: parseIsoDateUtc("2026-01-01")!,
+        categorySlug: "muzik",
+        categoryName: "Müzik",
+      }),
+      sub({
+        id: "annual",
+        priceMinor: 120000,
+        billingCycle: "YEARLY",
+        startDate: parseIsoDateUtc("2026-03-01")!,
+        categorySlug: "video",
+      }),
+    ];
+
+    const category = currentMonthlyCategorySpend(items, rates);
+    const panel = monthlyTotal(items, rates);
+    const categorySum = category.rows.reduce(
+      (sum, row) => sum + row.amountMinor,
+      0,
+    );
+
+    expect(category.total.totalMinor).toBe(panel.totalMinor);
+    expect(categorySum).toBe(panel.totalMinor);
+    expect(category.rows.reduce((sum, row) => sum + row.percent, 0)).toBe(100);
+  });
+
+  it("tek kategoride yüzde 100 kalır ve grafik satırı bozulmaz", () => {
+    const result = currentMonthlyCategorySpend(
+      [
+        sub({
+          id: "only",
+          priceMinor: 10000,
+          billingCycle: "MONTHLY",
+          startDate: parseIsoDateUtc("2026-12-01")!,
+        }),
+      ],
+      rates,
+    );
+
+    expect(result.rows).toHaveLength(1);
+    expect(result.rows[0]?.percent).toBe(100);
+  });
+
+  it("50+ abonelikte kategori satırları okunaklı kalır", () => {
+    const items = Array.from({ length: 54 }, (_, index) =>
+      sub({
+        id: `sub-${index}`,
+        priceMinor: 1000,
+        billingCycle: "MONTHLY",
+        startDate: parseIsoDateUtc("2026-01-01")!,
+        categorySlug: index % 2 === 0 ? "video" : "muzik",
+        categoryName: index % 2 === 0 ? "Video" : "Müzik",
+      }),
+    );
+
+    const result = currentMonthlyCategorySpend(items, rates);
+    expect(result.rows.length).toBeLessThanOrEqual(9);
+    expect(result.total.totalMinor).toBe(54000);
+  });
+});
+
+describe("periodCategorySpend", () => {
+  it("bu ay döneminde panel toplamını kullanır", () => {
+    const items = [
+      sub({
+        id: "month",
+        priceMinor: 8000,
+        billingCycle: "MONTHLY",
+        startDate: parseIsoDateUtc("2026-10-04")!,
+      }),
+    ];
+    const result = periodCategorySpend(items, [], "bu-ay", rates, now);
+    expect(result.total.totalMinor).toBe(8000);
+  });
+});
+
+describe("hasPastSpendHistory", () => {
+  it("bu ay başlayan yeni kullanıcıda geçmiş yok sayılır", () => {
+    expect(
+      hasPastSpendHistory(
+        [
+          sub({
+            id: "new",
+            priceMinor: 1000,
+            billingCycle: "MONTHLY",
+            startDate: parseIsoDateUtc("2026-12-02")!,
+          }),
+        ],
+        now,
+      ),
+    ).toBe(false);
+  });
+
+  it("önceki ay başlayan kayıtta geçmiş vardır", () => {
+    expect(
+      hasPastSpendHistory(
+        [
+          sub({
+            id: "old",
+            priceMinor: 1000,
+            billingCycle: "MONTHLY",
+            startDate: parseIsoDateUtc("2026-11-02")!,
+          }),
+        ],
+        now,
+      ),
+    ).toBe(true);
+  });
+});

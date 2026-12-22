@@ -22,6 +22,7 @@ export type SubscriptionActionState = {
 function refreshSubscriptionPages(id?: string) {
   revalidatePath("/abonelikler");
   revalidatePath("/panel");
+  revalidatePath("/analiz");
   if (id) {
     revalidatePath(`/abonelikler/${id}`);
   }

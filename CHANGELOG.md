@@ -2,6 +2,14 @@
 
 Her faz bitince buraya bir kayıt eklenir. En yeni kayıt en üstte.
 
+## [Faz 08] Grafikler ve harcama geçmişi (22.12.2026)
+
+- `/analiz` kategori dağılımını halka grafik ve tutar/yüzde tablosuyla gösterir; dönem seçici Bu ay / Son 3 ay / Bu yıl
+- Bu ay kategori toplamı panel aylık toplamıyla aynıdır; son 12 ay trendi başlangıç, iptal ve fiyat geçmişinden hesaplanır
+- Gelecek 12 ay projeksiyonunda yıllık ödemeler yenileme ayında tepe yapar
+- Recharts 3 grafikleri `next/dynamic` ile yalnızca istemcide yüklenir; veri sunucuda hazırlanır
+- `monthlySpendHistory` birim testleri; tek kategori, yeni kullanıcı ve 50+ abonelik uç durumları
+
 ## [Faz 07] Ana panel (dashboard) (22.12.2026)
 
 - `/panel` aylık toplamı en üstte ve en büyük gösterir; yıllık projeksiyon, aktif sayı ve bu ay kalan ödeme kartları `tr-TR` tutarlarla durur

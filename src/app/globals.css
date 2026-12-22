@@ -23,6 +23,15 @@
   --color-chart-3: var(--chart-3);
   --color-chart-2: var(--chart-2);
   --color-chart-1: var(--chart-1);
+  --color-category-video: var(--category-video);
+  --color-category-muzik: var(--category-muzik);
+  --color-category-yapay-zeka: var(--category-yapay-zeka);
+  --color-category-bulut: var(--category-bulut);
+  --color-category-oyun: var(--category-oyun);
+  --color-category-yazilim: var(--category-yazilim);
+  --color-category-egitim: var(--category-egitim);
+  --color-category-haber: var(--category-haber);
+  --color-category-diger: var(--category-diger);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -107,6 +116,15 @@
   --chart-3: #b89b6a;
   --chart-4: #3f6f94;
   --chart-5: #63524d;
+  --category-video: #6e1a2e;
+  --category-muzik: #0072b2;
+  --category-yapay-zeka: #009e73;
+  --category-bulut: #8a5a00;
+  --category-oyun: #a65d8a;
+  --category-yazilim: #3d7ea6;
+  --category-egitim: #d55e00;
+  --category-haber: #c02a12;
+  --category-diger: #63524d;
   --radius: 0.75rem;
   --sidebar: var(--card);
   --sidebar-foreground: var(--card-foreground);
@@ -150,6 +168,15 @@
   --chart-3: #e0d0ad;
   --chart-4: #6fa3cc;
   --chart-5: #cfc0b4;
+  --category-video: #d0647b;
+  --category-muzik: #56b4e9;
+  --category-yapay-zeka: #3ddeb0;
+  --category-bulut: #e0b04a;
+  --category-oyun: #e0a0c8;
+  --category-yazilim: #8ec4e6;
+  --category-egitim: #f0a05a;
+  --category-haber: #ffb4a8;
+  --category-diger: #cfc0b4;
   --sidebar: var(--card);
   --sidebar-foreground: var(--card-foreground);
   --sidebar-primary: var(--primary);
@@ -168,6 +195,15 @@
   --danger: #a84a00;
   --danger-foreground: #fff6ef;
   --destructive: var(--danger);
+  --category-video: #6e1a2e;
+  --category-muzik: #0072b2;
+  --category-yapay-zeka: #009e73;
+  --category-bulut: #e69f00;
+  --category-oyun: #cc79a7;
+  --category-yazilim: #56b4e9;
+  --category-egitim: #d55e00;
+  --category-haber: #000000;
+  --category-diger: #63524d;
 }
 
 .dark.colorblind {
@@ -178,6 +214,15 @@
   --danger: #ffa45c;
   --danger-foreground: #1a0f12;
   --destructive: var(--danger);
+  --category-video: #f0e6d8;
+  --category-muzik: #56b4e9;
+  --category-yapay-zeka: #3ddeb0;
+  --category-bulut: #f0c14a;
+  --category-oyun: #e0a0c8;
+  --category-yazilim: #8ec4e6;
+  --category-egitim: #f0a05a;
+  --category-haber: #ffffff;
+  --category-diger: #cfc0b4;
 }
 
 @layer base {
