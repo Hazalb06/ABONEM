@@ -10,7 +10,7 @@
 | 03 | Veritabanı Şeması | 22.12.2026 | Faz 03 ayrı sohbet | | lint, typecheck, test, build, migrate ve seed geçti | ☐ |
 | 04 | Kimlik Doğrulama ve Hesap | 22.12.2026 | Faz 04 ayrı sohbet | | lint, typecheck, test ve build geçti; e-posta/şifre kabul testleri geçti; Google girişi ve şifre sıfırlama e-postası anahtar bekliyor | ☐ |
 | 05 | Abonelik Ekleme, Düzenleme, Silme ve Hazır Şablonlar | 22.12.2026 | Faz 05 ayrı sohbet | | lint, typecheck, test, build ve kabul testleri geçti | ☐ |
-| 06 | Kategori ve Döviz Desteği | 22.12.2026 | Faz 06 ayrı sohbet | | lint, typecheck, test, build ve kabul testleri geçti; CRON_SECRET anahtar bekliyor | ☐ |
+| 06 | Kategori ve Döviz Desteği | 22.12.2026 | Faz 06 ayrı sohbet | `558a48c` | lint, typecheck, test, build ve kabul testleri geçti; CRON_SECRET anahtar bekliyor | ☐ |
 | 07 | Ana Panel (Dashboard) | | | | ☐ | ☐ |
 | 08 | Grafikler ve Harcama Geçmişi | | | | ☐ | ☐ |
 | 09 | Yenileme Takvimi ve Hatırlatmalar | | | | ☐ | ☐ |

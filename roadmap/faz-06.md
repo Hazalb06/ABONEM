@@ -55,5 +55,5 @@ Sonunda kabul kriterlerini tek tek doğrula ve bir commit mesajı öner.
 - [ ] Tüm TODO ve kabul kriterleri işaretlendi — CRON_SECRET anahtar bekliyor
 - [x] `npm run lint && npm run typecheck && npm run build` hatasız
 - [x] `CHANGELOG.md` güncellendi ve `docs/IMZA_TAKIP.md` faz kaydı dolduruldu
-- [ ] Commit + push: `git commit -m "feat(faz-06): kategori ve döviz desteği"` → `dev` dalına Pull Request ile birleştir
+- [x] Commit + push: `git commit -m "feat(faz-06): kategori ve döviz desteği"` → `dev` dalına Pull Request ile birleştir
 - [x] **Çıktı:** Döviz servisi, aylık eşdeğer hesaplama motoru (testli).
