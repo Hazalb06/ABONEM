@@ -23,6 +23,7 @@ function refreshSubscriptionPages(id?: string) {
   revalidatePath("/abonelikler");
   revalidatePath("/panel");
   revalidatePath("/analiz");
+  revalidatePath("/takvim");
   if (id) {
     revalidatePath(`/abonelikler/${id}`);
   }

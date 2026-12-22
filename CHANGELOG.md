@@ -2,6 +2,14 @@
 
 Her faz bitince buraya bir kayıt eklenir. En yeni kayıt en üstte.
 
+## [Faz 09] Yenileme takvimi ve hatırlatmalar (22.12.2026)
+
+- `/takvim` aylık ızgara, mobilde varsayılan liste, gün ayrıntısı ve `.ics` dışa aktarma
+- Günlük `/api/cron/reminders` yenileme (1/3/7 gün) ve deneme (3 gün / 1 gün) bildirimlerini `Notification` tablosuna yazar; aynı kayıt iki kez oluşmaz
+- Geçmiş otomatik yenileme tarihleri ileri alınır; zil ikonu okunmamış sayısını gösterir
+- Profilde 1/3/7 gün ve e-posta tercihi; imzalı bağlantı bildirimleri kapatır
+- Resend e-postası `RESEND_API_KEY` bekliyor; Google Takvim içe aktarma denemesi bekliyor
+
 ## [Faz 08] Grafikler ve harcama geçmişi (22.12.2026)
 
 - `/analiz` kategori dağılımını halka grafik ve tutar/yüzde tablosuyla gösterir; dönem seçici Bu ay / Son 3 ay / Bu yıl

@@ -8,6 +8,7 @@ const protectedPrefixes = [
   "/panel",
   "/abonelikler",
   "/analiz",
+  "/takvim",
   "/profil",
   "/karsilama",
 ];
@@ -74,6 +75,7 @@ export const config = {
     "/panel/:path*",
     "/abonelikler/:path*",
     "/analiz/:path*",
+    "/takvim/:path*",
     "/profil/:path*",
     "/karsilama",
   ],

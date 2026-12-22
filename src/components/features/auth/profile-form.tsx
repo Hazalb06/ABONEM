@@ -15,6 +15,7 @@ type ProfileFormProps = {
   monthlyBudget: string;
   notifyRenewals: boolean;
   notifyPriceChanges: boolean;
+  notifyEmail: boolean;
   reminderDaysBefore: number;
 };
 
@@ -27,6 +28,7 @@ export function ProfileForm({
   monthlyBudget,
   notifyRenewals,
   notifyPriceChanges,
+  notifyEmail,
   reminderDaysBefore,
 }: ProfileFormProps) {
   const [state, action, pending] = useActionState(updateProfile, initialState);
@@ -88,16 +90,33 @@ export function ProfileForm({
           />
           Fiyat değişikliği bildirimleri
         </label>
+        <label className="flex min-h-11 items-center gap-3 text-sm">
+          <input
+            type="checkbox"
+            name="notifyEmail"
+            defaultChecked={notifyEmail}
+            className="size-5 accent-primary"
+          />
+          E-posta bildirimleri
+        </label>
         <div className="flex flex-col gap-2">
           <Label htmlFor="hatirlatma-gun">Kaç gün önce hatırlatılsın</Label>
-          <Input
+          <select
             id="hatirlatma-gun"
             name="reminderDaysBefore"
-            type="number"
-            min={1}
-            max={14}
-            defaultValue={reminderDaysBefore}
-          />
+            defaultValue={
+              reminderDaysBefore === 1 ||
+              reminderDaysBefore === 3 ||
+              reminderDaysBefore === 7
+                ? reminderDaysBefore
+                : 3
+            }
+            className="h-11 w-full rounded-lg border border-input bg-transparent px-3 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+          >
+            <option value={1}>1 gün önce</option>
+            <option value={3}>3 gün önce</option>
+            <option value={7}>7 gün önce</option>
+          </select>
         </div>
       </fieldset>
       <ThemePreference />

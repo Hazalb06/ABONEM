@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  CalendarIcon,
   ChartPieIcon,
   LayoutDashboardIcon,
   PanelLeftCloseIcon,
@@ -15,12 +16,15 @@ import {
 import { useState } from "react";
 import { cn } from "cn";
 
+import { NotificationBell } from "@/components/features/notifications/notification-bell";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { buttonVariants } from "@/components/ui/button";
+import type { NotificationItem } from "@/server/queries/notifications";
 
 const navItems = [
   { href: "/panel", label: "Panel", icon: LayoutDashboardIcon },
   { href: "/abonelikler", label: "Abonelikler", icon: RepeatIcon },
+  { href: "/takvim", label: "Takvim", icon: CalendarIcon },
   { href: "/analiz", label: "Analiz", icon: ChartPieIcon },
   { href: "/profil", label: "Profil", icon: UserIcon },
 ] as const;
@@ -32,7 +36,15 @@ function isActive(pathname: string, href: string): boolean {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-export function AppShell({ children }: { children: ReactNode }) {
+export function AppShell({
+  children,
+  unreadCount,
+  notifications,
+}: {
+  children: ReactNode;
+  unreadCount: number;
+  notifications: NotificationItem[];
+}) {
   const pathname = usePathname();
   const [collapsed, setCollapsed] = useState(false);
   const adding = pathname === "/abonelikler/ekle";
@@ -114,7 +126,8 @@ export function AppShell({ children }: { children: ReactNode }) {
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-border bg-background/95 px-4 backdrop-blur">
           <p className="text-lg font-semibold lg:sr-only">Abonem</p>
-          <div className="ml-auto">
+          <div className="ml-auto flex items-center gap-1">
+            <NotificationBell unreadCount={unreadCount} items={notifications} />
             <ThemeToggle />
           </div>
         </header>
@@ -130,7 +143,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         aria-label="Ana menü"
         className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background pb-[env(safe-area-inset-bottom)] lg:hidden"
       >
-        <div className="grid grid-cols-[minmax(0,1fr)_minmax(5rem,1.4fr)_3.5rem_minmax(0,1fr)_minmax(0,1fr)] items-end px-1 pt-1">
+        <div className="grid grid-cols-6 items-end px-1 pt-1">
           {navItems.slice(0, 2).map((item) => (
             <MobileNavLink
               key={item.href}

@@ -1,0 +1,251 @@
+import "server-only";
+
+import { advanceRenewalToFuture, istanbulTodayUtc } from "@/lib/calc";
+import { reminderEmailHtml, reminderEmailText } from "@/lib/email-template";
+import {
+  collectDueReminders,
+  notificationDedupeKey,
+  normalizeReminderDays,
+  type ReminderSubscription,
+} from "@/lib/reminders";
+import { createUnsubscribeToken } from "@/lib/unsubscribe-token";
+import { prisma } from "@/server/db";
+import { canSendEmail, sendAppEmail } from "@/server/email";
+
+type QueuedEmail = {
+  to: string;
+  subject: string;
+  text: string;
+  html: string;
+};
+
+function displayName(item: {
+  customName: string | null;
+  planName: string;
+  service: { name: string } | null;
+}): string {
+  return item.customName ?? item.service?.name ?? item.planName;
+}
+
+function appUrl(): string {
+  return process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, "") ?? "http://localhost:3000";
+}
+
+function signingSecret(): string | null {
+  const secret = process.env.BETTER_AUTH_SECRET;
+  if (secret && secret.length >= 32) {
+    return secret;
+  }
+  return null;
+}
+
+export async function runReminderJob(now: Date = new Date()): Promise<{
+  created: number;
+  emailed: number;
+  advanced: number;
+  skippedDuplicates: number;
+}> {
+  const today = istanbulTodayUtc(now);
+
+  const rows = await prisma.subscription.findMany({
+    where: {
+      status: { in: ["ACTIVE", "TRIAL"] },
+    },
+    select: {
+      id: true,
+      userId: true,
+      customName: true,
+      planName: true,
+      priceMinor: true,
+      currency: true,
+      billingCycle: true,
+      startDate: true,
+      nextRenewalDate: true,
+      status: true,
+      trialEndsAt: true,
+      autoRenew: true,
+      service: { select: { name: true } },
+      user: {
+        select: {
+          email: true,
+          settings: {
+            select: {
+              notifyRenewals: true,
+              notifyEmail: true,
+              reminderDaysBefore: true,
+            },
+          },
+        },
+      },
+    },
+  });
+
+  const byUser = new Map<
+    string,
+    {
+      email: string;
+      notifyRenewals: boolean;
+      notifyEmail: boolean;
+      reminderDaysBefore: number;
+      items: ReminderSubscription[];
+    }
+  >();
+
+  for (const row of rows) {
+    const current = byUser.get(row.userId) ?? {
+      email: row.user.email,
+      notifyRenewals: row.user.settings?.notifyRenewals ?? true,
+      notifyEmail: row.user.settings?.notifyEmail ?? true,
+      reminderDaysBefore: normalizeReminderDays(
+        row.user.settings?.reminderDaysBefore ?? 3,
+      ),
+      items: [],
+    };
+    current.items.push({
+      id: row.id,
+      name: displayName(row),
+      priceMinor: row.priceMinor,
+      currency: row.currency,
+      billingCycle: row.billingCycle,
+      startDate: row.startDate,
+      nextRenewalDate: row.nextRenewalDate,
+      status: row.status,
+      trialEndsAt: row.trialEndsAt,
+      autoRenew: row.autoRenew,
+    });
+    byUser.set(row.userId, current);
+  }
+
+  let created = 0;
+  let skippedDuplicates = 0;
+  const queued: QueuedEmail[] = [];
+  const secret = signingSecret();
+
+  for (const [userId, group] of byUser) {
+    const due = collectDueReminders({
+      subscriptions: group.items,
+      reminderDaysBefore: group.reminderDaysBefore,
+      notifyRenewals: group.notifyRenewals,
+      now,
+    });
+
+    if (due.length === 0) {
+      continue;
+    }
+
+    const existing = await prisma.notification.findMany({
+      where: {
+        userId,
+        subscriptionId: { in: due.map((item) => item.subscriptionId) },
+        scheduledFor: { in: due.map((item) => item.scheduledFor) },
+      },
+      select: {
+        subscriptionId: true,
+        type: true,
+        scheduledFor: true,
+      },
+    });
+
+    const seen = new Set(
+      existing
+        .filter(
+          (item) => item.subscriptionId !== null && item.scheduledFor !== null,
+        )
+        .map((item) =>
+          notificationDedupeKey({
+            subscriptionId: item.subscriptionId!,
+            type: item.type,
+            scheduledFor: item.scheduledFor!,
+          }),
+        ),
+    );
+
+    for (const reminder of due) {
+      const key = notificationDedupeKey(reminder);
+      if (seen.has(key)) {
+        skippedDuplicates += 1;
+        continue;
+      }
+
+      try {
+        await prisma.notification.create({
+          data: {
+            userId,
+            subscriptionId: reminder.subscriptionId,
+            type: reminder.type,
+            title: reminder.title,
+            body: reminder.body,
+            scheduledFor: reminder.scheduledFor,
+          },
+        });
+        created += 1;
+        seen.add(key);
+      } catch {
+        skippedDuplicates += 1;
+        continue;
+      }
+
+      if (
+        group.notifyRenewals &&
+        group.notifyEmail &&
+        secret &&
+        canSendEmail()
+      ) {
+        const token = createUnsubscribeToken(userId, secret);
+        const unsubscribeUrl = `${appUrl()}/bildirim-kapat?token=${encodeURIComponent(token)}`;
+        queued.push({
+          to: group.email,
+          subject: reminder.title,
+          text: reminderEmailText({
+            title: reminder.title,
+            body: reminder.body,
+            unsubscribeUrl,
+          }),
+          html: reminderEmailHtml({
+            title: reminder.title,
+            body: reminder.body,
+            unsubscribeUrl,
+          }),
+        });
+      }
+    }
+  }
+
+  let emailed = 0;
+  for (const message of queued) {
+    try {
+      const sent = await sendAppEmail(message);
+      if (sent) {
+        emailed += 1;
+      }
+    } catch {
+      // Bildirim kaydı durur; e-posta bir sonraki denemede kopyalanmaz.
+    }
+  }
+
+  const stale = rows.filter(
+    (row) =>
+      row.autoRenew &&
+      (row.status === "ACTIVE" || row.status === "TRIAL") &&
+      row.nextRenewalDate.getTime() < today.getTime(),
+  );
+
+  let advanced = 0;
+  for (const row of stale) {
+    const next = advanceRenewalToFuture(
+      row.nextRenewalDate,
+      row.billingCycle,
+      now,
+    );
+    if (next.getTime() === row.nextRenewalDate.getTime()) {
+      continue;
+    }
+    await prisma.subscription.update({
+      where: { id: row.id },
+      data: { nextRenewalDate: next },
+    });
+    advanced += 1;
+  }
+
+  return { created, emailed, advanced, skippedDuplicates };
+}

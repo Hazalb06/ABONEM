@@ -13,7 +13,7 @@
 | 06 | Kategori ve Döviz Desteği | 22.12.2026 | Faz 06 ayrı sohbet | `558a48c` | lint, typecheck, test, build ve kabul testleri geçti; CRON_SECRET anahtar bekliyor | ☐ |
 | 07 | Ana Panel (Dashboard) | 22.12.2026 | Faz 07 ayrı sohbet | `3eeeb89` | lint, typecheck, test, build, kabul testleri ve mobil Lighthouse Performance 100 geçti | ☐ |
 | 08 | Grafikler ve Harcama Geçmişi | 22.12.2026 | Faz 08 ayrı sohbet | `797ebca` | lint, typecheck, test, build ve kabul testleri geçti | ☐ |
-| 09 | Yenileme Takvimi ve Hatırlatmalar | | | | ☐ | ☐ |
+| 09 | Yenileme Takvimi ve Hatırlatmalar | 22.12.2026 | Faz 09 ayrı sohbet |  | lint, typecheck, test, build geçti; cron kopya/tarih/kapatma doğrulandı; RESEND_API_KEY ve Google Takvim denemesi bekliyor | ☐ |
 | 10 | Kullanım Takibi | | | | ☐ | ☐ |
 | 11 | Kâr/Zarar Şeması ve Karar Matrisi | | | | ☐ | ☐ |
 | 12 | Bütçe ve Uyarılar | | | | ☐ | ☐ |

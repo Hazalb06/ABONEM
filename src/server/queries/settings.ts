@@ -10,6 +10,7 @@ export async function getUserSettings(userId: string) {
       monthlyBudgetMinor: true,
       notifyRenewals: true,
       notifyPriceChanges: true,
+      notifyEmail: true,
       reminderDaysBefore: true,
     },
   });

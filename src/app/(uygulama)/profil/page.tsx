@@ -41,6 +41,7 @@ async function ProfileContent() {
         monthlyBudget={budgetInput(settings?.monthlyBudgetMinor)}
         notifyRenewals={settings?.notifyRenewals ?? true}
         notifyPriceChanges={settings?.notifyPriceChanges ?? true}
+        notifyEmail={settings?.notifyEmail ?? true}
         reminderDaysBefore={settings?.reminderDaysBefore ?? 3}
       />
       <ColorblindToggle />

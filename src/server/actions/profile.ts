@@ -21,11 +21,13 @@ const profileSchema = z.object({
   monthlyBudget: z.string().max(20),
   notifyRenewals: z.boolean(),
   notifyPriceChanges: z.boolean(),
+  notifyEmail: z.boolean(),
   reminderDaysBefore: z.coerce
     .number()
     .int()
-    .min(1, "Hatırlatma 1 ile 14 gün arasında olmalı.")
-    .max(14, "Hatırlatma 1 ile 14 gün arasında olmalı."),
+    .refine((value) => value === 1 || value === 3 || value === 7, {
+      message: "Hatırlatma 1, 3 veya 7 gün önce olmalı.",
+    }),
 });
 
 export type ProfileState = {
@@ -44,6 +46,7 @@ export async function updateProfile(
     monthlyBudget: String(formData.get("monthlyBudget") ?? ""),
     notifyRenewals: formData.get("notifyRenewals") === "on",
     notifyPriceChanges: formData.get("notifyPriceChanges") === "on",
+    notifyEmail: formData.get("notifyEmail") === "on",
     reminderDaysBefore: formData.get("reminderDaysBefore"),
   });
 
@@ -75,6 +78,7 @@ export async function updateProfile(
       monthlyBudgetMinor,
       notifyRenewals: parsed.data.notifyRenewals,
       notifyPriceChanges: parsed.data.notifyPriceChanges,
+      notifyEmail: parsed.data.notifyEmail,
       reminderDaysBefore: parsed.data.reminderDaysBefore,
     },
     update: {
@@ -82,6 +86,7 @@ export async function updateProfile(
       monthlyBudgetMinor,
       notifyRenewals: parsed.data.notifyRenewals,
       notifyPriceChanges: parsed.data.notifyPriceChanges,
+      notifyEmail: parsed.data.notifyEmail,
       reminderDaysBefore: parsed.data.reminderDaysBefore,
     },
   });
