@@ -2,6 +2,15 @@
 
 Her faz bitince buraya bir kayıt eklenir. En yeni kayıt en üstte.
 
+## [Faz 07] Ana panel (dashboard) (22.12.2026)
+
+- `/panel` aylık toplamı en üstte ve en büyük gösterir; yıllık projeksiyon, aktif sayı ve bu ay kalan ödeme kartları `tr-TR` tutarlarla durur
+- Bütçe varsa ilerleme çubuğu; yaklaşan 7 günlük ödemeler tarih, servis ve tutarla listelenir
+- Dikkat kutusunda 3 gün içinde biten denemeler; kullanılmayanlar Faz 10 sonrası dolar
+- En pahalı 5 abonelik aylık TL karşılığına göre sıralanır
+- Hiç abonelik yoksa "3 aboneliğini ekle, harcamanı gör" karşılama ekranı ve popüler servis kısayolları
+- Veriler `src/server/queries/dashboard.ts` içinde `userId` ile ve `Promise.all` ile çekilir; `loading.tsx` ve `error.tsx` eklendi
+
 ## [Faz 06] Kategori ve döviz desteği (22.12.2026)
 
 - TCMB `today.xml` içinden USD/EUR ForexSelling okunur ve `ExchangeRate` tablosuna yazılır

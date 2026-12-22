@@ -1,12 +1,25 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Suspense } from "react";
-import { WalletIcon } from "lucide-react";
 
-import { EmptyState } from "@/components/features/empty-state";
-import { PageFallback } from "@/components/features/page-fallback";
-import { PageHeader } from "@/components/features/page-header";
-import { buttonVariants } from "@/components/ui/button";
+import { AttentionBox } from "@/components/features/dashboard/attention-box";
+import { BudgetProgress } from "@/components/features/dashboard/budget-progress";
+import { DashboardSkeleton } from "@/components/features/dashboard/dashboard-skeleton";
+import { ExpensiveList } from "@/components/features/dashboard/expensive-list";
+import { SummaryCards } from "@/components/features/dashboard/summary-cards";
+import { UpcomingPayments } from "@/components/features/dashboard/upcoming-payments";
+import { WelcomePanel } from "@/components/features/dashboard/welcome-panel";
+import { FxRateNote } from "@/components/features/fx-rate-note";
+import {
+  dashboardMonthlyTotal,
+  dashboardYearlyTotal,
+  endingTrials,
+  remainingThisMonth,
+  spendingItems,
+  topExpensive,
+  unusedSubscriptions,
+  upcomingPayments,
+} from "@/lib/dashboard";
+import { getDashboardData } from "@/server/queries/dashboard";
 import { requireUser } from "@/server/session";
 
 export const metadata: Metadata = {
@@ -14,23 +27,49 @@ export const metadata: Metadata = {
 };
 
 async function PanelContent() {
-  await requireUser();
+  const user = await requireUser();
+  const data = await getDashboardData(user.id);
+
+  if (data.subscriptions.length === 0) {
+    return <WelcomePanel services={data.popularServices} />;
+  }
+
+  const monthly = dashboardMonthlyTotal(data.subscriptions, data.rates);
+  const yearly = dashboardYearlyTotal(data.subscriptions, data.rates);
+  const remaining = remainingThisMonth(data.subscriptions, data.rates);
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader
-        title="Bu ay"
-        description="Abonelik ekleyince aylık toplam burada görünecek."
+      <FxRateNote
+        missing={data.rates.missing}
+        stale={data.rates.stale}
+        dateIso={data.rates.dateIso}
       />
-      <EmptyState
-        icon={<WalletIcon className="size-8" />}
-        title="Henüz aboneliğin yok"
-        description="İlk aboneliğini ekle. Aylık toplamın hemen burada belirir."
-        action={
-          <Link href="/abonelikler/ekle" className={buttonVariants()}>
-            Abonelik ekle
-          </Link>
-        }
+      <SummaryCards
+        monthly={monthly}
+        yearly={yearly}
+        remaining={remaining}
+        activeCount={spendingItems(data.subscriptions).length}
+      />
+      {data.monthlyBudgetMinor !== null ? (
+        <BudgetProgress
+          spentMinor={monthly.totalMinor}
+          budgetMinor={data.monthlyBudgetMinor}
+        />
+      ) : null}
+      <div className="grid gap-4 lg:grid-cols-2">
+        <UpcomingPayments
+          items={upcomingPayments(data.subscriptions)}
+          rates={data.rates}
+        />
+        <AttentionBox
+          trials={endingTrials(data.subscriptions)}
+          unused={unusedSubscriptions(data.subscriptions)}
+        />
+      </div>
+      <ExpensiveList
+        items={topExpensive(data.subscriptions, data.rates)}
+        ratesMissing={data.rates.missing}
       />
     </div>
   );
@@ -38,7 +77,7 @@ async function PanelContent() {
 
 export default function PanelPage() {
   return (
-    <Suspense fallback={<PageFallback />}>
+    <Suspense fallback={<DashboardSkeleton />}>
       <PanelContent />
     </Suspense>
   );
