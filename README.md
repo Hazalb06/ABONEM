@@ -91,6 +91,8 @@ Uygulama http://localhost:3000 adresinde açılır. `.env` yoksa komut, yığın
 
 Diğer komutlar: `npm run lint`, `npm run typecheck`, `npm run build`, `npm run format`.
 
+Veritabanı (Faz 03): `.env` içine Neon `DATABASE_URL` (pooled) ve `DIRECT_URL` yaz. Sonra `npm run db:migrate` ve `npm run db:seed`. Katalog: `npm run db:studio`.
+
 ## Bağlantılar
 
 - **GitHub deposu:** https://github.com/Hazalb06/ABONEM

@@ -2,6 +2,14 @@
 
 Her faz bitince buraya bir kayıt eklenir. En yeni kayıt en üstte.
 
+## [Faz 03] Veritabanı şeması (22.12.2026)
+
+- Neon PostgreSQL + Prisma ORM 7: `prisma.config.ts`, pooled `DATABASE_URL`, migration için `DIRECT_URL`
+- Katalog, abonelik, kullanım, kur, paylaşım ve iskelet tablolar; para alanları kuruş (`Int`)
+- `priceMinor` için Zod şeması ve veritabanı CHECK kısıtı (negatif tutar reddedilir)
+- 9 kategori, 29 servis ve planları; seed `upsert` ile tekrar çalışınca kopya oluşmaz
+- `src/server/db.ts` tekil PrismaClient + `adapter-pg`, `import 'server-only'`
+
 ## [Faz 02] Tasarım sistemi ve ana yerleşim (22.12.2026)
 
 - Marka renkleri, tipografi, köşe yarıçapı ve gölge token'ları; açık/koyu tema
