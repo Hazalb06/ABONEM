@@ -1,3 +1,4 @@
+
 generator client {
   provider            = "prisma-client"
   output              = "../src/generated/prisma"
@@ -79,6 +80,7 @@ model ServicePlan {
 model Subscription {
   id              String             @id @default(cuid())
   userId          String
+  user            User               @relation(fields: [userId], references: [id], onDelete: Cascade)
   serviceId       String?
   service         Service?           @relation(fields: [serviceId], references: [id], onDelete: SetNull)
   customName      String?
@@ -155,6 +157,7 @@ model SharedMember {
 model Notification {
   id             String    @id @default(cuid())
   userId         String
+  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
   subscriptionId String?
   type           String
   title          String
@@ -170,6 +173,7 @@ model Notification {
 model UserSettings {
   id                 String   @id @default(cuid())
   userId             String   @unique
+  user               User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   monthlyBudgetMinor Int?
   defaultCurrency    Currency @default(TRY)
   notifyRenewals     Boolean  @default(true)
@@ -182,6 +186,7 @@ model UserSettings {
 model AiInsight {
   id        String   @id @default(cuid())
   userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   inputHash String
   payload   Json
   createdAt DateTime @default(now())
@@ -192,3 +197,70 @@ model AiInsight {
 
 // Prisma 7 şemada CHECK kısıtı tanımlamaz.
 // priceMinor / shareMinor / monthlyBudgetMinor için CHECK'ler init migration SQL'indedir.
+
+model User {
+  id            String    @id
+  name          String
+  email         String
+  emailVerified Boolean   @default(false)
+  image         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  sessions      Session[]
+  accounts      Account[]
+  subscriptions Subscription[]
+  settings      UserSettings?
+  notifications Notification[]
+  aiInsights    AiInsight[]
+
+  @@unique([email])
+  @@map("user")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([token])
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verification")
+}

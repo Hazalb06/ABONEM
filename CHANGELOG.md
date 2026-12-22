@@ -2,6 +2,16 @@
 
 Her faz bitince buraya bir kayıt eklenir. En yeni kayıt en üstte.
 
+## [Faz 04] Kimlik doğrulama ve hesap (22.12.2026)
+
+- Better Auth 1 ile e-posta/şifre girişi; Google sağlayıcısı anahtar varsa açılır
+- `/giris`, `/kayit`, `/sifremi-unuttum`, `/sifre-sifirla`; şifre kuralı ve canlı güç göstergesi
+- Kayıttan sonra `/karsilama`: varsayılan para birimi ve isteğe bağlı aylık bütçe `UserSettings`'e yazılır
+- `src/proxy.ts` korumalı rotaları `/giris?next=...` adresine yönlendirir; sayfalar ve action'lar `requireUser()` çağırır
+- `/profil`: ad, para birimi, bildirim tercihleri, tema; hesap silme onay + yazılı e-posta ile cascade
+- `/kvkk` ve `/gizlilik`; kayıtta onay kutusu
+- E-posta normalize edilir; aynı e-posta ikinci kez kaydolamaz; 6. hatalı giriş geçici olarak engellenir
+
 ## [Faz 03] Veritabanı şeması (22.12.2026)
 
 - Neon PostgreSQL + Prisma ORM 7: `prisma.config.ts`, pooled `DATABASE_URL`, migration için `DIRECT_URL`

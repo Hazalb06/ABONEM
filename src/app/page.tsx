@@ -59,7 +59,12 @@ export default function Home() {
           >
             Abonem
           </Link>
-          <ThemeToggle />
+          <div className="flex items-center gap-2">
+            <Link href="/giris" className={buttonVariants({ variant: "ghost" })}>
+              Giriş
+            </Link>
+            <ThemeToggle />
+          </div>
         </div>
       </header>
       <main id="icerik" className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-12 px-4 py-10">
@@ -71,9 +76,15 @@ export default function Home() {
             Ayda ne kadar ödediğini 10 saniyede anla. Kullandıklarını işaretle,
             kârı ve zararı ayırt et.
           </p>
-          <div>
-            <Link href="/panel" className={buttonVariants({ size: "lg" })}>
-              Hemen başla
+          <div className="flex flex-wrap gap-3">
+            <Link href="/kayit" className={buttonVariants({ size: "lg" })}>
+              Hesap oluştur
+            </Link>
+            <Link
+              href="/giris"
+              className={buttonVariants({ size: "lg", variant: "outline" })}
+            >
+              Giriş yap
             </Link>
           </div>
         </section>

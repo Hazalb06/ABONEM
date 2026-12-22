@@ -1,16 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import { WalletIcon } from "lucide-react";
 
 import { EmptyState } from "@/components/features/empty-state";
+import { PageFallback } from "@/components/features/page-fallback";
 import { PageHeader } from "@/components/features/page-header";
 import { buttonVariants } from "@/components/ui/button";
+import { requireUser } from "@/server/session";
 
 export const metadata: Metadata = {
   title: "Panel",
 };
 
-export default function PanelPage() {
+async function PanelContent() {
+  await requireUser();
+
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
@@ -28,5 +33,13 @@ export default function PanelPage() {
         }
       />
     </div>
+  );
+}
+
+export default function PanelPage() {
+  return (
+    <Suspense fallback={<PageFallback />}>
+      <PanelContent />
+    </Suspense>
   );
 }

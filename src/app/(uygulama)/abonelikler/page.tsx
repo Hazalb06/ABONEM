@@ -1,16 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import { RepeatIcon } from "lucide-react";
 
 import { EmptyState } from "@/components/features/empty-state";
+import { PageFallback } from "@/components/features/page-fallback";
 import { PageHeader } from "@/components/features/page-header";
 import { buttonVariants } from "@/components/ui/button";
+import { requireUser } from "@/server/session";
 
 export const metadata: Metadata = {
   title: "Abonelikler",
 };
 
-export default function SubscriptionsPage() {
+async function SubscriptionsContent() {
+  await requireUser();
+
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
@@ -28,5 +33,13 @@ export default function SubscriptionsPage() {
         }
       />
     </div>
+  );
+}
+
+export default function SubscriptionsPage() {
+  return (
+    <Suspense fallback={<PageFallback />}>
+      <SubscriptionsContent />
+    </Suspense>
   );
 }
