@@ -147,7 +147,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               aria-current={adding ? "page" : undefined}
               className={cn(
                 buttonVariants({ size: "icon" }),
-                "-mt-5 size-14 rounded-full shadow-md",
+                "-mt-5 size-14 rounded-full bg-secondary text-secondary-foreground shadow-md hover:bg-secondary/80 dark:bg-primary dark:text-primary-foreground dark:hover:bg-primary/80",
               )}
             >
               <PlusIcon className="size-6" aria-hidden="true" />

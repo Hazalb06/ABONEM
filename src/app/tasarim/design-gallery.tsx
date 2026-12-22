@@ -1,9 +1,15 @@
 "use client";
 
 import { useState } from "react";
+import {
+  CircleCheckIcon,
+  CircleXIcon,
+  TriangleAlertIcon,
+} from "lucide-react";
 import { toast } from "sonner";
 
 import { EmptyState } from "@/components/features/empty-state";
+import { StatusCue } from "@/components/features/status-cue";
 import { ErrorState } from "@/components/features/error-state";
 import { MoneyText } from "@/components/features/money-text";
 import { PageHeader } from "@/components/features/page-header";
@@ -70,10 +76,23 @@ export function DesignGallery() {
           Renkler
         </h2>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-          <Swatch name="Marka" className="bg-primary text-primary-foreground" />
-          <Swatch name="Tasarruf" className="bg-success text-success-foreground" />
-          <Swatch name="Zarar" className="bg-danger text-danger-foreground" />
-          <Swatch name="Uyarı" className="bg-warning text-warning-foreground" />
+          <Swatch name="Marka" className="bg-brand text-brand-foreground" />
+          <Swatch name="Birincil" className="bg-primary text-primary-foreground" />
+          <Swatch
+            name="Kâr"
+            icon={CircleCheckIcon}
+            className="bg-success text-success-foreground"
+          />
+          <Swatch
+            name="Zarar"
+            icon={CircleXIcon}
+            className="bg-danger text-danger-foreground"
+          />
+          <Swatch
+            name="Uyarı"
+            icon={TriangleAlertIcon}
+            className="bg-warning text-warning-foreground"
+          />
           <Swatch name="Soluk" className="bg-muted text-muted-foreground" />
           <Swatch name="Zemin" className="bg-background text-foreground" />
         </div>
@@ -125,9 +144,21 @@ export function DesignGallery() {
         </div>
         <div className="flex flex-wrap gap-2">
           <Badge>Marka</Badge>
-          <Badge variant="success">Kâr</Badge>
-          <Badge variant="warning">Yaklaşıyor</Badge>
-          <Badge variant="destructive">Gecikti</Badge>
+          <Badge variant="success">
+            <StatusCue tone="success" className="text-success">
+              Kâr
+            </StatusCue>
+          </Badge>
+          <Badge variant="warning">
+            <StatusCue tone="warning" className="text-warning">
+              Yaklaşıyor
+            </StatusCue>
+          </Badge>
+          <Badge variant="destructive">
+            <StatusCue tone="danger" className="text-danger">
+              Gecikti
+            </StatusCue>
+          </Badge>
           <Badge variant="outline">Taslak</Badge>
         </div>
       </section>
@@ -144,8 +175,8 @@ export function DesignGallery() {
           <div className="flex flex-col gap-2">
             <Label htmlFor="tutar">Tutar</Label>
             <Input id="tutar" name="tutar" defaultValue="-1" aria-invalid="true" />
-            <p className="text-sm text-danger" role="alert">
-              Tutar 0 veya daha büyük olmalı.
+            <p role="alert">
+              <StatusCue tone="danger">Tutar 0 veya daha büyük olmalı.</StatusCue>
             </p>
           </div>
           <div className="flex flex-col gap-2">
@@ -251,9 +282,20 @@ export function DesignGallery() {
   );
 }
 
-function Swatch({ name, className }: { name: string; className: string }) {
+function Swatch({
+  name,
+  className,
+  icon: Icon,
+}: {
+  name: string;
+  className: string;
+  icon?: typeof CircleCheckIcon;
+}) {
   return (
-    <div className={`flex min-h-11 items-center rounded-lg px-3 text-sm font-medium ${className}`}>
+    <div
+      className={`flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-medium ${className}`}
+    >
+      {Icon ? <Icon className="size-4 shrink-0" aria-hidden="true" /> : null}
       {name}
     </div>
   );

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
+import Script from "next/script";
 
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
@@ -32,6 +33,9 @@ export default function RootLayout({
       className={`${sans.variable} h-full antialiased`}
       suppressHydrationWarning
     >
+      <Script id="abonem-colorblind" strategy="beforeInteractive">
+        {`try{if(localStorage.getItem("abonem-colorblind")==="1")document.documentElement.classList.add("colorblind")}catch(e){}`}
+      </Script>
       <body className="flex min-h-full flex-col font-sans">
         <ThemeProvider>
           <TooltipProvider>

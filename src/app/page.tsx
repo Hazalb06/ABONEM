@@ -120,7 +120,7 @@ export default function Home() {
               <CardHeader>
                 <div className="flex items-center gap-2">
                   <CardTitle>Premium</CardTitle>
-                  <Badge variant="warning">Premium ile aç</Badge>
+                  <Badge variant="outline">Premium ile aç</Badge>
                 </div>
                 <CardDescription>
                   Öneriler gizlenmez; kilidi açınca kullanılır.

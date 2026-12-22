@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { UserIcon } from "lucide-react";
 
+import { ColorblindToggle } from "@/components/features/colorblind-toggle";
 import { EmptyState } from "@/components/features/empty-state";
 import { PageHeader } from "@/components/features/page-header";
 
@@ -13,8 +14,9 @@ export default function ProfilePage() {
     <div className="flex flex-col gap-6">
       <PageHeader
         title="Profil"
-        description="Hesap ve tema ayarların burada duracak."
+        description="Hesap ayarların burada duracak."
       />
+      <ColorblindToggle />
       <EmptyState
         icon={<UserIcon className="size-8" />}
         title="Hesap birazdan"

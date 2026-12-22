@@ -8,6 +8,7 @@ Her faz bitince buraya bir kayıt eklenir. En yeni kayıt en üstte.
 - shadcn/ui temel bileşenleri ve Abonem bileşenleri (`MoneyText`, `EmptyState`, `ErrorState`, `PageHeader`, `ServiceAvatar`)
 - Mobil alt gezinme, masaüstü daraltılabilir kenar menü, tanıtım sayfası ve geliştirme ortamına özel `/tasarim`
 - `formatMoney` / `formatDate` / `formatRelative` ve birim testleri
+- Palet bordo-kahve ve pastel maviye alındı. Profilde "Renk körü dostu renkler" anahtarı; kâr, zarar ve uyarı ikon ve metinle ayrılır
 
 ## [Faz 01] Proje kurulumu ve geliştirme ortamı (21.12.2026)
 

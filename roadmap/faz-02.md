@@ -19,6 +19,7 @@ Gerçek veriyle çalışan sayfalar (yalnızca örnek/boş içerik).
 - [x] Açık ve koyu tema değişkenleri (`.dark` sınıfı); `next-themes` ile tema değiştirici
 - [x] Tipografi ölçeği (12/14/16/20/24/32 px), köşe yarıçapı ve gölge token'ları
 - [x] Tüm renk çiftleri için WCAG AA kontrastını kontrol et (metin ≥ 4.5:1)
+- [x] Palet bordo-kahve ve pastel mavi; `brand` token'ı. Profilde "Renk körü dostu renkler" anahtarı (seçim tarayıcıda saklanır, ilk boyamada titremez). Kâr, zarar ve uyarı ikon ve metinle gösterilir
 
 ### Bileşenler (shadcn/ui)
 - [x] `npx shadcn@latest init` → Button, Card, Input, Label, Select, Dialog, Sheet, DropdownMenu, Badge, Tabs, Toast (Sonner), Skeleton, Tooltip ekle
