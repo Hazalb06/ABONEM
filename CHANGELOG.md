@@ -2,6 +2,13 @@
 
 Her faz bitince buraya bir kayıt eklenir. En yeni kayıt en üstte.
 
+## [Faz 02] Tasarım sistemi ve ana yerleşim (22.12.2026)
+
+- Marka renkleri, tipografi, köşe yarıçapı ve gölge token'ları; açık/koyu tema
+- shadcn/ui temel bileşenleri ve Abonem bileşenleri (`MoneyText`, `EmptyState`, `ErrorState`, `PageHeader`, `ServiceAvatar`)
+- Mobil alt gezinme, masaüstü daraltılabilir kenar menü, tanıtım sayfası ve geliştirme ortamına özel `/tasarim`
+- `formatMoney` / `formatDate` / `formatRelative` ve birim testleri
+
 ## [Faz 01] Proje kurulumu ve geliştirme ortamı (21.12.2026)
 
 - Next.js 16.5.3, React 19.3.1 ve TypeScript 5.9.3 ile proje iskeleti kuruldu
