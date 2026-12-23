@@ -6,6 +6,7 @@ import {
   parsePriceInput,
   subscriptionNameKey,
   subscriptionWriteSchema,
+  visibleCatalogPlans,
 } from "@/lib/subscription";
 
 const valid = {
@@ -137,5 +138,19 @@ describe("subscriptionNameKey", () => {
       subscriptionNameKey("Apple TV"),
     );
     expect(subscriptionNameKey("★")).not.toBe(subscriptionNameKey("♥"));
+  });
+});
+
+describe("visibleCatalogPlans", () => {
+  const plans = [
+    { name: "Bireysel", isStudent: false },
+    { name: "Öğrenci", isStudent: true },
+  ];
+
+  it("öğrenci planını yalnızca öğrenciye gösterir", () => {
+    expect(visibleCatalogPlans(plans, false).map((plan) => plan.name)).toEqual([
+      "Bireysel",
+    ]);
+    expect(visibleCatalogPlans(plans, true)).toHaveLength(2);
   });
 });

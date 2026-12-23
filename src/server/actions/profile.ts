@@ -13,6 +13,7 @@ import { prisma } from "@/server/db";
 import { getUserFxRates } from "@/server/queries/fx";
 import { getUserSettings } from "@/server/queries/settings";
 import { requireUser } from "@/server/session";
+import { syncBudgetNotification } from "@/server/budget-alerts";
 
 const profileSchema = z.object({
   name: z
@@ -31,6 +32,7 @@ const profileSchema = z.object({
     .refine((value) => value === 1 || value === 3 || value === 7, {
       message: "Hatırlatma 1, 3 veya 7 gün önce olmalı.",
     }),
+  isStudent: z.boolean(),
 });
 
 export type ProfileState = {
@@ -77,6 +79,7 @@ export async function updateProfile(
     notifyPriceChanges: formData.get("notifyPriceChanges") === "on",
     notifyEmail: formData.get("notifyEmail") === "on",
     reminderDaysBefore: formData.get("reminderDaysBefore"),
+    isStudent: formData.get("isStudent") === "on",
   });
 
   if (!parsed.success) {
@@ -117,6 +120,7 @@ export async function updateProfile(
       notifyPriceChanges: parsed.data.notifyPriceChanges,
       notifyEmail: parsed.data.notifyEmail,
       reminderDaysBefore: parsed.data.reminderDaysBefore,
+      isStudent: parsed.data.isStudent,
     },
     update: {
       defaultCurrency: parsed.data.defaultCurrency,
@@ -125,11 +129,15 @@ export async function updateProfile(
       notifyPriceChanges: parsed.data.notifyPriceChanges,
       notifyEmail: parsed.data.notifyEmail,
       reminderDaysBefore: parsed.data.reminderDaysBefore,
+      isStudent: parsed.data.isStudent,
     },
   });
 
+  await syncBudgetNotification(user.id);
+
   // Para birimi değişince bütün sayfalardaki toplamlar değişir.
   revalidatePath("/", "layout");
+  revalidatePath("/abonelikler/ekle");
   return { success: "Profilin kaydedildi." };
 }
 

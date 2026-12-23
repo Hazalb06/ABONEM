@@ -293,6 +293,30 @@ export function monthlySpendProjection(
   return buildMonthSeries(subs, [], months, rates, now, "future");
 }
 
+export function monthSpendChange(history: MonthSpend[]): {
+  thisMonthMinor: number;
+  lastMonthMinor: number;
+  deltaMinor: number;
+  missingRate: boolean;
+} | null {
+  if (history.length < 2) {
+    return null;
+  }
+
+  const thisMonth = history[history.length - 1];
+  const lastMonth = history[history.length - 2];
+  if (!thisMonth || !lastMonth) {
+    return null;
+  }
+
+  return {
+    thisMonthMinor: thisMonth.totalMinor,
+    lastMonthMinor: lastMonth.totalMinor,
+    deltaMinor: thisMonth.totalMinor - lastMonth.totalMinor,
+    missingRate: thisMonth.missingRate || lastMonth.missingRate,
+  };
+}
+
 export function hasPastSpendHistory(
   subs: HistorySubscription[],
   now: Date = new Date(),

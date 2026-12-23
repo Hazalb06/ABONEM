@@ -81,7 +81,7 @@ export async function getOwnedSubscriptionDetail(userId: string, id: string) {
       category: { select: { slug: true, name: true } },
       priceHistory: {
         orderBy: { changedAt: "desc" },
-        take: 8,
+        take: 24,
         select: {
           id: true,
           oldPriceMinor: true,

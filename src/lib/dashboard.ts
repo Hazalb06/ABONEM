@@ -244,6 +244,18 @@ export function topExpensive<T extends DashboardCalcItem>(
     .slice(0, limit);
 }
 
+export type BudgetLevel = "off" | "ok" | "warning" | "danger";
+
+export function isBudgetActive(
+  budgetMinor: number | null | undefined,
+): budgetMinor is number {
+  return (
+    typeof budgetMinor === "number" &&
+    Number.isInteger(budgetMinor) &&
+    budgetMinor > 0
+  );
+}
+
 export function budgetProgress(
   spentMinor: number,
   budgetMinor: number,
@@ -260,4 +272,33 @@ export function budgetProgress(
   const percent = Math.round(ratio * 100);
   const barPercent = Math.min(100, Math.max(0, Math.round(ratio * 100)));
   return { ratio, percent, barPercent };
+}
+
+/** %80 warning, %100 danger. Bütçe yoksa veya 0 ise kapalı. */
+export function budgetLevel(
+  spentMinor: number,
+  budgetMinor: number | null | undefined,
+): BudgetLevel {
+  if (!isBudgetActive(budgetMinor)) {
+    return "off";
+  }
+
+  const { ratio } = budgetProgress(spentMinor, budgetMinor);
+  if (ratio >= 1) {
+    return "danger";
+  }
+  if (ratio >= 0.8) {
+    return "warning";
+  }
+  return "ok";
+}
+
+export function budgetOverageMinor(
+  spentMinor: number,
+  budgetMinor: number | null | undefined,
+): number {
+  if (!isBudgetActive(budgetMinor)) {
+    return 0;
+  }
+  return Math.max(0, spentMinor - budgetMinor);
 }

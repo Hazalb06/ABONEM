@@ -77,6 +77,35 @@ export function isVerifiedPriceDate(date: Date): boolean {
   return date.getTime() > UNVERIFIED_PRICE_DATE.getTime();
 }
 
+/**
+ * Katalog listesi, yöneticinin kaydettiği fiyatı yalnızca kontrol tarihi
+ * daha yeniyse ezer. Tarih yoksa veya aynıysa yönetici fiyatı kalır.
+ */
+export function shouldApplyCatalogPrice(options: {
+  catalogCheckedAt: string | null;
+  currentPriceUpdatedAt: Date;
+}): boolean {
+  if (!options.catalogCheckedAt) {
+    return false;
+  }
+  const catalogDate = parseIsoDateUtc(options.catalogCheckedAt);
+  if (!catalogDate) {
+    return false;
+  }
+  return catalogDate.getTime() > options.currentPriceUpdatedAt.getTime();
+}
+
+export function adminCatalogSaveKind(options: {
+  currentPriceMinor: number;
+  nextPriceMinor: number;
+  verified: boolean;
+}): "unchanged" | "verify" | "update" {
+  if (options.currentPriceMinor !== options.nextPriceMinor) {
+    return "update";
+  }
+  return options.verified ? "unchanged" : "verify";
+}
+
 type PriceFields = Pick<PricePlan, "priceMinor" | "currency" | "billingCycle">;
 
 export function hasPriceChanged(
@@ -130,4 +159,84 @@ export function priceChangeCopy(options: {
       { tutar: own },
     ),
   };
+}
+
+export function catalogCheckCopy(options: {
+  serviceName: string;
+  planName: string;
+  t?: Translator;
+}): { title: string; body: string } {
+  const t = options.t ?? turkish;
+  return {
+    title: t("{servis} fiyatı değişmiş olabilir, kontrol et", {
+      servis: t(options.serviceName),
+    }),
+    body: t("{plan} planının katalog fiyatı güncellendi.", {
+      plan: planLabel(t, options.planName),
+    }),
+  };
+}
+
+export function pricePercentChange(
+  oldPriceMinor: number,
+  newPriceMinor: number,
+): number | null {
+  if (
+    !Number.isInteger(oldPriceMinor) ||
+    !Number.isInteger(newPriceMinor) ||
+    oldPriceMinor <= 0
+  ) {
+    return null;
+  }
+  return Math.round(((newPriceMinor - oldPriceMinor) * 100) / oldPriceMinor);
+}
+
+export function priceUpdateCopy(options: {
+  serviceName: string;
+  currency: string;
+  oldPriceMinor: number;
+  newPriceMinor: number;
+  yearlyImpactMinor: number;
+  t?: Translator;
+}): { title: string; body: string } {
+  const t = options.t ?? turkish;
+  const oldPrice = formatMoney(
+    options.oldPriceMinor,
+    options.currency,
+    t.locale,
+  );
+  const newPrice = formatMoney(
+    options.newPriceMinor,
+    options.currency,
+    t.locale,
+  );
+  const yearly = formatMoney(
+    Math.abs(options.yearlyImpactMinor),
+    options.currency,
+    t.locale,
+  );
+  const percent = pricePercentChange(
+    options.oldPriceMinor,
+    options.newPriceMinor,
+  );
+  const increased = options.newPriceMinor > options.oldPriceMinor;
+  const percentLabel =
+    percent === null ? "" : ` (%${Math.abs(percent)})`;
+  const title = increased
+    ? t("{servis} fiyatı {eski} → {yeni}{yuzde}", {
+        servis: t(options.serviceName),
+        eski: oldPrice,
+        yeni: newPrice,
+        yuzde: percentLabel,
+      })
+    : t("{servis} fiyatı indi: {eski} → {yeni}{yuzde}", {
+        servis: t(options.serviceName),
+        eski: oldPrice,
+        yeni: newPrice,
+        yuzde: percentLabel,
+      });
+  const body = increased
+    ? t("Yıllık etkisi: +{tutar}", { tutar: yearly })
+    : t("Yıllık etkisi: −{tutar}", { tutar: yearly });
+  return { title, body };
 }

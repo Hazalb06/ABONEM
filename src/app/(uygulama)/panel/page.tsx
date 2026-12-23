@@ -3,6 +3,7 @@ import { Suspense } from "react";
 
 import { AttentionBox } from "@/components/features/dashboard/attention-box";
 import { BudgetProgress } from "@/components/features/dashboard/budget-progress";
+import { MonthSpendSummary } from "@/components/features/dashboard/month-spend-summary";
 import { DashboardSkeleton } from "@/components/features/dashboard/dashboard-skeleton";
 import { ExpensiveList } from "@/components/features/dashboard/expensive-list";
 import { SummaryCards } from "@/components/features/dashboard/summary-cards";
@@ -21,7 +22,9 @@ import {
   topExpensive,
   unusedSubscriptions,
   upcomingPayments,
+  isBudgetActive,
 } from "@/lib/dashboard";
+import { getAnalysisData } from "@/server/queries/analysis";
 import { getDashboardData } from "@/server/queries/dashboard";
 import {
   getUsageSnapshots,
@@ -39,10 +42,11 @@ export async function generateMetadata(): Promise<Metadata> {
 async function PanelContent() {
   const t = await getT();
   const user = await requireUser();
-  const [data, snapshots, surveyItems] = await Promise.all([
+  const [data, snapshots, surveyItems, analysis] = await Promise.all([
     getDashboardData(user.id),
     getUsageSnapshots(user.id),
     getWeeklySurveyItems(user.id),
+    getAnalysisData(user.id, "bu-ay"),
   ]);
 
   if (data.subscriptions.length === 0) {
@@ -87,12 +91,17 @@ async function PanelContent() {
         activeCount={spendingItems(subscriptions).length}
         trial={trialMonthlyTotal(subscriptions, data.rates)}
       />
-      {data.monthlyBudgetMinor !== null ? (
+      <MonthSpendSummary history={analysis.history} />
+      {isBudgetActive(data.monthlyBudgetMinor) ? (
         <BudgetProgress
           spentMinor={monthly.totalMinor}
           budgetMinor={data.monthlyBudgetMinor}
         />
-      ) : null}
+      ) : (
+        <p className="text-muted-foreground text-sm">
+          {t("Aylık bütçe isteğe bağlı. Profilden belirleyebilirsin.")}
+        </p>
+      )}
       <WeeklySurvey items={surveyItems} />
       <div className="grid gap-4 lg:grid-cols-2">
         <UpcomingPayments

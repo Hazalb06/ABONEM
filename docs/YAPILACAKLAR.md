@@ -33,8 +33,8 @@ Hazal'ın istekleri ve fikirleri (23.12.2026). Her madde, yanında yazan fazda y
 
 ## Faz 12: Bütçe ve uyarılar
 
-- [ ] Ücretsiz aylık özet: "Bu ay şu kadar harcadın, geçen aydan şu kadar fazla"
-- [ ] Öğrenci fiyatı olan servisleri öğrenciye gösterme (ör. Spotify Öğrenci)
+- [x] Ücretsiz aylık özet: "Bu ay şu kadar harcadın, geçen aydan şu kadar fazla"
+- [x] Öğrenci fiyatı olan servisleri öğrenciye gösterme (ör. Spotify Öğrenci)
 
 ## Faz 14: Premium
 

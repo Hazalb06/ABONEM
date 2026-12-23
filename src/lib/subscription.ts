@@ -9,6 +9,14 @@ export const PAYMENT_LABEL_MAX_LENGTH = 40;
 export const PLAN_NAME_MAX_LENGTH = 100;
 export const NOTES_MAX_LENGTH = 500;
 
+/** Öğrenci olmayan kullanıcı öğrenci planını görmez. */
+export function visibleCatalogPlans<T extends { isStudent: boolean }>(
+  plans: T[],
+  isStudent: boolean,
+): T[] {
+  return isStudent ? plans : plans.filter((plan) => !plan.isStudent);
+}
+
 export const CURRENCIES = CURRENCY_CODES;
 export const STATUSES = ["ACTIVE", "TRIAL", "PAUSED", "CANCELLED"] as const;
 export const CYCLES = ["WEEKLY", "MONTHLY", "QUARTERLY", "YEARLY"] as const;

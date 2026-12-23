@@ -9,8 +9,10 @@ import { PageFallback } from "@/components/features/page-fallback";
 import { PageHeader } from "@/components/features/page-header";
 import { formatMoney } from "@/lib/format";
 import { getUserSettings } from "@/server/queries/settings";
-import { requireUser } from "@/server/session";
+import { getUserRole, requireUser } from "@/server/session";
 import { getT } from "@/server/i18n";
+import Link from "next/link";
+import { buttonVariants } from "@/components/ui/button";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
@@ -28,7 +30,10 @@ function budgetInput(amountMinor: number | null | undefined): string {
 async function ProfileContent() {
   const t = await getT();
   const user = await requireUser();
-  const settings = await getUserSettings(user.id);
+  const [settings, role] = await Promise.all([
+    getUserSettings(user.id),
+    getUserRole(user.id),
+  ]);
 
   return (
     <div className="flex flex-col gap-6">
@@ -46,7 +51,13 @@ async function ProfileContent() {
         notifyPriceChanges={settings?.notifyPriceChanges ?? true}
         notifyEmail={settings?.notifyEmail ?? true}
         reminderDaysBefore={settings?.reminderDaysBefore ?? 3}
+        isStudent={settings?.isStudent ?? false}
       />
+      {role === "ADMIN" ? (
+        <Link href="/yonetim/katalog" className={buttonVariants({ variant: "outline" })}>
+          {t("Katalog yönetimi")}
+        </Link>
+      ) : null}
       <ColorblindToggle />
       <section className="bg-card ring-foreground/10 flex flex-col gap-3 rounded-xl p-4 ring-1">
         <h2 className="text-lg font-semibold">{t("Hesabı sil")}</h2>

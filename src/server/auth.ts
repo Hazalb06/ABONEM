@@ -103,11 +103,18 @@ export const auth = betterAuth({
             email?: unknown;
             password?: unknown;
             newPassword?: unknown;
+            role?: unknown;
           }
         | undefined;
 
       if (!body) {
         return;
+      }
+
+      if (body.role !== undefined) {
+        throw new APIError("BAD_REQUEST", {
+          message: "Bu bilgi değiştirilemez.",
+        });
       }
 
       if (typeof body.email === "string") {

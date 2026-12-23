@@ -13,6 +13,7 @@ import { SubscriptionStatusBadge } from "@/components/features/subscriptions/sub
 import { SubscriptionUsagePanel } from "@/components/features/usage/subscription-usage-panel";
 import { UsageEstimateForm } from "@/components/features/usage/usage-estimate-form";
 import { CatalogPriceNotice } from "@/components/features/subscriptions/catalog-price-notice";
+import { PriceHistoryChartLoader } from "@/components/features/subscriptions/price-history-chart-loader";
 import { UsageStrip } from "@/components/features/usage/usage-strip";
 import { istanbulTodayUtc, toIsoDateUtc, toBase } from "@/lib/calc";
 import { formatDate, formatRelative } from "@/lib/format";
@@ -267,6 +268,39 @@ async function SubscriptionDetailContent({
       {subscription.priceHistory.length > 0 ? (
         <section className="bg-card ring-foreground/10 flex flex-col gap-3 rounded-xl p-4 ring-1">
           <h2 className="text-lg font-semibold">{t("Fiyat geçmişi")}</h2>
+          <PriceHistoryChartLoader
+            points={[
+              {
+                label: formatDate(
+                  subscription.priceHistory[
+                    subscription.priceHistory.length - 1
+                  ]?.changedAt ?? subscription.startDate,
+                  t.locale,
+                ),
+                amountMinor:
+                  toBase(
+                    subscription.priceHistory[
+                      subscription.priceHistory.length - 1
+                    ]?.oldPriceMinor ?? subscription.priceMinor,
+                    subscription.currency,
+                    rates,
+                  ) ??
+                  subscription.priceHistory[
+                    subscription.priceHistory.length - 1
+                  ]?.oldPriceMinor ??
+                  subscription.priceMinor,
+              },
+              ...subscription.priceHistory
+                .slice()
+                .reverse()
+                .map((entry) => ({
+                  label: formatDate(entry.changedAt, t.locale),
+                  amountMinor:
+                    toBase(entry.newPriceMinor, subscription.currency, rates) ??
+                    entry.newPriceMinor,
+                })),
+            ]}
+          />
           <ul className="flex flex-col gap-2 text-sm">
             {subscription.priceHistory.map((entry) => (
               <li key={entry.id}>
@@ -274,12 +308,27 @@ async function SubscriptionDetailContent({
                 <MoneyText
                   amountMinor={entry.oldPriceMinor}
                   currency={subscription.currency}
+                  baseMinor={toBase(
+                    entry.oldPriceMinor,
+                    subscription.currency,
+                    rates,
+                  )}
                 />{" "}
                 →{" "}
                 <MoneyText
                   amountMinor={entry.newPriceMinor}
                   currency={subscription.currency}
+                  baseMinor={toBase(
+                    entry.newPriceMinor,
+                    subscription.currency,
+                    rates,
+                  )}
                 />
+                {entry.newPriceMinor < entry.oldPriceMinor
+                  ? ` · ${t("İndirim")}`
+                  : entry.newPriceMinor > entry.oldPriceMinor
+                    ? ` · ${t("Zam")}`
+                    : null}
               </li>
             ))}
           </ul>

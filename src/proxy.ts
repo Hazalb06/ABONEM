@@ -12,6 +12,7 @@ const protectedPrefixes = [
   "/takvim",
   "/profil",
   "/karsilama",
+  "/yonetim",
 ];
 
 function isProtectedPath(pathname: string): boolean {
@@ -85,5 +86,7 @@ export const config = {
     "/takvim/:path*",
     "/profil/:path*",
     "/karsilama",
+    "/yonetim",
+    "/yonetim/:path*",
   ],
 };

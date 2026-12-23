@@ -16,6 +16,8 @@ import { prisma } from "@/server/db";
 import { findPriceDifference, getCatalog } from "@/server/queries/catalog";
 import { requireUser } from "@/server/session";
 import { getT } from "@/server/i18n";
+import { syncBudgetNotification } from "@/server/budget-alerts";
+import { notifyPriceUpdated } from "@/server/price-alerts";
 
 export type SubscriptionActionState = {
   error?: string;
@@ -213,6 +215,7 @@ export async function createSubscription(
   }
 
   refreshSubscriptionPages(created.id);
+  await syncBudgetNotification(user.id);
   return { success: "Abonelik eklendi.", id: created.id };
 }
 
@@ -237,6 +240,7 @@ export async function updateSubscription(
       id: true,
       priceMinor: true,
       currency: true,
+      billingCycle: true,
       status: true,
       customName: true,
       service: { select: { name: true } },
@@ -325,7 +329,24 @@ export async function updateSubscription(
     return { error: await duplicateMessage(duplicate) };
   }
 
+  if (
+    existing.currency === parsed.data.currency &&
+    existing.priceMinor !== parsed.data.priceMinor
+  ) {
+    await notifyPriceUpdated({
+      userId: user.id,
+      subscriptionId: existing.id,
+      serviceName:
+        existing.service?.name ?? existing.customName ?? parsed.data.planName,
+      oldPriceMinor: existing.priceMinor,
+      newPriceMinor: parsed.data.priceMinor,
+      currency: parsed.data.currency,
+      billingCycle: parsed.data.billingCycle,
+    });
+  }
+
   refreshSubscriptionPages(existing.id);
+  await syncBudgetNotification(user.id);
   return { success: "Abonelik güncellendi.", id: existing.id };
 }
 
@@ -347,6 +368,7 @@ export async function deleteSubscription(
   }
 
   refreshSubscriptionPages();
+  await syncBudgetNotification(user.id);
   return { success: "Abonelik silindi." };
 }
 
@@ -416,6 +438,7 @@ export async function setStatus(
   }
 
   refreshSubscriptionPages(existing.id);
+  await syncBudgetNotification(user.id);
   return { success: "Durum güncellendi." };
 }
 
@@ -439,6 +462,8 @@ export async function applyCatalogPrice(
         currency: true,
         billingCycle: true,
         status: true,
+        customName: true,
+        service: { select: { name: true } },
       },
     }),
     getCatalog(),
@@ -467,6 +492,17 @@ export async function applyCatalogPrice(
     }),
   ]);
 
+  await notifyPriceUpdated({
+    userId: user.id,
+    subscriptionId: existing.id,
+    serviceName: existing.service?.name ?? existing.customName ?? existing.planName,
+    oldPriceMinor: existing.priceMinor,
+    newPriceMinor: plan.priceMinor,
+    currency: existing.currency,
+    billingCycle: existing.billingCycle,
+  });
+
   refreshSubscriptionPages(existing.id);
+  await syncBudgetNotification(user.id);
   return { success: "Fiyat güncellendi.", id: existing.id };
 }

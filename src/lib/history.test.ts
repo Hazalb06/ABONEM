@@ -4,6 +4,7 @@ import { monthlyTotal, parseIsoDateUtc, type FxRates } from "@/lib/calc";
 import {
   currentMonthlyCategorySpend,
   hasPastSpendHistory,
+  monthSpendChange,
   monthlySpendHistory,
   monthlySpendProjection,
   periodCategorySpend,
@@ -264,6 +265,29 @@ describe("periodCategorySpend", () => {
     ];
     const result = periodCategorySpend(items, [], "bu-ay", rates, now);
     expect(result.total.totalMinor).toBe(8000);
+  });
+});
+
+describe("monthSpendChange", () => {
+  it("bu ay ile geçen ay farkını verir", () => {
+    const history = monthlySpendHistory(
+      [
+        sub({
+          id: "spotify",
+          priceMinor: 6000,
+          billingCycle: "MONTHLY",
+          startDate: parseIsoDateUtc("2026-11-05")!,
+        }),
+      ],
+      [],
+      2,
+      rates,
+      now,
+    );
+    const change = monthSpendChange(history);
+    expect(change?.thisMonthMinor).toBe(6000);
+    expect(change?.lastMonthMinor).toBe(6000);
+    expect(change?.deltaMinor).toBe(0);
   });
 });
 

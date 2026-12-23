@@ -10,6 +10,7 @@ import { PRICE_MINOR_MAX } from "@/lib/money";
 import { prisma } from "@/server/db";
 import { requireUser } from "@/server/session";
 import { getLocale, saveUserLocale } from "@/server/i18n";
+import { syncBudgetNotification } from "@/server/budget-alerts";
 
 const onboardingSchema = z.object({
   defaultCurrency: z.enum(CURRENCY_CODES),
@@ -62,6 +63,7 @@ export async function saveOnboarding(
   });
 
   await saveUserLocale(user.id, await getLocale());
+  await syncBudgetNotification(user.id);
 
   revalidatePath("/panel");
   revalidatePath("/profil");

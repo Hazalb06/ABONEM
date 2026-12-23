@@ -28,7 +28,10 @@ import {
   subscriptionNameKey,
 } from "@/lib/subscription";
 import { cn } from "@/lib/utils";
+import { BudgetAddWarning } from "@/components/features/subscriptions/budget-add-warning";
 import { createSubscription } from "@/server/actions/subscription";
+import type { FxRates } from "@/lib/calc";
+import { visibleCatalogPlans } from "@/lib/subscription";
 import type {
   CatalogCategory,
   CatalogPlan,
@@ -44,6 +47,10 @@ type AddSubscriptionWizardProps = {
   defaultCurrency: CurrencyCode;
   /** Kayıtlı servis kimliği → abonelik kimliği. */
   owned: Record<string, string>;
+  isStudent: boolean;
+  monthlyBudgetMinor: number | null;
+  currentMonthlyMinor: number;
+  rates: FxRates;
 };
 
 function todayIso(): string {
@@ -90,6 +97,10 @@ function WizardForm({
   services,
   defaultCurrency,
   owned,
+  isStudent,
+  monthlyBudgetMinor,
+  currentMonthlyMinor,
+  rates,
 }: AddSubscriptionWizardProps) {
   const t = useT();
   const router = useRouter();
@@ -413,7 +424,12 @@ function WizardForm({
             </div>
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
-            {service.plans.map((item) => (
+            {visibleCatalogPlans(service.plans, isStudent).length === 0 ? (
+              <p className="text-muted-foreground text-sm">
+                {t("Bu serviste sana uygun plan yok. Planım listede yok ile devam edebilirsin.")}
+              </p>
+            ) : null}
+            {visibleCatalogPlans(service.plans, isStudent).map((item) => (
               <button
                 key={item.id}
                 type="button"
@@ -568,6 +584,15 @@ function WizardForm({
             value={details}
             onChange={setDetails}
             showPlanPrice
+          />
+          <BudgetAddWarning
+            priceInput={details.priceInput}
+            currency={details.currency}
+            billingCycle={details.billingCycle}
+            isTrial={details.isTrial}
+            currentMonthlyMinor={currentMonthlyMinor}
+            budgetMinor={monthlyBudgetMinor}
+            rates={rates}
           />
           <div className="flex gap-2">
             <Button type="button" variant="outline" onClick={() => setStep(2)}>

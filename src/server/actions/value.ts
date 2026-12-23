@@ -8,6 +8,8 @@ import { subscriptionIdSchema } from "@/lib/subscription";
 import { prisma } from "@/server/db";
 import { getValuePageData } from "@/server/queries/value";
 import { requireUser } from "@/server/session";
+import { syncBudgetNotification } from "@/server/budget-alerts";
+import { notifyPriceUpdated } from "@/server/price-alerts";
 
 const applySchema = z.object({
   subscriptionId: subscriptionIdSchema,
@@ -56,6 +58,8 @@ export async function applyValueDecision(
       currency: true,
       billingCycle: true,
       serviceId: true,
+      customName: true,
+      service: { select: { name: true } },
     },
   });
 
@@ -76,6 +80,7 @@ export async function applyValueDecision(
       data: { status: "CANCELLED" },
     });
     refreshValuePages(existing.id);
+    await syncBudgetNotification(user.id);
     return { success: "Abonelik iptal edildi olarak işaretlendi." };
   }
 
@@ -89,6 +94,7 @@ export async function applyValueDecision(
       data: { autoRenew: false },
     });
     refreshValuePages(existing.id);
+    await syncBudgetNotification(user.id);
     return { success: "Otomatik yenileme kapatıldı." };
   }
 
@@ -147,7 +153,21 @@ export async function applyValueDecision(
     }),
   ]);
 
+  if (existing.priceMinor !== catalog.priceMinor) {
+    await notifyPriceUpdated({
+      userId: user.id,
+      subscriptionId: existing.id,
+      serviceName:
+        existing.service?.name ?? existing.customName ?? catalog.name,
+      oldPriceMinor: existing.priceMinor,
+      newPriceMinor: catalog.priceMinor,
+      currency: catalog.currency,
+      billingCycle: catalog.billingCycle,
+    });
+  }
+
   refreshValuePages(existing.id);
+  await syncBudgetNotification(user.id);
   return {
     success:
       parsed.data.action === "SHARE"

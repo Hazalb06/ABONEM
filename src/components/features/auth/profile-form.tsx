@@ -21,6 +21,7 @@ type ProfileFormProps = {
   notifyPriceChanges: boolean;
   notifyEmail: boolean;
   reminderDaysBefore: number;
+  isStudent: boolean;
 };
 
 const initialState: ProfileState = {};
@@ -34,6 +35,7 @@ export function ProfileForm({
   notifyPriceChanges,
   notifyEmail,
   reminderDaysBefore,
+  isStudent,
 }: ProfileFormProps) {
   const t = useT();
   const [state, action, pending] = useActionState(updateProfile, initialState);
@@ -79,7 +81,19 @@ export function ProfileForm({
           defaultValue={monthlyBudget}
           inputMode="decimal"
         />
+        <p className="text-muted-foreground text-sm">
+          {t("Boş veya 0 yazarsan bütçe uyarısı kapanır.")}
+        </p>
       </div>
+      <label className="flex min-h-11 items-center gap-3 text-sm">
+        <input
+          type="checkbox"
+          name="isStudent"
+          defaultChecked={isStudent}
+          className="accent-primary size-5"
+        />
+        {t("Öğrenciyim, öğrenci fiyatlarını göster")}
+      </label>
       <fieldset className="flex flex-col gap-3">
         <legend className="text-sm font-medium">
           {t("Bildirim tercihleri")}

@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 
 import { parseIsoDateUtc, type FxRates } from "@/lib/calc";
 import {
+  budgetLevel,
+  budgetOverageMinor,
   budgetProgress,
   dashboardMonthlyTotal,
   dashboardYearlyTotal,
@@ -328,5 +330,15 @@ describe("budgetProgress", () => {
   it("bütçe aşılınca çubuğu 100 ile sınırlar", () => {
     expect(budgetProgress(150000, 100000).barPercent).toBe(100);
     expect(budgetProgress(150000, 100000).percent).toBe(150);
+  });
+
+  it("eşiklerde warning ve danger verir, 0 bütçede kapanır", () => {
+    expect(budgetLevel(79000, 100000)).toBe("ok");
+    expect(budgetLevel(80000, 100000)).toBe("warning");
+    expect(budgetLevel(100000, 100000)).toBe("danger");
+    expect(budgetLevel(50000, 0)).toBe("off");
+    expect(budgetLevel(50000, null)).toBe("off");
+    expect(budgetOverageMinor(120000, 100000)).toBe(20000);
+    expect(budgetOverageMinor(120000, 0)).toBe(0);
   });
 });

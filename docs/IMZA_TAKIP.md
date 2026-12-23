@@ -16,7 +16,7 @@
 | 09 | Yenileme Takvimi ve Hatırlatmalar | 22.12.2026 | Faz 09 ayrı sohbet | `adb54e7` | lint, typecheck, test, build geçti; cron kopya/tarih/kapatma doğrulandı; RESEND_API_KEY ve Google Takvim denemesi bekliyor | ☐ |
 | 10 | Kullanım Takibi | 22.12.2026 | Faz 10 ayrı sohbet | `fc8d22a` | lint, typecheck, test, build ve kabul testleri geçti; check-in hız sınırı yük testi bekliyor | ☐ |
 | 11 | Kâr/Zarar Şeması ve Karar Matrisi | 23.12.2026 | Faz 11 ayrı sohbet | `a565078` | lint, typecheck, test, build ve kabul testleri geçti | ☐ |
-| 12 | Bütçe ve Uyarılar | | | | ☐ | ☐ |
+| 12 | Bütçe ve Uyarılar | 23.12.2026 | Faz 12 ayrı sohbet | commit bekliyor | lint, typecheck, test, build ve kabul testleri geçti; yönetici sayfası geçici ADMIN rolüyle denendi, rol sonra USER'a alındı | ☐ |
 | 13 | Ortak Abonelik Bölüşümü | | | | ☐ | ☐ |
 | 14 | Premium Üyelik Altyapısı | | | | ☐ | ☐ |
 | 15 | Yapay Zekâ: Alternatif Abonelik Önerisi | | | | ☐ | ☐ |

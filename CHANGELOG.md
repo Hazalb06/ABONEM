@@ -2,6 +2,20 @@
 
 Her faz bitince buraya bir kayıt eklenir. En yeni kayıt en üstte.
 
+## [Faz 12] Bütçe ve uyarılar (23.12.2026)
+
+- Ana sayfada aylık özet: bu ay ne harcandığı ve geçen aya göre fark
+- Profilde aylık bütçe ve isteğe bağlı öğrenci işareti; öğrenci fiyatları yalnızca öğrenciye görünür
+- Bütçe çubuğu %80'de uyarı, %100'de aşım; ikon, yüzde ve metin birlikte
+- Yeni abonelik eklerken bütçe aşılacaksa ön uyarı; kayıt yine yapılabilir
+- Bütçe aşılınca bildirim; bütçe boş veya 0 ise uyarılar kapalı
+- Fiyat değişince geçmiş kaydı, zam/indirim bildirimi ve ayrıntıda mini grafik
+- `/yonetim/katalog` yalnızca ADMIN rolüne açık; katalog fiyatı güncellenince kullanıcılara kontrol bildirimi
+- Yönetici fiyatı, listedeki kontrol tarihi daha yeni olmadıkça günlük fiyat göreviyle ezilmez
+- Doğrulanmamış planda aynı fiyat kaydedilince plan bugünün tarihiyle doğrulanır
+- Katalog yönetiminde servis ve plan adına göre arama ve sayfalama
+- Kullanıcı rolü varsayılan normal kullanıcıdır; rol yalnızca sunucuda değişir
+
 ## [Faz 11] Kâr/zarar şeması ve karar matrisi (23.12.2026)
 
 - `/kar-zarar` sayfasında her abonelik için 0–100 değer skoru; formül `src/lib/value.ts` içinde tek yerde

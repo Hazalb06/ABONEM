@@ -14,31 +14,31 @@ YZ önerileri.
 
 ## ✅ Yapılacaklar (TODO)
 
-- [ ] `docs/YAPILACAKLAR.md` içindeki "Faz 12" maddelerini de yap ve orada işaretle
+- [x] `docs/YAPILACAKLAR.md` içindeki "Faz 12" maddelerini de yap ve orada işaretle
 
 ### Bütçe
-- [ ] Profil/panelde aylık bütçe belirleme; panelde ilerleme çubuğu (%80'de warning, %100'de danger token'ı; ikon ve metinle)
-- [ ] Yeni abonelik eklerken "Bu abonelikle bütçeni X ₺ aşacaksın" ön uyarısı
-- [ ] Bütçe aşımında bildirim (Faz 09 altyapısı)
+- [x] Profil/panelde aylık bütçe belirleme; panelde ilerleme çubuğu (%80'de warning, %100'de danger token'ı; ikon ve metinle)
+- [x] Yeni abonelik eklerken "Bu abonelikle bütçeni X ₺ aşacaksın" ön uyarısı
+- [x] Bütçe aşımında bildirim (Faz 09 altyapısı)
 
 ### Fiyat artışı takibi
-- [ ] Kullanıcı fiyatı güncelleyince veya katalog fiyatı değişince `PriceHistory` kaydı
-- [ ] Zam bildirimi: "Spotify fiyatı 59,99 ₺ → 79,99 ₺ (%33). Yıllık etkisi: +240 ₺"
-- [ ] Abonelik ayrıntısında fiyat geçmişi mini grafiği
-- [ ] Basit yönetici sayfası (`/yonetim/katalog`, yalnızca ADMIN rolü): katalog fiyatlarını güncelle → o plana bağlı kullanıcılara "fiyat değişmiş olabilir, kontrol et" bildirimi
+- [x] Kullanıcı fiyatı güncelleyince veya katalog fiyatı değişince `PriceHistory` kaydı
+- [x] Zam bildirimi: "Spotify fiyatı 59,99 ₺ → 79,99 ₺ (%33). Yıllık etkisi: +240 ₺"
+- [x] Abonelik ayrıntısında fiyat geçmişi mini grafiği
+- [x] Basit yönetici sayfası (`/yonetim/katalog`, yalnızca ADMIN rolü): katalog fiyatlarını güncelle → o plana bağlı kullanıcılara "fiyat değişmiş olabilir, kontrol et" bildirimi
 
 ## 🔐 4 İlke Kontrolü
 | İlke | Bu fazdaki zorunluluk | ✓ |
 |---|---|---|
-| **(i) Güvenlik** | Yönetici sayfası rol kontrolü sunucuda (`role === 'ADMIN'`); normal kullanıcı 404 görür. | ☐ |
-| **(ii) Performans ve Hız** | Bütçe hesabı mevcut aylık toplamı yeniden kullanır, ek sorgu yok. | ☐ |
-| **(iii) Kullanıcı Deneyimi (UX)** | Uyarılar engelleyici değil, bilgilendirici; bütçe isteğe bağlı. | ☐ |
-| **(iv) Front-End Tasarım Kalitesi** | İlerleme çubuğu warning ve danger token'larını kullanır; durum ikon ve metinle de belirtilir, yüzdesi metinle yazılıdır. | ☐ |
+| **(i) Güvenlik** | Yönetici sayfası rol kontrolü sunucuda (`role === 'ADMIN'`); normal kullanıcı 404 görür. | ☑ |
+| **(ii) Performans ve Hız** | Bütçe hesabı mevcut aylık toplamı yeniden kullanır, ek sorgu yok. | ☑ |
+| **(iii) Kullanıcı Deneyimi (UX)** | Uyarılar engelleyici değil, bilgilendirici; bütçe isteğe bağlı. | ☑ |
+| **(iv) Front-End Tasarım Kalitesi** | İlerleme çubuğu warning ve danger token'larını kullanır; durum ikon ve metinle de belirtilir, yüzdesi metinle yazılıdır. | ☑ |
 
 ## 🧪 Kabul Kriterleri ve Testler
-- [ ] Bütçe %80 ve %100 eşiklerinde warning ve danger token'ları, ikon ve metinle bildirim
-- [ ] Fiyat güncellemesi geçmişe ve bildirime yansıyor
-- [ ] Uç durumlar: bütçe 0 veya boş → uyarı sistemi kapalı; fiyat düşüşü "indirim" olarak gösteriliyor; normal kullanıcı `/yonetim` → 404
+- [x] Bütçe %80 ve %100 eşiklerinde warning ve danger token'ları, ikon ve metinle bildirim
+- [x] Fiyat güncellemesi geçmişe ve bildirime yansıyor
+- [x] Uç durumlar: bütçe 0 veya boş → uyarı sistemi kapalı; fiyat düşüşü "indirim" olarak gösteriliyor; normal kullanıcı `/yonetim` → 404
 
 ## 🤖 Sohbet Başlangıç Promptu
 ```
@@ -50,8 +50,8 @@ Sonunda kabul kriterlerini tek tek doğrula ve bir commit mesajı öner.
 ```
 
 ## 🏁 Faz Sonu
-- [ ] Tüm TODO ve kabul kriterleri işaretlendi
-- [ ] `npm run lint && npm run typecheck && npm run build` hatasız
-- [ ] `CHANGELOG.md` güncellendi ve `docs/IMZA_TAKIP.md` faz kaydı dolduruldu
+- [x] Tüm TODO ve kabul kriterleri işaretlendi
+- [x] `npm run lint && npm run typecheck && npm run build` hatasız
+- [x] `CHANGELOG.md` güncellendi ve `docs/IMZA_TAKIP.md` faz kaydı dolduruldu
 - [ ] Commit + push: `git commit -m "feat(faz-12): bütçe ve uyarılar"` → `dev` dalına Pull Request ile birleştir
-- [ ] **Çıktı:** Bütçe yönetimi ve zam takibi.
+- [x] **Çıktı:** Bütçe yönetimi ve zam takibi.

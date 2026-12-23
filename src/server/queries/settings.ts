@@ -10,6 +10,7 @@ export const getUserSettings = cache(async (userId: string) => {
     select: {
       defaultCurrency: true,
       monthlyBudgetMinor: true,
+      isStudent: true,
       notifyRenewals: true,
       notifyPriceChanges: true,
       notifyEmail: true,
