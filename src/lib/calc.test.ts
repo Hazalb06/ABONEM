@@ -7,6 +7,7 @@ import {
   computeNextRenewalDate,
   monthlyTotal,
   parseIsoDateUtc,
+  renewalAnchorDay,
   toIsoDateUtc,
   toMonthly,
   toTRY,
@@ -36,6 +37,57 @@ describe("addBillingCycle", () => {
     const start = parseIsoDateUtc("2024-01-31");
     expect(start).not.toBeNull();
     expect(toIsoDateUtc(addBillingCycle(start!, "MONTHLY"))).toBe("2024-02-29");
+  });
+});
+
+describe("ay sonu yenilemeleri", () => {
+  const day = (iso: string) => parseIsoDateUtc(iso)!;
+
+  it("31'inde başlayan abonelik şubattan sonra 31'ine döner", () => {
+    const start = day("2027-01-31");
+    let next = start;
+    const seen: string[] = [];
+    for (const today of [
+      "2027-02-01",
+      "2027-03-01",
+      "2027-04-01",
+      "2027-05-01",
+    ]) {
+      next = advanceRenewalToFuture(
+        next,
+        "MONTHLY",
+        new Date(`${today}T09:00:00.000Z`),
+        renewalAnchorDay(start, next),
+      );
+      seen.push(toIsoDateUtc(next));
+    }
+    expect(seen).toEqual([
+      "2027-02-28",
+      "2027-03-31",
+      "2027-04-30",
+      "2027-05-31",
+    ]);
+  });
+
+  it("birden çok ay atlanınca gün kaymaz", () => {
+    expect(
+      toIsoDateUtc(
+        computeNextRenewalDate({
+          startDate: day("2026-08-31"),
+          cycle: "MONTHLY",
+          now: new Date("2026-12-23T09:00:00.000Z"),
+        }),
+      ),
+    ).toBe("2026-12-31");
+  });
+
+  it("29 Şubat yıllık yenileme artık yılda 29'una döner", () => {
+    const next = addBillingCycle(day("2027-02-28"), "YEARLY", 29);
+    expect(toIsoDateUtc(next)).toBe("2028-02-29");
+  });
+
+  it("kullanıcının seçtiği farklı günü korur", () => {
+    expect(renewalAnchorDay(day("2026-01-31"), day("2026-02-15"))).toBe(15);
   });
 });
 

@@ -1,9 +1,14 @@
 import "server-only";
 
-import { advanceRenewalToFuture, istanbulTodayUtc } from "@/lib/calc";
+import {
+  advanceRenewalToFuture,
+  istanbulTodayUtc,
+  renewalAnchorDay,
+} from "@/lib/calc";
 import { reminderEmailHtml, reminderEmailText } from "@/lib/email-template";
 import {
   collectDueReminders,
+  expiredStatus,
   notificationDedupeKey,
   normalizeReminderDays,
   type ReminderSubscription,
@@ -28,7 +33,10 @@ function displayName(item: {
 }
 
 function appUrl(): string {
-  return process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, "") ?? "http://localhost:3000";
+  return (
+    process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, "") ??
+    "http://localhost:3000"
+  );
 }
 
 function signingSecret(): string | null {
@@ -43,6 +51,7 @@ export async function runReminderJob(now: Date = new Date()): Promise<{
   created: number;
   emailed: number;
   advanced: number;
+  expired: number;
   skippedDuplicates: number;
 }> {
   const today = istanbulTodayUtc(now);
@@ -79,6 +88,20 @@ export async function runReminderJob(now: Date = new Date()): Promise<{
       },
     },
   });
+
+  let expired = 0;
+  for (const row of rows) {
+    const nextStatus = expiredStatus(row, now);
+    if (!nextStatus) {
+      continue;
+    }
+    await prisma.subscription.update({
+      where: { id: row.id },
+      data: { status: nextStatus },
+    });
+    row.status = nextStatus;
+    expired += 1;
+  }
 
   const byUser = new Map<
     string,
@@ -236,6 +259,7 @@ export async function runReminderJob(now: Date = new Date()): Promise<{
       row.nextRenewalDate,
       row.billingCycle,
       now,
+      renewalAnchorDay(row.startDate, row.nextRenewalDate),
     );
     if (next.getTime() === row.nextRenewalDate.getTime()) {
       continue;
@@ -247,5 +271,5 @@ export async function runReminderJob(now: Date = new Date()): Promise<{
     advanced += 1;
   }
 
-  return { created, emailed, advanced, skippedDuplicates };
+  return { created, emailed, advanced, expired, skippedDuplicates };
 }

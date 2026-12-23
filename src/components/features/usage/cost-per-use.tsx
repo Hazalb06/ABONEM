@@ -1,6 +1,11 @@
 import { StatusCue } from "@/components/features/status-cue";
 import { MoneyText } from "@/components/features/money-text";
-import { COST_BAND_LABELS, type CostPerUseResult } from "@/lib/usage";
+import {
+  COST_BAND_LABELS,
+  USAGE_BASIS_LABELS,
+  type CostPerUseResult,
+  type UsageBasis,
+} from "@/lib/usage";
 import { cn } from "@/lib/utils";
 
 const BAND_TONE = {
@@ -11,15 +16,27 @@ const BAND_TONE = {
 
 type CostPerUseProps = {
   result: CostPerUseResult | null;
+  basis?: UsageBasis;
+  free?: boolean;
   missingRate?: boolean;
   className?: string;
 };
 
 export function CostPerUse({
   result,
+  basis,
+  free = false,
   missingRate = false,
   className,
 }: CostPerUseProps) {
+  if (free) {
+    return (
+      <p className={cn("text-sm text-muted-foreground", className)}>
+        Deneme süresinde ücretsiz
+      </p>
+    );
+  }
+
   if (missingRate || result === null) {
     return (
       <p className={cn("text-sm text-muted-foreground", className)}>
@@ -31,7 +48,9 @@ export function CostPerUse({
   if (result.kind === "unused") {
     return (
       <StatusCue tone="warning" className={className}>
-        Bu ay hiç kullanılmadı
+        {basis === "estimate"
+          ? "Hiç kullanmadığını belirttin"
+          : "Bu ay hiç kullanılmadı"}
       </StatusCue>
     );
   }
@@ -45,6 +64,11 @@ export function CostPerUse({
       <StatusCue tone={BAND_TONE[result.band]}>
         {COST_BAND_LABELS[result.band]}
       </StatusCue>
+      {basis ? (
+        <p className="text-xs text-muted-foreground">
+          {USAGE_BASIS_LABELS[basis]}
+        </p>
+      ) : null}
     </div>
   );
 }

@@ -1,4 +1,8 @@
-import { toIsoDateUtc, type BillingCycleValue } from "@/lib/calc";
+import {
+  renewalAnchorDay,
+  toIsoDateUtc,
+  type BillingCycleValue,
+} from "@/lib/calc";
 import { formatMoney } from "@/lib/format";
 import type { CalendarSubscription } from "@/lib/calendar";
 import { utcDay } from "@/lib/reminders";
@@ -27,14 +31,23 @@ export function escapeIcsText(value: string): string {
     .replace(/;/g, "\\;");
 }
 
-function rruleFor(cycle: BillingCycleValue): string {
+/** Ayın 29-31. günlerinde kısa aylar atlanmasın diye ayın son uygun günü seçilir. */
+function monthDayRule(anchorDay: number): string {
+  if (anchorDay <= 28) {
+    return "";
+  }
+  const days = [28, 29, 30, 31].filter((day) => day <= anchorDay);
+  return `;BYMONTHDAY=${days.join(",")};BYSETPOS=-1`;
+}
+
+function rruleFor(cycle: BillingCycleValue, anchorDay: number): string {
   switch (cycle) {
     case "WEEKLY":
       return "FREQ=WEEKLY";
     case "MONTHLY":
-      return "FREQ=MONTHLY";
+      return `FREQ=MONTHLY${monthDayRule(anchorDay)}`;
     case "QUARTERLY":
-      return "FREQ=MONTHLY;INTERVAL=3";
+      return `FREQ=MONTHLY;INTERVAL=3${monthDayRule(anchorDay)}`;
     case "YEARLY":
       return "FREQ=YEARLY";
   }
@@ -45,7 +58,10 @@ function icsDate(date: Date): string {
 }
 
 function stampUtc(now: Date): string {
-  const iso = now.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
+  const iso = now
+    .toISOString()
+    .replace(/[-:]/g, "")
+    .replace(/\.\d{3}Z$/, "Z");
   return iso;
 }
 
@@ -65,7 +81,10 @@ export function buildRenewalCalendar(options: {
   ];
 
   for (const item of options.items) {
-    if (item.status !== "ACTIVE" && item.status !== "TRIAL") {
+    if (
+      (item.status !== "ACTIVE" && item.status !== "TRIAL") ||
+      item.autoRenew === false
+    ) {
       continue;
     }
 
@@ -81,7 +100,10 @@ export function buildRenewalCalendar(options: {
       `DTSTAMP:${stamp}`,
       `DTSTART;VALUE=DATE:${icsDate(start)}`,
       `DTEND;VALUE=DATE:${icsDate(new Date(start.getTime() + 86_400_000))}`,
-      `RRULE:${rruleFor(item.billingCycle)}`,
+      `RRULE:${rruleFor(
+        item.billingCycle,
+        renewalAnchorDay(item.startDate, item.nextRenewalDate),
+      )}`,
       `SUMMARY:${summary}`,
       `DESCRIPTION:${description}`,
       "END:VEVENT",

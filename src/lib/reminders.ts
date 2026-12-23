@@ -1,6 +1,7 @@
 import {
   addBillingCycle,
   istanbulTodayUtc,
+  renewalAnchorDay,
   toIsoDateUtc,
   type BillingCycleValue,
 } from "@/lib/calc";
@@ -136,6 +137,7 @@ function occurrencesInWindow(
   to: Date,
 ): Date[] {
   const dates: Date[] = [];
+  const anchorDay = renewalAnchorDay(item.startDate, item.nextRenewalDate);
   let next = utcDay(item.nextRenewalDate);
   let steps = 0;
 
@@ -155,13 +157,13 @@ function occurrencesInWindow(
   }
 
   while (next.getTime() < from.getTime() && steps < MAX_OCCURRENCE_STEPS) {
-    next = addBillingCycle(next, item.billingCycle);
+    next = addBillingCycle(next, item.billingCycle, anchorDay);
     steps += 1;
   }
 
   while (next.getTime() <= to.getTime() && steps < MAX_OCCURRENCE_STEPS) {
     dates.push(next);
-    next = addBillingCycle(next, item.billingCycle);
+    next = addBillingCycle(next, item.billingCycle, anchorDay);
     steps += 1;
   }
 
@@ -222,7 +224,7 @@ export function collectDueReminders(options: {
       }
     }
 
-    if (!item.autoRenew && item.status !== "TRIAL") {
+    if (!item.autoRenew) {
       continue;
     }
 
@@ -258,6 +260,34 @@ export function collectDueReminders(options: {
   }
 
   return due;
+}
+
+/** Süresi dolan kaydın yeni durumu; değişiklik gerekmiyorsa null. */
+export function expiredStatus(
+  item: Pick<
+    ReminderSubscription,
+    "status" | "trialEndsAt" | "nextRenewalDate" | "autoRenew"
+  >,
+  now: Date = new Date(),
+): "ACTIVE" | "CANCELLED" | null {
+  const today = istanbulTodayUtc(now).getTime();
+
+  if (item.status === "TRIAL") {
+    if (!item.trialEndsAt || utcDay(item.trialEndsAt).getTime() >= today) {
+      return null;
+    }
+    return item.autoRenew ? "ACTIVE" : "CANCELLED";
+  }
+
+  if (
+    item.status === "ACTIVE" &&
+    !item.autoRenew &&
+    utcDay(item.nextRenewalDate).getTime() < today
+  ) {
+    return "CANCELLED";
+  }
+
+  return null;
 }
 
 export function notificationDedupeKey(item: {

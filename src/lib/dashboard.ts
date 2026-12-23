@@ -3,6 +3,7 @@ import {
   advanceRenewalToFuture,
   istanbulTodayUtc,
   monthlyTotal,
+  renewalAnchorDay,
   toMonthly,
   toTRY,
   yearlyTotal,
@@ -24,7 +25,10 @@ export type DashboardCalcItem = CalcSubscription & {
   nextRenewalDate: Date;
   trialEndsAt: Date | null;
   lastUsedAt: Date | null;
-  frequency?: "DAILY" | "WEEKLY_FEW" | "MONTHLY_FEW" | "RARELY" | "NEVER" | null;
+  startDate?: Date;
+  autoRenew?: boolean;
+  frequency?:
+    "DAILY" | "WEEKLY_FEW" | "MONTHLY_FEW" | "RARELY" | "NEVER" | null;
 };
 
 const DAY_MS = 86_400_000;
@@ -40,6 +44,16 @@ export function spendingItems<T extends { status: DashboardStatus }>(
   return items.filter((item) => isSpendingStatus(item.status));
 }
 
+function anchorDayOf(item: DashboardCalcItem): number {
+  return item.startDate
+    ? renewalAnchorDay(item.startDate, item.nextRenewalDate)
+    : item.nextRenewalDate.getUTCDate();
+}
+
+function renewingItems<T extends DashboardCalcItem>(items: T[]): T[] {
+  return spendingItems(items).filter((item) => item.autoRenew !== false);
+}
+
 function utcDay(date: Date): number {
   return Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate());
 }
@@ -51,6 +65,13 @@ function endOfUtcMonth(date: Date): Date {
 export function daysUntil(date: Date, now: Date = new Date()): number {
   const today = istanbulTodayUtc(now);
   return Math.round((utcDay(date) - utcDay(today)) / DAY_MS);
+}
+
+/** Ücretsiz denemede henüz ödeme yok; harcama toplamına girmez. */
+export function paidItems<T extends { status: DashboardStatus }>(
+  items: T[],
+): T[] {
+  return items.filter((item) => item.status === "ACTIVE");
 }
 
 function addConverted(
@@ -73,14 +94,23 @@ export function dashboardMonthlyTotal(
   items: DashboardCalcItem[],
   rates: FxRates,
 ): MoneyTotal {
-  return monthlyTotal(spendingItems(items), rates);
+  return monthlyTotal(paidItems(items), rates);
 }
 
 export function dashboardYearlyTotal(
   items: DashboardCalcItem[],
   rates: FxRates,
 ): MoneyTotal {
-  return yearlyTotal(spendingItems(items), rates);
+  return yearlyTotal(paidItems(items), rates);
+}
+
+/** Denemeler ücretli aboneliğe dönerse aylık toplama eklenecek tutar. */
+export function trialMonthlyTotal(
+  items: DashboardCalcItem[],
+  rates: FxRates,
+): MoneyTotal & { count: number } {
+  const trials = renewingItems(items).filter((item) => item.status === "TRIAL");
+  return { ...monthlyTotal(trials, rates), count: trials.length };
 }
 
 export function remainingThisMonth(
@@ -92,11 +122,12 @@ export function remainingThisMonth(
   const monthEnd = endOfUtcMonth(today);
   let total: MoneyTotal = { totalMinor: 0, missingRate: false };
 
-  for (const item of spendingItems(items)) {
+  for (const item of renewingItems(items)) {
     let next = advanceRenewalToFuture(
       item.nextRenewalDate,
       item.billingCycle,
       now,
+      anchorDayOf(item),
     );
     let steps = 0;
 
@@ -106,7 +137,7 @@ export function remainingThisMonth(
       steps < MAX_REMAINING_STEPS
     ) {
       total = addConverted(total, toTRY(item.priceMinor, item.currency, rates));
-      next = addBillingCycle(next, item.billingCycle);
+      next = addBillingCycle(next, item.billingCycle, anchorDayOf(item));
       steps += 1;
     }
   }
@@ -126,11 +157,12 @@ export function upcomingPayments<T extends DashboardCalcItem>(
 ): UpcomingPayment<T>[] {
   const result: UpcomingPayment<T>[] = [];
 
-  for (const item of spendingItems(items)) {
+  for (const item of renewingItems(items)) {
     const dueDate = advanceRenewalToFuture(
       item.nextRenewalDate,
       item.billingCycle,
       now,
+      anchorDayOf(item),
     );
     const days = daysUntil(dueDate, now);
     if (days >= 0 && days <= withinDays) {
@@ -189,7 +221,7 @@ export function topExpensive<T extends DashboardCalcItem>(
   rates: FxRates,
   limit: number = TOP_EXPENSIVE_LIMIT,
 ): RankedExpense<T>[] {
-  return spendingItems(items)
+  return paidItems(items)
     .map((item) => ({
       ...item,
       monthlyTryMinor: toTRY(

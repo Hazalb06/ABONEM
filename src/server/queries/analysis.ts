@@ -15,6 +15,7 @@ import {
   type HistorySubscription,
   type PriceHistoryEntry,
 } from "@/lib/history";
+import { addUtcDays } from "@/lib/reminders";
 import { subscriptionCategory } from "@/lib/subscription";
 import { prisma } from "@/server/db";
 import { getLatestFxRates } from "@/server/queries/fx";
@@ -25,6 +26,9 @@ const analysisSelect = {
   currency: true,
   billingCycle: true,
   startDate: true,
+  nextRenewalDate: true,
+  autoRenew: true,
+  trialEndsAt: true,
   status: true,
   updatedAt: true,
   service: {
@@ -43,11 +47,26 @@ const analysisSelect = {
   },
 } as const;
 
-function endedAt(status: HistorySubscription["status"], updatedAt: Date) {
-  if (status === "CANCELLED" || status === "PAUSED") {
-    return updatedAt;
+function endedAt(row: {
+  status: HistorySubscription["status"];
+  updatedAt: Date;
+  nextRenewalDate: Date;
+  autoRenew: boolean;
+}): Date | null {
+  const stoppedAt =
+    row.status === "CANCELLED" || row.status === "PAUSED"
+      ? row.updatedAt
+      : null;
+
+  if (row.autoRenew) {
+    return stoppedAt;
   }
-  return null;
+
+  // Yenilenmeyen abonelikte yenileme günü ödeme alınmaz.
+  const lastDay = addUtcDays(row.nextRenewalDate, -1);
+  return stoppedAt && stoppedAt.getTime() < lastDay.getTime()
+    ? stoppedAt
+    : lastDay;
 }
 
 export const getAnalysisData = cache(
@@ -70,7 +89,9 @@ export const getAnalysisData = cache(
         billingCycle: row.billingCycle,
         startDate: row.startDate,
         status: row.status,
-        endedAt: endedAt(row.status, row.updatedAt),
+        endedAt: endedAt(row),
+        autoRenew: row.autoRenew,
+        trialEndsAt: row.trialEndsAt,
         categorySlug: categorySlugOf(category.slug),
         categoryName: categoryNameOf(category.slug, category.name),
       };

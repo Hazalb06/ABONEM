@@ -105,7 +105,14 @@ export function AddSubscriptionWizard({
     [services],
   );
 
+  function clearPlan() {
+    setDetails((current) => ({ ...current, planName: "", priceInput: "" }));
+  }
+
   function chooseService(next: CatalogService) {
+    if (custom || next.id !== service?.id) {
+      clearPlan();
+    }
     setCustom(false);
     setService(next);
     setError(null);
@@ -113,6 +120,9 @@ export function AddSubscriptionWizard({
   }
 
   function chooseCustom() {
+    if (service) {
+      clearPlan();
+    }
     setCustom(true);
     setService(null);
     setError(null);
@@ -120,16 +130,25 @@ export function AddSubscriptionWizard({
   }
 
   function choosePlan(next: CatalogPlan) {
-    setDetails((current) => ({
-      ...current,
-      planName: next.name,
-      priceInput:
-        current.priceInput.trim().length > 0
-          ? current.priceInput
-          : formatPriceInput(next.priceMinor),
-      currency: next.currency,
-      billingCycle: next.billingCycle,
-    }));
+    setDetails((current) => {
+      const typed = current.priceInput.trim();
+      // Önceki plandan otomatik gelen fiyat, elle yazılmış sayılmaz.
+      const isCatalogPrice = Boolean(
+        service?.plans.some(
+          (plan) => formatPriceInput(plan.priceMinor) === typed,
+        ),
+      );
+      return {
+        ...current,
+        planName: next.name,
+        priceInput:
+          typed.length > 0 && !isCatalogPrice
+            ? current.priceInput
+            : formatPriceInput(next.priceMinor),
+        currency: next.currency,
+        billingCycle: next.billingCycle,
+      };
+    });
     setError(null);
     setStep(3);
   }

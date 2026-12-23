@@ -2,6 +2,17 @@
 
 Her faz bitince buraya bir kayıt eklenir. En yeni kayıt en üstte.
 
+## [Faz 01-10] Hata düzeltmeleri (23.12.2026)
+
+- Plan veya servis değiştirilince fiyat yeni plana göre güncellenir; elle yazılan fiyat korunur
+- Süresi dolan deneme günlük görevde aktife döner; otomatik yenilemesi kapalıysa biter
+- 29, 30 ve 31'inde yenilenen aboneliklerin günü kısa aylardan sonra kaymaz (`.ics` dahil)
+- Otomatik yenilemesi kapalı abonelik takvimde ve tahminlerde tekrar etmez, tarihi geçince biter
+- Ücretsiz denemeler harcama toplamına girmez, panelde ayrı yazılır
+- Kullanım başı maliyetin neye göre hesaplandığı yazılır; ilk 30 gün sıklık tahmini esas alınır
+- Mobil alt menüde "Abonelikler" yazısı sığar
+- Bu durumlar için yeni birim testleri
+
 ## [Faz 10] Kullanım takibi (22.12.2026)
 
 - Abonelik kartında "Bugün kullandım" check-in'i günde bir kez sayılır ve kullanım başı maliyeti anında günceller

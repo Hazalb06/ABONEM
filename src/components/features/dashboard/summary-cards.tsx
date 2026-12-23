@@ -12,6 +12,7 @@ type SummaryCardsProps = {
   yearly: MoneyTotal;
   remaining: MoneyTotal;
   activeCount: number;
+  trial: MoneyTotal & { count: number };
 };
 
 export function SummaryCards({
@@ -19,6 +20,7 @@ export function SummaryCards({
   yearly,
   remaining,
   activeCount,
+  trial,
 }: SummaryCardsProps) {
   return (
     <section aria-labelledby="aylik-toplam-baslik">
@@ -52,6 +54,12 @@ export function SummaryCards({
             <CardDescription>Aktif abonelik</CardDescription>
             <CardTitle className="text-xl tabular-nums">{activeCount}</CardTitle>
           </CardHeader>
+          {trial.count > 0 ? (
+            <p className="px-4 text-sm text-muted-foreground">
+              {trial.count} ücretsiz deneme toplama eklenmedi. Devam ederse
+              aylık <MoneyText amountMinor={trial.totalMinor} /> eklenir.
+            </p>
+          ) : null}
         </Card>
         <Card>
           <CardHeader>

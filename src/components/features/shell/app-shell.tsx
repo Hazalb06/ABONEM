@@ -197,12 +197,12 @@ function MobileNavLink({
       href={href}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-lg px-1 text-xs focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none",
+        "flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-lg text-xs focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none",
         active ? "text-primary" : "text-muted-foreground",
       )}
     >
       <Icon className="size-5" aria-hidden="true" />
-      <span className="max-w-full truncate">{label}</span>
+      <span className="max-w-full truncate text-[0.6875rem]">{label}</span>
     </Link>
   );
 }

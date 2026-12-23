@@ -56,7 +56,7 @@ export function UsageEstimateForm({
         <h2 className="text-lg font-semibold">Ne sıklıkla kullanıyorsun?</h2>
         <p className="text-muted-foreground mt-1 text-sm text-pretty">
           Bunu, her gün işaretlemesen de kullanım başı maliyeti hesaplamak için
-          soruyoruz. Check-in yaptıkça gerçek kayıtların tahmini yerini alır.
+          soruyoruz. İlk 30 günden sonra gerçek kayıtların tahminin yerini alır.
         </p>
       </div>
 

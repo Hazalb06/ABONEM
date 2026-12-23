@@ -157,7 +157,7 @@ async function SubscriptionDetailContent({
           status={subscription.status as UsageStatus}
           monthlyMinor={monthlyMinor}
           checkInCount30={snapshot.checkInCount30}
-          hasAnyCheckIn={snapshot.hasAnyCheckIn}
+          fullWindow={snapshot.fullWindow}
           frequency={snapshot.frequency as UsageFrequencyValue | null}
           checkedInToday={snapshot.checkedInToday}
         />
@@ -168,7 +168,9 @@ async function SubscriptionDetailContent({
           </p>
         ) : (
           <p className="text-muted-foreground text-sm">
-            Henüz kullanım kaydı yok. Sıklık tahminin hesapta kullanılır.
+            {snapshot.frequency
+              ? "Henüz kullanım kaydı yok. Sıklık tahminin hesapta kullanılır."
+              : "Henüz kullanım kaydı yok. Aşağıdan sıklığını seçersen hesap sana göre yapılır."}
           </p>
         )}
         <SubscriptionDetailActions

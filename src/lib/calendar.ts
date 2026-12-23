@@ -1,6 +1,7 @@
 import {
   addBillingCycle,
   istanbulTodayUtc,
+  renewalAnchorDay,
   toIsoDateUtc,
   toTRY,
   type BillingCycleValue,
@@ -24,6 +25,7 @@ export type CalendarSubscription = {
   startDate: Date;
   nextRenewalDate: Date;
   status: "ACTIVE" | "TRIAL" | "PAUSED" | "CANCELLED";
+  autoRenew?: boolean;
 };
 
 export type CalendarPayment = {
@@ -93,7 +95,7 @@ function paymentsForSubscription(
   rangeEnd: Date,
   rates: FxRates,
 ): CalendarPayment[] {
-  if (!isSpending(item.status)) {
+  if (!isSpending(item.status) || item.autoRenew === false) {
     return [];
   }
 
@@ -130,11 +132,12 @@ function paymentsForSubscription(
     return payments;
   }
 
+  const anchorDay = renewalAnchorDay(item.startDate, item.nextRenewalDate);
   let next = utcDay(item.nextRenewalDate);
   let steps = 0;
 
   while (next.getTime() < rangeStart.getTime() && steps < MAX_STEPS) {
-    next = addBillingCycle(next, item.billingCycle);
+    next = addBillingCycle(next, item.billingCycle, anchorDay);
     steps += 1;
   }
 
@@ -142,7 +145,7 @@ function paymentsForSubscription(
     if (next.getTime() >= rangeStart.getTime()) {
       push(next);
     }
-    next = addBillingCycle(next, item.billingCycle);
+    next = addBillingCycle(next, item.billingCycle, anchorDay);
     steps += 1;
   }
 
@@ -156,7 +159,9 @@ export function paymentsInRange(
   rates: FxRates,
 ): CalendarPayment[] {
   return items
-    .flatMap((item) => paymentsForSubscription(item, rangeStart, rangeEnd, rates))
+    .flatMap((item) =>
+      paymentsForSubscription(item, rangeStart, rangeEnd, rates),
+    )
     .sort((left, right) => {
       const byDate = left.date.getTime() - right.date.getTime();
       if (byDate !== 0) {
@@ -191,9 +196,7 @@ export function buildMonthGrid(options: {
   now?: Date;
 }): CalendarDay[] {
   const monthStart = monthStartUtc(options.year, options.monthIndex);
-  const monthEnd = new Date(
-    Date.UTC(options.year, options.monthIndex + 1, 0),
-  );
+  const monthEnd = new Date(Date.UTC(options.year, options.monthIndex + 1, 0));
   const weekday = (monthStart.getUTCDay() + 6) % 7;
   const gridStart = addUtcDays(monthStart, -weekday);
   const gridEnd = addUtcDays(gridStart, 41);
@@ -231,7 +234,7 @@ export function buildMonthGrid(options: {
   }
 
   const days: CalendarDay[] = [];
-  for (let cursor = gridStart; cursor.getTime() <= gridEnd.getTime(); ) {
+  for (let cursor = gridStart; cursor.getTime() <= gridEnd.getTime();) {
     const dateIso = toIsoDateUtc(cursor);
     const inMonth =
       cursor.getUTCMonth() === options.monthIndex &&
@@ -268,7 +271,15 @@ export function listUpcomingPayments(
   return paymentsInRange(items, today, addUtcDays(today, days), rates);
 }
 
-export const WEEKDAY_LABELS = ["Pt", "Sa", "Ça", "Pe", "Cu", "Ct", "Pz"] as const;
+export const WEEKDAY_LABELS = [
+  "Pt",
+  "Sa",
+  "Ça",
+  "Pe",
+  "Cu",
+  "Ct",
+  "Pz",
+] as const;
 
 export const MONTH_LABELS = [
   "Ocak",

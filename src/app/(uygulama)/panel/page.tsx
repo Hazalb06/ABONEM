@@ -16,6 +16,7 @@ import {
   endingTrials,
   remainingThisMonth,
   spendingItems,
+  trialMonthlyTotal,
   topExpensive,
   unusedSubscriptions,
   upcomingPayments,
@@ -69,6 +70,7 @@ async function PanelContent() {
         yearly={yearly}
         remaining={remaining}
         activeCount={spendingItems(subscriptions).length}
+        trial={trialMonthlyTotal(subscriptions, data.rates)}
       />
       {data.monthlyBudgetMinor !== null ? (
         <BudgetProgress

@@ -5,7 +5,8 @@ import { cache } from "react";
 import { istanbulTodayUtc } from "@/lib/calc";
 import {
   isTrackableStatus,
-  monthlyUsageCount,
+  hasFullUsageWindow,
+  resolveMonthlyUsage,
   usageWindowStart,
   weekStartMonday,
   type UsageFrequencyValue,
@@ -16,7 +17,7 @@ import { prisma } from "@/server/db";
 export type UsageSnapshot = {
   subscriptionId: string;
   checkInCount30: number;
-  hasAnyCheckIn: boolean;
+  fullWindow: boolean;
   lastUsedAt: Date | null;
   checkedInToday: boolean;
   usedThisWeek: boolean;
@@ -61,7 +62,7 @@ export const getUsageSnapshots = cache(async function getUsageSnapshots(
       prisma.usageLog.groupBy({
         by: ["subscriptionId"],
         where: { subscription: { userId } },
-        _count: { _all: true },
+        _min: { usedAt: true },
         _max: { usedAt: true },
       }),
       prisma.usageLog.findMany({
@@ -94,7 +95,7 @@ export const getUsageSnapshots = cache(async function getUsageSnapshots(
   const allMap = new Map(
     allCounts.map((row) => [
       row.subscriptionId,
-      { count: row._count._all, lastUsedAt: row._max.usedAt },
+      { firstUsedAt: row._min.usedAt, lastUsedAt: row._max.usedAt },
     ]),
   );
   const todaySet = new Set(todayLogs.map((row) => row.subscriptionId));
@@ -117,23 +118,23 @@ export const getUsageSnapshots = cache(async function getUsageSnapshots(
     const all = allMap.get(subscriptionId);
     const estimate = estimateMap.get(subscriptionId);
     const checkInCount30 = recentMap.get(subscriptionId) ?? 0;
-    const hasAnyCheckIn = (all?.count ?? 0) > 0;
+    const fullWindow = hasFullUsageWindow(all?.firstUsedAt ?? null, now);
     const frequency = estimate?.frequency ?? null;
 
     snapshots.set(subscriptionId, {
       subscriptionId,
       checkInCount30,
-      hasAnyCheckIn,
+      fullWindow,
       lastUsedAt: all?.lastUsedAt ?? null,
       checkedInToday: todaySet.has(subscriptionId),
       usedThisWeek: weekSet.has(subscriptionId),
       frequency,
       importance: estimate?.importance ?? null,
-      usageCount: monthlyUsageCount({
+      usageCount: resolveMonthlyUsage({
         checkInCount30,
-        hasAnyCheckIn,
+        fullWindow,
         frequency,
-      }),
+      }).count,
     });
   }
 
@@ -148,17 +149,17 @@ export function snapshotFor(
     snapshots.get(subscriptionId) ?? {
       subscriptionId,
       checkInCount30: 0,
-      hasAnyCheckIn: false,
+      fullWindow: false,
       lastUsedAt: null,
       checkedInToday: false,
       usedThisWeek: false,
       frequency: null,
       importance: null,
-      usageCount: monthlyUsageCount({
+      usageCount: resolveMonthlyUsage({
         checkInCount30: 0,
-        hasAnyCheckIn: false,
+        fullWindow: false,
         frequency: null,
-      }),
+      }).count,
     }
   );
 }

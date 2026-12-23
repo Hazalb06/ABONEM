@@ -115,7 +115,7 @@ export function SubscriptionList({
                 status={item.status as UsageStatus}
                 monthlyMinor={monthlyMinor}
                 checkInCount30={snapshot.checkInCount30}
-                hasAnyCheckIn={snapshot.hasAnyCheckIn}
+                fullWindow={snapshot.fullWindow}
                 frequency={snapshot.frequency as UsageFrequencyValue | null}
                 checkedInToday={snapshot.checkedInToday}
                 compact

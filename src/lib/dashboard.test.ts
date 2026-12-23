@@ -8,6 +8,7 @@ import {
   endingTrials,
   remainingThisMonth,
   topExpensive,
+  trialMonthlyTotal,
   unusedSubscriptions,
   upcomingPayments,
   type DashboardCalcItem,
@@ -117,6 +118,35 @@ describe("dashboardMonthlyTotal", () => {
       emptyRates,
     );
     expect(result).toEqual({ totalMinor: 0, missingRate: true });
+  });
+});
+
+describe("ücretsiz denemeler", () => {
+  it("toplama girmez, ayrı hesaplanır", () => {
+    const trial = item({
+      id: "trial",
+      priceMinor: 10000,
+      currency: "TRY",
+      billingCycle: "MONTHLY",
+      status: "TRIAL",
+      trialEndsAt: parseIsoDateUtc("2026-12-25")!,
+    });
+    const paid = item({
+      id: "paid",
+      priceMinor: 5000,
+      currency: "TRY",
+      billingCycle: "MONTHLY",
+    });
+    expect(dashboardMonthlyTotal([trial, paid], rates).totalMinor).toBe(5000);
+    expect(dashboardYearlyTotal([trial, paid], rates).totalMinor).toBe(60000);
+    expect(trialMonthlyTotal([trial, paid], rates)).toEqual({
+      totalMinor: 10000,
+      missingRate: false,
+      count: 1,
+    });
+    expect(topExpensive([trial, paid], rates).map((row) => row.id)).toEqual([
+      "paid",
+    ]);
   });
 });
 

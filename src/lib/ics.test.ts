@@ -33,6 +33,28 @@ describe("buildRenewalCalendar", () => {
     expect(ics.includes("\r\n")).toBe(true);
   });
 
+  it("31'inde yenilenen abonelikte kısa ayları atlamaz", () => {
+    const ics = buildRenewalCalendar({
+      items: [
+        {
+          ...item,
+          startDate: parseIsoDateUtc("2026-01-31")!,
+          nextRenewalDate: parseIsoDateUtc("2027-02-28")!,
+        },
+      ],
+    });
+    expect(ics.replace(/\r\n /g, "")).toContain(
+      "RRULE:FREQ=MONTHLY;BYMONTHDAY=28,29,30,31;BYSETPOS=-1",
+    );
+  });
+
+  it("otomatik yenilemesi kapalı aboneliği takvime eklemez", () => {
+    const ics = buildRenewalCalendar({
+      items: [{ ...item, autoRenew: false }],
+    });
+    expect(ics).not.toContain("BEGIN:VEVENT");
+  });
+
   it("özel karakterleri kaçışlar", () => {
     expect(escapeIcsText("A, B; C")).toBe("A\\, B\\; C");
   });
