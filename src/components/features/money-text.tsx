@@ -2,29 +2,31 @@
 
 import { cn } from "cn";
 
+import { useBaseCurrency } from "@/components/base-currency-provider";
 import { CurrencyBadge } from "@/components/features/currency-badge";
 import { formatFxMoney, formatMoney } from "@/lib/format";
 import { useT } from "@/components/i18n-provider";
 
 type MoneyTextProps = {
   amountMinor: number;
+  /** Yazılmazsa kullanıcının para birimidir. */
   currency?: string;
-  tryMinor?: number | null;
+  baseMinor?: number | null;
   className?: string;
 };
 
 export function MoneyText({
   amountMinor,
-  currency = "TRY",
-  tryMinor,
+  currency,
+  baseMinor = null,
   className,
 }: MoneyTextProps) {
   const t = useT();
-  const showFx = currency !== "TRY";
-  const label =
-    tryMinor === undefined
-      ? formatMoney(amountMinor, currency, t.locale)
-      : formatFxMoney(amountMinor, currency, tryMinor, t.locale);
+  const base = useBaseCurrency().currency;
+  const code = currency ?? base;
+  // "CHF 20,00" gibi kodu zaten yazan tutarda rozet tekrar olur.
+  const showBadge =
+    code !== base && !formatMoney(amountMinor, code, t.locale).includes(code);
 
   return (
     <span
@@ -33,8 +35,8 @@ export function MoneyText({
         className,
       )}
     >
-      {showFx ? <CurrencyBadge currency={currency} /> : null}
-      <span>{label}</span>
+      {showBadge ? <CurrencyBadge currency={code} /> : null}
+      <span>{formatFxMoney(amountMinor, code, baseMinor, t.locale, base)}</span>
     </span>
   );
 }

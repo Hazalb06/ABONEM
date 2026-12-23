@@ -16,7 +16,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { NEW_SUBSCRIPTION_EVENT } from "@/lib/new-subscription-event";
-import { toIsoDateUtc, istanbulTodayUtc } from "@/lib/calc";
+import { toIsoDateUtc, istanbulTodayUtc, type CurrencyCode } from "@/lib/calc";
 import { formatDate } from "@/lib/format";
 import {
   CATEGORY_TONE_CLASS,
@@ -41,7 +41,7 @@ import { useT } from "@/components/i18n-provider";
 type AddSubscriptionWizardProps = {
   categories: CatalogCategory[];
   services: CatalogService[];
-  defaultCurrency: "TRY" | "USD" | "EUR";
+  defaultCurrency: CurrencyCode;
   /** Kayıtlı servis kimliği → abonelik kimliği. */
   owned: Record<string, string>;
 };
@@ -50,15 +50,14 @@ function todayIso(): string {
   return toIsoDateUtc(istanbulTodayUtc());
 }
 
-function emptyDetails(
-  defaultCurrency: "TRY" | "USD" | "EUR",
-): SubscriptionDetailsValue {
+function emptyDetails(defaultCurrency: CurrencyCode): SubscriptionDetailsValue {
   return {
     startDate: todayIso(),
     nextRenewalDate: "",
     billingCycle: "MONTHLY",
     currency: defaultCurrency,
     paymentLabel: "Kredi kartı",
+    notes: "",
     autoRenew: true,
     isTrial: false,
     trialEndsAt: "",
@@ -187,7 +186,17 @@ function WizardForm({
     setStep(2);
   }
 
+  /** Lira kullanmayan kişi başka ülkededir; Türkiye fiyatı ona uymaz. */
+  function isTurkeyPrice(plan: CatalogPlan): boolean {
+    return (
+      defaultCurrency !== "TRY" &&
+      plan.currency === "TRY" &&
+      plan.checkedAt !== null
+    );
+  }
+
   function choosePlan(next: CatalogPlan) {
+    const usable = next.checkedAt !== null && !isTurkeyPrice(next);
     setDetails((current) => {
       const typed = current.priceInput.trim();
       // Önceki plandan otomatik gelen fiyat, elle yazılmış sayılmaz.
@@ -202,11 +211,11 @@ function WizardForm({
         priceInput:
           typed.length > 0 && !isCatalogPrice
             ? current.priceInput
-            : next.checkedAt
+            : usable
               ? formatPriceInput(next.priceMinor)
               : "",
-        // Fiyatı bilinmeyen planda profilde seçilen para birimi geçerlidir.
-        currency: next.checkedAt ? next.currency : defaultCurrency,
+        // Fiyatı bilinmeyen veya Türkiye fiyatı olan planda profilde seçilen para birimi geçerlidir.
+        currency: usable ? next.currency : defaultCurrency,
         billingCycle: next.billingCycle,
       };
     });
@@ -268,6 +277,7 @@ function WizardForm({
       nextRenewalDate: details.nextRenewalDate,
       autoRenew: details.autoRenew,
       paymentLabel: details.paymentLabel,
+      notes: details.notes,
       isTrial: details.isTrial,
       trialEndsAt: details.trialEndsAt,
     });
@@ -430,6 +440,9 @@ function WizardForm({
                   </span>
                 )}
                 <span className="flex flex-wrap gap-2">
+                  {isTurkeyPrice(item) ? (
+                    <Badge variant="secondary">{t("Türkiye fiyatı")}</Badge>
+                  ) : null}
                   <Badge variant="outline">
                     {t("{sayi} kişi", { sayi: item.maxMembers })}
                   </Badge>
@@ -447,6 +460,13 @@ function WizardForm({
           >
             {t("Planım listede yok")}
           </Button>
+          {service.plans.some(isTurkeyPrice) ? (
+            <p className="text-sm">
+              {t(
+                "Türkiye fiyatları bilgi içindir. Planı seçince kendi ülkende ödediğin tutarı yaz.",
+              )}
+            </p>
+          ) : null}
           {checkedLabel ? (
             <p className="text-muted-foreground text-sm">
               {t(

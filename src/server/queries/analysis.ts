@@ -18,7 +18,7 @@ import {
 import { addUtcDays } from "@/lib/reminders";
 import { subscriptionCategory } from "@/lib/subscription";
 import { prisma } from "@/server/db";
-import { getLatestFxRates } from "@/server/queries/fx";
+import { getUserFxRates } from "@/server/queries/fx";
 
 const analysisSelect = {
   id: true,
@@ -77,7 +77,7 @@ export const getAnalysisData = cache(
         select: analysisSelect,
         orderBy: { startDate: "asc" },
       }),
-      getLatestFxRates(),
+      getUserFxRates(userId),
     ]);
 
     const subscriptions: HistorySubscription[] = rows.map((row) => {

@@ -6,11 +6,11 @@ import { MoneyText } from "@/components/features/money-text";
 import { ServiceAvatar } from "@/components/features/service-avatar";
 import { SubscriptionStatusBadge } from "@/components/features/subscriptions/subscription-status-badge";
 import { SubscriptionUsagePanel } from "@/components/features/usage/subscription-usage-panel";
-import { toTRY, type FxRates } from "@/lib/calc";
+import { toBase, type FxRates } from "@/lib/calc";
 import { formatRelative } from "@/lib/format";
 import { CATEGORY_TONE_CLASS, subscriptionCategory } from "@/lib/subscription";
 import {
-  monthlyCostTryMinor,
+  monthlyCostBaseMinor,
   snapshotFor,
   type UsageFrequencyValue,
   type UsageSnapshot,
@@ -46,9 +46,9 @@ export function SubscriptionList({
         const name = displayName(item);
         const cancelled = item.status === "CANCELLED";
         const category = subscriptionCategory(item);
-        const tryMinor = toTRY(item.priceMinor, item.currency, rates);
+        const baseMinor = toBase(item.priceMinor, item.currency, rates);
         const snapshot = snapshotFor(usage.snapshots, item.id);
-        const monthlyMinor = monthlyCostTryMinor(
+        const monthlyMinor = monthlyCostBaseMinor(
           {
             priceMinor: item.priceMinor,
             currency: item.currency,
@@ -122,7 +122,7 @@ export function SubscriptionList({
                 <MoneyText
                   amountMinor={item.priceMinor}
                   currency={item.currency}
-                  tryMinor={item.currency === "TRY" ? undefined : tryMinor}
+                  baseMinor={baseMinor}
                   className="font-medium sm:shrink-0 sm:justify-end"
                 />
               </Link>

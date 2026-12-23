@@ -5,13 +5,14 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 
 import { parseBudgetToMinor } from "@/lib/auth-rules";
+import { CURRENCY_CODES } from "@/lib/calc";
 import { PRICE_MINOR_MAX } from "@/lib/money";
 import { prisma } from "@/server/db";
 import { requireUser } from "@/server/session";
 import { getLocale, saveUserLocale } from "@/server/i18n";
 
 const onboardingSchema = z.object({
-  defaultCurrency: z.enum(["TRY", "USD", "EUR"]),
+  defaultCurrency: z.enum(CURRENCY_CODES),
   monthlyBudget: z.string().max(20).optional(),
 });
 

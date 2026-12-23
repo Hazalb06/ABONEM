@@ -2,6 +2,16 @@
 
 Her faz bitince buraya bir kayıt eklenir. En yeni kayıt en üstte.
 
+## [Faz 01-10] Para birimleri, yurt dışı kullanımı ve not (23.12.2026)
+
+- 18 para birimi: TRY, USD, EUR, GBP, CHF, CAD, AUD, SEK, NOK, DKK, JPY, KRW, CNY, RUB, SAR, AED, QAR, AZN; kurlar TCMB'den
+- Toplamlar, grafikler, takvim ve bütçe profilde seçilen para biriminde gösterilir (`toBase`); para birimi değişince bütçe de çevrilir
+- Para birimi lira değilse hazır lira fiyatlarında "Türkiye fiyatı" yazar ve tutar forma kendiliğinden dolmaz
+- "15.90" gibi noktayla yazılan tutar doğru okunur; önceden 1.590 sayılıyordu
+- Her aboneliğe en fazla 500 karakter not; nota kart numarası yazılamaz
+- `.ics` takvim dosyasında her ödeme için bir gün önce saat 09.00 hatırlatması
+- Yeni veritabanı geçişi `more_currencies`; kurları elle çekmek için `scripts/kurlari-guncelle.ts`
+
 ## [Faz 01-10] 10 dil (23.12.2026)
 
 - Türkçe, İngilizce, Almanca, Fransızca, Rusça, İtalyanca, İspanyolca, Japonca, Korece ve Portekizce; sayfa başlığındaki veya profildeki dil kutusundan değişir

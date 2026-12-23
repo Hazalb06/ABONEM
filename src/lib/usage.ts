@@ -3,10 +3,12 @@ import { z } from "zod";
 import {
   istanbulTodayUtc,
   parseIsoDateUtc,
+  parseRateScaled,
+  RATE_SCALE,
   roundRatio,
   toIsoDateUtc,
   toMonthly,
-  toTRY,
+  toBase,
   type BillingCycleValue,
   type CurrencyCode,
   type FxRates,
@@ -72,7 +74,8 @@ export type CostPerUseResult =
       monthlyMinor: number;
       usageCount: number;
       costPerUseMinor: number;
-      band: CostBand;
+      /** Kur yoksa null. */
+      band: CostBand | null;
     };
 
 export type UsageStripDay = {
@@ -171,7 +174,7 @@ export function monthlyCostMinor(options: {
   return toMonthly(options.priceMinor, options.billingCycle);
 }
 
-export function monthlyCostTryMinor(
+export function monthlyCostBaseMinor(
   options: {
     priceMinor: number;
     currency: CurrencyCode;
@@ -180,9 +183,10 @@ export function monthlyCostTryMinor(
   },
   rates: FxRates,
 ): number | null {
-  return toTRY(monthlyCostMinor(options), options.currency, rates);
+  return toBase(monthlyCostMinor(options), options.currency, rates);
 }
 
+/** Sınırlar TL kuruştur. */
 export function costBand(costPerUseMinor: number): CostBand {
   if (costPerUseMinor <= CHEAP_MAX_MINOR) {
     return "cheap";
@@ -196,6 +200,7 @@ export function costBand(costPerUseMinor: number): CostBand {
 export function costPerUse(
   monthlyMinor: number,
   usageCount: number,
+  tryRate: string | null = "1",
 ): CostPerUseResult {
   if (!Number.isInteger(monthlyMinor) || !Number.isInteger(usageCount)) {
     throw new Error("Kullanım hesabı tam sayı ister.");
@@ -206,12 +211,15 @@ export function costPerUse(
   }
 
   const costPerUseMinor = roundRatio(BigInt(monthlyMinor), BigInt(usageCount));
+  const scaled = tryRate ? parseRateScaled(tryRate) : null;
   return {
     kind: "cost",
     monthlyMinor,
     usageCount,
     costPerUseMinor,
-    band: costBand(costPerUseMinor),
+    band: scaled
+      ? costBand(roundRatio(BigInt(costPerUseMinor) * scaled, RATE_SCALE))
+      : null,
   };
 }
 

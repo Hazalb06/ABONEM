@@ -9,6 +9,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { CURRENCIES, CURRENCY_LABELS } from "@/lib/subscription";
 import { useT } from "@/components/i18n-provider";
 
 const initialState: OnboardingState = {};
@@ -27,10 +28,15 @@ export function OnboardingForm() {
           defaultValue="TRY"
           className="border-input focus-visible:border-ring focus-visible:ring-ring/50 h-11 w-full rounded-lg border bg-transparent px-3 text-base outline-none focus-visible:ring-3"
         >
-          <option value="TRY">{t("Türk lirası (₺)")}</option>
-          <option value="USD">{t("ABD doları ($)")}</option>
-          <option value="EUR">{t("Euro (€)")}</option>
+          {CURRENCIES.map((currency) => (
+            <option key={currency} value={currency}>
+              {t(CURRENCY_LABELS[currency])}
+            </option>
+          ))}
         </select>
+        <p className="text-muted-foreground text-sm">
+          {t("Toplamlar ve bütçen bu para biriminde gösterilir.")}
+        </p>
       </div>
       <div className="flex flex-col gap-2">
         <Label htmlFor="aylik-butce">{t("Aylık bütçe (isteğe bağlı)")}</Label>

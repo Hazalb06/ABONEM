@@ -1,7 +1,7 @@
 import "server-only";
 
 import { prisma } from "@/server/db";
-import { getLatestFxRates } from "@/server/queries/fx";
+import { getUserFxRates } from "@/server/queries/fx";
 import type { CalendarSubscription } from "@/lib/calendar";
 
 function displayName(item: {
@@ -14,7 +14,7 @@ function displayName(item: {
 
 export async function getCalendarData(userId: string): Promise<{
   subscriptions: CalendarSubscription[];
-  rates: Awaited<ReturnType<typeof getLatestFxRates>>;
+  rates: Awaited<ReturnType<typeof getUserFxRates>>;
 }> {
   const [rows, rates] = await Promise.all([
     prisma.subscription.findMany({
@@ -37,7 +37,7 @@ export async function getCalendarData(userId: string): Promise<{
       },
       orderBy: { nextRenewalDate: "asc" },
     }),
-    getLatestFxRates(),
+    getUserFxRates(userId),
   ]);
 
   return {

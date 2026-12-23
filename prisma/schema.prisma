@@ -13,6 +13,21 @@ enum Currency {
   TRY
   USD
   EUR
+  GBP
+  CHF
+  CAD
+  AUD
+  SEK
+  NOK
+  DKK
+  JPY
+  KRW
+  CNY
+  RUB
+  SAR
+  AED
+  QAR
+  AZN
 }
 
 enum BillingCycle {

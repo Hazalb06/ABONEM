@@ -33,6 +33,13 @@ describe("buildRenewalCalendar", () => {
     expect(ics.includes("\r\n")).toBe(true);
   });
 
+  it("bir gün önce saat 09.00'a hatırlatma koyar", () => {
+    const ics = buildRenewalCalendar({ items: [item] });
+    expect(ics).toMatch(
+      /BEGIN:VALARM\r\n[\s\S]*TRIGGER:-PT15H\r\nEND:VALARM\r\nEND:VEVENT/,
+    );
+  });
+
   it("31'inde yenilenen abonelikte kısa ayları atlamaz", () => {
     const ics = buildRenewalCalendar({
       items: [

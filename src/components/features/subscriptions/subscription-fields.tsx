@@ -10,6 +10,7 @@ import {
   CURRENCY_LABELS,
   CYCLE_LABELS,
   CYCLES,
+  NOTES_MAX_LENGTH,
   PAYMENT_LABELS,
 } from "@/lib/subscription";
 import { useT } from "@/components/i18n-provider";
@@ -20,6 +21,7 @@ export type SubscriptionDetailsValue = {
   billingCycle: (typeof CYCLES)[number];
   currency: (typeof CURRENCIES)[number];
   paymentLabel: string;
+  notes: string;
   autoRenew: boolean;
   isTrial: boolean;
   trialEndsAt: string;
@@ -186,6 +188,22 @@ export function SubscriptionFields({
           {t(
             "Kart numarası istenmez. Yalnızca Kredi kartı gibi bir etiket seç.",
           )}
+        </p>
+      </div>
+
+      <div className="flex flex-col gap-2">
+        <Label htmlFor="abonelik-notu">{t("Not (isteğe bağlı)")}</Label>
+        <textarea
+          id="abonelik-notu"
+          rows={3}
+          value={value.notes}
+          maxLength={NOTES_MAX_LENGTH}
+          onChange={(event) => patch({ notes: event.target.value })}
+          placeholder={t("Örneğin: kardeşimle ortak kullanıyoruz")}
+          className="border-input focus-visible:border-ring focus-visible:ring-ring/50 w-full rounded-lg border bg-transparent px-3 py-2 text-base outline-none focus-visible:ring-3"
+        />
+        <p className="text-muted-foreground text-sm">
+          {t("Şifre veya kart numarası yazma.")}
         </p>
       </div>
 

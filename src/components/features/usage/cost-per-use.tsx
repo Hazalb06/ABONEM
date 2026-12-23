@@ -72,9 +72,11 @@ export function CostPerUse({
           ),
         })}
       </p>
-      <StatusCue tone={BAND_TONE[result.band]}>
-        {t(COST_BAND_LABELS[result.band])}
-      </StatusCue>
+      {result.band ? (
+        <StatusCue tone={BAND_TONE[result.band]}>
+          {t(COST_BAND_LABELS[result.band])}
+        </StatusCue>
+      ) : null}
       {basis ? (
         <p className="text-muted-foreground text-xs">
           {t(USAGE_BASIS_LABELS[basis])}

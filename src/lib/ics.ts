@@ -8,6 +8,9 @@ import type { CalendarSubscription } from "@/lib/calendar";
 import { utcDay } from "@/lib/reminders";
 import { turkish, type Translator } from "@/lib/i18n/translate";
 
+/** Tüm gün süren ödeme gününden 15 saat önce: bir gün önce saat 09.00. */
+const REMINDER_TRIGGER = "-PT15H";
+
 function foldIcsLine(line: string): string {
   if (line.length <= 75) {
     return line;
@@ -109,6 +112,11 @@ export function buildRenewalCalendar(options: {
       )}`,
       `SUMMARY:${summary}`,
       `DESCRIPTION:${description}`,
+      "BEGIN:VALARM",
+      "ACTION:DISPLAY",
+      `DESCRIPTION:${summary}`,
+      `TRIGGER:${REMINDER_TRIGGER}`,
+      "END:VALARM",
       "END:VEVENT",
     );
   }

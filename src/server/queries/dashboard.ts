@@ -2,10 +2,11 @@ import "server-only";
 
 import { cache } from "react";
 
+import type { CurrencyCode } from "@/lib/calc";
 import { POPULAR_SERVICE_SLUGS } from "@/lib/subscription";
 import { prisma } from "@/server/db";
 import { getCatalog, type CatalogService } from "@/server/queries/catalog";
-import { getLatestFxRates } from "@/server/queries/fx";
+import { getUserFxRates } from "@/server/queries/fx";
 
 const dashboardSelect = {
   id: true,
@@ -33,7 +34,7 @@ export type DashboardSubscription = {
   brandColor: string | null;
   planName: string;
   priceMinor: number;
-  currency: "TRY" | "USD" | "EUR";
+  currency: CurrencyCode;
   billingCycle: "WEEKLY" | "MONTHLY" | "QUARTERLY" | "YEARLY";
   startDate: Date;
   nextRenewalDate: Date;
@@ -47,7 +48,7 @@ export type DashboardSubscription = {
 export type DashboardData = {
   subscriptions: DashboardSubscription[];
   monthlyBudgetMinor: number | null;
-  rates: Awaited<ReturnType<typeof getLatestFxRates>>;
+  rates: Awaited<ReturnType<typeof getUserFxRates>>;
   popularServices: CatalogService[];
 };
 
@@ -71,7 +72,7 @@ export const getDashboardData = cache(
         where: { userId },
         select: { monthlyBudgetMinor: true },
       }),
-      getLatestFxRates(),
+      getUserFxRates(userId),
       getCatalog(),
     ]);
 

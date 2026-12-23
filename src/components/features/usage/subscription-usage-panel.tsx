@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 
+import { useBaseCurrency } from "@/components/base-currency-provider";
 import { CheckInButton } from "@/components/features/usage/check-in-button";
 import { CostPerUse } from "@/components/features/usage/cost-per-use";
 import {
@@ -32,6 +33,7 @@ export function SubscriptionUsagePanel({
   checkedInToday,
   compact = false,
 }: SubscriptionUsagePanelProps) {
+  const { tryRate } = useBaseCurrency();
   const [localCount, setLocalCount] = useState(checkInCount30);
   const [localCheckedToday, setLocalCheckedToday] = useState(checkedInToday);
 
@@ -45,8 +47,8 @@ export function SubscriptionUsagePanel({
     if (monthlyMinor === null) {
       return null;
     }
-    return costPerUse(monthlyMinor, usageCount);
-  }, [monthlyMinor, usageCount]);
+    return costPerUse(monthlyMinor, usageCount, tryRate);
+  }, [monthlyMinor, usageCount, tryRate]);
 
   const trackable = status === "ACTIVE" || status === "TRIAL";
 

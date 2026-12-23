@@ -41,7 +41,7 @@ describe("buildMonthGrid", () => {
     });
     const day = days.find((entry) => entry.dateIso === "2026-12-23");
     expect(day?.payments).toHaveLength(1);
-    expect(day?.totalTryMinor).toBe(22999);
+    expect(day?.totalBaseMinor).toBe(22999);
     expect(day?.heat).toBeGreaterThan(0);
     expect(days.find((entry) => entry.dateIso === "2026-12-22")?.isToday).toBe(
       true,

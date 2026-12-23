@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { parseIsoDateUtc } from "@/lib/calc";
+import { CURRENCY_CODES, parseIsoDateUtc, type CurrencyCode } from "@/lib/calc";
 import { formatMoney } from "@/lib/format";
 import { priceMinorSchema } from "@/lib/money";
 import { planLabel, turkish, type Translator } from "@/lib/i18n/translate";
@@ -21,7 +21,7 @@ const planSchema = z
     name: z.string().trim().min(1).max(100),
     /** Doğrulanmış fiyat yoksa null; kullanıcı ödediğini yazar. */
     price: z.number().min(0).nullable(),
-    currency: z.enum(["TRY", "USD", "EUR"]),
+    currency: z.enum(CURRENCY_CODES),
     billingCycle: z.enum(["WEEKLY", "MONTHLY", "QUARTERLY", "YEARLY"]),
     maxMembers: z.number().int().min(1).max(20).default(1),
     isStudent: z.boolean().default(false),
@@ -48,7 +48,7 @@ const catalogSchema = z.object({
 export type PricePlan = {
   name: string;
   priceMinor: number;
-  currency: "TRY" | "USD" | "EUR";
+  currency: CurrencyCode;
   billingCycle: "WEEKLY" | "MONTHLY" | "QUARTERLY" | "YEARLY";
   maxMembers: number;
   isStudent: boolean;

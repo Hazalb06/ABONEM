@@ -15,15 +15,17 @@ Hazal'ın istekleri ve fikirleri (23.12.2026). Her madde, yanında yazan fazda y
 - [x] Abonelikte "Düzenle" düğmesi
 - [x] Silme düğmesi onaydan sonra hemen siliyor; kategori ve durum düğmeleri anında çalışıyor
 - [x] 10 dil: Türkçe, İngilizce, Almanca, Fransızca, Rusça, İtalyanca, İspanyolca, Japonca, Korece, Portekizce
+- [x] 18 para birimi (İsviçre frangı, sterlin ve diğerleri); kurlar TCMB'den
+- [x] Yurt dışındaki kullanıcı toplamları ve bütçeyi kendi para biriminde görüyor; hazır lira fiyatlarında "Türkiye fiyatı" yazıyor
+- [x] Her aboneliğe not yazma alanı
 
 ## Faz 11'den önce
 
-- [ ] Daha çok para birimi (İsviçre frangı, sterlin ve diğerleri); kurlar TCMB'den
-- [ ] Yurt dışında yaşayan kullanıcı (ör. İsviçre) kendi para birimiyle kullanabilsin; hazır Türkiye fiyatları ona "Türkiye fiyatı" diye gösterilsin
-- [ ] Her aboneliğe not yazma alanı
-- [ ] Anahtarlar: Resend e-posta; Google gizli anahtarını yenileme
-- [ ] `.ics` takvim dosyasını Google Takvim'de deneme
-- [ ] GitHub'da Dependabot ve Secret scanning'i açma
+- [x] `VERITABANINI_GUNCELLE.bat` dosyasını bir kez çalıştırma (yeni para birimleri ve kurlar için)
+- [x] Resend e-posta anahtarı (şifre sıfırlama e-postası geldi)
+- [x] Google gizli anahtarını yenileme (eskisi kapatıldı)
+- [x] `.ics` takvim dosyasını Google Takvim'de deneme; bir gün önce hatırlatma eklendi
+- [x] GitHub'da Dependabot ve Secret scanning'i açma
 
 ## Faz 11: Kâr/zarar
 

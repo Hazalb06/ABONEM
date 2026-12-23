@@ -201,6 +201,7 @@ export async function createSubscription(
         trialEndsAt: dates.trialEndsAt,
         autoRenew: parsed.data.autoRenew,
         paymentLabel: parsed.data.paymentLabel || null,
+        notes: parsed.data.notes || null,
       },
       select: { id: true },
     });
@@ -234,6 +235,7 @@ export async function updateSubscription(
     select: {
       id: true,
       priceMinor: true,
+      currency: true,
       status: true,
       customName: true,
       service: { select: { name: true } },
@@ -282,7 +284,11 @@ export async function updateSubscription(
       }
     }
 
-    if (existing.priceMinor !== parsed.data.priceMinor) {
+    // Para birimi değişince eski ve yeni tutar kıyaslanamaz.
+    if (
+      existing.currency === parsed.data.currency &&
+      existing.priceMinor !== parsed.data.priceMinor
+    ) {
       await tx.priceHistory.create({
         data: {
           subscriptionId: existing.id,
@@ -308,6 +314,7 @@ export async function updateSubscription(
         trialEndsAt: dates.trialEndsAt,
         autoRenew: parsed.data.autoRenew,
         paymentLabel: parsed.data.paymentLabel || null,
+        notes: parsed.data.notes || null,
       },
     });
     return null;

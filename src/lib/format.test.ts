@@ -68,3 +68,21 @@ describe("formatRelative", () => {
     ).toBe("dün");
   });
 });
+
+describe("ana para birimi frank iken", () => {
+  it("lira tutarın frank karşılığını yazar", () => {
+    const text = formatFxMoney(60000, "TRY", 1000, "tr", "CHF");
+    expect(text).toContain("600,00 ₺ ≈ ");
+    expect(text).toContain("CHF");
+    expect(text).toContain("10,00");
+  });
+
+  it("frank tutarı tek başına yazar", () => {
+    expect(formatFxMoney(1590, "CHF", 1590, "tr", "CHF")).not.toContain("≈");
+  });
+
+  it("yen ve wonda kuruş göstermez", () => {
+    expect(formatMoney(128000, "JPY", "ja")).not.toContain(".00");
+    expect(formatMoney(1490000, "KRW", "ko")).toContain("14,900");
+  });
+});

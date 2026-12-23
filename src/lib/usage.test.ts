@@ -174,3 +174,12 @@ describe("usage calendar helpers", () => {
     expect(days.at(-1)).toEqual({ iso: "2026-12-22", used: true });
   });
 });
+
+describe("başka para biriminde kullanım başı maliyet", () => {
+  it("sınırları lira karşılığıyla kıyaslar", () => {
+    // 5 CHF ≈ 300 TL: sayı küçük olsa da pahalıdır.
+    expect(costPerUse(500, 1, "60")).toMatchObject({ band: "expensive" });
+    expect(costPerUse(500, 1)).toMatchObject({ band: "cheap" });
+    expect(costPerUse(500, 1, null)).toMatchObject({ band: null });
+  });
+});

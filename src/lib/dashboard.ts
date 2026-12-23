@@ -5,7 +5,7 @@ import {
   monthlyTotal,
   renewalAnchorDay,
   toMonthly,
-  toTRY,
+  toBase,
   yearlyTotal,
   type CalcSubscription,
   type FxRates,
@@ -136,7 +136,10 @@ export function remainingThisMonth(
       next.getTime() <= monthEnd.getTime() &&
       steps < MAX_REMAINING_STEPS
     ) {
-      total = addConverted(total, toTRY(item.priceMinor, item.currency, rates));
+      total = addConverted(
+        total,
+        toBase(item.priceMinor, item.currency, rates),
+      );
       next = addBillingCycle(next, item.billingCycle, anchorDayOf(item));
       steps += 1;
     }
@@ -213,7 +216,7 @@ export function unusedSubscriptions<T extends DashboardCalcItem>(
 }
 
 export type RankedExpense<T extends DashboardCalcItem> = T & {
-  monthlyTryMinor: number | null;
+  monthlyBaseMinor: number | null;
 };
 
 export function topExpensive<T extends DashboardCalcItem>(
@@ -224,15 +227,15 @@ export function topExpensive<T extends DashboardCalcItem>(
   return paidItems(items)
     .map((item) => ({
       ...item,
-      monthlyTryMinor: toTRY(
+      monthlyBaseMinor: toBase(
         toMonthly(item.priceMinor, item.billingCycle),
         item.currency,
         rates,
       ),
     }))
     .sort((left, right) => {
-      const leftValue = left.monthlyTryMinor ?? -1;
-      const rightValue = right.monthlyTryMinor ?? -1;
+      const leftValue = left.monthlyBaseMinor ?? -1;
+      const rightValue = right.monthlyBaseMinor ?? -1;
       if (rightValue !== leftValue) {
         return rightValue - leftValue;
       }

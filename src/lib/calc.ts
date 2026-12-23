@@ -168,12 +168,37 @@ export function computeNextRenewalDate(options: {
   );
 }
 
-export const CURRENCY_CODES = ["TRY", "USD", "EUR"] as const;
+export const CURRENCY_CODES = [
+  "TRY",
+  "USD",
+  "EUR",
+  "GBP",
+  "CHF",
+  "CAD",
+  "AUD",
+  "SEK",
+  "NOK",
+  "DKK",
+  "JPY",
+  "KRW",
+  "CNY",
+  "RUB",
+  "SAR",
+  "AED",
+  "QAR",
+  "AZN",
+] as const;
 export type CurrencyCode = (typeof CURRENCY_CODES)[number];
 
-export type FxRates = {
-  USD: string | null;
-  EUR: string | null;
+export type ForeignCurrency = Exclude<CurrencyCode, "TRY">;
+
+export const FOREIGN_CURRENCIES = CURRENCY_CODES.filter(
+  (code): code is ForeignCurrency => code !== "TRY",
+);
+
+/** 1 birim dövizin TL karşılığı. `base`: toplamların gösterildiği para birimi. */
+export type FxRates = Partial<Record<ForeignCurrency, string | null>> & {
+  base?: CurrencyCode;
 };
 
 export type CalcSubscription = {
@@ -193,7 +218,7 @@ export type CategoryTotals = {
   missingRate: boolean;
 };
 
-const RATE_SCALE = BigInt(1_000_000);
+export const RATE_SCALE = BigInt(1_000_000);
 const RATE_PATTERN = /^\d+(?:[.,]\d{1,6})?$/;
 
 function assertMinorInteger(amountMinor: number): void {
@@ -276,28 +301,35 @@ export function toYearly(priceMinor: number, cycle: BillingCycleValue): number {
   }
 }
 
-export function toTRY(
+function tryRateScaled(currency: CurrencyCode, rates: FxRates): bigint | null {
+  if (currency === "TRY") {
+    return RATE_SCALE;
+  }
+
+  const rate = rates[currency];
+  return rate ? parseRateScaled(rate) : null;
+}
+
+/** Tutarı kullanıcının para birimine çevirir; TCMB kuru TL üzerindendir. */
+export function toBase(
   amountMinor: number,
   currency: CurrencyCode,
   rates: FxRates,
 ): number | null {
   assertMinorInteger(amountMinor);
 
-  if (currency === "TRY") {
+  const base = rates.base ?? "TRY";
+  if (currency === base) {
     return amountMinor;
   }
 
-  const rate = rates[currency];
-  if (!rate) {
+  const from = tryRateScaled(currency, rates);
+  const to = tryRateScaled(base, rates);
+  if (from === null || to === null) {
     return null;
   }
 
-  const scaled = parseRateScaled(rate);
-  if (scaled === null) {
-    return null;
-  }
-
-  return roundRatio(BigInt(amountMinor) * scaled, RATE_SCALE);
+  return roundRatio(BigInt(amountMinor) * from, to);
 }
 
 function sumConverted(amounts: Array<number | null>): MoneyTotal {
@@ -324,7 +356,7 @@ export function monthlyTotal(
 ): MoneyTotal {
   return sumConverted(
     subs.map((item) =>
-      toTRY(
+      toBase(
         toMonthly(item.priceMinor, item.billingCycle),
         item.currency,
         rates,
@@ -339,7 +371,11 @@ export function yearlyTotal(
 ): MoneyTotal {
   return sumConverted(
     subs.map((item) =>
-      toTRY(toYearly(item.priceMinor, item.billingCycle), item.currency, rates),
+      toBase(
+        toYearly(item.priceMinor, item.billingCycle),
+        item.currency,
+        rates,
+      ),
     ),
   );
 }
@@ -353,7 +389,7 @@ export function byCategory(
 
   for (const item of subs) {
     const slug = item.categorySlug?.trim() || "diger";
-    const converted = toTRY(
+    const converted = toBase(
       toMonthly(item.priceMinor, item.billingCycle),
       item.currency,
       rates,

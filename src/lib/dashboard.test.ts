@@ -312,7 +312,7 @@ describe("topExpensive", () => {
     const result = topExpensive(fiveSamples, rates);
     expect(result).toHaveLength(5);
     expect(result[0]?.id).toBe("chatgpt");
-    expect(result[0]?.monthlyTryMinor).toBe(69040);
+    expect(result[0]?.monthlyBaseMinor).toBe(69040);
   });
 });
 

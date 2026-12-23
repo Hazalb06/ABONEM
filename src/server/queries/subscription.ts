@@ -68,6 +68,7 @@ export async function getOwnedSubscriptionDetail(userId: string, id: string) {
       trialEndsAt: true,
       autoRenew: true,
       paymentLabel: true,
+      notes: true,
       service: {
         select: {
           name: true,

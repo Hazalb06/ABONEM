@@ -68,6 +68,28 @@ describe("subscriptionWriteSchema", () => {
     expect(result.success).toBe(false);
   });
 
+  it("notu kırpar, yoksa boş bırakır", () => {
+    const parse = (notes?: string) =>
+      subscriptionWriteSchema.safeParse({ ...valid, notes }).data?.notes;
+    expect(parse("  kardeşimle ortak ")).toBe("kardeşimle ortak");
+    expect(parse()).toBe("");
+  });
+
+  it("uzun notu ve nottaki kart numarasını reddeder", () => {
+    for (const notes of ["a".repeat(501), "kart 4111 1111 1111 1111"]) {
+      const result = subscriptionWriteSchema.safeParse({ ...valid, notes });
+      expect(result.success).toBe(false);
+    }
+  });
+
+  it("frangı kabul eder", () => {
+    const result = subscriptionWriteSchema.safeParse({
+      ...valid,
+      currency: "CHF",
+    });
+    expect(result.success).toBe(true);
+  });
+
   it("özel abonelikte kategori ister", () => {
     const result = subscriptionWriteSchema.safeParse({
       ...valid,
@@ -83,6 +105,14 @@ describe("parsePriceInput", () => {
   it("sıfır tutarı kabul eder", () => {
     expect(parsePriceInput("0")).toBe(0);
     expect(parsePriceInput("0,00")).toBe(0);
+  });
+
+  it("virgüllü ve noktalı kuruşu aynı okur", () => {
+    expect(parsePriceInput("15,90")).toBe(1590);
+    expect(parsePriceInput("15.90")).toBe(1590);
+    expect(parsePriceInput("1.500")).toBe(150000);
+    expect(parsePriceInput("1.500,00")).toBe(150000);
+    expect(parsePriceInput("1,500.00")).toBe(150000);
   });
 });
 

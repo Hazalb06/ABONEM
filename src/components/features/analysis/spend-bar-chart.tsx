@@ -7,6 +7,7 @@ import { MoneyTooltip } from "@/components/features/analysis/money-tooltip";
 import { formatMoney } from "@/lib/format";
 import type { MonthSpend } from "@/lib/history";
 import { monthYear } from "@/lib/i18n/translate";
+import { useBaseCurrency } from "@/components/base-currency-provider";
 import { useT } from "@/components/i18n-provider";
 
 export function SpendBarChart({
@@ -17,6 +18,7 @@ export function SpendBarChart({
   fill: string;
 }) {
   const t = useT();
+  const { currency } = useBaseCurrency();
   const [clickTooltip, setClickTooltip] = useState(false);
 
   useEffect(() => {
@@ -58,7 +60,9 @@ export function SpendBarChart({
           stroke="var(--border)"
           width="auto"
           tickFormatter={(value: number) =>
-            Number.isInteger(value) ? formatMoney(value, "TRY", t.locale) : ""
+            Number.isInteger(value)
+              ? formatMoney(value, currency, t.locale)
+              : ""
           }
         />
         <Tooltip

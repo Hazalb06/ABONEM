@@ -1,14 +1,15 @@
 import { z } from "zod";
 
-import { parseIsoDateUtc } from "@/lib/calc";
+import { CURRENCY_CODES, parseIsoDateUtc, type CurrencyCode } from "@/lib/calc";
 import { parseBudgetToMinor } from "@/lib/auth-rules";
 import { PRICE_MINOR_MAX, priceMinorSchema } from "@/lib/money";
 
 export const NAME_MAX_LENGTH = 100;
 export const PAYMENT_LABEL_MAX_LENGTH = 40;
 export const PLAN_NAME_MAX_LENGTH = 100;
+export const NOTES_MAX_LENGTH = 500;
 
-export const CURRENCIES = ["TRY", "USD", "EUR"] as const;
+export const CURRENCIES = CURRENCY_CODES;
 export const STATUSES = ["ACTIVE", "TRIAL", "PAUSED", "CANCELLED"] as const;
 export const CYCLES = ["WEEKLY", "MONTHLY", "QUARTERLY", "YEARLY"] as const;
 
@@ -33,11 +34,26 @@ export const CYCLE_LABELS = {
   YEARLY: "Yıllık",
 } as const;
 
-export const CURRENCY_LABELS = {
+export const CURRENCY_LABELS: Record<CurrencyCode, string> = {
   TRY: "Türk lirası (₺)",
   USD: "ABD doları ($)",
   EUR: "Euro (€)",
-} as const;
+  GBP: "İngiliz sterlini (£)",
+  CHF: "İsviçre frangı (CHF)",
+  CAD: "Kanada doları (CAD)",
+  AUD: "Avustralya doları (AUD)",
+  SEK: "İsveç kronu (SEK)",
+  NOK: "Norveç kronu (NOK)",
+  DKK: "Danimarka kronu (DKK)",
+  JPY: "Japon yeni (JPY)",
+  KRW: "Güney Kore wonu (KRW)",
+  CNY: "Çin yuanı (CNY)",
+  RUB: "Rus rublesi (RUB)",
+  SAR: "Suudi Arabistan riyali (SAR)",
+  AED: "BAE dirhemi (AED)",
+  QAR: "Katar riyali (QAR)",
+  AZN: "Azerbaycan manatı (AZN)",
+};
 
 export const POPULAR_SERVICE_SLUGS = [
   "netflix",
@@ -115,6 +131,12 @@ const paymentLabelSchema = z
     "Kart numarası yazma. Yalnızca etiket kullan, örneğin Kredi kartı.",
   );
 
+const notesSchema = z
+  .string()
+  .trim()
+  .max(NOTES_MAX_LENGTH, "Not en fazla 500 karakter olabilir.")
+  .refine((value) => !looksLikePaymentCard(value), "Nota kart numarası yazma.");
+
 export const subscriptionWriteSchema = z
   .object({
     serviceId: z.string().trim().min(1).max(64).nullable(),
@@ -128,6 +150,7 @@ export const subscriptionWriteSchema = z
     nextRenewalDate: isoDateSchema.optional().or(z.literal("")),
     autoRenew: z.boolean(),
     paymentLabel: paymentLabelSchema,
+    notes: notesSchema.default(""),
     isTrial: z.boolean(),
     trialEndsAt: isoDateSchema.optional().or(z.literal("")),
   })

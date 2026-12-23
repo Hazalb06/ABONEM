@@ -3,7 +3,7 @@ import {
   byCategory,
   istanbulTodayUtc,
   monthlyTotal,
-  toTRY,
+  toBase,
   type BillingCycleValue,
   type CalcSubscription,
   type CurrencyCode,
@@ -194,7 +194,7 @@ function convertSpend(
   currency: CurrencyCode,
   rates: FxRates,
 ): number | null {
-  return toTRY(amountMinor, currency, rates);
+  return toBase(amountMinor, currency, rates);
 }
 
 function spendForMonth(

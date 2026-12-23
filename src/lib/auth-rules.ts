@@ -72,20 +72,32 @@ export function safeNextPath(value: string | null | undefined): string {
     return "/panel";
   }
 
-  if (!value.startsWith("/") || value.startsWith("//") || value.includes("://")) {
+  if (
+    !value.startsWith("/") ||
+    value.startsWith("//") ||
+    value.includes("://")
+  ) {
     return "/panel";
   }
 
   return value;
 }
 
+/** "1.500,00", "15,90" ve yurt dışında yazılan "15.90" okunur. */
 export function parseBudgetToMinor(input: string): number | null {
   const trimmed = input.trim();
   if (!trimmed) {
     return null;
   }
 
-  const normalized = trimmed.replace(/\s/g, "").replace(/\./g, "").replace(",", ".");
+  const compact = trimmed.replace(/\s/g, "");
+  // Sonda 1-2 basamak bırakan nokta kuruş ayırır; diğer noktalar binliktir.
+  const dotIsDecimal =
+    /^\d+\.\d{1,2}$/.test(compact) ||
+    /^\d{1,3}(,\d{3})+\.\d{1,2}$/.test(compact);
+  const normalized = dotIsDecimal
+    ? compact.replace(/,/g, "")
+    : compact.replace(/\./g, "").replace(",", ".");
   if (!/^\d+(\.\d{1,2})?$/.test(normalized)) {
     return null;
   }

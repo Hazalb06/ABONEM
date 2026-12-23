@@ -9,7 +9,7 @@ import {
   SubscriptionList,
   type SubscriptionListUsage,
 } from "@/components/features/subscriptions/subscription-list";
-import { toTRY, type FxRates } from "@/lib/calc";
+import { toBase, type FxRates } from "@/lib/calc";
 import { STATUSES, subscriptionCategory } from "@/lib/subscription";
 import type { CatalogCategory } from "@/server/queries/catalog";
 import type { SubscriptionListItem } from "@/server/queries/subscription";
@@ -47,11 +47,11 @@ export function SubscriptionBrowser({
     )
     .sort((left, right) => {
       if (sort === "tutar") {
-        const leftTry =
-          toTRY(left.priceMinor, left.currency, rates) ?? left.priceMinor;
-        const rightTry =
-          toTRY(right.priceMinor, right.currency, rates) ?? right.priceMinor;
-        return rightTry - leftTry;
+        const leftBase =
+          toBase(left.priceMinor, left.currency, rates) ?? left.priceMinor;
+        const rightBase =
+          toBase(right.priceMinor, right.currency, rates) ?? right.priceMinor;
+        return rightBase - leftBase;
       }
       if (sort === "ad") {
         return displayName(left).localeCompare(displayName(right), "tr");

@@ -1,9 +1,10 @@
+import { FOREIGN_CURRENCIES, type ForeignCurrency } from "@/lib/calc";
+
 const MAX_XML_CHARS = 512_000;
 
 export type TcmbRates = {
   dateIso: string;
-  USD: string;
-  EUR: string;
+  rates: Partial<Record<ForeignCurrency, string>>;
 };
 
 function hasUnsafeXml(xml: string): boolean {
@@ -81,7 +82,7 @@ function divideRateByUnit(rate: string, unit: number): string | null {
   return `${whole.toString()}.${fraction}`;
 }
 
-function parseCurrencyRate(xml: string, code: "USD" | "EUR"): string | null {
+function parseCurrencyRate(xml: string, code: ForeignCurrency): string | null {
   const blockMatch = xml.match(
     new RegExp(
       `<Currency\\b[^>]*\\bCurrencyCode="${code}"[^>]*>([\\s\\S]*?)</Currency>`,
@@ -107,18 +108,24 @@ function parseCurrencyRate(xml: string, code: "USD" | "EUR"): string | null {
   return divideRateByUnit(rate, unit);
 }
 
-export function parseTcmbUsdEur(xml: string): TcmbRates | null {
+/** Dolar ve euro zorunludur; bültende olmayan diğer kurlar atlanır. */
+export function parseTcmbRates(xml: string): TcmbRates | null {
   if (!xml || xml.length > MAX_XML_CHARS || hasUnsafeXml(xml)) {
     return null;
   }
 
   const dateIso = parseBulletinDate(xml);
-  const usd = parseCurrencyRate(xml, "USD");
-  const eur = parseCurrencyRate(xml, "EUR");
-
-  if (!dateIso || !usd || !eur) {
+  if (!dateIso) {
     return null;
   }
 
-  return { dateIso, USD: usd, EUR: eur };
+  const rates: TcmbRates["rates"] = {};
+  for (const code of FOREIGN_CURRENCIES) {
+    const rate = parseCurrencyRate(xml, code);
+    if (rate) {
+      rates[code] = rate;
+    }
+  }
+
+  return rates.USD && rates.EUR ? { dateIso, rates } : null;
 }

@@ -14,7 +14,7 @@ import { SubscriptionUsagePanel } from "@/components/features/usage/subscription
 import { UsageEstimateForm } from "@/components/features/usage/usage-estimate-form";
 import { CatalogPriceNotice } from "@/components/features/subscriptions/catalog-price-notice";
 import { UsageStrip } from "@/components/features/usage/usage-strip";
-import { istanbulTodayUtc, toIsoDateUtc, toTRY } from "@/lib/calc";
+import { istanbulTodayUtc, toIsoDateUtc, toBase } from "@/lib/calc";
 import { formatDate, formatRelative } from "@/lib/format";
 import {
   CATEGORY_TONE_CLASS,
@@ -23,7 +23,7 @@ import {
 } from "@/lib/subscription";
 import {
   addUtcDays,
-  monthlyCostTryMinor,
+  monthlyCostBaseMinor,
   STRIP_DAYS,
   usageStripDays,
   type UsageFrequencyValue,
@@ -31,7 +31,7 @@ import {
 } from "@/lib/usage";
 import { cn } from "@/lib/utils";
 import { getCatalog, findPriceDifference } from "@/server/queries/catalog";
-import { getLatestFxRates } from "@/server/queries/fx";
+import { getUserFxRates } from "@/server/queries/fx";
 import { getOwnedSubscriptionDetail } from "@/server/queries/subscription";
 import {
   getOwnedUsageLogs,
@@ -60,7 +60,7 @@ async function SubscriptionDetailContent({
     await Promise.all([
       getOwnedSubscriptionDetail(user.id, id),
       getCatalog(),
-      getLatestFxRates(),
+      getUserFxRates(user.id),
       getUsageSnapshots(user.id),
       getOwnedUsageLogs(user.id, id, stripStart),
     ]);
@@ -76,8 +76,12 @@ async function SubscriptionDetailContent({
     subscription.service?.name ??
     subscription.planName;
   const category = subscriptionCategory(subscription);
-  const tryMinor = toTRY(subscription.priceMinor, subscription.currency, rates);
-  const monthlyMinor = monthlyCostTryMinor(
+  const baseMinor = toBase(
+    subscription.priceMinor,
+    subscription.currency,
+    rates,
+  );
+  const monthlyMinor = monthlyCostBaseMinor(
     {
       priceMinor: subscription.priceMinor,
       currency: subscription.currency,
@@ -139,7 +143,7 @@ async function SubscriptionDetailContent({
           <MoneyText
             amountMinor={subscription.priceMinor}
             currency={subscription.currency}
-            tryMinor={subscription.currency === "TRY" ? undefined : tryMinor}
+            baseMinor={baseMinor}
             className="text-lg font-semibold sm:justify-end"
           />
         </div>
@@ -174,6 +178,14 @@ async function SubscriptionDetailContent({
             </dt>
             <dd>{subscription.autoRenew ? t("Açık") : t("Kapalı")}</dd>
           </div>
+          {subscription.notes ? (
+            <div className="sm:col-span-2">
+              <dt className="text-muted-foreground text-sm">{t("Not")}</dt>
+              <dd className="break-words whitespace-pre-line">
+                {subscription.notes}
+              </dd>
+            </div>
+          ) : null}
         </dl>
         <SubscriptionUsagePanel
           subscriptionId={subscription.id}
@@ -294,6 +306,7 @@ async function SubscriptionDetailContent({
           nextRenewalDate={toIsoDateUtc(subscription.nextRenewalDate)}
           autoRenew={subscription.autoRenew}
           paymentLabel={subscription.paymentLabel ?? ""}
+          notes={subscription.notes ?? ""}
           isTrial={subscription.status === "TRIAL"}
           trialEndsAt={
             subscription.trialEndsAt

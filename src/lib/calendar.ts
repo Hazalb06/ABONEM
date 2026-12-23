@@ -3,7 +3,7 @@ import {
   istanbulTodayUtc,
   renewalAnchorDay,
   toIsoDateUtc,
-  toTRY,
+  toBase,
   type BillingCycleValue,
   type CurrencyCode,
   type FxRates,
@@ -34,7 +34,7 @@ export type CalendarPayment = {
   brandColor: string | null;
   priceMinor: number;
   currency: CurrencyCode;
-  tryMinor: number | null;
+  baseMinor: number | null;
   date: Date;
   dateIso: string;
 };
@@ -45,7 +45,7 @@ export type CalendarDay = {
   inMonth: boolean;
   isToday: boolean;
   payments: CalendarPayment[];
-  totalTryMinor: number;
+  totalBaseMinor: number;
   missingRate: boolean;
   heat: 0 | 1 | 2 | 3 | 4;
 };
@@ -100,7 +100,7 @@ function paymentsForSubscription(
   }
 
   const payments: CalendarPayment[] = [];
-  const tryMinor = toTRY(item.priceMinor, item.currency, rates);
+  const baseMinor = toBase(item.priceMinor, item.currency, rates);
 
   const push = (date: Date) => {
     payments.push({
@@ -109,7 +109,7 @@ function paymentsForSubscription(
       brandColor: item.brandColor,
       priceMinor: item.priceMinor,
       currency: item.currency,
-      tryMinor,
+      baseMinor,
       date,
       dateIso: toIsoDateUtc(date),
     });
@@ -221,11 +221,11 @@ export function buildMonthGrid(options: {
     let total = 0;
     let missing = false;
     for (const payment of list) {
-      if (payment.tryMinor === null) {
+      if (payment.baseMinor === null) {
         missing = true;
         continue;
       }
-      total += payment.tryMinor;
+      total += payment.baseMinor;
     }
     totals.set(iso, { total, missing });
     if (total > maxTotal) {
@@ -250,7 +250,7 @@ export function buildMonthGrid(options: {
       inMonth,
       isToday: dateIso === todayIso,
       payments: dayPayments,
-      totalTryMinor: dayTotal.total,
+      totalBaseMinor: dayTotal.total,
       missingRate: dayTotal.missing,
       heat: inMonth ? heatLevel(dayTotal.total, maxTotal) : 0,
     });

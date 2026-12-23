@@ -152,7 +152,7 @@ export function CalendarBoard({
                     ))}
                   </span>
                   <span className="hidden text-xs tabular-nums md:inline">
-                    <MoneyText amountMinor={day.totalTryMinor} />
+                    <MoneyText amountMinor={day.totalBaseMinor} />
                   </span>
                 </>
               ) : null}
@@ -203,7 +203,7 @@ export function CalendarBoard({
           {selected && selected.payments.length > 0 ? (
             <p className="font-medium">
               {rich(t, "Gün toplamı: {tutar}", {
-                tutar: <MoneyText amountMinor={selected.totalTryMinor} />,
+                tutar: <MoneyText amountMinor={selected.totalBaseMinor} />,
               })}
             </p>
           ) : null}
@@ -258,7 +258,7 @@ function PaymentList({
             <MoneyText
               amountMinor={item.priceMinor}
               currency={item.currency}
-              tryMinor={item.currency === "TRY" ? undefined : item.tryMinor}
+              baseMinor={item.baseMinor}
               className="shrink-0 justify-end font-medium"
             />
           </Link>
