@@ -23,6 +23,7 @@ export type UsageActionState = {
 function refreshUsagePages(id?: string) {
   revalidatePath("/abonelikler");
   revalidatePath("/panel");
+  revalidatePath("/kar-zarar");
   if (id) {
     revalidatePath(`/abonelikler/${id}`);
   }

@@ -29,7 +29,7 @@ Hazal'ın istekleri ve fikirleri (23.12.2026). Her madde, yanında yazan fazda y
 
 ## Faz 11: Kâr/zarar
 
-- [ ] "Aynı şeye iki kere ödüyorsun" uyarısı (ör. YouTube Premium ve Spotify birlikteyse)
+- [x] "Aynı şeye iki kere ödüyorsun" uyarısı (ör. YouTube Premium ve Spotify birlikteyse)
 
 ## Faz 12: Bütçe ve uyarılar
 

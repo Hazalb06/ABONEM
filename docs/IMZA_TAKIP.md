@@ -15,7 +15,7 @@
 | 08 | Grafikler ve Harcama Geçmişi | 22.12.2026 | Faz 08 ayrı sohbet | `797ebca` | lint, typecheck, test, build ve kabul testleri geçti | ☐ |
 | 09 | Yenileme Takvimi ve Hatırlatmalar | 22.12.2026 | Faz 09 ayrı sohbet | `adb54e7` | lint, typecheck, test, build geçti; cron kopya/tarih/kapatma doğrulandı; RESEND_API_KEY ve Google Takvim denemesi bekliyor | ☐ |
 | 10 | Kullanım Takibi | 22.12.2026 | Faz 10 ayrı sohbet | `fc8d22a` | lint, typecheck, test, build ve kabul testleri geçti; check-in hız sınırı yük testi bekliyor | ☐ |
-| 11 | Kâr/Zarar Şeması ve Karar Matrisi | | | | ☐ | ☐ |
+| 11 | Kâr/Zarar Şeması ve Karar Matrisi | 23.12.2026 | Faz 11 ayrı sohbet | `faz-11-kar-zarar` (commit bekliyor) | lint, typecheck, test, build ve kabul testleri geçti | ☐ |
 | 12 | Bütçe ve Uyarılar | | | | ☐ | ☐ |
 | 13 | Ortak Abonelik Bölüşümü | | | | ☐ | ☐ |
 | 14 | Premium Üyelik Altyapısı | | | | ☐ | ☐ |

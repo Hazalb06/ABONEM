@@ -96,6 +96,14 @@ async function AnalysisContent({
         description={t(
           "Kategori dağılımı, son 12 ay ve gelecek 12 ay projeksiyonu.",
         )}
+        action={
+          <Link
+            href="/kar-zarar"
+            className={buttonVariants({ variant: "outline" })}
+          >
+            {t("Kâr/zararı gör")}
+          </Link>
+        }
       />
       <FxRateNote
         missing={data.rates.missing}

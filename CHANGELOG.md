@@ -2,6 +2,16 @@
 
 Her faz bitince buraya bir kayıt eklenir. En yeni kayıt en üstte.
 
+## [Faz 11] Kâr/zarar şeması ve karar matrisi (23.12.2026)
+
+- `/kar-zarar` sayfasında her abonelik için 0–100 değer skoru; formül `src/lib/value.ts` içinde tek yerde
+- Kural tabanlı karar: Sürekli tut, İhtiyaç olunca al, Paylaş, İptal et; her birinin yanında "Neden?"
+- Kullanım bilgisi girilmemiş aboneliğe iptal önerilmez; ücretsiz abonelik her zaman tutulur; denemede "Deneme bitmeden karar ver"
+- Kâr/zarar matrisi, önem derecesine göre kâr/zarar çubuğu ve iptal önerilerinin aylık/yıllık tasarruf özeti
+- Katalogda yıllık plan varsa aylıktan yıllığa geçiş tasarrufu; aile planı kişi başı daha ucuzsa paylaş önerisi
+- "Aynı şeye iki kere ödüyorsun" uyarısı (ör. YouTube Premium ve Spotify)
+- Tutarlar kullanıcının para biriminde; Uygula / Yoksay ile son karar kullanıcıda
+
 ## [Faz 01-10] Para birimleri, yurt dışı kullanımı ve not (23.12.2026)
 
 - 18 para birimi: TRY, USD, EUR, GBP, CHF, CAD, AUD, SEK, NOK, DKK, JPY, KRW, CNY, RUB, SAR, AED, QAR, AZN; kurlar TCMB'den
