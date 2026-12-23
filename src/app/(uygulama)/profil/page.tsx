@@ -1,0 +1,65 @@
+import type { Metadata } from "next";
+import { Suspense } from "react";
+
+import { DeleteAccountDialog } from "@/components/features/auth/delete-account-dialog";
+import { ProfileForm } from "@/components/features/auth/profile-form";
+import { SignOutButton } from "@/components/features/auth/sign-out-button";
+import { ColorblindToggle } from "@/components/features/colorblind-toggle";
+import { PageFallback } from "@/components/features/page-fallback";
+import { PageHeader } from "@/components/features/page-header";
+import { formatMoney } from "@/lib/format";
+import { getUserSettings } from "@/server/queries/settings";
+import { requireUser } from "@/server/session";
+
+export const metadata: Metadata = {
+  title: "Profil",
+};
+
+function budgetInput(amountMinor: number | null | undefined): string {
+  if (amountMinor === null || amountMinor === undefined) {
+    return "";
+  }
+
+  return formatMoney(amountMinor, "TRY").replace(" ₺", "");
+}
+
+async function ProfileContent() {
+  const user = await requireUser();
+  const settings = await getUserSettings(user.id);
+
+  return (
+    <div className="flex flex-col gap-6">
+      <PageHeader
+        title="Profil"
+        description="Adın, tercihlerin ve hesap işlemlerin."
+        action={<SignOutButton />}
+      />
+      <ProfileForm
+        name={user.name}
+        email={user.email}
+        defaultCurrency={settings?.defaultCurrency ?? "TRY"}
+        monthlyBudget={budgetInput(settings?.monthlyBudgetMinor)}
+        notifyRenewals={settings?.notifyRenewals ?? true}
+        notifyPriceChanges={settings?.notifyPriceChanges ?? true}
+        notifyEmail={settings?.notifyEmail ?? true}
+        reminderDaysBefore={settings?.reminderDaysBefore ?? 3}
+      />
+      <ColorblindToggle />
+      <section className="flex flex-col gap-3 rounded-xl bg-card p-4 ring-1 ring-foreground/10">
+        <h2 className="text-lg font-semibold">Hesabı sil</h2>
+        <p className="text-sm text-pretty text-muted-foreground">
+          Hesabını silersen tüm verilerin kalıcı olarak kalkar.
+        </p>
+        <DeleteAccountDialog email={user.email} />
+      </section>
+    </div>
+  );
+}
+
+export default function ProfilePage() {
+  return (
+    <Suspense fallback={<PageFallback />}>
+      <ProfileContent />
+    </Suspense>
+  );
+}

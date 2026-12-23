@@ -1,0 +1,465 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
+import { SearchIcon } from "lucide-react";
+import { toast } from "sonner";
+
+import { MoneyText } from "@/components/features/money-text";
+import { ServiceAvatar } from "@/components/features/service-avatar";
+import {
+  SubscriptionFields,
+  type SubscriptionDetailsValue,
+} from "@/components/features/subscriptions/subscription-fields";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { toIsoDateUtc, istanbulTodayUtc } from "@/lib/calc";
+import {
+  CATEGORY_TONE_CLASS,
+  NAME_MAX_LENGTH,
+  POPULAR_SERVICE_SLUGS,
+  formatPriceInput,
+  parsePriceInput,
+} from "@/lib/subscription";
+import { cn } from "@/lib/utils";
+import { createSubscription } from "@/server/actions/subscription";
+import type {
+  CatalogCategory,
+  CatalogPlan,
+  CatalogService,
+} from "@/server/queries/catalog";
+
+type AddSubscriptionWizardProps = {
+  categories: CatalogCategory[];
+  services: CatalogService[];
+  defaultCurrency: "TRY" | "USD" | "EUR";
+};
+
+function todayIso(): string {
+  return toIsoDateUtc(istanbulTodayUtc());
+}
+
+function emptyDetails(
+  defaultCurrency: "TRY" | "USD" | "EUR",
+): SubscriptionDetailsValue {
+  return {
+    startDate: todayIso(),
+    nextRenewalDate: "",
+    billingCycle: "MONTHLY",
+    currency: defaultCurrency,
+    paymentLabel: "Kredi kartı",
+    autoRenew: true,
+    isTrial: false,
+    trialEndsAt: "",
+    priceInput: "",
+    planName: "",
+  };
+}
+
+export function AddSubscriptionWizard({
+  categories,
+  services,
+  defaultCurrency,
+}: AddSubscriptionWizardProps) {
+  const router = useRouter();
+  const [step, setStep] = useState<1 | 2 | 3>(1);
+  const [query, setQuery] = useState("");
+  const [debouncedQuery, setDebouncedQuery] = useState("");
+  const [category, setCategory] = useState<string>("all");
+  const [custom, setCustom] = useState(false);
+  const [customName, setCustomName] = useState("");
+  const [customCategoryId, setCustomCategoryId] = useState(
+    categories.find((item) => item.slug === "diger")?.id ??
+      categories[0]?.id ??
+      "",
+  );
+  const [service, setService] = useState<CatalogService | null>(null);
+  const [details, setDetails] = useState(() => emptyDetails(defaultCurrency));
+  const [error, setError] = useState<string | null>(null);
+  const [pending, setPending] = useState(false);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setDebouncedQuery(query), 200);
+    return () => window.clearTimeout(timer);
+  }, [query]);
+
+  const filtered = useMemo(() => {
+    const needle = debouncedQuery.trim().toLocaleLowerCase("tr-TR");
+    return services.filter((item) => {
+      const matchesCategory =
+        category === "all" || item.categorySlug === category;
+      const matchesQuery =
+        needle.length === 0 ||
+        item.name.toLocaleLowerCase("tr-TR").includes(needle);
+      return matchesCategory && matchesQuery;
+    });
+  }, [category, debouncedQuery, services]);
+
+  const popular = useMemo(
+    () =>
+      POPULAR_SERVICE_SLUGS.map((slug) =>
+        services.find((item) => item.slug === slug),
+      ).filter((item): item is CatalogService => Boolean(item)),
+    [services],
+  );
+
+  function chooseService(next: CatalogService) {
+    setCustom(false);
+    setService(next);
+    setError(null);
+    setStep(2);
+  }
+
+  function chooseCustom() {
+    setCustom(true);
+    setService(null);
+    setError(null);
+    setStep(2);
+  }
+
+  function choosePlan(next: CatalogPlan) {
+    setDetails((current) => ({
+      ...current,
+      planName: next.name,
+      priceInput:
+        current.priceInput.trim().length > 0
+          ? current.priceInput
+          : formatPriceInput(next.priceMinor),
+      currency: next.currency,
+      billingCycle: next.billingCycle,
+    }));
+    setError(null);
+    setStep(3);
+  }
+
+  function goCustomDetails() {
+    if (customName.trim().length === 0) {
+      setError("Özel abonelik için bir ad yaz.");
+      return;
+    }
+    if (customName.trim().length > NAME_MAX_LENGTH) {
+      setError("Ad en fazla 100 karakter olabilir.");
+      return;
+    }
+    if (details.planName.trim().length === 0) {
+      setError("Plan adı yaz.");
+      return;
+    }
+    if (!customCategoryId) {
+      setError("Özel abonelik için bir kategori seç.");
+      return;
+    }
+    const priceMinor = parsePriceInput(details.priceInput);
+    if (priceMinor === null) {
+      setError("Tutarı 229,99 gibi yaz.");
+      return;
+    }
+    setError(null);
+    setStep(3);
+  }
+
+  async function submit() {
+    const priceMinor = parsePriceInput(details.priceInput);
+    if (priceMinor === null) {
+      setError("Tutarı 229,99 gibi yaz.");
+      return;
+    }
+
+    setPending(true);
+    setError(null);
+
+    const result = await createSubscription({
+      serviceId: custom ? null : (service?.id ?? null),
+      customName: custom ? customName.trim() : null,
+      categoryId: custom ? customCategoryId : null,
+      planName: details.planName.trim(),
+      priceMinor,
+      currency: details.currency,
+      billingCycle: details.billingCycle,
+      startDate: details.startDate,
+      nextRenewalDate: details.nextRenewalDate,
+      autoRenew: details.autoRenew,
+      paymentLabel: details.paymentLabel,
+      isTrial: details.isTrial,
+      trialEndsAt: details.trialEndsAt,
+    });
+
+    setPending(false);
+
+    if (result.error) {
+      setError(result.error);
+      return;
+    }
+
+    toast.success(result.success ?? "Abonelik eklendi.");
+    router.push("/abonelikler");
+    router.refresh();
+  }
+
+  return (
+    <div className="flex flex-col gap-6">
+      <ol className="grid grid-cols-3 gap-2 text-sm">
+        {["Servis", "Plan", "Ayrıntı"].map((label, index) => {
+          const current = (index + 1) as 1 | 2 | 3;
+          return (
+            <li
+              key={label}
+              className={cn(
+                "rounded-lg px-3 py-2 text-center",
+                step === current
+                  ? "bg-primary text-primary-foreground"
+                  : "bg-muted text-muted-foreground",
+              )}
+            >
+              {current}. {label}
+            </li>
+          );
+        })}
+      </ol>
+
+      {step === 1 ? (
+        <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-2">
+            <Label htmlFor="servis-ara">Servis ara</Label>
+            <div className="relative">
+              <SearchIcon
+                className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2"
+                aria-hidden="true"
+              />
+              <Input
+                id="servis-ara"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                className="pl-9"
+                placeholder="Netflix, Spotify…"
+              />
+            </div>
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            <Button
+              type="button"
+              variant={category === "all" ? "default" : "outline"}
+              onClick={() => setCategory("all")}
+            >
+              Tümü
+            </Button>
+            {categories.map((item) => (
+              <Button
+                key={item.slug}
+                type="button"
+                variant={category === item.slug ? "default" : "outline"}
+                onClick={() => setCategory(item.slug)}
+              >
+                {item.name}
+              </Button>
+            ))}
+          </div>
+
+          {debouncedQuery.trim().length === 0 && category === "all" ? (
+            <section className="flex flex-col gap-3">
+              <h2 className="text-base font-medium">Popüler servisler</h2>
+              <ServiceGrid services={popular} onSelect={chooseService} />
+            </section>
+          ) : null}
+
+          <section className="flex flex-col gap-3">
+            <h2 className="text-base font-medium">Tüm servisler</h2>
+            {filtered.length === 0 ? (
+              <p className="text-muted-foreground text-sm">
+                Eşleşen servis yok. Özel abonelik ekleyebilirsin.
+              </p>
+            ) : (
+              <ServiceGrid services={filtered} onSelect={chooseService} />
+            )}
+          </section>
+
+          <Button type="button" variant="secondary" onClick={chooseCustom}>
+            Listede yok → Özel abonelik
+          </Button>
+        </div>
+      ) : null}
+
+      {step === 2 && !custom && service ? (
+        <div className="flex flex-col gap-4">
+          <div className="flex items-center gap-3">
+            <ServiceAvatar
+              name={service.name}
+              brandColor={service.brandColor}
+            />
+            <div>
+              <h2 className="text-lg font-semibold">{service.name}</h2>
+              <p className="text-muted-foreground text-sm">Planını seç.</p>
+            </div>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {service.plans.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => choosePlan(item)}
+                className="bg-card ring-foreground/10 hover:bg-muted focus-visible:ring-ring flex min-h-11 flex-col gap-2 rounded-xl p-4 text-left ring-1 focus-visible:ring-3 focus-visible:outline-none"
+              >
+                <span className="font-medium">{item.name}</span>
+                <MoneyText
+                  amountMinor={item.priceMinor}
+                  currency={item.currency}
+                />
+                <span className="flex flex-wrap gap-2">
+                  <Badge variant="outline">{item.maxMembers} kişi</Badge>
+                  {item.isStudent ? (
+                    <Badge variant="secondary">Öğrenci</Badge>
+                  ) : null}
+                </span>
+              </button>
+            ))}
+          </div>
+          <div className="flex flex-col gap-2">
+            <Label htmlFor="elle-fiyat">Fiyatı elle değiştir</Label>
+            <Input
+              id="elle-fiyat"
+              inputMode="decimal"
+              value={details.priceInput}
+              onChange={(event) =>
+                setDetails((current) => ({
+                  ...current,
+                  priceInput: event.target.value,
+                }))
+              }
+              placeholder="Plan seçince dolar, istersen değiştir"
+            />
+          </div>
+          <Button type="button" variant="outline" onClick={() => setStep(1)}>
+            Geri
+          </Button>
+        </div>
+      ) : null}
+
+      {step === 2 && custom ? (
+        <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-2">
+            <Label htmlFor="ozel-ad">Abonelik adı</Label>
+            <Input
+              id="ozel-ad"
+              value={customName}
+              maxLength={NAME_MAX_LENGTH + 20}
+              onChange={(event) => setCustomName(event.target.value)}
+            />
+          </div>
+          <div className="flex flex-col gap-2">
+            <Label htmlFor="ozel-kategori">Kategori</Label>
+            <select
+              id="ozel-kategori"
+              className="border-input focus-visible:border-ring focus-visible:ring-ring/50 h-11 w-full rounded-lg border bg-transparent px-3 text-base outline-none focus-visible:ring-3"
+              value={customCategoryId}
+              onChange={(event) => setCustomCategoryId(event.target.value)}
+            >
+              {categories.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.name}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="flex flex-col gap-2">
+            <Label htmlFor="ozel-plan">Plan adı</Label>
+            <Input
+              id="ozel-plan"
+              value={details.planName}
+              maxLength={NAME_MAX_LENGTH}
+              onChange={(event) =>
+                setDetails((current) => ({
+                  ...current,
+                  planName: event.target.value,
+                }))
+              }
+            />
+          </div>
+          <div className="flex flex-col gap-2">
+            <Label htmlFor="ozel-tutar">Tutar</Label>
+            <Input
+              id="ozel-tutar"
+              inputMode="decimal"
+              value={details.priceInput}
+              onChange={(event) =>
+                setDetails((current) => ({
+                  ...current,
+                  priceInput: event.target.value,
+                }))
+              }
+              placeholder="0 veya 149,99"
+            />
+          </div>
+          <div className="flex gap-2">
+            <Button type="button" variant="outline" onClick={() => setStep(1)}>
+              Geri
+            </Button>
+            <Button type="button" onClick={goCustomDetails}>
+              Devam
+            </Button>
+          </div>
+        </div>
+      ) : null}
+
+      {step === 3 ? (
+        <div className="flex flex-col gap-4">
+          <SubscriptionFields
+            value={details}
+            onChange={setDetails}
+            showPlanPrice
+          />
+          <div className="flex gap-2">
+            <Button type="button" variant="outline" onClick={() => setStep(2)}>
+              Geri
+            </Button>
+            <Button type="button" onClick={submit} disabled={pending}>
+              {pending ? "Kaydediliyor…" : "Kaydet"}
+            </Button>
+          </div>
+        </div>
+      ) : null}
+
+      {error ? (
+        <p role="alert" className="text-danger text-sm">
+          {error}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+function ServiceGrid({
+  services,
+  onSelect,
+}: {
+  services: CatalogService[];
+  onSelect: (service: CatalogService) => void;
+}) {
+  return (
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+      {services.map((item) => (
+        <button
+          key={item.id}
+          type="button"
+          onClick={() => onSelect(item)}
+          className="bg-card ring-foreground/10 hover:bg-muted focus-visible:ring-ring flex min-h-11 flex-col items-start gap-3 rounded-xl p-4 text-left ring-1 focus-visible:ring-3 focus-visible:outline-none"
+        >
+          <ServiceAvatar name={item.name} brandColor={item.brandColor} />
+          <span className="font-medium">{item.name}</span>
+          <span
+            className={cn(
+              "rounded-full px-2 py-0.5 text-xs",
+              CATEGORY_TONE_CLASS[
+                item.categorySlug as keyof typeof CATEGORY_TONE_CLASS
+              ] ?? CATEGORY_TONE_CLASS.diger,
+            )}
+          >
+            {item.categoryName}
+          </span>
+        </button>
+      ))}
+    </div>
+  );
+}

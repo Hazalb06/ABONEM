@@ -2,6 +2,9 @@
 node_modules/
 .pnpm-store/
 
+# Prisma istemcisi (generate ile üretilir)
+src/generated/prisma/
+
 # Next.js / build çıktıları
 .next/
 out/

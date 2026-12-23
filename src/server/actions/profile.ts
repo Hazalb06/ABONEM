@@ -1,0 +1,123 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
+import { z } from "zod";
+
+import { normalizeEmail, parseBudgetToMinor } from "@/lib/auth-rules";
+import { PRICE_MINOR_MAX } from "@/lib/money";
+import { auth } from "@/server/auth";
+import { prisma } from "@/server/db";
+import { requireUser } from "@/server/session";
+
+const profileSchema = z.object({
+  name: z
+    .string()
+    .trim()
+    .min(2, "Ad en az 2 karakter olmalı.")
+    .max(80, "Ad en fazla 80 karakter olabilir."),
+  defaultCurrency: z.enum(["TRY", "USD", "EUR"]),
+  monthlyBudget: z.string().max(20),
+  notifyRenewals: z.boolean(),
+  notifyPriceChanges: z.boolean(),
+  notifyEmail: z.boolean(),
+  reminderDaysBefore: z.coerce
+    .number()
+    .int()
+    .refine((value) => value === 1 || value === 3 || value === 7, {
+      message: "Hatırlatma 1, 3 veya 7 gün önce olmalı.",
+    }),
+});
+
+export type ProfileState = {
+  error?: string;
+  success?: string;
+};
+
+export async function updateProfile(
+  _prev: ProfileState,
+  formData: FormData,
+): Promise<ProfileState> {
+  const user = await requireUser();
+  const parsed = profileSchema.safeParse({
+    name: formData.get("name"),
+    defaultCurrency: formData.get("defaultCurrency"),
+    monthlyBudget: String(formData.get("monthlyBudget") ?? ""),
+    notifyRenewals: formData.get("notifyRenewals") === "on",
+    notifyPriceChanges: formData.get("notifyPriceChanges") === "on",
+    notifyEmail: formData.get("notifyEmail") === "on",
+    reminderDaysBefore: formData.get("reminderDaysBefore"),
+  });
+
+  if (!parsed.success) {
+    return { error: parsed.error.issues[0]?.message ?? "Bilgileri kontrol et." };
+  }
+
+  const monthlyBudgetMinor = parseBudgetToMinor(parsed.data.monthlyBudget);
+  if (parsed.data.monthlyBudget.trim() && monthlyBudgetMinor === null) {
+    return { error: "Aylık bütçeyi 1.500,00 gibi yaz." };
+  }
+  if (
+    monthlyBudgetMinor !== null &&
+    (monthlyBudgetMinor < 0 || monthlyBudgetMinor > PRICE_MINOR_MAX)
+  ) {
+    return { error: "Aylık bütçe izin verilen aralığın dışında." };
+  }
+
+  await auth.api.updateUser({
+    body: { name: parsed.data.name },
+    headers: await headers(),
+  });
+
+  await prisma.userSettings.upsert({
+    where: { userId: user.id },
+    create: {
+      userId: user.id,
+      defaultCurrency: parsed.data.defaultCurrency,
+      monthlyBudgetMinor,
+      notifyRenewals: parsed.data.notifyRenewals,
+      notifyPriceChanges: parsed.data.notifyPriceChanges,
+      notifyEmail: parsed.data.notifyEmail,
+      reminderDaysBefore: parsed.data.reminderDaysBefore,
+    },
+    update: {
+      defaultCurrency: parsed.data.defaultCurrency,
+      monthlyBudgetMinor,
+      notifyRenewals: parsed.data.notifyRenewals,
+      notifyPriceChanges: parsed.data.notifyPriceChanges,
+      notifyEmail: parsed.data.notifyEmail,
+      reminderDaysBefore: parsed.data.reminderDaysBefore,
+    },
+  });
+
+  revalidatePath("/profil");
+  revalidatePath("/panel");
+  return { success: "Profilin kaydedildi." };
+}
+
+export async function deleteAccount(
+  _prev: ProfileState,
+  formData: FormData,
+): Promise<ProfileState> {
+  const user = await requireUser();
+  const typedEmail = normalizeEmail(String(formData.get("confirmEmail") ?? ""));
+
+  if (typedEmail !== normalizeEmail(user.email)) {
+    return { error: "Hesabı silmek için e-posta adresini aynı şekilde yaz." };
+  }
+
+  await prisma.$transaction([
+    prisma.subscription.deleteMany({ where: { userId: user.id } }),
+    prisma.notification.deleteMany({ where: { userId: user.id } }),
+    prisma.aiInsight.deleteMany({ where: { userId: user.id } }),
+    prisma.userSettings.deleteMany({ where: { userId: user.id } }),
+  ]);
+
+  await auth.api.deleteUser({
+    body: {},
+    headers: await headers(),
+  });
+
+  redirect("/");
+}

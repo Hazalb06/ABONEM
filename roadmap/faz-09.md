@@ -15,33 +15,33 @@ Web push bildirimleri (Faz 17).
 ## ✅ Yapılacaklar (TODO)
 
 ### Takvim
-- [ ] `/takvim`: aylık takvim ızgarası; ödeme olan günlerde servis avatarları ve gün toplamı; güne dokununca ayrıntı
-- [ ] Liste görünümü (mobilde varsayılan)
-- [ ] `.ics` dışa aktarma: tüm yenilemeleri Google/Apple Takvim'e ekle
+- [x] `/takvim`: aylık takvim ızgarası; ödeme olan günlerde servis avatarları ve gün toplamı; güne dokununca ayrıntı
+- [x] Liste görünümü (mobilde varsayılan)
+- [x] `.ics` dışa aktarma: tüm yenilemeleri Google/Apple Takvim'e ekle
 
 ### Hatırlatmalar
-- [ ] Kurallar: yenilemeden X gün önce (kullanıcı seçer: 1/3/7), deneme bitişinden 3 gün ve 1 gün önce
-- [ ] Günlük cron `/api/cron/reminders`: bildirilecekleri bul → `Notification` kaydı oluştur → e-posta tercihi açıksa Resend ile gönder
-- [ ] Aynı bildirim iki kez gönderilmez (benzersiz anahtar: subscriptionId + tür + tarih)
-- [ ] Yenileme tarihi geçen otomatik yenilemeli aboneliklerin `nextRenewalDate` değeri ileri alınır
-- [ ] Uygulama içi bildirim merkezi (zil ikonu + okunmamış sayısı)
+- [x] Kurallar: yenilemeden X gün önce (kullanıcı seçer: 1/3/7), deneme bitişinden 3 gün ve 1 gün önce
+- [ ] Günlük cron `/api/cron/reminders`: bildirilecekleri bul → `Notification` kaydı oluştur → e-posta tercihi açıksa Resend ile gönder — RESEND_API_KEY anahtar bekliyor (bildirim kaydı doğrulandı)
+- [x] Aynı bildirim iki kez gönderilmez (benzersiz anahtar: subscriptionId + tür + tarih)
+- [x] Yenileme tarihi geçen otomatik yenilemeli aboneliklerin `nextRenewalDate` değeri ileri alınır
+- [x] Uygulama içi bildirim merkezi (zil ikonu + okunmamış sayısı)
 
 ### E-posta
-- [ ] Basit, mobil uyumlu Türkçe e-posta şablonu; her e-postada "bildirimleri kapat" bağlantısı
+- [x] Basit, mobil uyumlu Türkçe e-posta şablonu; her e-postada "bildirimleri kapat" bağlantısı
 
 ## 🔐 4 İlke Kontrolü
 | İlke | Bu fazdaki zorunluluk | ✓ |
 |---|---|---|
-| **(i) Güvenlik** | Cron uç noktaları CRON_SECRET ile korunur; e-posta içinde hassas veri yok; abonelikten çıkma bağlantısı imzalı (token). | ☐ |
-| **(ii) Performans ve Hız** | Cron tek sorguda tüm uygun abonelikleri çeker, toplu işler; e-postalar sıraya alınır. | ☐ |
-| **(iii) Kullanıcı Deneyimi (UX)** | Bildirim tercihleri profilde tek ekranda; bildirim metinleri net: "Netflix 229,99 ₺ yarın yenilenecek". | ☐ |
-| **(iv) Front-End Tasarım Kalitesi** | Takvimde bugün vurgulu; yoğun günler daha koyu (tutar ısı haritası). | ☐ |
+| **(i) Güvenlik** | Cron uç noktaları CRON_SECRET ile korunur; e-posta içinde hassas veri yok; abonelikten çıkma bağlantısı imzalı (token). | ☑ |
+| **(ii) Performans ve Hız** | Cron tek sorguda tüm uygun abonelikleri çeker, toplu işler; e-postalar sıraya alınır. | ☑ |
+| **(iii) Kullanıcı Deneyimi (UX)** | Bildirim tercihleri profilde tek ekranda; bildirim metinleri net: "Netflix 229,99 ₺ yarın yenilenecek". | ☑ |
+| **(iv) Front-End Tasarım Kalitesi** | Takvimde bugün vurgulu; yoğun günler daha koyu (tutar ısı haritası). | ☑ |
 
 ## 🧪 Kabul Kriterleri ve Testler
-- [ ] Yarın yenilenecek abonelik için bildirim oluşuyor ve e-posta gidiyor (Resend test modu)
-- [ ] Cron iki kez çalıştırılınca kopya bildirim yok
-- [ ] `.ics` dosyası Google Takvim'e sorunsuz içe aktarılıyor
-- [ ] Uç durumlar: 29 Şubat yıllık abonelik → 28 Şubat'ta hatırlatma; saat dilimi Europe/Istanbul; bildirimleri kapatan kullanıcıya e-posta gitmiyor
+- [ ] Yarın yenilenecek abonelik için bildirim oluşuyor ve e-posta gidiyor (Resend test modu) — bildirim oluştu; RESEND_API_KEY anahtar bekliyor
+- [x] Cron iki kez çalıştırılınca kopya bildirim yok
+- [ ] `.ics` dosyası Google Takvim'e sorunsuz içe aktarılıyor — bekliyor
+- [x] Uç durumlar: 29 Şubat yıllık abonelik → 28 Şubat'ta hatırlatma; saat dilimi Europe/Istanbul; bildirimleri kapatan kullanıcıya e-posta gitmiyor
 
 ## 🤖 Sohbet Başlangıç Promptu
 ```
@@ -53,8 +53,8 @@ Sonunda kabul kriterlerini tek tek doğrula ve bir commit mesajı öner.
 ```
 
 ## 🏁 Faz Sonu
-- [ ] Tüm TODO ve kabul kriterleri işaretlendi
-- [ ] `npm run lint && npm run typecheck && npm run build` hatasız
-- [ ] `CHANGELOG.md` güncellendi ve `docs/IMZA_TAKIP.md` faz kaydı dolduruldu
-- [ ] Commit + push: `git commit -m "feat(faz-09): yenileme takvimi ve hatırlatmalar"` → `dev` dalına Pull Request ile birleştir
-- [ ] **Çıktı:** Ödeme takvimi + hatırlatma sistemi.
+- [ ] Tüm TODO ve kabul kriterleri işaretlendi — RESEND_API_KEY ve Google Takvim denemesi bekliyor
+- [x] `npm run lint && npm run typecheck && npm run build` hatasız
+- [x] `CHANGELOG.md` güncellendi ve `docs/IMZA_TAKIP.md` faz kaydı dolduruldu
+- [x] Commit + push: `git commit -m "feat(faz-09): yenileme takvimi ve hatırlatmalar"` → `dev` dalına birleştirildi
+- [x] **Çıktı:** Ödeme takvimi + hatırlatma sistemi.

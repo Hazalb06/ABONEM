@@ -1,0 +1,269 @@
+import {
+  addBillingCycle,
+  istanbulTodayUtc,
+  toIsoDateUtc,
+  type BillingCycleValue,
+} from "@/lib/calc";
+import { formatMoney, formatRelative } from "@/lib/format";
+
+export const REMINDER_DAY_OPTIONS = [1, 3, 7] as const;
+export type ReminderDayOption = (typeof REMINDER_DAY_OPTIONS)[number];
+
+export const TRIAL_REMINDER_DAYS = [3, 1] as const;
+
+export const NOTIFICATION_TYPES = {
+  renewal: "renewal",
+  trial3: "trial_3",
+  trial1: "trial_1",
+} as const;
+
+export type NotificationType =
+  (typeof NOTIFICATION_TYPES)[keyof typeof NOTIFICATION_TYPES];
+
+const DAY_MS = 86_400_000;
+const MAX_OCCURRENCE_STEPS = 2400;
+
+export type ReminderSubscription = {
+  id: string;
+  name: string;
+  priceMinor: number;
+  currency: string;
+  billingCycle: BillingCycleValue;
+  startDate: Date;
+  nextRenewalDate: Date;
+  status: "ACTIVE" | "TRIAL" | "PAUSED" | "CANCELLED";
+  trialEndsAt: Date | null;
+  autoRenew: boolean;
+};
+
+export type DueReminder = {
+  subscriptionId: string;
+  type: NotificationType;
+  scheduledFor: Date;
+  eventDate: Date;
+  title: string;
+  body: string;
+};
+
+export function isReminderDayOption(value: number): value is ReminderDayOption {
+  return (REMINDER_DAY_OPTIONS as readonly number[]).includes(value);
+}
+
+export function normalizeReminderDays(value: number): ReminderDayOption {
+  return isReminderDayOption(value) ? value : 3;
+}
+
+export function utcDay(date: Date): Date {
+  return new Date(
+    Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()),
+  );
+}
+
+export function addUtcDays(date: Date, days: number): Date {
+  return new Date(utcDay(date).getTime() + days * DAY_MS);
+}
+
+export function daysBetweenUtc(from: Date, to: Date): number {
+  return Math.round((utcDay(to).getTime() - utcDay(from).getTime()) / DAY_MS);
+}
+
+export function isLeapYear(year: number): boolean {
+  return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+}
+
+export function isFeb29(date: Date): boolean {
+  return date.getUTCMonth() === 1 && date.getUTCDate() === 29;
+}
+
+export function yearlyOccurrenceInYear(startDate: Date, year: number): Date {
+  const month = startDate.getUTCMonth();
+  const day = startDate.getUTCDate();
+
+  if (month === 1 && day === 29 && !isLeapYear(year)) {
+    return new Date(Date.UTC(year, 1, 28));
+  }
+
+  return new Date(Date.UTC(year, month, day));
+}
+
+export function reminderDateForEvent(options: {
+  eventDate: Date;
+  daysBefore: number;
+  startDate: Date;
+  billingCycle: BillingCycleValue;
+}): Date {
+  const event = utcDay(options.eventDate);
+  const yearlyFeb29 =
+    options.billingCycle === "YEARLY" && isFeb29(options.startDate);
+
+  if (yearlyFeb29 && !isLeapYear(event.getUTCFullYear())) {
+    const conceptual = new Date(Date.UTC(event.getUTCFullYear(), 2, 1));
+    return addUtcDays(conceptual, -options.daysBefore);
+  }
+
+  return addUtcDays(event, -options.daysBefore);
+}
+
+export function reminderCopy(options: {
+  name: string;
+  priceMinor: number;
+  currency: string;
+  eventDate: Date;
+  kind: "renewal" | "trial";
+  now?: Date;
+}): { title: string; body: string } {
+  const when = formatRelative(options.eventDate, options.now);
+  const amount = formatMoney(options.priceMinor, options.currency);
+
+  if (options.kind === "trial") {
+    const title = `${options.name} denemesi ${when} bitecek`;
+    return {
+      title,
+      body: `${options.name} deneme süresi ${when} sona eriyor.`,
+    };
+  }
+
+  const title = `${options.name} ${amount} ${when} yenilenecek`;
+  return {
+    title,
+    body: `${options.name} aboneliğin ${amount} tutarıyla ${when} yenilenecek.`,
+  };
+}
+
+function occurrencesInWindow(
+  item: ReminderSubscription,
+  from: Date,
+  to: Date,
+): Date[] {
+  const dates: Date[] = [];
+  let next = utcDay(item.nextRenewalDate);
+  let steps = 0;
+
+  if (item.billingCycle === "YEARLY" && isFeb29(item.startDate)) {
+    const startYear = from.getUTCFullYear();
+    const endYear = to.getUTCFullYear();
+    for (let year = startYear; year <= endYear; year += 1) {
+      const occurrence = yearlyOccurrenceInYear(item.startDate, year);
+      if (
+        occurrence.getTime() >= from.getTime() &&
+        occurrence.getTime() <= to.getTime()
+      ) {
+        dates.push(occurrence);
+      }
+    }
+    return dates;
+  }
+
+  while (next.getTime() < from.getTime() && steps < MAX_OCCURRENCE_STEPS) {
+    next = addBillingCycle(next, item.billingCycle);
+    steps += 1;
+  }
+
+  while (next.getTime() <= to.getTime() && steps < MAX_OCCURRENCE_STEPS) {
+    dates.push(next);
+    next = addBillingCycle(next, item.billingCycle);
+    steps += 1;
+  }
+
+  return dates;
+}
+
+export function collectDueReminders(options: {
+  subscriptions: ReminderSubscription[];
+  reminderDaysBefore: number;
+  notifyRenewals: boolean;
+  now?: Date;
+}): DueReminder[] {
+  if (!options.notifyRenewals) {
+    return [];
+  }
+
+  const today = istanbulTodayUtc(options.now);
+  const daysBefore = normalizeReminderDays(options.reminderDaysBefore);
+  const windowEnd = addUtcDays(today, Math.max(daysBefore, 3));
+  const due: DueReminder[] = [];
+
+  for (const item of options.subscriptions) {
+    if (item.status !== "ACTIVE" && item.status !== "TRIAL") {
+      continue;
+    }
+
+    if (item.status === "TRIAL" && item.trialEndsAt) {
+      const trialEnd = utcDay(item.trialEndsAt);
+      for (const trialDays of TRIAL_REMINDER_DAYS) {
+        const reminderDay = addUtcDays(trialEnd, -trialDays);
+        if (reminderDay.getTime() !== today.getTime()) {
+          continue;
+        }
+        if (trialEnd.getTime() < today.getTime()) {
+          continue;
+        }
+
+        const type =
+          trialDays === 3
+            ? NOTIFICATION_TYPES.trial3
+            : NOTIFICATION_TYPES.trial1;
+        const copy = reminderCopy({
+          name: item.name,
+          priceMinor: item.priceMinor,
+          currency: item.currency,
+          eventDate: trialEnd,
+          kind: "trial",
+          now: options.now,
+        });
+        due.push({
+          subscriptionId: item.id,
+          type,
+          scheduledFor: trialEnd,
+          eventDate: trialEnd,
+          title: copy.title,
+          body: copy.body,
+        });
+      }
+    }
+
+    if (!item.autoRenew && item.status !== "TRIAL") {
+      continue;
+    }
+
+    const events = occurrencesInWindow(item, today, windowEnd);
+    for (const eventDate of events) {
+      const reminderDay = reminderDateForEvent({
+        eventDate,
+        daysBefore,
+        startDate: item.startDate,
+        billingCycle: item.billingCycle,
+      });
+      if (reminderDay.getTime() !== today.getTime()) {
+        continue;
+      }
+
+      const copy = reminderCopy({
+        name: item.name,
+        priceMinor: item.priceMinor,
+        currency: item.currency,
+        eventDate,
+        kind: "renewal",
+        now: options.now,
+      });
+      due.push({
+        subscriptionId: item.id,
+        type: NOTIFICATION_TYPES.renewal,
+        scheduledFor: eventDate,
+        eventDate,
+        title: copy.title,
+        body: copy.body,
+      });
+    }
+  }
+
+  return due;
+}
+
+export function notificationDedupeKey(item: {
+  subscriptionId: string;
+  type: string;
+  scheduledFor: Date;
+}): string {
+  return `${item.subscriptionId}:${item.type}:${toIsoDateUtc(item.scheduledFor)}`;
+}

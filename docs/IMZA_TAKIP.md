@@ -5,16 +5,16 @@
 
 | Faz | Başlık | Bitiş tarihi | Sohbet (ayrı) | Commit / PR | Testler geçti mi? | Danışman onayı |
 |---|---|---|---|---|---|---|
-| 01 | Proje Kurulumu ve Geliştirme Ortamı | | | | ☐ | ☐ |
-| 02 | Tasarım Sistemi ve Ana Yerleşim | | | | ☐ | ☐ |
-| 03 | Veritabanı Şeması | | | | ☐ | ☐ |
-| 04 | Kimlik Doğrulama ve Hesap | | | | ☐ | ☐ |
-| 05 | Abonelik Ekleme, Düzenleme, Silme ve Hazır Şablonlar | | | | ☐ | ☐ |
-| 06 | Kategori ve Döviz Desteği | | | | ☐ | ☐ |
-| 07 | Ana Panel (Dashboard) | | | | ☐ | ☐ |
-| 08 | Grafikler ve Harcama Geçmişi | | | | ☐ | ☐ |
-| 09 | Yenileme Takvimi ve Hatırlatmalar | | | | ☐ | ☐ |
-| 10 | Kullanım Takibi | | | | ☐ | ☐ |
+| 01 | Proje Kurulumu ve Geliştirme Ortamı | 21.12.2026 | Faz 01 ayrı sohbet | `84c9ee6` · PR #1 | Yerel testler geçti; GitHub CI ve Dependabot bekliyor | ☐ |
+| 02 | Tasarım Sistemi ve Ana Yerleşim | 22.12.2026 | Faz 02 ayrı sohbet | `feee103` · [PR #2](https://github.com/Hazalb06/ABONEM/pull/2) | lint, typecheck, test, build ve Lighthouse erişilebilirlik 100 geçti | ☐ |
+| 03 | Veritabanı Şeması | 22.12.2026 | Faz 03 ayrı sohbet | `885db2e` | lint, typecheck, test, build, migrate ve seed geçti | ☐ |
+| 04 | Kimlik Doğrulama ve Hesap | 22.12.2026 | Faz 04 ayrı sohbet | `cf841ed` | lint, typecheck, test ve build geçti; e-posta/şifre kabul testleri geçti; Google girişi ve şifre sıfırlama e-postası anahtar bekliyor | ☐ |
+| 05 | Abonelik Ekleme, Düzenleme, Silme ve Hazır Şablonlar | 22.12.2026 | Faz 05 ayrı sohbet | `ab2f534` | lint, typecheck, test, build ve kabul testleri geçti | ☐ |
+| 06 | Kategori ve Döviz Desteği | 22.12.2026 | Faz 06 ayrı sohbet | `558a48c` | lint, typecheck, test, build ve kabul testleri geçti; CRON_SECRET anahtar bekliyor | ☐ |
+| 07 | Ana Panel (Dashboard) | 22.12.2026 | Faz 07 ayrı sohbet | `3eeeb89` | lint, typecheck, test, build, kabul testleri ve mobil Lighthouse Performance 100 geçti | ☐ |
+| 08 | Grafikler ve Harcama Geçmişi | 22.12.2026 | Faz 08 ayrı sohbet | `797ebca` | lint, typecheck, test, build ve kabul testleri geçti | ☐ |
+| 09 | Yenileme Takvimi ve Hatırlatmalar | 22.12.2026 | Faz 09 ayrı sohbet | `adb54e7` | lint, typecheck, test, build geçti; cron kopya/tarih/kapatma doğrulandı; RESEND_API_KEY ve Google Takvim denemesi bekliyor | ☐ |
+| 10 | Kullanım Takibi | 22.12.2026 | Faz 10 ayrı sohbet | `fc8d22a` | lint, typecheck, test, build ve kabul testleri geçti; check-in hız sınırı yük testi bekliyor | ☐ |
 | 11 | Kâr/Zarar Şeması ve Karar Matrisi | | | | ☐ | ☐ |
 | 12 | Bütçe ve Uyarılar | | | | ☐ | ☐ |
 | 13 | Ortak Abonelik Bölüşümü | | | | ☐ | ☐ |

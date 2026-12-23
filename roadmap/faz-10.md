@@ -15,30 +15,30 @@ Kâr/zarar kararları (Faz 11).
 ## ✅ Yapılacaklar (TODO)
 
 ### Veri toplama
-- [ ] Hızlı check-in: abonelik kartında "Bugün kullandım ✓" düğmesi (günde 1 kez sayılır)
-- [ ] Kullanım sıklığı tahmini: her abonelikte tek soru: "Ne sıklıkla kullanıyorsun?" (Her gün / Haftada birkaç / Ayda birkaç / Nadiren / Hiç) + önem derecesi (1–5 yıldız)
-- [ ] Haftalık mini anket: panelde "Bu hafta hangilerini kullandın?" çoklu seçim kartı (tek ekranda tüm abonelikler)
+- [x] Hızlı check-in: abonelik kartında "Bugün kullandım ✓" düğmesi (günde 1 kez sayılır)
+- [x] Kullanım sıklığı tahmini: her abonelikte tek soru: "Ne sıklıkla kullanıyorsun?" (Her gün / Haftada birkaç / Ayda birkaç / Nadiren / Hiç) + önem derecesi (1–5 yıldız)
+- [x] Haftalık mini anket: panelde "Bu hafta hangilerini kullandın?" çoklu seçim kartı (tek ekranda tüm abonelikler)
 
 ### Hesaplar (`src/lib/usage.ts`)
-- [ ] Son 30 gün kullanım sayısı (check-in varsa onu, yoksa tahmini sıklığı kullan)
-- [ ] **Kullanım başı maliyet** = aylık eşdeğer ÷ aylık kullanım (ör. 229,99 ₺ / 3 = 76,66 ₺/kullanım)
-- [ ] "Son kullanım" tarihi; 30+ gündür kullanılmayanları işaretle → panel "Dikkat" kutusu
+- [x] Son 30 gün kullanım sayısı (check-in varsa onu, yoksa tahmini sıklığı kullan)
+- [x] **Kullanım başı maliyet** = aylık eşdeğer ÷ aylık kullanım (ör. 229,99 ₺ / 3 = 76,66 ₺/kullanım)
+- [x] "Son kullanım" tarihi; 30+ gündür kullanılmayanları işaretle → panel "Dikkat" kutusu
 
 ### Arayüz
-- [ ] Abonelik ayrıntısında son 8 haftanın kullanım şeridi (küçük kutucuklar)
+- [x] Abonelik ayrıntısında son 8 haftanın kullanım şeridi (küçük kutucuklar)
 
 ## 🔐 4 İlke Kontrolü
 | İlke | Bu fazdaki zorunluluk | ✓ |
 |---|---|---|
-| **(i) Güvenlik** | Check-in Server Action'ı hız sınırlı ve yalnızca sahibine açık; gelecekteki tarihe check-in yapılamaz. | ☐ |
-| **(ii) Performans ve Hız** | Check-in iyimser güncelleme; kullanım sayıları tek gruplu sorguyla (`groupBy`) alınır. | ☐ |
-| **(iii) Kullanıcı Deneyimi (UX)** | Veri girişi tek dokunuş; kullanıcı hiç check-in yapmasa da tahmini sıklıkla hesap çalışır; "neden soruyoruz" açıklaması. | ☐ |
-| **(iv) Front-End Tasarım Kalitesi** | Kullanım başı maliyet renk kodlu ama metinle de belirtilir ("pahalı / makul / ucuz"). | ☐ |
+| **(i) Güvenlik** | Check-in Server Action'ı hız sınırlı ve yalnızca sahibine açık; gelecekteki tarihe check-in yapılamaz. | ☑ |
+| **(ii) Performans ve Hız** | Check-in iyimser güncelleme; kullanım sayıları tek gruplu sorguyla (`groupBy`) alınır. | ☑ |
+| **(iii) Kullanıcı Deneyimi (UX)** | Veri girişi tek dokunuş; kullanıcı hiç check-in yapmasa da tahmini sıklıkla hesap çalışır; "neden soruyoruz" açıklaması. | ☑ |
+| **(iv) Front-End Tasarım Kalitesi** | Kullanım başı maliyet renk kodlu ama metinle de belirtilir ("pahalı / makul / ucuz"). | ☑ |
 
 ## 🧪 Kabul Kriterleri ve Testler
-- [ ] Check-in sonrası kullanım başı maliyet anında güncelleniyor
-- [ ] Uç durumlar: 0 kullanım → maliyet "∞" yerine "Bu ay hiç kullanılmadı"; aynı gün ikinci check-in sayılmıyor; deneme aboneliğinde maliyet 0
-- [ ] `usage.ts` birim testleri geçiyor
+- [x] Check-in sonrası kullanım başı maliyet anında güncelleniyor
+- [x] Uç durumlar: 0 kullanım → maliyet "∞" yerine "Bu ay hiç kullanılmadı"; aynı gün ikinci check-in sayılmıyor; deneme aboneliğinde maliyet 0
+- [x] `usage.ts` birim testleri geçiyor
 
 ## 🤖 Sohbet Başlangıç Promptu
 ```
@@ -50,8 +50,8 @@ Sonunda kabul kriterlerini tek tek doğrula ve bir commit mesajı öner.
 ```
 
 ## 🏁 Faz Sonu
-- [ ] Tüm TODO ve kabul kriterleri işaretlendi
-- [ ] `npm run lint && npm run typecheck && npm run build` hatasız
-- [ ] `CHANGELOG.md` güncellendi ve `docs/IMZA_TAKIP.md` faz kaydı dolduruldu
-- [ ] Commit + push: `git commit -m "feat(faz-10): kullanım takibi"` → `dev` dalına Pull Request ile birleştir
-- [ ] **Çıktı:** Kullanım takibi ve kullanım başı maliyet.
+- [x] Tüm TODO ve kabul kriterleri işaretlendi
+- [x] `npm run lint && npm run typecheck && npm run build` hatasız
+- [x] `CHANGELOG.md` güncellendi ve `docs/IMZA_TAKIP.md` faz kaydı dolduruldu
+- [x] Commit + push: `git commit -m "feat(faz-10): kullanım takibi"` → `dev` dalına birleştirildi
+- [x] **Çıktı:** Kullanım takibi ve kullanım başı maliyet.

@@ -2,7 +2,93 @@
 
 Her faz bitince buraya bir kayıt eklenir. En yeni kayıt en üstte.
 
+## [Faz 10] Kullanım takibi (22.12.2026)
+
+- Abonelik kartında "Bugün kullandım" check-in'i günde bir kez sayılır ve kullanım başı maliyeti anında günceller
+- Check-in yoksa "Ne sıklıkla kullanıyorsun?" tahmini ve 1–5 önem derecesi hesabı çalıştırır
+- Panelde "Bu hafta hangilerini kullandın?" çoklu seçim kartı
+- Son 30 gün kullanımı, kullanım başı maliyet (ucuz / makul / pahalı) ve 30+ gün kullanılmayanlar Dikkat kutusunda
+- 0 kullanım "Bu ay hiç kullanılmadı" der; deneme aboneliğinde maliyet 0
+- Abonelik ayrıntısında son 8 haftanın kullanım şeridi
+- `usage.ts` birim testleri; check-in hız sınırlı ve gelecekteki tarihi reddeder
+
+## [Faz 09] Yenileme takvimi ve hatırlatmalar (22.12.2026)
+
+- `/takvim` aylık ızgara, mobilde varsayılan liste, gün ayrıntısı ve `.ics` dışa aktarma
+- Günlük `/api/cron/reminders` yenileme (1/3/7 gün) ve deneme (3 gün / 1 gün) bildirimlerini `Notification` tablosuna yazar; aynı kayıt iki kez oluşmaz
+- Geçmiş otomatik yenileme tarihleri ileri alınır; zil ikonu okunmamış sayısını gösterir
+- Profilde 1/3/7 gün ve e-posta tercihi; imzalı bağlantı bildirimleri kapatır
+- Resend e-postası `RESEND_API_KEY` bekliyor; Google Takvim içe aktarma denemesi bekliyor
+
+## [Faz 08] Grafikler ve harcama geçmişi (22.12.2026)
+
+- `/analiz` kategori dağılımını halka grafik ve tutar/yüzde tablosuyla gösterir; dönem seçici Bu ay / Son 3 ay / Bu yıl
+- Bu ay kategori toplamı panel aylık toplamıyla aynıdır; son 12 ay trendi başlangıç, iptal ve fiyat geçmişinden hesaplanır
+- Gelecek 12 ay projeksiyonunda yıllık ödemeler yenileme ayında tepe yapar
+- Recharts 3 grafikleri `next/dynamic` ile yalnızca istemcide yüklenir; veri sunucuda hazırlanır
+- `monthlySpendHistory` birim testleri; tek kategori, yeni kullanıcı ve 50+ abonelik uç durumları
+
+## [Faz 07] Ana panel (dashboard) (22.12.2026)
+
+- `/panel` aylık toplamı en üstte ve en büyük gösterir; yıllık projeksiyon, aktif sayı ve bu ay kalan ödeme kartları `tr-TR` tutarlarla durur
+- Bütçe varsa ilerleme çubuğu; yaklaşan 7 günlük ödemeler tarih, servis ve tutarla listelenir
+- Dikkat kutusunda 3 gün içinde biten denemeler; kullanılmayanlar Faz 10 sonrası dolar
+- En pahalı 5 abonelik aylık TL karşılığına göre sıralanır
+- Hiç abonelik yoksa "3 aboneliğini ekle, harcamanı gör" karşılama ekranı ve popüler servis kısayolları
+- Veriler `src/server/queries/dashboard.ts` içinde `userId` ile ve `Promise.all` ile çekilir; `loading.tsx` ve `error.tsx` eklendi
+
+## [Faz 06] Kategori ve döviz desteği (22.12.2026)
+
+- TCMB `today.xml` içinden USD/EUR ForexSelling okunur ve `ExchangeRate` tablosuna yazılır
+- `/api/cron/fx` `Authorization: Bearer CRON_SECRET` ister; anahtarsız çağrı 401 döner. `CRON_SECRET` anahtar bekliyor
+- Kur her istekte çekilmez; veritabanından okunur ve 1 saat önbelleklenir. Eski kurda "Kur: GG.AA.YYYY", kur yoksa "kur bilgisi yok"
+- `toMonthly`, `toTRY`, `monthlyTotal`, `yearlyTotal`, `byCategory`; yuvarlama kuruşta, gösterim 2 basamak
+- Abonelik listesinde kategori filtresi; özel aboneliklere kategori seçimi
+- Dövizli tutarlar `$20,00 ≈ 1.029,34 ₺` biçiminde ve USD/EUR rozetiyle gösterilir
+
+## [Faz 05] Abonelik ekleme, düzenleme, silme ve hazır şablonlar (22.12.2026)
+
+- 3 adımlı sihirbaz: katalog araması (200 ms debounce), kategori filtreleri, popüler servisler ve özel abonelik
+- Plan kartları fiyat, kişi sayısı ve öğrenci etiketi gösterir; tutar elle değiştirilebilir
+- `nextRenewalDate` date-fns ile hesaplanır; 31 Ocak + 1 ay → 28/29 Şubat; geçmiş yenileme geleceğe ilerler
+- `/abonelikler` kart listesi, durum filtreleri ve sıralama; boş listede "İlk aboneliğini ekle"
+- `/abonelikler/[id]` ayrıntı, düzenleme, durdur/devam, iptal, silme (onay + 5 sn geri al) ve iptal rehberi
+- Fiyat değişince `PriceHistory` kaydı; tüm action'lar `requireUser()`, Zod ve `userId` filtresi kullanır
+
+## [Faz 04] Kimlik doğrulama ve hesap (22.12.2026)
+
+- Better Auth 1 ile e-posta/şifre girişi; Google sağlayıcısı anahtar varsa açılır
+- `/giris`, `/kayit`, `/sifremi-unuttum`, `/sifre-sifirla`; şifre kuralı ve canlı güç göstergesi
+- Kayıttan sonra `/karsilama`: varsayılan para birimi ve isteğe bağlı aylık bütçe `UserSettings`'e yazılır
+- `src/proxy.ts` korumalı rotaları `/giris?next=...` adresine yönlendirir; sayfalar ve action'lar `requireUser()` çağırır
+- `/profil`: ad, para birimi, bildirim tercihleri, tema; hesap silme onay + yazılı e-posta ile cascade
+- `/kvkk` ve `/gizlilik`; kayıtta onay kutusu
+- E-posta normalize edilir; aynı e-posta ikinci kez kaydolamaz; 6. hatalı giriş geçici olarak engellenir
+
+## [Faz 03] Veritabanı şeması (22.12.2026)
+
+- Neon PostgreSQL + Prisma ORM 7: `prisma.config.ts`, pooled `DATABASE_URL`, migration için `DIRECT_URL`
+- Katalog, abonelik, kullanım, kur, paylaşım ve iskelet tablolar; para alanları kuruş (`Int`)
+- `priceMinor` için Zod şeması ve veritabanı CHECK kısıtı (negatif tutar reddedilir)
+- 9 kategori, 29 servis ve planları; seed `upsert` ile tekrar çalışınca kopya oluşmaz
+- `src/server/db.ts` tekil PrismaClient + `adapter-pg`, `import 'server-only'`
+
+## [Faz 02] Tasarım sistemi ve ana yerleşim (22.12.2026)
+
+- Marka renkleri, tipografi, köşe yarıçapı ve gölge token'ları; açık/koyu tema
+- shadcn/ui temel bileşenleri ve Abonem bileşenleri (`MoneyText`, `EmptyState`, `ErrorState`, `PageHeader`, `ServiceAvatar`)
+- Mobil alt gezinme, masaüstü daraltılabilir kenar menü, tanıtım sayfası ve geliştirme ortamına özel `/tasarim`
+- `formatMoney` / `formatDate` / `formatRelative` ve birim testleri
+- Palet bordo-kahve ve pastel maviye alındı. Profilde "Renk körü dostu renkler" anahtarı; kâr, zarar ve uyarı ikon ve metinle ayrılır
+
+## [Faz 01] Proje kurulumu ve geliştirme ortamı (21.12.2026)
+
+- Next.js 16.5.3, React 19.3.1 ve TypeScript 5.9.3 ile proje iskeleti kuruldu
+- ESLint 9, Prettier 3, `typecheck` ve GitHub Actions adımları (`lint`, `typecheck`, `build`) bağlandı
+- Ana sayfa sade bir "Abonem — yakında" ekranı; `poweredByHeader` kapalı, `.env` yoksa anlaşılır durma mesajı
+
 ## [Aşama C] Yol haritası, teknolojiler ve AI kuralları (08.12.2026)
+
 - 20 fazlık yol haritası: `roadmap/ROADMAP.md` + `roadmap/faz-01.md` … `faz-20.md` (TODO, 4 ilke kontrolü, kabul kriterleri, sohbet promptu)
 - Teknolojiler ve sürümler: `docs/TEKNOLOJILER.md`
 - AI kural dosyaları: `.cursor/rules/00-genel.mdc`, `01-guvenlik.mdc`, `02-performans.mdc`, `03-ux.mdc`, `04-frontend-tasarim.mdc`
