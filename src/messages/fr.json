@@ -627,5 +627,6 @@
   "{adet} plan": "{adet} forfaits",
   "Eşleşen plan yok": "Aucun forfait correspondant",
   "Aramayı değiştir veya temizleyip yeniden dene.": "Modifie la recherche ou efface-la puis réessaie.",
-  "Fiyat doğrulandı.": "Prix vérifié."
+  "Fiyat doğrulandı.": "Prix vérifié.",
+  "Fiyat yok": "Pas de prix"
 }

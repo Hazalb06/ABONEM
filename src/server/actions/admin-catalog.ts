@@ -8,6 +8,7 @@ import {
   type BillingCycleValue,
   type CurrencyCode,
 } from "@/lib/calc";
+import { canSaveCatalogPrice } from "@/lib/admin-catalog";
 import {
   adminCatalogSaveKind,
   catalogCheckCopy,
@@ -96,6 +97,9 @@ export async function updateCatalogPlanPrice(
     price: String(formData.get("price") ?? ""),
   });
   if (!parsed.success) {
+    return { error: "Fiyatı kontrol et." };
+  }
+  if (!canSaveCatalogPrice(parsed.data.price)) {
     return { error: "Fiyatı kontrol et." };
   }
 

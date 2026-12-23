@@ -627,5 +627,6 @@
   "{adet} plan": "{adet} 件のプラン",
   "Eşleşen plan yok": "一致するプランがありません",
   "Aramayı değiştir veya temizleyip yeniden dene.": "検索を変えるか消して、もう一度試してください。",
-  "Fiyat doğrulandı.": "価格を確認しました。"
+  "Fiyat doğrulandı.": "価格を確認しました。",
+  "Fiyat yok": "価格なし"
 }

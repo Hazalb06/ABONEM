@@ -627,5 +627,6 @@
   "{adet} plan": "{adet} piani",
   "Eşleşen plan yok": "Nessun piano corrispondente",
   "Aramayı değiştir veya temizleyip yeniden dene.": "Cambia la ricerca o cancellala e riprova.",
-  "Fiyat doğrulandı.": "Prezzo verificato."
+  "Fiyat doğrulandı.": "Prezzo verificato.",
+  "Fiyat yok": "Nessun prezzo"
 }

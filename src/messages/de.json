@@ -627,5 +627,6 @@
   "{adet} plan": "{adet} Pläne",
   "Eşleşen plan yok": "Kein passender Plan",
   "Aramayı değiştir veya temizleyip yeniden dene.": "Ändere die Suche oder lösche sie und versuche es erneut.",
-  "Fiyat doğrulandı.": "Preis bestätigt."
+  "Fiyat doğrulandı.": "Preis bestätigt.",
+  "Fiyat yok": "Kein Preis"
 }

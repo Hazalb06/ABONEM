@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest";
 
 import {
   adminCatalogHref,
+  canSaveCatalogPrice,
   catalogPageCount,
+  catalogPriceInputDefault,
   clampCatalogPage,
   parseAdminCatalogQuery,
 } from "@/lib/admin-catalog";
@@ -28,5 +30,16 @@ describe("yönetici katalog listesi", () => {
     expect(adminCatalogHref("Spotify", 2)).toBe(
       "/yonetim/katalog?ara=Spotify&sayfa=2",
     );
+  });
+
+  it("doğrulanmamış planda fiyat kutusunu boş bırakır", () => {
+    expect(catalogPriceInputDefault(0, false)).toBe("");
+    expect(catalogPriceInputDefault(5999, true)).toBe("59,99");
+  });
+
+  it("boş fiyat kutusunun kaydını engeller", () => {
+    expect(canSaveCatalogPrice("")).toBe(false);
+    expect(canSaveCatalogPrice("   ")).toBe(false);
+    expect(canSaveCatalogPrice("59,99")).toBe(true);
   });
 });

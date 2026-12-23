@@ -627,5 +627,6 @@
   "{adet} plan": "요금제 {adet}개",
   "Eşleşen plan yok": "맞는 요금제가 없어요",
   "Aramayı değiştir veya temizleyip yeniden dene.": "검색을 바꾸거나 지운 뒤 다시 시도해 주세요.",
-  "Fiyat doğrulandı.": "가격을 확인했어요."
+  "Fiyat doğrulandı.": "가격을 확인했어요.",
+  "Fiyat yok": "가격 없음"
 }

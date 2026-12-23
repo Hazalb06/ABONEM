@@ -83,14 +83,24 @@ async function CatalogAdminContent({
                   {plan.serviceName} · {planLabel(t, plan.name)}
                 </h2>
                 <p className="text-muted-foreground text-sm">
-                  <MoneyText
-                    amountMinor={plan.priceMinor}
-                    currency={plan.currency}
-                  />{" "}
-                  / {t(CYCLE_LABELS[plan.billingCycle])}
+                  {plan.verified ? (
+                    <>
+                      <MoneyText
+                        amountMinor={plan.priceMinor}
+                        currency={plan.currency}
+                      />{" "}
+                      / {t(CYCLE_LABELS[plan.billingCycle])}
+                    </>
+                  ) : (
+                    t("Fiyat yok")
+                  )}
                 </p>
               </div>
-              <CatalogPriceForm planId={plan.id} priceMinor={plan.priceMinor} />
+              <CatalogPriceForm
+                planId={plan.id}
+                priceMinor={plan.priceMinor}
+                verified={plan.verified}
+              />
             </li>
           ))}
         </ul>

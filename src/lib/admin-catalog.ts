@@ -1,3 +1,5 @@
+import { formatPriceInput } from "@/lib/subscription";
+
 export const ADMIN_CATALOG_PAGE_SIZE = 20;
 export const ADMIN_CATALOG_QUERY_MAX = 80;
 
@@ -39,4 +41,16 @@ export function adminCatalogHref(query: string, page: number): string {
   }
   const search = params.toString();
   return search ? `/yonetim/katalog?${search}` : "/yonetim/katalog";
+}
+
+/** Doğrulanmamış planın fiyat kutusu boş gelir; 0,00 yazılmaz. */
+export function catalogPriceInputDefault(
+  priceMinor: number,
+  verified: boolean,
+): string {
+  return verified ? formatPriceInput(priceMinor) : "";
+}
+
+export function canSaveCatalogPrice(price: string): boolean {
+  return price.trim().length > 0;
 }

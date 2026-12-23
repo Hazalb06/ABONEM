@@ -1,11 +1,14 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { formatPriceInput } from "@/lib/subscription";
+import {
+  canSaveCatalogPrice,
+  catalogPriceInputDefault,
+} from "@/lib/admin-catalog";
 import {
   updateCatalogPlanPrice,
   type AdminCatalogState,
@@ -17,15 +20,21 @@ const initialState: AdminCatalogState = {};
 export function CatalogPriceForm({
   planId,
   priceMinor,
+  verified,
 }: {
   planId: string;
   priceMinor: number;
+  verified: boolean;
 }) {
   const t = useT();
+  const [price, setPrice] = useState(() =>
+    catalogPriceInputDefault(priceMinor, verified),
+  );
   const [state, action, pending] = useActionState(
     updateCatalogPlanPrice,
     initialState,
   );
+  const canSave = canSaveCatalogPrice(price);
 
   return (
     <form action={action} className="flex flex-col gap-2 sm:flex-row sm:items-end">
@@ -36,10 +45,12 @@ export function CatalogPriceForm({
           id={`plan-fiyat-${planId}`}
           name="price"
           inputMode="decimal"
-          defaultValue={formatPriceInput(priceMinor)}
+          required
+          value={price}
+          onChange={(event) => setPrice(event.target.value)}
         />
       </div>
-      <Button type="submit" disabled={pending}>
+      <Button type="submit" disabled={pending || !canSave}>
         {pending ? t("Kaydediliyor…") : t("Güncelle")}
       </Button>
       {state.error ? (

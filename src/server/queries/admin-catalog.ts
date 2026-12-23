@@ -5,6 +5,7 @@ import {
   catalogPageCount,
   clampCatalogPage,
 } from "@/lib/admin-catalog";
+import { isVerifiedPriceDate } from "@/lib/price-catalog";
 import { prisma } from "@/server/db";
 import type { CurrencyCode } from "@/lib/calc";
 
@@ -16,6 +17,7 @@ export type AdminCatalogPlan = {
   billingCycle: "WEEKLY" | "MONTHLY" | "QUARTERLY" | "YEARLY";
   serviceId: string;
   serviceName: string;
+  verified: boolean;
 };
 
 export async function listAdminCatalogPlans(options: {
@@ -53,6 +55,7 @@ export async function listAdminCatalogPlans(options: {
       priceMinor: true,
       currency: true,
       billingCycle: true,
+      priceUpdatedAt: true,
       serviceId: true,
       service: { select: { name: true } },
     },
@@ -67,6 +70,7 @@ export async function listAdminCatalogPlans(options: {
       billingCycle: plan.billingCycle,
       serviceId: plan.serviceId,
       serviceName: plan.service.name,
+      verified: isVerifiedPriceDate(plan.priceUpdatedAt),
     })),
     total,
     page,

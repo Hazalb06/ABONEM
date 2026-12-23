@@ -627,5 +627,6 @@
   "{adet} plan": "{adet} plans",
   "Eşleşen plan yok": "No matching plan",
   "Aramayı değiştir veya temizleyip yeniden dene.": "Change the search or clear it and try again.",
-  "Fiyat doğrulandı.": "Price verified."
+  "Fiyat doğrulandı.": "Price verified.",
+  "Fiyat yok": "No price"
 }
