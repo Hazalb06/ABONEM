@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 
@@ -39,6 +39,14 @@ type EditSubscriptionFormProps = {
 
 export function EditSubscriptionForm(props: EditSubscriptionFormProps) {
   const router = useRouter();
+
+  // Listeden "Düzenle" ile gelince sayfa geç yüklense de forma iner.
+  useEffect(() => {
+    if (window.location.hash === "#duzenle") {
+      document.getElementById("duzenle")?.scrollIntoView();
+    }
+  }, []);
+
   const [customName, setCustomName] = useState(props.customName ?? "");
   const [categoryId, setCategoryId] = useState(
     props.categoryId ??

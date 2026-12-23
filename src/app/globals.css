@@ -31,6 +31,13 @@
   --color-category-yazilim: var(--category-yazilim);
   --color-category-egitim: var(--category-egitim);
   --color-category-haber: var(--category-haber);
+  --color-category-alisveris: var(--category-alisveris);
+  --color-category-guzellik: var(--category-guzellik);
+  --color-category-spor: var(--category-spor);
+  --color-category-yemek: var(--category-yemek);
+  --color-category-iletisim: var(--category-iletisim);
+  --color-category-sosyal: var(--category-sosyal);
+  --color-category-ulasim: var(--category-ulasim);
   --color-category-diger: var(--category-diger);
   --color-ring: var(--ring);
   --color-input: var(--input);
@@ -124,6 +131,13 @@
   --category-yazilim: #3d7ea6;
   --category-egitim: #d55e00;
   --category-haber: #c02a12;
+  --category-alisveris: #7a4fbf;
+  --category-guzellik: #b8336a;
+  --category-spor: #4b7f1f;
+  --category-yemek: #b5480f;
+  --category-iletisim: #00707a;
+  --category-sosyal: #4a55b8;
+  --category-ulasim: #5a6b1a;
   --category-diger: #63524d;
   --radius: 0.75rem;
   --sidebar: var(--card);
@@ -176,6 +190,13 @@
   --category-yazilim: #8ec4e6;
   --category-egitim: #f0a05a;
   --category-haber: #ffb4a8;
+  --category-alisveris: #b79af0;
+  --category-guzellik: #f48fb8;
+  --category-spor: #a5d46a;
+  --category-yemek: #ff9e6b;
+  --category-iletisim: #5fd0da;
+  --category-sosyal: #a3adff;
+  --category-ulasim: #c9d873;
   --category-diger: #cfc0b4;
   --sidebar: var(--card);
   --sidebar-foreground: var(--card-foreground);
@@ -203,6 +224,13 @@
   --category-yazilim: #56b4e9;
   --category-egitim: #d55e00;
   --category-haber: #000000;
+  --category-alisveris: #7a4fbf;
+  --category-guzellik: #b8336a;
+  --category-spor: #4b7f1f;
+  --category-yemek: #b5480f;
+  --category-iletisim: #00707a;
+  --category-sosyal: #4a55b8;
+  --category-ulasim: #5a6b1a;
   --category-diger: #63524d;
 }
 
@@ -222,6 +250,13 @@
   --category-yazilim: #8ec4e6;
   --category-egitim: #f0a05a;
   --category-haber: #ffffff;
+  --category-alisveris: #b79af0;
+  --category-guzellik: #f48fb8;
+  --category-spor: #a5d46a;
+  --category-yemek: #ff9e6b;
+  --category-iletisim: #5fd0da;
+  --category-sosyal: #a3adff;
+  --category-ulasim: #c9d873;
   --category-diger: #cfc0b4;
 }
 

@@ -14,6 +14,8 @@ Yapay zekâ çağrıları.
 
 ## ✅ Yapılacaklar (TODO)
 
+- [ ] `docs/YAPILACAKLAR.md` içindeki "Faz 11" maddelerini de yap ve orada işaretle
+
 ### Değer skoru (`src/lib/value.ts`, 0–100)
 - [ ] Girdiler: kullanım başı maliyet, kullanım sıklığı, önem derecesi, son kullanım tarihi, kategori içi muadil var mı
 - [ ] Formül belgelenir ve kodda tek yerde durur; ağırlıklar sabit (ör. kullanım %40, maliyet %30, önem %20, tazelik %10)

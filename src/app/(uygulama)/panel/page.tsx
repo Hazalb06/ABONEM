@@ -8,6 +8,7 @@ import { ExpensiveList } from "@/components/features/dashboard/expensive-list";
 import { SummaryCards } from "@/components/features/dashboard/summary-cards";
 import { UpcomingPayments } from "@/components/features/dashboard/upcoming-payments";
 import { WelcomePanel } from "@/components/features/dashboard/welcome-panel";
+import { PageHeader } from "@/components/features/page-header";
 import { WeeklySurvey } from "@/components/features/usage/weekly-survey";
 import { FxRateNote } from "@/components/features/fx-rate-note";
 import {
@@ -30,7 +31,7 @@ import {
 import { requireUser } from "@/server/session";
 
 export const metadata: Metadata = {
-  title: "Panel",
+  title: "Ana sayfa",
 };
 
 async function PanelContent() {
@@ -54,12 +55,17 @@ async function PanelContent() {
     };
   });
 
+  const firstName = user.name?.trim().split(/\s+/)[0];
   const monthly = dashboardMonthlyTotal(subscriptions, data.rates);
   const yearly = dashboardYearlyTotal(subscriptions, data.rates);
   const remaining = remainingThisMonth(subscriptions, data.rates);
 
   return (
     <div className="flex flex-col gap-6">
+      <PageHeader
+        title="Ana sayfa"
+        description={`${firstName ? `Merhaba ${firstName}. ` : ""}Aboneliklerinin özeti burada.`}
+      />
       <FxRateNote
         missing={data.rates.missing}
         stale={data.rates.stale}

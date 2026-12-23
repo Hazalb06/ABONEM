@@ -4,6 +4,7 @@ import { PRICE_MINOR_MAX } from "@/lib/money";
 import {
   looksLikePaymentCard,
   parsePriceInput,
+  subscriptionNameKey,
   subscriptionWriteSchema,
 } from "@/lib/subscription";
 
@@ -88,5 +89,23 @@ describe("parsePriceInput", () => {
 describe("looksLikePaymentCard", () => {
   it("etiketi kart sanmaz", () => {
     expect(looksLikePaymentCard("Kredi kartı")).toBe(false);
+  });
+});
+
+describe("subscriptionNameKey", () => {
+  it("aynı adın farklı yazımlarını eşler", () => {
+    const key = subscriptionNameKey("Spotify");
+    expect(subscriptionNameKey("  spotify ")).toBe(key);
+    expect(subscriptionNameKey("SPOTİFY")).toBe(key);
+    expect(subscriptionNameKey("YouTube Premium")).toBe(
+      subscriptionNameKey("youtube-premium"),
+    );
+  });
+
+  it("farklı servisleri ayırır", () => {
+    expect(subscriptionNameKey("Apple Music")).not.toBe(
+      subscriptionNameKey("Apple TV"),
+    );
+    expect(subscriptionNameKey("★")).not.toBe(subscriptionNameKey("♥"));
   });
 });

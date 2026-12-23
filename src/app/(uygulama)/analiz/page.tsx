@@ -36,7 +36,7 @@ const PERIOD_COPY: Record<AnalysisPeriod, { title: string; description: string }
   {
     "bu-ay": {
       title: "Bu ay",
-      description: "Aylık eşdeğer harcama. Panel toplamıyla aynıdır.",
+      description: "Aylık eşdeğer harcama. Ana sayfadaki toplamla aynıdır.",
     },
     "son-3-ay": {
       title: "Son 3 ay",

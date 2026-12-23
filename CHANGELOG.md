@@ -2,6 +2,26 @@
 
 Her faz bitince buraya bir kayıt eklenir. En yeni kayıt en üstte.
 
+## [Faz 01-10] Çift kayıt engeli (23.12.2026)
+
+- Aynı abonelik ikinci kez kaydedilemez; iptal edilen servise yeniden abone olunabilir
+- Kayıtlı servisler ekleme sayfasında "Zaten kayıtlı" yazar, tıklanınca kendi sayfası açılır
+- Ekleme formu her açılışta boş başlar; kayıttan sonra eski bilgiler dolu gelmez
+- "Panel" menüde "Ana sayfa" adını ve ev simgesini aldı
+- Para birimi kayıtta seçilenden gelir, her abonelikte sorulmaz; gerekirse "Değiştir" ile açılır
+- Abonelik listesinde ve ayrıntıda "Düzenle" düğmesi
+- Ekleme adımlarına (1. Servis, 2. Plan) tıklayarak geri dönülebilir
+
+## [Faz 01-10] Güncel fiyatlar ve fiyat takibi (23.12.2026)
+
+- Katalog fiyatları Aralık 2026'ya göre yenilendi; liste `data/fiyatlar.json` dosyasında tek yerde durur
+- `/api/cron/prices` her gün listeyi okur; değişen fiyatı kataloğa yazar ve o planı kullananlara bildirim verir
+- Yazım hatası gibi görünen büyük değişimler (3 kattan fazla) otomatik uygulanmaz
+- Abonelik ayrıntısında güncel fiyat farklıysa "Fiyatı güncelle" düğmesi çıkar; eski tutar fiyat geçmişine yazılır
+- Hazır servis sayısı 29'dan 189'a çıktı; alışveriş, güzellik, spor, yemek, internet, sosyal ve ulaşım kategorileri eklendi (`data/servisler.json`)
+- Servislerin bilinen bütün planları listelenir; "Planım listede yok" ile başka plan yazılabilir
+- Doğrulanamayan fiyatlar gösterilmez, kullanıcı ödediği tutarı yazar
+
 ## [Faz 01-10] Hata düzeltmeleri (23.12.2026)
 
 - Plan veya servis değiştirilince fiyat yeni plana göre güncellenir; elle yazılan fiyat korunur

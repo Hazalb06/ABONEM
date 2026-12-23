@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import {
   CalendarIcon,
   ChartPieIcon,
-  LayoutDashboardIcon,
+  HouseIcon,
   PanelLeftCloseIcon,
   PanelLeftOpenIcon,
   PlusIcon,
@@ -14,6 +14,7 @@ import {
   UserIcon,
 } from "lucide-react";
 import { useState } from "react";
+import { NEW_SUBSCRIPTION_EVENT } from "@/lib/new-subscription-event";
 import { cn } from "cn";
 
 import { NotificationBell } from "@/components/features/notifications/notification-bell";
@@ -22,7 +23,7 @@ import { buttonVariants } from "@/components/ui/button";
 import type { NotificationItem } from "@/server/queries/notifications";
 
 const navItems = [
-  { href: "/panel", label: "Panel", icon: LayoutDashboardIcon },
+  { href: "/panel", label: "Ana sayfa", icon: HouseIcon },
   { href: "/abonelikler", label: "Abonelikler", icon: RepeatIcon },
   { href: "/takvim", label: "Takvim", icon: CalendarIcon },
   { href: "/analiz", label: "Analiz", icon: ChartPieIcon },
@@ -49,6 +50,12 @@ export function AppShell({
   const [collapsed, setCollapsed] = useState(false);
   const adding = pathname === "/abonelikler/ekle";
 
+  function startFresh() {
+    if (adding) {
+      window.dispatchEvent(new Event(NEW_SUBSCRIPTION_EVENT));
+    }
+  }
+
   return (
     <div className="flex min-h-svh flex-col lg:flex-row">
       <aside
@@ -68,6 +75,7 @@ export function AppShell({
         <nav aria-label="Ana menü" className="flex flex-1 flex-col gap-1 px-2">
           <Link
             href="/abonelikler/ekle"
+            onClick={startFresh}
             aria-current={adding ? "page" : undefined}
             className={cn(
               buttonVariants({ variant: "default" }),
@@ -156,6 +164,7 @@ export function AppShell({
           <div className="flex justify-center">
             <Link
               href="/abonelikler/ekle"
+              onClick={startFresh}
               aria-label="Abonelik ekle"
               aria-current={adding ? "page" : undefined}
               className={cn(
@@ -189,7 +198,7 @@ function MobileNavLink({
 }: {
   href: string;
   label: string;
-  icon: typeof LayoutDashboardIcon;
+  icon: typeof HouseIcon;
   active: boolean;
 }) {
   return (

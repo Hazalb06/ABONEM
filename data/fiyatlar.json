@@ -1,0 +1,1524 @@
+{
+  "updatedAt": "2026-12-23",
+  "services": [
+    {
+      "slug": "netflix",
+      "plans": [
+        {"name": "Temel", "price": 259.99, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Standart", "price": 389.99, "currency": "TRY", "billingCycle": "MONTHLY", "maxMembers": 2, "checkedAt": "2026-12-23"},
+        {"name": "Özel", "price": 499.99, "currency": "TRY", "billingCycle": "MONTHLY", "maxMembers": 4, "checkedAt": "2026-12-23"}
+      ]
+    },
+    {
+      "slug": "spotify",
+      "plans": [
+        {"name": "Öğrenci", "price": 60, "currency": "TRY", "billingCycle": "MONTHLY", "isStudent": true, "checkedAt": "2026-12-23"},
+        {"name": "Bireysel", "price": 115, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Duo", "price": 159, "currency": "TRY", "billingCycle": "MONTHLY", "maxMembers": 2, "checkedAt": "2026-12-23"},
+        {"name": "Aile", "price": 199, "currency": "TRY", "billingCycle": "MONTHLY", "maxMembers": 6, "checkedAt": "2026-12-23"}
+      ]
+    },
+    {
+      "slug": "youtube-premium",
+      "plans": [
+        {"name": "Lite", "price": 79.99, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Öğrenci", "price": 79.99, "currency": "TRY", "billingCycle": "MONTHLY", "isStudent": true, "checkedAt": "2026-12-23"},
+        {"name": "Bireysel", "price": 119.99, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Aile", "price": 239.99, "currency": "TRY", "billingCycle": "MONTHLY", "maxMembers": 6, "checkedAt": "2026-12-23"},
+        {"name": "Bireysel yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "disney-plus",
+      "plans": [
+        {"name": "Reklamlı", "price": 249.9, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Reklamsız", "price": 449.9, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Reklamlı yıllık", "price": 2499, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": "2026-12-23"},
+        {"name": "Reklamsız yıllık", "price": 4499, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": "2026-12-23"}
+      ]
+    },
+    {
+      "slug": "amazon-prime",
+      "plans": [
+        {"name": "Aylık", "price": 99.9, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "apple-music",
+      "plans": [
+        {"name": "Öğrenci", "price": 49.99, "currency": "TRY", "billingCycle": "MONTHLY", "isStudent": true, "checkedAt": "2026-12-23"},
+        {"name": "Bireysel", "price": 89.99, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Aile", "price": 149.99, "currency": "TRY", "billingCycle": "MONTHLY", "maxMembers": 6, "checkedAt": "2026-12-23"},
+        {"name": "Bireysel yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "icloud-plus",
+      "plans": [
+        {"name": "50 GB", "price": 49.99, "currency": "TRY", "billingCycle": "MONTHLY", "maxMembers": 6, "checkedAt": "2026-12-23"},
+        {"name": "200 GB", "price": 169.99, "currency": "TRY", "billingCycle": "MONTHLY", "maxMembers": 6, "checkedAt": "2026-12-23"},
+        {"name": "2 TB", "price": 549.99, "currency": "TRY", "billingCycle": "MONTHLY", "maxMembers": 6, "checkedAt": "2026-12-23"},
+        {"name": "6 TB", "price": 1699.99, "currency": "TRY", "billingCycle": "MONTHLY", "maxMembers": 6, "checkedAt": "2026-12-23"},
+        {"name": "12 TB", "price": 3399.99, "currency": "TRY", "billingCycle": "MONTHLY", "maxMembers": 6, "checkedAt": "2026-12-23"}
+      ]
+    },
+    {
+      "slug": "google-one",
+      "plans": [
+        {"name": "100 GB", "price": 84.99, "currency": "TRY", "billingCycle": "MONTHLY", "maxMembers": 6, "checkedAt": "2026-12-23"},
+        {"name": "200 GB", "price": 129.99, "currency": "TRY", "billingCycle": "MONTHLY", "maxMembers": 6, "checkedAt": "2026-12-23"},
+        {"name": "2 TB", "price": 359.99, "currency": "TRY", "billingCycle": "MONTHLY", "maxMembers": 6, "checkedAt": "2026-12-23"}
+      ]
+    },
+    {
+      "slug": "chatgpt-plus",
+      "plans": [
+        {"name": "Plus", "price": 20, "currency": "USD", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Go", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Go (App Store)", "price": 249.99, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Plus (App Store)", "price": 999.99, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Pro", "price": 100, "currency": "USD", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Pro (App Store)", "price": 5299.99, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"}
+      ]
+    },
+    {
+      "slug": "claude-pro",
+      "plans": [
+        {"name": "Pro", "price": 20, "currency": "USD", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Pro yıllık", "price": 200, "currency": "USD", "billingCycle": "YEARLY", "checkedAt": "2026-12-23"},
+        {"name": "Max", "price": 100, "currency": "USD", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Ultra", "price": 200, "currency": "USD", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Pro (App Store)", "price": 999.99, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"}
+      ]
+    },
+    {
+      "slug": "gemini",
+      "plans": [
+        {"name": "Google AI Pro", "price": 869.99, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Google AI Plus", "price": 359.99, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Google AI Ultra", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "xbox-game-pass",
+      "plans": [
+        {"name": "Essential", "price": 269, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Premium", "price": 409, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "PC", "price": 419, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Ultimate", "price": 529, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"}
+      ]
+    },
+    {
+      "slug": "playstation-plus",
+      "plans": [
+        {"name": "Essential", "price": 400, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Extra", "price": 600, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Deluxe", "price": 710, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Essential yıllık", "price": 2890, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": "2026-12-23"},
+        {"name": "Extra yıllık", "price": 4810, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": "2026-12-23"},
+        {"name": "Deluxe yıllık", "price": 5560, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": "2026-12-23"}
+      ]
+    },
+    {
+      "slug": "exxen",
+      "plans": [
+        {"name": "Reklamlı", "price": 275, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Reklamsız", "price": 388, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "ExxenSpor reklamlı", "price": 486, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "ExxenSpor reklamsız", "price": 599, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Reklamsız yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "hbo-max",
+      "plans": [
+        {"name": "Reklamlı Temel", "price": 199.9, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Standart", "price": 259.9, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Özel", "price": 349.9, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Standart yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null},
+        {"name": "Özel yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "tod",
+      "plans": [
+        {"name": "Eğlence", "price": 129, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Spor Dünyası", "price": 350, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Süper Lig", "price": 1590, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"}
+      ]
+    },
+    {
+      "slug": "duolingo",
+      "plans": [
+        {"name": "Super", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Yıllık Super", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null},
+        {"name": "Super Aile yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "maxMembers": 6, "checkedAt": null},
+        {"name": "Max", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Max yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "canva",
+      "plans": [
+        {"name": "Pro", "price": 240, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Pro yıllık", "price": 1920, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": "2026-12-23"},
+        {"name": "Business", "price": 340, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Business yıllık", "price": 3400, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": "2026-12-23"},
+        {"name": "Eğitim", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "isStudent": true, "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "microsoft-365",
+      "plans": [
+        {"name": "Bireysel", "price": 329.99, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Aile", "price": 409.99, "currency": "TRY", "billingCycle": "MONTHLY", "maxMembers": 6, "checkedAt": "2026-12-23"},
+        {"name": "Bireysel yıllık", "price": 3299.99, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": "2026-12-23"},
+        {"name": "Aile yıllık", "price": 4099.99, "currency": "TRY", "billingCycle": "YEARLY", "maxMembers": 6, "checkedAt": "2026-12-23"},
+        {"name": "Premium", "price": 719.99, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"}
+      ]
+    },
+    {
+      "slug": "adobe",
+      "plans": [
+        {"name": "Fotoğrafçılık", "price": 669, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Creative Cloud Pro", "price": 2299, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Photoshop", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Illustrator", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Premiere Pro", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Acrobat Pro", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Creative Cloud Pro öğrenci", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "isStudent": true, "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "tabii",
+      "plans": [
+        {"name": "Premium", "price": 99, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Premium yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "gain",
+      "plans": [
+        {"name": "Premium", "price": 249, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Premium yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "storytel",
+      "plans": [
+        {"name": "Sınırsız", "price": 329.99, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Sınırsız yıllık", "price": 1979.99, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": "2026-12-23"}
+      ]
+    },
+    {
+      "slug": "udemy",
+      "plans": [
+        {"name": "Kişisel Plan yıllık", "price": 156, "currency": "USD", "billingCycle": "YEARLY", "checkedAt": "2026-12-23"},
+        {"name": "Kişisel Plan", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "coursera",
+      "plans": [
+        {"name": "Plus Aylık", "price": 59, "currency": "USD", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Plus Yıllık", "price": 399, "currency": "USD", "billingCycle": "YEARLY", "checkedAt": "2026-12-23"}
+      ]
+    },
+    {
+      "slug": "notion",
+      "plans": [
+        {"name": "Plus", "price": 12, "currency": "USD", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Business", "price": 24, "currency": "USD", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Plus yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null},
+        {"name": "Business yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "apple-tv-plus",
+      "plans": [
+        {"name": "Aylık", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "maxMembers": 6, "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "bloomberght",
+      "plans": [
+        {"name": "Dijital", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Dijital yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "linkedin-premium",
+      "plans": [
+        {"name": "Career", "price": 39.99, "currency": "USD", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Business", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Sales Navigator", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Recruiter Lite", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Career yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "grok",
+      "plans": [
+        {"name": "Plus", "price": 8, "currency": "USD", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Plus yıllık", "price": 80, "currency": "USD", "billingCycle": "YEARLY", "checkedAt": "2026-12-23"},
+        {"name": "Premium", "price": 30, "currency": "USD", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Premium yıllık", "price": 300, "currency": "USD", "billingCycle": "YEARLY", "checkedAt": "2026-12-23"},
+        {"name": "Super", "price": 100, "currency": "USD", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Ultra", "price": 200, "currency": "USD", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"}
+      ]
+    },
+    {
+      "slug": "cursor",
+      "plans": [
+        {"name": "Pro", "price": 20, "currency": "USD", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Pro+", "price": 60, "currency": "USD", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Ultra", "price": 200, "currency": "USD", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Plus", "price": 8, "currency": "USD", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Plus yıllık", "price": 80, "currency": "USD", "billingCycle": "YEARLY", "checkedAt": "2026-12-23"},
+        {"name": "Premium", "price": 30, "currency": "USD", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Premium yıllık", "price": 300, "currency": "USD", "billingCycle": "YEARLY", "checkedAt": "2026-12-23"},
+        {"name": "Super", "price": 100, "currency": "USD", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Pro yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null},
+        {"name": "Teams (kişi başı)", "price": 40, "currency": "USD", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"}
+      ]
+    },
+    {
+      "slug": "github-copilot",
+      "plans": [
+        {"name": "Pro", "price": 10, "currency": "USD", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Pro+", "price": 39, "currency": "USD", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Max", "price": 100, "currency": "USD", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Business (kişi başı)", "price": 19, "currency": "USD", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"}
+      ]
+    },
+    {
+      "slug": "perplexity",
+      "plans": [
+        {"name": "Pro", "price": 20, "currency": "USD", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Pro yıllık", "price": 200, "currency": "USD", "billingCycle": "YEARLY", "checkedAt": "2026-12-23"},
+        {"name": "Max", "price": 200, "currency": "USD", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Max yıllık", "price": 2000, "currency": "USD", "billingCycle": "YEARLY", "checkedAt": "2026-12-23"}
+      ]
+    },
+    {
+      "slug": "mistral",
+      "plans": [
+        {"name": "Pro", "price": 14.99, "currency": "USD", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"}
+      ]
+    },
+    {
+      "slug": "midjourney",
+      "plans": [
+        {"name": "Basic", "price": 10, "currency": "USD", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Standard", "price": 30, "currency": "USD", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Pro", "price": 60, "currency": "USD", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Mega", "price": 120, "currency": "USD", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Basic yıllık", "price": 96, "currency": "USD", "billingCycle": "YEARLY", "checkedAt": "2026-12-23"},
+        {"name": "Standard yıllık", "price": 288, "currency": "USD", "billingCycle": "YEARLY", "checkedAt": "2026-12-23"},
+        {"name": "Pro yıllık", "price": 576, "currency": "USD", "billingCycle": "YEARLY", "checkedAt": "2026-12-23"},
+        {"name": "Mega yıllık", "price": 1152, "currency": "USD", "billingCycle": "YEARLY", "checkedAt": "2026-12-23"}
+      ]
+    },
+    {
+      "slug": "leonardo-ai",
+      "plans": [
+        {"name": "Essential", "price": 12, "currency": "USD", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Premium", "price": 30, "currency": "USD", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Ultimate", "price": 60, "currency": "USD", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"}
+      ]
+    },
+    {
+      "slug": "runway",
+      "plans": [
+        {"name": "Standard", "price": 15, "currency": "USD", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Pro", "price": 35, "currency": "USD", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Max", "price": 95, "currency": "USD", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Standard yıllık", "price": 144, "currency": "USD", "billingCycle": "YEARLY", "checkedAt": "2026-12-23"},
+        {"name": "Pro yıllık", "price": 336, "currency": "USD", "billingCycle": "YEARLY", "checkedAt": "2026-12-23"},
+        {"name": "Max yıllık", "price": 912, "currency": "USD", "billingCycle": "YEARLY", "checkedAt": "2026-12-23"}
+      ]
+    },
+    {
+      "slug": "kling-ai",
+      "plans": [
+        {"name": "Standard", "price": 8.8, "currency": "USD", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Pro", "price": 32.56, "currency": "USD", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Premier", "price": 181.99, "currency": "USD", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"}
+      ]
+    },
+    {
+      "slug": "elevenlabs",
+      "plans": [
+        {"name": "Starter", "price": 6, "currency": "USD", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Creator", "price": 22, "currency": "USD", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Pro", "price": 99, "currency": "USD", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"}
+      ]
+    },
+    {
+      "slug": "suno",
+      "plans": [
+        {"name": "Pro", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Premier", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Pro yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null},
+        {"name": "Premier yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "gamma",
+      "plans": [
+        {"name": "Plus", "price": 12, "currency": "USD", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Pro", "price": 25, "currency": "USD", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Ultra", "price": 100, "currency": "USD", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Plus yıllık", "price": 108, "currency": "USD", "billingCycle": "YEARLY", "checkedAt": "2026-12-23"},
+        {"name": "Pro yıllık", "price": 216, "currency": "USD", "billingCycle": "YEARLY", "checkedAt": "2026-12-23"},
+        {"name": "Ultra yıllık", "price": 1080, "currency": "USD", "billingCycle": "YEARLY", "checkedAt": "2026-12-23"}
+      ]
+    },
+    {
+      "slug": "higgsfield",
+      "plans": [
+        {"name": "Starter", "price": 19, "currency": "USD", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Plus", "price": 59, "currency": "USD", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Ultra", "price": 129, "currency": "USD", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"}
+      ]
+    },
+    {
+      "slug": "quillbot",
+      "plans": [
+        {"name": "Premium", "price": 19.95, "currency": "USD", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Premium yıllık", "price": 99.95, "currency": "USD", "billingCycle": "YEARLY", "checkedAt": "2026-12-23"}
+      ]
+    },
+    {
+      "slug": "grammarly",
+      "plans": [
+        {"name": "Pro", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Pro yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "otter-ai",
+      "plans": [
+        {"name": "Pro", "price": 16.99, "currency": "USD", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Business", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "poe",
+      "plans": [
+        {"name": "Aylık", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "replit",
+      "plans": [
+        {"name": "Core", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Core yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null},
+        {"name": "Teams", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "lovable",
+      "plans": [
+        {"name": "Pro", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Business", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "deepl",
+      "plans": [
+        {"name": "Bireysel", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Bireysel yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null},
+        {"name": "Takım", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "photoroom",
+      "plans": [
+        {"name": "Pro", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Pro yıllık", "price": 89.99, "currency": "USD", "billingCycle": "YEARLY", "checkedAt": "2026-12-23"}
+      ]
+    },
+    {
+      "slug": "trendyol-plus",
+      "plans": [
+        {"name": "Aylık", "price": 75, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"}
+      ]
+    },
+    {
+      "slug": "hepsiburada-premium",
+      "plans": [
+        {"name": "Aylık", "price": 69.9, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Yıllık", "price": 538, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": "2026-12-23"}
+      ]
+    },
+    {
+      "slug": "n11",
+      "plans": [
+        {"name": "Aylık", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "ciceksepeti",
+      "plans": [
+        {"name": "Aylık", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "pazarama",
+      "plans": [
+        {"name": "Aylık", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "pttavm",
+      "plans": [
+        {"name": "Aylık", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "aliexpress",
+      "plans": [
+        {"name": "Aylık", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "temu",
+      "plans": [
+        {"name": "Aylık", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "teknosa",
+      "plans": [
+        {"name": "Aylık", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "mediamarkt",
+      "plans": [
+        {"name": "Aylık", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "boyner",
+      "plans": [
+        {"name": "Aylık", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "dolap",
+      "plans": [
+        {"name": "Aylık", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "ikea",
+      "plans": [
+        {"name": "Aylık", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "gratis",
+      "plans": [
+        {"name": "Aylık üyelik", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Yıllık üyelik", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "watsons",
+      "plans": [
+        {"name": "Aylık üyelik", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Yıllık üyelik", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "rossmann",
+      "plans": [
+        {"name": "Aylık üyelik", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Yıllık üyelik", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "sephora",
+      "plans": [
+        {"name": "Aylık üyelik", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Yıllık üyelik", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "eve-shop",
+      "plans": [
+        {"name": "Aylık üyelik", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Yıllık üyelik", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "flormar",
+      "plans": [
+        {"name": "Aylık üyelik", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Yıllık üyelik", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "yves-rocher",
+      "plans": [
+        {"name": "Aylık üyelik", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Yıllık üyelik", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "guzellik-salonu",
+      "plans": [
+        {"name": "Aylık paket", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "3 aylık paket", "price": null, "currency": "TRY", "billingCycle": "QUARTERLY", "checkedAt": null},
+        {"name": "Yıllık paket", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "kuafor",
+      "plans": [
+        {"name": "Aylık paket", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "3 aylık paket", "price": null, "currency": "TRY", "billingCycle": "QUARTERLY", "checkedAt": null},
+        {"name": "Yıllık paket", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "macfit",
+      "plans": [
+        {"name": "Tek kulüp", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Çoklu kulüp", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Tek kulüp yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null},
+        {"name": "Çoklu kulüp yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "marsathletic",
+      "plans": [
+        {"name": "Aylık", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "spor-salonu",
+      "plans": [
+        {"name": "Aylık", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "3 aylık", "price": null, "currency": "TRY", "billingCycle": "QUARTERLY", "checkedAt": null},
+        {"name": "Yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null},
+        {"name": "Öğrenci aylık", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "isStudent": true, "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "pilates",
+      "plans": [
+        {"name": "Aylık", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "3 aylık", "price": null, "currency": "TRY", "billingCycle": "QUARTERLY", "checkedAt": null},
+        {"name": "Yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "yuzme-havuzu",
+      "plans": [
+        {"name": "Aylık", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "3 aylık", "price": null, "currency": "TRY", "billingCycle": "QUARTERLY", "checkedAt": null},
+        {"name": "Yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null},
+        {"name": "Öğrenci aylık", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "isStudent": true, "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "strava",
+      "plans": [
+        {"name": "Bireysel", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Bireysel yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null},
+        {"name": "Aile yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "maxMembers": 4, "checkedAt": null},
+        {"name": "Öğrenci yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "isStudent": true, "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "fitbit-premium",
+      "plans": [
+        {"name": "Aylık", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "apple-fitness",
+      "plans": [
+        {"name": "Aylık", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "myfitnesspal",
+      "plans": [
+        {"name": "Premium", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Premium yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null},
+        {"name": "Premium+", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Premium+ yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "calm",
+      "plans": [
+        {"name": "Premium", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Premium yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null},
+        {"name": "Aile yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "maxMembers": 6, "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "headspace",
+      "plans": [
+        {"name": "Aylık", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null},
+        {"name": "Öğrenci yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "isStudent": true, "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "meditopia",
+      "plans": [
+        {"name": "Premium", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Premium yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "flo",
+      "plans": [
+        {"name": "Premium", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Premium yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "adidas-running",
+      "plans": [
+        {"name": "Premium", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Premium yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "getir",
+      "plans": [
+        {"name": "Aylık", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "yemeksepeti",
+      "plans": [
+        {"name": "Aylık", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "trendyol-go",
+      "plans": [
+        {"name": "Aylık", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "migros",
+      "plans": [
+        {"name": "Aylık", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "carrefoursa",
+      "plans": [
+        {"name": "Aylık", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "kahve-aboneligi",
+      "plans": [
+        {"name": "Aylık", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "3 aylık", "price": null, "currency": "TRY", "billingCycle": "QUARTERLY", "checkedAt": null},
+        {"name": "Yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "yemek-paketi",
+      "plans": [
+        {"name": "Haftalık", "price": null, "currency": "TRY", "billingCycle": "WEEKLY", "checkedAt": null},
+        {"name": "Aylık", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "su-aboneligi",
+      "plans": [
+        {"name": "Haftalık", "price": null, "currency": "TRY", "billingCycle": "WEEKLY", "checkedAt": null},
+        {"name": "Aylık", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "turkcell",
+      "plans": [
+        {"name": "Faturalı hat", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Faturasız paket", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Öğrenci paketi", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "isStudent": true, "checkedAt": null},
+        {"name": "Superbox", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "vodafone",
+      "plans": [
+        {"name": "Faturalı hat", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Faturasız paket", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Öğrenci paketi", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "isStudent": true, "checkedAt": null},
+        {"name": "Ev interneti", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "turk-telekom",
+      "plans": [
+        {"name": "Faturalı hat", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Faturasız paket", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Öğrenci paketi", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "isStudent": true, "checkedAt": null},
+        {"name": "Ev interneti", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "superonline",
+      "plans": [
+        {"name": "Ev interneti", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Öğrenci interneti", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "isStudent": true, "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "turknet",
+      "plans": [
+        {"name": "GigaFiber", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Fiber", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "VDSL ve ADSL", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "millenicom",
+      "plans": [
+        {"name": "Ev interneti", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Ev interneti yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "kablonet",
+      "plans": [
+        {"name": "Ev interneti", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Kablo TV", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "İnternet ve TV", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "pttcell",
+      "plans": [
+        {"name": "Faturalı hat", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Faturasız paket", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "bimcell",
+      "plans": [
+        {"name": "Aylık paket", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "digiturk",
+      "plans": [
+        {"name": "Eğlence paketi", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Spor paketi", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Tüm paketler", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "dsmart",
+      "plans": [
+        {"name": "TV paketi", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Ev interneti", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "TV ve internet", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "tivibu",
+      "plans": [
+        {"name": "Tivibu GO", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Tivibu Ev", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "turkcell-tv-plus",
+      "plans": [
+        {"name": "Mobil", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Ev", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "x-premium",
+      "plans": [
+        {"name": "Temel", "price": 67.5, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Premium", "price": 180, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Premium+", "price": 1740, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Temel yıllık", "price": 717.71, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": "2026-12-23"},
+        {"name": "Premium yıllık", "price": 1883.99, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": "2026-12-23"}
+      ]
+    },
+    {
+      "slug": "discord-nitro",
+      "plans": [
+        {"name": "Nitro Basic", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Nitro", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Nitro Basic yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null},
+        {"name": "Nitro yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "telegram-premium",
+      "plans": [
+        {"name": "Aylık", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "6 aylık (aylık karşılığı)", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "snapchat-plus",
+      "plans": [
+        {"name": "Aylık", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null},
+        {"name": "Aile", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "instagram",
+      "plans": [
+        {"name": "Meta Onaylı", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "İçerik üreticisi aboneliği", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "whatsapp",
+      "plans": [
+        {"name": "Meta Onaylı", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Aylık", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "reddit-premium",
+      "plans": [
+        {"name": "Aylık", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "twitch",
+      "plans": [
+        {"name": "Kanal aboneliği 1. seviye", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Kanal aboneliği 2. seviye", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Kanal aboneliği 3. seviye", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Turbo", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "kick",
+      "plans": [
+        {"name": "Kanal aboneliği", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "patreon",
+      "plans": [
+        {"name": "Aylık destek", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Yıllık destek", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "tinder",
+      "plans": [
+        {"name": "Plus", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Gold", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Platinum", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "bumble",
+      "plans": [
+        {"name": "Boost", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Premium", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Premium+", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "zoom",
+      "plans": [
+        {"name": "Pro", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Business", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Pro yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "slack",
+      "plans": [
+        {"name": "Pro", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Business+", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Pro yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "mubi",
+      "plans": [
+        {"name": "Aylık", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null},
+        {"name": "Öğrenci", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "isStudent": true, "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "crunchyroll",
+      "plans": [
+        {"name": "Fan", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Mega Fan", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "maxMembers": 4, "checkedAt": null},
+        {"name": "Ultimate Fan", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "maxMembers": 6, "checkedAt": null},
+        {"name": "Fan yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null},
+        {"name": "Mega Fan yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "s-sport-plus",
+      "plans": [
+        {"name": "Aylık", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "f1-tv",
+      "plans": [
+        {"name": "Access", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Pro", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Premium", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Access yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null},
+        {"name": "Pro yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null},
+        {"name": "Premium yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "nba-league-pass",
+      "plans": [
+        {"name": "Standart", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Premium", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Standart sezonluk", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null},
+        {"name": "Premium sezonluk", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "curiositystream",
+      "plans": [
+        {"name": "Aylık", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "letterboxd",
+      "plans": [
+        {"name": "Pro yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null},
+        {"name": "Patron yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "youtube-music",
+      "plans": [
+        {"name": "Öğrenci", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "isStudent": true, "checkedAt": null},
+        {"name": "Bireysel", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Aile", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "maxMembers": 6, "checkedAt": null},
+        {"name": "Bireysel yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "deezer",
+      "plans": [
+        {"name": "Bireysel", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Duo", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "maxMembers": 2, "checkedAt": null},
+        {"name": "Aile", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "maxMembers": 6, "checkedAt": null},
+        {"name": "Öğrenci", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "isStudent": true, "checkedAt": null},
+        {"name": "Bireysel yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "fizy",
+      "plans": [
+        {"name": "Bireysel", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Aile", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "maxMembers": 6, "checkedAt": null},
+        {"name": "Öğrenci", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "isStudent": true, "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "soundcloud",
+      "plans": [
+        {"name": "Go", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Go+", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Artist", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Artist Pro", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "amazon-music",
+      "plans": [
+        {"name": "Bireysel", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Aile", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "maxMembers": 6, "checkedAt": null},
+        {"name": "Öğrenci", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "isStudent": true, "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "moises",
+      "plans": [
+        {"name": "Premium", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Pro", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Premium yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null},
+        {"name": "Pro yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "yousician",
+      "plans": [
+        {"name": "Premium", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Premium+", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Premium yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null},
+        {"name": "Premium+ yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "dropbox",
+      "plans": [
+        {"name": "Plus", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Essentials", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Aile", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "maxMembers": 6, "checkedAt": null},
+        {"name": "Plus yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "onedrive",
+      "plans": [
+        {"name": "100 GB", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "100 GB yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "mega",
+      "plans": [
+        {"name": "Pro Lite", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Pro I", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Pro II", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Pro III", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "pcloud",
+      "plans": [
+        {"name": "500 GB", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "2 TB", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "500 GB yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null},
+        {"name": "2 TB yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "proton",
+      "plans": [
+        {"name": "Mail Plus", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Unlimited", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Duo", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "maxMembers": 2, "checkedAt": null},
+        {"name": "Aile", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "maxMembers": 6, "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "lifebox",
+      "plans": [
+        {"name": "Standart", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Premium", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "alan-adi-hosting",
+      "plans": [
+        {"name": "Alan adı yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null},
+        {"name": "Hosting", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Hosting yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "nintendo-switch-online",
+      "plans": [
+        {"name": "Bireysel", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Bireysel 3 aylık", "price": null, "currency": "TRY", "billingCycle": "QUARTERLY", "checkedAt": null},
+        {"name": "Bireysel yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null},
+        {"name": "Aile yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "maxMembers": 8, "checkedAt": null},
+        {"name": "Bireysel + Ek Paket yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "ea-play",
+      "plans": [
+        {"name": "EA Play", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "EA Play yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null},
+        {"name": "EA Play Pro", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "EA Play Pro yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "ubisoft-plus",
+      "plans": [
+        {"name": "Classics", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Premium", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "geforce-now",
+      "plans": [
+        {"name": "Performance", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Ultimate", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Günlük geçiş (aylık karşılığı)", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "apple-arcade",
+      "plans": [
+        {"name": "Aylık", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "maxMembers": 6, "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "google-play-pass",
+      "plans": [
+        {"name": "Aylık", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "maxMembers": 6, "checkedAt": null},
+        {"name": "Yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "maxMembers": 6, "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "fortnite-crew",
+      "plans": [
+        {"name": "Aylık", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "roblox-premium",
+      "plans": [
+        {"name": "Premium 450", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Premium 1000", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Premium 2200", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "minecraft-realms",
+      "plans": [
+        {"name": "Realms", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Realms Plus", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "world-of-warcraft",
+      "plans": [
+        {"name": "Aylık", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "3 aylık", "price": null, "currency": "TRY", "billingCycle": "QUARTERLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "chess-com",
+      "plans": [
+        {"name": "Gold", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Platinum", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Diamond", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Gold yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null},
+        {"name": "Platinum yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null},
+        {"name": "Diamond yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "figma",
+      "plans": [
+        {"name": "Professional", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Organization yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "capcut",
+      "plans": [
+        {"name": "Standart", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Pro", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Pro yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "picsart",
+      "plans": [
+        {"name": "Plus", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Pro", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Plus yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null},
+        {"name": "Pro yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "freepik",
+      "plans": [
+        {"name": "Essential", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Premium", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Premium+", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Pro", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "envato",
+      "plans": [
+        {"name": "Bireysel", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Bireysel yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null},
+        {"name": "Öğrenci", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "isStudent": true, "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "nordvpn",
+      "plans": [
+        {"name": "Basic", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Plus", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Ultimate", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Basic yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null},
+        {"name": "Plus yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null},
+        {"name": "Ultimate yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "surfshark",
+      "plans": [
+        {"name": "Starter", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "One", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "One+", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Starter yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null},
+        {"name": "One yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "expressvpn",
+      "plans": [
+        {"name": "Aylık", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "1password",
+      "plans": [
+        {"name": "Bireysel", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Aile", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "maxMembers": 5, "checkedAt": null},
+        {"name": "Bireysel yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null},
+        {"name": "Aile yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "maxMembers": 5, "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "kaspersky",
+      "plans": [
+        {"name": "Standard yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null},
+        {"name": "Plus yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null},
+        {"name": "Premium yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "eset",
+      "plans": [
+        {"name": "Essential yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null},
+        {"name": "Premium yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null},
+        {"name": "Ultimate yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "todoist",
+      "plans": [
+        {"name": "Pro", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Pro yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null},
+        {"name": "Business", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "evernote",
+      "plans": [
+        {"name": "Starter", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Advanced", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Starter yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null},
+        {"name": "Advanced yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "goodnotes",
+      "plans": [
+        {"name": "Essential yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null},
+        {"name": "Pro yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "setapp",
+      "plans": [
+        {"name": "Mac", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Mac ve iOS", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Power User", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "github",
+      "plans": [
+        {"name": "Pro", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Team", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "vercel",
+      "plans": [
+        {"name": "Pro", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "quizlet",
+      "plans": [
+        {"name": "Plus", "price": 7.99, "currency": "USD", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Plus yıllık", "price": 35.99, "currency": "USD", "billingCycle": "YEARLY", "checkedAt": "2026-12-23"},
+        {"name": "Plus Unlimited", "price": 9.99, "currency": "USD", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
+        {"name": "Plus Unlimited yıllık", "price": 44.99, "currency": "USD", "billingCycle": "YEARLY", "checkedAt": "2026-12-23"}
+      ]
+    },
+    {
+      "slug": "cambly",
+      "plans": [
+        {"name": "Grup dersi", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Birebir ders", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Birebir ders 3 aylık", "price": null, "currency": "TRY", "billingCycle": "QUARTERLY", "checkedAt": null},
+        {"name": "Birebir ders yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "busuu",
+      "plans": [
+        {"name": "Premium", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Premium yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "babbel",
+      "plans": [
+        {"name": "Aylık", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "3 aylık", "price": null, "currency": "TRY", "billingCycle": "QUARTERLY", "checkedAt": null},
+        {"name": "Yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "skillshare",
+      "plans": [
+        {"name": "Aylık", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "masterclass",
+      "plans": [
+        {"name": "Standard yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null},
+        {"name": "Plus yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null},
+        {"name": "Premium yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "photomath",
+      "plans": [
+        {"name": "Plus", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Plus yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "wattpad",
+      "plans": [
+        {"name": "Premium", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Premium+", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Premium yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "kindle-unlimited",
+      "plans": [
+        {"name": "Aylık", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "scribd",
+      "plans": [
+        {"name": "Standard", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Plus", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "medium",
+      "plans": [
+        {"name": "Üye", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Üye yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null},
+        {"name": "Medium'un Dostu", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "new-york-times",
+      "plans": [
+        {"name": "Tüm erişim", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Tüm erişim yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null},
+        {"name": "Games", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Games yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "economist",
+      "plans": [
+        {"name": "Dijital", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Dijital yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null},
+        {"name": "Öğrenci", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "isStudent": true, "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "substack",
+      "plans": [
+        {"name": "Aylık bülten", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Yıllık bülten", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "aposto",
+      "plans": [
+        {"name": "Aylık", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "marti",
+      "plans": [
+        {"name": "Aylık paket", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "togg",
+      "plans": [
+        {"name": "Aylık", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "sehir-karti",
+      "plans": [
+        {"name": "Aylık abonman", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "isStudent": true, "checkedAt": null},
+        {"name": "Aylık abonman tam", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null}
+      ]
+    },
+    {
+      "slug": "otopark",
+      "plans": [
+        {"name": "Aylık", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+      ]
+    }
+  ]
+}

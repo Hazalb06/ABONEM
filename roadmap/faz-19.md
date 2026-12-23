@@ -14,6 +14,8 @@ Sunucuya yükleme (Faz 20).
 
 ## ✅ Yapılacaklar (TODO)
 
+- [ ] `docs/YAPILACAKLAR.md` içindeki "Faz 19" maddelerini de yap ve orada işaretle
+
 ### Testler
 - [ ] Vitest birim testleri: `calc`, `usage`, `value`, `split`, `history`, `format` → bu dosyalarda kapsam ≥ %80
 - [ ] Playwright E2E kritik akışlar: kayıt → abonelik ekle → panelde toplam → check-in → kâr/zarar → çıkış; Premium kilidi; hesap silme

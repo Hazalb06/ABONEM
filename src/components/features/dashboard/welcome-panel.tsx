@@ -16,7 +16,7 @@ export function WelcomePanel({ services }: WelcomePanelProps) {
       <EmptyState
         icon={<WalletIcon className="size-8" />}
         title="3 aboneliğini ekle, harcamanı gör"
-        description="Popüler bir servisle başla. Aylık toplamın panelde hemen belirir."
+        description="Popüler bir servisle başla. Aylık toplamın ana sayfada hemen belirir."
         action={
           <Link href="/abonelikler/ekle" className={buttonVariants()}>
             Abonelik ekle

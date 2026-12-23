@@ -14,6 +14,8 @@ Sohbet asistanı (Faz 16'da isteğe bağlı).
 
 ## ✅ Yapılacaklar (TODO)
 
+- [ ] `docs/YAPILACAKLAR.md` içindeki "Faz 15" maddelerini de yap ve orada işaretle
+
 ### YZ altyapısı
 - [ ] `npm i -E ai@7` (AI SDK); AI Gateway anahtarı ve model adı `.env`'de (`AI_GATEWAY_API_KEY`, `AI_MODEL`)
 - [ ] `src/server/ai/client.ts`: tek giriş noktası, zaman aşımı (20 sn), hata yakalama

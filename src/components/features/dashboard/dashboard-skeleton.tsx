@@ -3,7 +3,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 export function DashboardSkeleton() {
   return (
     <div className="flex flex-col gap-6" aria-busy="true" aria-live="polite">
-      <span className="sr-only">Panel yükleniyor</span>
+      <span className="sr-only">Ana sayfa yükleniyor</span>
       <Skeleton className="h-8 w-40" />
       <Skeleton className="h-10 w-56" />
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">

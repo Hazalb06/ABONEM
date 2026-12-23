@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { SearchIcon } from "lucide-react";
+import { CheckIcon, SearchIcon } from "lucide-react";
 import { toast } from "sonner";
 
 import { MoneyText } from "@/components/features/money-text";
@@ -15,13 +15,17 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { NEW_SUBSCRIPTION_EVENT } from "@/lib/new-subscription-event";
 import { toIsoDateUtc, istanbulTodayUtc } from "@/lib/calc";
+import { formatDate } from "@/lib/format";
 import {
   CATEGORY_TONE_CLASS,
+  CYCLE_LABELS,
   NAME_MAX_LENGTH,
   POPULAR_SERVICE_SLUGS,
   formatPriceInput,
   parsePriceInput,
+  subscriptionNameKey,
 } from "@/lib/subscription";
 import { cn } from "@/lib/utils";
 import { createSubscription } from "@/server/actions/subscription";
@@ -35,6 +39,8 @@ type AddSubscriptionWizardProps = {
   categories: CatalogCategory[];
   services: CatalogService[];
   defaultCurrency: "TRY" | "USD" | "EUR";
+  /** Kayıtlı servis kimliği → abonelik kimliği. */
+  owned: Record<string, string>;
 };
 
 function todayIso(): string {
@@ -58,10 +64,30 @@ function emptyDetails(
   };
 }
 
-export function AddSubscriptionWizard({
+/**
+ * Next.js çıkılan sayfayı arka planda saklar. Form sıfırlanmazsa geri
+ * dönünce eski abonelik dolu gelir ve ikinci kez kaydedilebilir.
+ */
+export function AddSubscriptionWizard(props: AddSubscriptionWizardProps) {
+  const [formKey, setFormKey] = useState(0);
+
+  useEffect(() => {
+    const reset = () => setFormKey((key) => key + 1);
+    window.addEventListener(NEW_SUBSCRIPTION_EVENT, reset);
+    return () => {
+      window.removeEventListener(NEW_SUBSCRIPTION_EVENT, reset);
+      reset();
+    };
+  }, []);
+
+  return <WizardForm key={formKey} {...props} />;
+}
+
+function WizardForm({
   categories,
   services,
   defaultCurrency,
+  owned,
 }: AddSubscriptionWizardProps) {
   const router = useRouter();
   const [step, setStep] = useState<1 | 2 | 3>(1);
@@ -86,13 +112,16 @@ export function AddSubscriptionWizard({
   }, [query]);
 
   const filtered = useMemo(() => {
-    const needle = debouncedQuery.trim().toLocaleLowerCase("tr-TR");
+    const needle = debouncedQuery.trim() ? subscriptionNameKey(debouncedQuery) : "";
     return services.filter((item) => {
       const matchesCategory =
         category === "all" || item.categorySlug === category;
       const matchesQuery =
         needle.length === 0 ||
-        item.name.toLocaleLowerCase("tr-TR").includes(needle);
+        subscriptionNameKey(item.name).includes(needle) ||
+        item.plans.some((plan) =>
+          subscriptionNameKey(`${item.name} ${plan.name}`).includes(needle),
+        );
       return matchesCategory && matchesQuery;
     });
   }, [category, debouncedQuery, services]);
@@ -105,11 +134,31 @@ export function AddSubscriptionWizard({
     [services],
   );
 
+  // Fiyatı bilinen planların en eski kontrol tarihi yazılır.
+  const oldestCheck = service?.plans
+    .map((plan) => plan.checkedAt)
+    .filter((value): value is string => value !== null)
+    .sort()[0];
+  const checkedLabel = oldestCheck
+    ? formatDate(new Date(`${oldestCheck}T00:00:00.000Z`))
+    : null;
+
   function clearPlan() {
-    setDetails((current) => ({ ...current, planName: "", priceInput: "" }));
+    setDetails((current) => ({
+      ...current,
+      planName: "",
+      priceInput: "",
+      currency: defaultCurrency,
+    }));
   }
 
   function chooseService(next: CatalogService) {
+    const ownedId = owned[next.id];
+    if (ownedId) {
+      toast.info(`${next.name} zaten kayıtlı, sayfasını açtık.`);
+      router.push(`/abonelikler/${ownedId}`);
+      return;
+    }
     if (custom || next.id !== service?.id) {
       clearPlan();
     }
@@ -144,11 +193,20 @@ export function AddSubscriptionWizard({
         priceInput:
           typed.length > 0 && !isCatalogPrice
             ? current.priceInput
-            : formatPriceInput(next.priceMinor),
-        currency: next.currency,
+            : next.checkedAt
+              ? formatPriceInput(next.priceMinor)
+              : "",
+        // Fiyatı bilinmeyen planda profilde seçilen para birimi geçerlidir.
+        currency: next.checkedAt ? next.currency : defaultCurrency,
         billingCycle: next.billingCycle,
       };
     });
+    setError(null);
+    setStep(3);
+  }
+
+  function chooseUnlistedPlan() {
+    clearPlan();
     setError(null);
     setStep(3);
   }
@@ -223,16 +281,25 @@ export function AddSubscriptionWizard({
         {["Servis", "Plan", "Ayrıntı"].map((label, index) => {
           const current = (index + 1) as 1 | 2 | 3;
           return (
-            <li
-              key={label}
-              className={cn(
-                "rounded-lg px-3 py-2 text-center",
-                step === current
-                  ? "bg-primary text-primary-foreground"
-                  : "bg-muted text-muted-foreground",
-              )}
-            >
-              {current}. {label}
+            <li key={label}>
+              <button
+                type="button"
+                disabled={current >= step || pending}
+                aria-current={step === current ? "step" : undefined}
+                onClick={() => {
+                  setError(null);
+                  setStep(current);
+                }}
+                className={cn(
+                  "focus-visible:ring-ring min-h-11 w-full rounded-lg px-3 py-2 text-center focus-visible:ring-3 focus-visible:outline-none",
+                  step === current
+                    ? "bg-primary text-primary-foreground"
+                    : "bg-muted text-muted-foreground",
+                  current < step && "hover:text-foreground underline-offset-4 hover:underline",
+                )}
+              >
+                {current}. {label}
+              </button>
             </li>
           );
         })}
@@ -280,7 +347,7 @@ export function AddSubscriptionWizard({
           {debouncedQuery.trim().length === 0 && category === "all" ? (
             <section className="flex flex-col gap-3">
               <h2 className="text-base font-medium">Popüler servisler</h2>
-              <ServiceGrid services={popular} onSelect={chooseService} />
+              <ServiceGrid services={popular} owned={owned} onSelect={chooseService} />
             </section>
           ) : null}
 
@@ -291,7 +358,7 @@ export function AddSubscriptionWizard({
                 Eşleşen servis yok. Özel abonelik ekleyebilirsin.
               </p>
             ) : (
-              <ServiceGrid services={filtered} onSelect={chooseService} />
+              <ServiceGrid services={filtered} owned={owned} onSelect={chooseService} />
             )}
           </section>
 
@@ -322,10 +389,21 @@ export function AddSubscriptionWizard({
                 className="bg-card ring-foreground/10 hover:bg-muted focus-visible:ring-ring flex min-h-11 flex-col gap-2 rounded-xl p-4 text-left ring-1 focus-visible:ring-3 focus-visible:outline-none"
               >
                 <span className="font-medium">{item.name}</span>
-                <MoneyText
-                  amountMinor={item.priceMinor}
-                  currency={item.currency}
-                />
+                {item.checkedAt ? (
+                  <span className="flex flex-wrap items-baseline gap-1">
+                    <MoneyText
+                      amountMinor={item.priceMinor}
+                      currency={item.currency}
+                    />
+                    <span className="text-muted-foreground text-sm">
+                      / {CYCLE_LABELS[item.billingCycle].toLocaleLowerCase("tr-TR")}
+                    </span>
+                  </span>
+                ) : (
+                  <span className="text-muted-foreground text-sm">
+                    Ödediğin tutarı sen yaz
+                  </span>
+                )}
                 <span className="flex flex-wrap gap-2">
                   <Badge variant="outline">{item.maxMembers} kişi</Badge>
                   {item.isStudent ? (
@@ -335,6 +413,15 @@ export function AddSubscriptionWizard({
               </button>
             ))}
           </div>
+          <Button type="button" variant="secondary" onClick={chooseUnlistedPlan}>
+            Planım listede yok
+          </Button>
+          {checkedLabel ? (
+            <p className="text-muted-foreground text-sm">
+              Fiyatlar {checkedLabel} tarihinde kontrol edildi. Senin tutarın
+              farklıysa aşağıya yaz.
+            </p>
+          ) : null}
           <div className="flex flex-col gap-2">
             <Label htmlFor="elle-fiyat">Fiyatı elle değiştir</Label>
             <Input
@@ -451,9 +538,11 @@ export function AddSubscriptionWizard({
 
 function ServiceGrid({
   services,
+  owned,
   onSelect,
 }: {
   services: CatalogService[];
+  owned: Record<string, string>;
   onSelect: (service: CatalogService) => void;
 }) {
   return (
@@ -477,6 +566,12 @@ function ServiceGrid({
           >
             {item.categoryName}
           </span>
+          {owned[item.id] ? (
+            <span className="text-muted-foreground inline-flex items-center gap-1 text-xs">
+              <CheckIcon className="size-3.5" aria-hidden="true" />
+              Zaten kayıtlı
+            </span>
+          ) : null}
         </button>
       ))}
     </div>

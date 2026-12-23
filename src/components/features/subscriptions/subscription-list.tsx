@@ -12,6 +12,7 @@ import {
   type UsageFrequencyValue,
   type UsageStatus,
 } from "@/lib/usage";
+import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { SubscriptionListItem } from "@/server/queries/subscription";
 import {
@@ -109,6 +110,16 @@ export function SubscriptionList({
                   tryMinor={item.currency === "TRY" ? undefined : tryMinor}
                   className="font-medium sm:shrink-0 sm:justify-end"
                 />
+              </Link>
+              <Link
+                href={`/abonelikler/${item.id}#duzenle`}
+                aria-label={`${name} aboneliğini düzenle`}
+                className={cn(
+                  buttonVariants({ variant: "outline" }),
+                  "self-start",
+                )}
+              >
+                Düzenle
               </Link>
               <SubscriptionUsagePanel
                 subscriptionId={item.id}

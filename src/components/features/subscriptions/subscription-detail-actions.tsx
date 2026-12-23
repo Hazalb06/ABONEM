@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -86,6 +86,9 @@ export function SubscriptionDetailActions({
 
   return (
     <div className="flex flex-wrap gap-2">
+      <a href="#duzenle" className={buttonVariants()}>
+        Düzenle
+      </a>
       {current === "PAUSED" ? (
         <Button
           type="button"

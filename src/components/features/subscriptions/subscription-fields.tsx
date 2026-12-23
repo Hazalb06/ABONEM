@@ -1,5 +1,8 @@
 "use client";
 
+import { useState } from "react";
+
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -37,6 +40,8 @@ export function SubscriptionFields({
   onChange,
   showPlanPrice = false,
 }: SubscriptionFieldsProps) {
+  const [editingCurrency, setEditingCurrency] = useState(false);
+
   function patch(partial: Partial<SubscriptionDetailsValue>) {
     onChange({ ...value, ...partial });
   }
@@ -115,7 +120,12 @@ export function SubscriptionFields({
           </select>
         </div>
         <div className="flex flex-col gap-2">
-          <Label htmlFor="para-birimi">Para birimi</Label>
+          {editingCurrency ? (
+            <Label htmlFor="para-birimi">Para birimi</Label>
+          ) : (
+            <p className="text-sm font-medium">Para birimi</p>
+          )}
+          {editingCurrency ? (
           <select
             id="para-birimi"
             className={selectClassName}
@@ -132,6 +142,19 @@ export function SubscriptionFields({
               </option>
             ))}
           </select>
+          ) : (
+            <div className="flex min-h-11 items-center justify-between gap-3">
+              <span>{CURRENCY_LABELS[value.currency]}</span>
+              <Button
+                type="button"
+                variant="ghost"
+                aria-label="Para birimini değiştir"
+                onClick={() => setEditingCurrency(true)}
+              >
+                Değiştir
+              </Button>
+            </div>
+          )}
         </div>
       </div>
 

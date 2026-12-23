@@ -6,6 +6,7 @@ import { PageHeader } from "@/components/features/page-header";
 import { AddSubscriptionWizard } from "@/components/features/subscriptions/add-subscription-wizard";
 import { getCatalog } from "@/server/queries/catalog";
 import { getUserSettings } from "@/server/queries/settings";
+import { getOwnedServices } from "@/server/queries/subscription";
 import { requireUser } from "@/server/session";
 
 export const metadata: Metadata = {
@@ -14,9 +15,10 @@ export const metadata: Metadata = {
 
 async function AddSubscriptionContent() {
   const user = await requireUser();
-  const [catalog, settings] = await Promise.all([
+  const [catalog, settings, owned] = await Promise.all([
     getCatalog(),
     getUserSettings(user.id),
+    getOwnedServices(user.id),
   ]);
 
   return (
@@ -29,6 +31,7 @@ async function AddSubscriptionContent() {
         categories={catalog.categories}
         services={catalog.services}
         defaultCurrency={settings?.defaultCurrency ?? "TRY"}
+        owned={owned}
       />
     </div>
   );

@@ -7,6 +7,13 @@ export const CATEGORY_SLUGS = [
   "yazilim",
   "egitim",
   "haber",
+  "alisveris",
+  "guzellik",
+  "spor",
+  "yemek",
+  "iletisim",
+  "sosyal",
+  "ulasim",
   "diger",
 ] as const;
 
@@ -21,6 +28,13 @@ export const CATEGORY_NAMES: Record<CategorySlug, string> = {
   yazilim: "Yazılım",
   egitim: "Eğitim",
   haber: "Haber",
+  alisveris: "Alışveriş",
+  guzellik: "Güzellik ve Bakım",
+  spor: "Spor ve Sağlık",
+  yemek: "Yemek ve Market",
+  iletisim: "İnternet ve Telefon",
+  sosyal: "Sosyal ve İletişim",
+  ulasim: "Ulaşım ve Seyahat",
   diger: "Diğer",
 };
 
@@ -33,6 +47,13 @@ export const CATEGORY_SWATCH_CLASS: Record<CategorySlug, string> = {
   yazilim: "bg-category-yazilim",
   egitim: "bg-category-egitim",
   haber: "bg-category-haber",
+  alisveris: "bg-category-alisveris",
+  guzellik: "bg-category-guzellik",
+  spor: "bg-category-spor",
+  yemek: "bg-category-yemek",
+  iletisim: "bg-category-iletisim",
+  sosyal: "bg-category-sosyal",
+  ulasim: "bg-category-ulasim",
   diger: "bg-category-diger",
 };
 
@@ -45,6 +66,13 @@ export const CATEGORY_CHART_FILL: Record<CategorySlug, string> = {
   yazilim: "var(--category-yazilim)",
   egitim: "var(--category-egitim)",
   haber: "var(--category-haber)",
+  alisveris: "var(--category-alisveris)",
+  guzellik: "var(--category-guzellik)",
+  spor: "var(--category-spor)",
+  yemek: "var(--category-yemek)",
+  iletisim: "var(--category-iletisim)",
+  sosyal: "var(--category-sosyal)",
+  ulasim: "var(--category-ulasim)",
   diger: "var(--category-diger)",
 };
 

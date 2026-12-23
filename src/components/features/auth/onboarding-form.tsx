@@ -45,7 +45,7 @@ export function OnboardingForm() {
         </p>
       ) : null}
       <Button type="submit" disabled={pending}>
-        {pending ? "Kaydediliyor…" : "Panele geç"}
+        {pending ? "Kaydediliyor…" : "Ana sayfaya geç"}
       </Button>
     </form>
   );

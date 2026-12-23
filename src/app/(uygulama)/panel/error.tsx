@@ -10,7 +10,7 @@ export default function PanelError({
 }) {
   return (
     <ErrorState
-      message="Panel yüklenemedi. Lütfen tekrar dene."
+      message="Ana sayfa yüklenemedi. Lütfen tekrar dene."
       onRetry={reset}
     />
   );
