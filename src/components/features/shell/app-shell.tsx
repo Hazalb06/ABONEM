@@ -21,6 +21,8 @@ import { NotificationBell } from "@/components/features/notifications/notificati
 import { ThemeToggle } from "@/components/theme-toggle";
 import { buttonVariants } from "@/components/ui/button";
 import type { NotificationItem } from "@/server/queries/notifications";
+import { LanguageSelect } from "@/components/features/language-select";
+import { useT } from "@/components/i18n-provider";
 
 const navItems = [
   { href: "/panel", label: "Ana sayfa", icon: HouseIcon },
@@ -46,6 +48,7 @@ export function AppShell({
   unreadCount: number;
   notifications: NotificationItem[];
 }) {
+  const t = useT();
   const pathname = usePathname();
   const [collapsed, setCollapsed] = useState(false);
   const adding = pathname === "/abonelikler/ekle";
@@ -60,19 +63,27 @@ export function AppShell({
     <div className="flex min-h-svh flex-col lg:flex-row">
       <aside
         className={cn(
-          "sticky top-0 hidden h-svh shrink-0 flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground lg:flex",
+          "border-sidebar-border bg-sidebar text-sidebar-foreground sticky top-0 hidden h-svh shrink-0 flex-col border-r lg:flex",
           collapsed ? "w-16" : "w-60",
         )}
       >
-        <div className={cn("flex h-14 items-center px-3", collapsed && "justify-center")}>
+        <div
+          className={cn(
+            "flex h-14 items-center px-3",
+            collapsed && "justify-center",
+          )}
+        >
           <Link
             href="/panel"
-            className="rounded-md text-lg font-semibold focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
+            className="focus-visible:ring-ring rounded-md text-lg font-semibold focus-visible:ring-3 focus-visible:outline-none"
           >
-            {collapsed ? "A" : "Abonem"}
+            {collapsed ? "A" : t("Abonem")}
           </Link>
         </div>
-        <nav aria-label="Ana menü" className="flex flex-1 flex-col gap-1 px-2">
+        <nav
+          aria-label={t("Ana menü")}
+          className="flex flex-1 flex-col gap-1 px-2"
+        >
           <Link
             href="/abonelikler/ekle"
             onClick={startFresh}
@@ -84,7 +95,11 @@ export function AppShell({
             )}
           >
             <PlusIcon aria-hidden="true" />
-            {collapsed ? <span className="sr-only">Abonelik ekle</span> : "Ekle"}
+            {collapsed ? (
+              <span className="sr-only">{t("Abonelik ekle")}</span>
+            ) : (
+              t("Ekle")
+            )}
           </Link>
           {navItems.map((item) => {
             const Icon = item.icon;
@@ -94,9 +109,9 @@ export function AppShell({
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                title={collapsed ? item.label : undefined}
+                title={collapsed ? t(item.label) : undefined}
                 className={cn(
-                  "flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none",
+                  "focus-visible:ring-ring flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium focus-visible:ring-3 focus-visible:outline-none",
                   collapsed && "justify-center px-0",
                   active
                     ? "bg-sidebar-accent text-sidebar-accent-foreground"
@@ -105,9 +120,9 @@ export function AppShell({
               >
                 <Icon className="size-5 shrink-0" aria-hidden="true" />
                 {collapsed ? (
-                  <span className="sr-only">{item.label}</span>
+                  <span className="sr-only">{t(item.label)}</span>
                 ) : (
-                  <span className="truncate">{item.label}</span>
+                  <span className="truncate">{t(item.label)}</span>
                 )}
               </Link>
             );
@@ -116,9 +131,9 @@ export function AppShell({
         <div className="p-2">
           <button
             type="button"
-            className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg px-3 text-sm hover:bg-sidebar-accent focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
+            className="hover:bg-sidebar-accent focus-visible:ring-ring flex min-h-11 w-full items-center justify-center gap-2 rounded-lg px-3 text-sm focus-visible:ring-3 focus-visible:outline-none"
             aria-expanded={!collapsed}
-            aria-label={collapsed ? "Menüyü genişlet" : "Menüyü daralt"}
+            aria-label={collapsed ? t("Menüyü genişlet") : t("Menüyü daralt")}
             onClick={() => setCollapsed((value) => !value)}
           >
             {collapsed ? (
@@ -126,16 +141,17 @@ export function AppShell({
             ) : (
               <PanelLeftCloseIcon className="size-5" aria-hidden="true" />
             )}
-            {collapsed ? null : <span>Daralt</span>}
+            {collapsed ? null : <span>{t("Daralt")}</span>}
           </button>
         </div>
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-border bg-background/95 px-4 backdrop-blur">
+        <header className="border-border bg-background/95 sticky top-0 z-30 flex h-14 items-center justify-between border-b px-4 backdrop-blur">
           <p className="text-lg font-semibold lg:sr-only">Abonem</p>
           <div className="ml-auto flex items-center gap-1">
             <NotificationBell unreadCount={unreadCount} items={notifications} />
+            <LanguageSelect className="max-sm:w-11 max-sm:overflow-hidden max-sm:px-3" />
             <ThemeToggle />
           </div>
         </header>
@@ -148,15 +164,15 @@ export function AppShell({
       </div>
 
       <nav
-        aria-label="Ana menü"
-        className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background pb-[env(safe-area-inset-bottom)] lg:hidden"
+        aria-label={t("Ana menü")}
+        className="border-border bg-background fixed inset-x-0 bottom-0 z-40 border-t pb-[env(safe-area-inset-bottom)] lg:hidden"
       >
         <div className="grid grid-cols-6 items-end px-1 pt-1">
           {navItems.slice(0, 2).map((item) => (
             <MobileNavLink
               key={item.href}
               href={item.href}
-              label={item.label}
+              label={t(item.label)}
               icon={item.icon}
               active={isActive(pathname, item.href)}
             />
@@ -165,11 +181,11 @@ export function AppShell({
             <Link
               href="/abonelikler/ekle"
               onClick={startFresh}
-              aria-label="Abonelik ekle"
+              aria-label={t("Abonelik ekle")}
               aria-current={adding ? "page" : undefined}
               className={cn(
                 buttonVariants({ size: "icon" }),
-                "-mt-5 size-14 rounded-full bg-secondary text-secondary-foreground shadow-md hover:bg-secondary/80 dark:bg-primary dark:text-primary-foreground dark:hover:bg-primary/80",
+                "bg-secondary text-secondary-foreground hover:bg-secondary/80 dark:bg-primary dark:text-primary-foreground dark:hover:bg-primary/80 -mt-5 size-14 rounded-full shadow-md",
               )}
             >
               <PlusIcon className="size-6" aria-hidden="true" />
@@ -179,7 +195,7 @@ export function AppShell({
             <MobileNavLink
               key={item.href}
               href={item.href}
-              label={item.label}
+              label={t(item.label)}
               icon={item.icon}
               active={isActive(pathname, item.href)}
             />
@@ -206,7 +222,7 @@ function MobileNavLink({
       href={href}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-lg text-xs focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none",
+        "focus-visible:ring-ring flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-lg text-xs focus-visible:ring-3 focus-visible:outline-none",
         active ? "text-primary" : "text-muted-foreground",
       )}
     >

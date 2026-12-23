@@ -15,6 +15,7 @@ import { Prisma } from "@/generated/prisma/client";
 import { prisma } from "@/server/db";
 import { findPriceDifference, getCatalog } from "@/server/queries/catalog";
 import { requireUser } from "@/server/session";
+import { getT } from "@/server/i18n";
 
 export type SubscriptionActionState = {
   error?: string;
@@ -117,8 +118,12 @@ async function findDuplicate(
   return null;
 }
 
-function duplicateMessage(name: string): string {
-  return `${name} zaten kayıtlı. Abonelikler sayfasından onu düzenleyebilirsin.`;
+async function duplicateMessage(name: string): Promise<string> {
+  const t = await getT();
+  return t(
+    "{servis} zaten kayıtlı. Abonelikler sayfasından onu düzenleyebilirsin.",
+    { servis: name },
+  );
 }
 
 function toStoredDates(data: SubscriptionWriteInput) {
@@ -202,7 +207,7 @@ export async function createSubscription(
   });
 
   if ("duplicate" in created) {
-    return { error: duplicateMessage(created.duplicate) };
+    return { error: await duplicateMessage(created.duplicate) };
   }
 
   refreshSubscriptionPages(created.id);
@@ -309,7 +314,7 @@ export async function updateSubscription(
   });
 
   if (duplicate) {
-    return { error: duplicateMessage(duplicate) };
+    return { error: await duplicateMessage(duplicate) };
   }
 
   refreshSubscriptionPages(existing.id);
@@ -395,7 +400,7 @@ export async function setStatus(
   });
 
   if ("duplicate" in result) {
-    return { error: duplicateMessage(result.duplicate) };
+    return { error: await duplicateMessage(result.duplicate) };
   }
 
   if (result.count === 0) {

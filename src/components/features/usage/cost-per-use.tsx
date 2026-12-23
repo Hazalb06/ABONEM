@@ -1,3 +1,5 @@
+"use client";
+
 import { StatusCue } from "@/components/features/status-cue";
 import { MoneyText } from "@/components/features/money-text";
 import {
@@ -7,6 +9,8 @@ import {
   type UsageBasis,
 } from "@/lib/usage";
 import { cn } from "@/lib/utils";
+import { rich } from "@/lib/i18n/rich";
+import { useT } from "@/components/i18n-provider";
 
 const BAND_TONE = {
   cheap: "success",
@@ -29,18 +33,19 @@ export function CostPerUse({
   missingRate = false,
   className,
 }: CostPerUseProps) {
+  const t = useT();
   if (free) {
     return (
-      <p className={cn("text-sm text-muted-foreground", className)}>
-        Deneme süresinde ücretsiz
+      <p className={cn("text-muted-foreground text-sm", className)}>
+        {t("Deneme süresinde ücretsiz")}
       </p>
     );
   }
 
   if (missingRate || result === null) {
     return (
-      <p className={cn("text-sm text-muted-foreground", className)}>
-        Kullanım başı maliyet için kur bilgisi yok
+      <p className={cn("text-muted-foreground text-sm", className)}>
+        {t("Kullanım başı maliyet için kur bilgisi yok")}
       </p>
     );
   }
@@ -49,8 +54,8 @@ export function CostPerUse({
     return (
       <StatusCue tone="warning" className={className}>
         {basis === "estimate"
-          ? "Hiç kullanmadığını belirttin"
-          : "Bu ay hiç kullanılmadı"}
+          ? t("Hiç kullanmadığını belirttin")
+          : t("Bu ay hiç kullanılmadı")}
       </StatusCue>
     );
   }
@@ -58,15 +63,21 @@ export function CostPerUse({
   return (
     <div className={cn("flex flex-col gap-1", className)}>
       <p className="text-sm">
-        Kullanım başı{" "}
-        <MoneyText amountMinor={result.costPerUseMinor} className="font-medium" />
+        {rich(t, "Kullanım başı {tutar}", {
+          tutar: (
+            <MoneyText
+              amountMinor={result.costPerUseMinor}
+              className="font-medium"
+            />
+          ),
+        })}
       </p>
       <StatusCue tone={BAND_TONE[result.band]}>
-        {COST_BAND_LABELS[result.band]}
+        {t(COST_BAND_LABELS[result.band])}
       </StatusCue>
       {basis ? (
-        <p className="text-xs text-muted-foreground">
-          {USAGE_BASIS_LABELS[basis]}
+        <p className="text-muted-foreground text-xs">
+          {t(USAGE_BASIS_LABELS[basis])}
         </p>
       ) : null}
     </div>

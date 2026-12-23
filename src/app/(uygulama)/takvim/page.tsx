@@ -18,16 +18,19 @@ import {
 } from "@/lib/calendar";
 import { getCalendarData } from "@/server/queries/calendar";
 import { requireUser } from "@/server/session";
+import { getT } from "@/server/i18n";
 
-export const metadata: Metadata = {
-  title: "Takvim",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getT();
+  return { title: t("Takvim") };
+}
 
 async function CalendarContent({
   searchParams,
 }: {
   searchParams: Promise<{ ay?: string; gun?: string }>;
 }) {
+  const t = await getT();
   const user = await requireUser();
   const params = await searchParams;
   const data = await getCalendarData(user.id);
@@ -46,16 +49,18 @@ async function CalendarContent({
     return (
       <div className="flex flex-col gap-6">
         <PageHeader
-          title="Takvim"
-          description="Yenileme günlerin abonelik ekleyince burada görünecek."
+          title={t("Takvim")}
+          description={t(
+            "Yenileme günlerin abonelik ekleyince burada görünecek.",
+          )}
         />
         <EmptyState
           icon={<CalendarIcon className="size-8" />}
-          title="Takvim henüz boş"
-          description="İlk aboneliğini ekle, ödeme günlerini burada gör."
+          title={t("Takvim henüz boş")}
+          description={t("İlk aboneliğini ekle, ödeme günlerini burada gör.")}
           action={
             <Link href="/abonelikler/ekle" className={buttonVariants()}>
-              Abonelik ekle
+              {t("Abonelik ekle")}
             </Link>
           }
         />
@@ -66,14 +71,16 @@ async function CalendarContent({
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
-        title="Takvim"
-        description="Ödeme günlerin, gün toplamları ve yaklaşan yenilemeler."
+        title={t("Takvim")}
+        description={t(
+          "Ödeme günlerin, gün toplamları ve yaklaşan yenilemeler.",
+        )}
         action={
           <a
             href="/api/takvim/ics"
             className={buttonVariants({ variant: "outline" })}
           >
-            Takvime aktar
+            {t("Takvime aktar")}
           </a>
         }
       />

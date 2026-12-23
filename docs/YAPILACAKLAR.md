@@ -13,10 +13,11 @@ Hazal'ın istekleri ve fikirleri (23.12.2026). Her madde, yanında yazan fazda y
 - [x] 189 hazır servis, servislerin bilinen planları ve 7 yeni kategori
 - [x] Para birimi kayıtta seçilenden geliyor, her abonelikte sorulmuyor
 - [x] Abonelikte "Düzenle" düğmesi
+- [x] Silme düğmesi onaydan sonra hemen siliyor; kategori ve durum düğmeleri anında çalışıyor
+- [x] 10 dil: Türkçe, İngilizce, Almanca, Fransızca, Rusça, İtalyanca, İspanyolca, Japonca, Korece, Portekizce
 
 ## Faz 11'den önce
 
-- [ ] 10 dil: Türkçe, İngilizce, Almanca, Fransızca, Rusça, İtalyanca, İspanyolca, Japonca, Korece, Portekizce. Dil seçimi kayıtta ve profilde; e-postalar, bildirimler, tarih ve para yazımı da seçilen dilde
 - [ ] Daha çok para birimi (İsviçre frangı, sterlin ve diğerleri); kurlar TCMB'den
 - [ ] Yurt dışında yaşayan kullanıcı (ör. İsviçre) kendi para birimiyle kullanabilsin; hazır Türkiye fiyatları ona "Türkiye fiyatı" diye gösterilsin
 - [ ] Her aboneliğe not yazma alanı
@@ -60,3 +61,4 @@ Hazal'ın istekleri ve fikirleri (23.12.2026). Her madde, yanında yazan fazda y
 
 - [ ] E-posta kutusundaki faturadan aboneliği kendiliğinden ekleme
 - [ ] Ülkeye göre farklı hazır fiyatlar
+- [ ] Maaşa göre hesap: "Bu abonelik ayda şu kadar saatlik emeğine mal oluyor" (bütçe bölümüne ek). Hazal: en son eklenecek

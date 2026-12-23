@@ -186,6 +186,7 @@ model UserSettings {
   notifyPriceChanges Boolean  @default(true)
   notifyEmail        Boolean  @default(true)
   reminderDaysBefore Int      @default(3)
+  locale             String   @default("tr")
   createdAt          DateTime @default(now())
   updatedAt          DateTime @updatedAt
 }

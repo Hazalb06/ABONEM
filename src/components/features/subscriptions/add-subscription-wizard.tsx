@@ -34,6 +34,9 @@ import type {
   CatalogPlan,
   CatalogService,
 } from "@/server/queries/catalog";
+import { LOCALE_TAGS } from "@/lib/i18n/config";
+import { planLabel } from "@/lib/i18n/translate";
+import { useT } from "@/components/i18n-provider";
 
 type AddSubscriptionWizardProps = {
   categories: CatalogCategory[];
@@ -89,6 +92,7 @@ function WizardForm({
   defaultCurrency,
   owned,
 }: AddSubscriptionWizardProps) {
+  const t = useT();
   const router = useRouter();
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [query, setQuery] = useState("");
@@ -112,19 +116,22 @@ function WizardForm({
   }, [query]);
 
   const filtered = useMemo(() => {
-    const needle = debouncedQuery.trim() ? subscriptionNameKey(debouncedQuery) : "";
+    const needle = debouncedQuery.trim()
+      ? subscriptionNameKey(debouncedQuery)
+      : "";
     return services.filter((item) => {
       const matchesCategory =
         category === "all" || item.categorySlug === category;
       const matchesQuery =
         needle.length === 0 ||
         subscriptionNameKey(item.name).includes(needle) ||
+        subscriptionNameKey(t(item.name)).includes(needle) ||
         item.plans.some((plan) =>
           subscriptionNameKey(`${item.name} ${plan.name}`).includes(needle),
         );
       return matchesCategory && matchesQuery;
     });
-  }, [category, debouncedQuery, services]);
+  }, [category, debouncedQuery, services, t]);
 
   const popular = useMemo(
     () =>
@@ -140,7 +147,7 @@ function WizardForm({
     .filter((value): value is string => value !== null)
     .sort()[0];
   const checkedLabel = oldestCheck
-    ? formatDate(new Date(`${oldestCheck}T00:00:00.000Z`))
+    ? formatDate(new Date(`${oldestCheck}T00:00:00.000Z`), t.locale)
     : null;
 
   function clearPlan() {
@@ -155,7 +162,9 @@ function WizardForm({
   function chooseService(next: CatalogService) {
     const ownedId = owned[next.id];
     if (ownedId) {
-      toast.info(`${next.name} zaten kayıtlı, sayfasını açtık.`);
+      toast.info(
+        t("{servis} zaten kayıtlı, sayfasını açtık.", { servis: next.name }),
+      );
       router.push(`/abonelikler/${ownedId}`);
       return;
     }
@@ -213,24 +222,24 @@ function WizardForm({
 
   function goCustomDetails() {
     if (customName.trim().length === 0) {
-      setError("Özel abonelik için bir ad yaz.");
+      setError(t("Özel abonelik için bir ad yaz."));
       return;
     }
     if (customName.trim().length > NAME_MAX_LENGTH) {
-      setError("Ad en fazla 100 karakter olabilir.");
+      setError(t("Ad en fazla 100 karakter olabilir."));
       return;
     }
     if (details.planName.trim().length === 0) {
-      setError("Plan adı yaz.");
+      setError(t("Plan adı yaz."));
       return;
     }
     if (!customCategoryId) {
-      setError("Özel abonelik için bir kategori seç.");
+      setError(t("Özel abonelik için bir kategori seç."));
       return;
     }
     const priceMinor = parsePriceInput(details.priceInput);
     if (priceMinor === null) {
-      setError("Tutarı 229,99 gibi yaz.");
+      setError(t("Tutarı 229,99 gibi yaz."));
       return;
     }
     setError(null);
@@ -240,7 +249,7 @@ function WizardForm({
   async function submit() {
     const priceMinor = parsePriceInput(details.priceInput);
     if (priceMinor === null) {
-      setError("Tutarı 229,99 gibi yaz.");
+      setError(t("Tutarı 229,99 gibi yaz."));
       return;
     }
 
@@ -270,7 +279,7 @@ function WizardForm({
       return;
     }
 
-    toast.success(result.success ?? "Abonelik eklendi.");
+    toast.success(t(result.success ?? t("Abonelik eklendi.")));
     router.push("/abonelikler");
     router.refresh();
   }
@@ -278,7 +287,7 @@ function WizardForm({
   return (
     <div className="flex flex-col gap-6">
       <ol className="grid grid-cols-3 gap-2 text-sm">
-        {["Servis", "Plan", "Ayrıntı"].map((label, index) => {
+        {[t("Servis"), t("Plan"), t("Ayrıntı")].map((label, index) => {
           const current = (index + 1) as 1 | 2 | 3;
           return (
             <li key={label}>
@@ -295,7 +304,8 @@ function WizardForm({
                   step === current
                     ? "bg-primary text-primary-foreground"
                     : "bg-muted text-muted-foreground",
-                  current < step && "hover:text-foreground underline-offset-4 hover:underline",
+                  current < step &&
+                    "hover:text-foreground underline-offset-4 hover:underline",
                 )}
               >
                 {current}. {label}
@@ -308,7 +318,7 @@ function WizardForm({
       {step === 1 ? (
         <div className="flex flex-col gap-4">
           <div className="flex flex-col gap-2">
-            <Label htmlFor="servis-ara">Servis ara</Label>
+            <Label htmlFor="servis-ara">{t("Servis ara")}</Label>
             <div className="relative">
               <SearchIcon
                 className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2"
@@ -330,7 +340,7 @@ function WizardForm({
               variant={category === "all" ? "default" : "outline"}
               onClick={() => setCategory("all")}
             >
-              Tümü
+              {t("Tümü")}
             </Button>
             {categories.map((item) => (
               <Button
@@ -339,31 +349,41 @@ function WizardForm({
                 variant={category === item.slug ? "default" : "outline"}
                 onClick={() => setCategory(item.slug)}
               >
-                {item.name}
+                {t(item.name)}
               </Button>
             ))}
           </div>
 
           {debouncedQuery.trim().length === 0 && category === "all" ? (
             <section className="flex flex-col gap-3">
-              <h2 className="text-base font-medium">Popüler servisler</h2>
-              <ServiceGrid services={popular} owned={owned} onSelect={chooseService} />
+              <h2 className="text-base font-medium">
+                {t("Popüler servisler")}
+              </h2>
+              <ServiceGrid
+                services={popular}
+                owned={owned}
+                onSelect={chooseService}
+              />
             </section>
           ) : null}
 
           <section className="flex flex-col gap-3">
-            <h2 className="text-base font-medium">Tüm servisler</h2>
+            <h2 className="text-base font-medium">{t("Tüm servisler")}</h2>
             {filtered.length === 0 ? (
               <p className="text-muted-foreground text-sm">
-                Eşleşen servis yok. Özel abonelik ekleyebilirsin.
+                {t("Eşleşen servis yok. Özel abonelik ekleyebilirsin.")}
               </p>
             ) : (
-              <ServiceGrid services={filtered} owned={owned} onSelect={chooseService} />
+              <ServiceGrid
+                services={filtered}
+                owned={owned}
+                onSelect={chooseService}
+              />
             )}
           </section>
 
           <Button type="button" variant="secondary" onClick={chooseCustom}>
-            Listede yok → Özel abonelik
+            {t("Listede yok → Özel abonelik")}
           </Button>
         </div>
       ) : null}
@@ -377,7 +397,9 @@ function WizardForm({
             />
             <div>
               <h2 className="text-lg font-semibold">{service.name}</h2>
-              <p className="text-muted-foreground text-sm">Planını seç.</p>
+              <p className="text-muted-foreground text-sm">
+                {t("Planını seç.")}
+              </p>
             </div>
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
@@ -388,7 +410,7 @@ function WizardForm({
                 onClick={() => choosePlan(item)}
                 className="bg-card ring-foreground/10 hover:bg-muted focus-visible:ring-ring flex min-h-11 flex-col gap-2 rounded-xl p-4 text-left ring-1 focus-visible:ring-3 focus-visible:outline-none"
               >
-                <span className="font-medium">{item.name}</span>
+                <span className="font-medium">{planLabel(t, item.name)}</span>
                 {item.checkedAt ? (
                   <span className="flex flex-wrap items-baseline gap-1">
                     <MoneyText
@@ -396,34 +418,45 @@ function WizardForm({
                       currency={item.currency}
                     />
                     <span className="text-muted-foreground text-sm">
-                      / {CYCLE_LABELS[item.billingCycle].toLocaleLowerCase("tr-TR")}
+                      /{" "}
+                      {t(CYCLE_LABELS[item.billingCycle]).toLocaleLowerCase(
+                        LOCALE_TAGS[t.locale],
+                      )}
                     </span>
                   </span>
                 ) : (
                   <span className="text-muted-foreground text-sm">
-                    Ödediğin tutarı sen yaz
+                    {t("Ödediğin tutarı sen yaz")}
                   </span>
                 )}
                 <span className="flex flex-wrap gap-2">
-                  <Badge variant="outline">{item.maxMembers} kişi</Badge>
+                  <Badge variant="outline">
+                    {t("{sayi} kişi", { sayi: item.maxMembers })}
+                  </Badge>
                   {item.isStudent ? (
-                    <Badge variant="secondary">Öğrenci</Badge>
+                    <Badge variant="secondary">{t("Öğrenci")}</Badge>
                   ) : null}
                 </span>
               </button>
             ))}
           </div>
-          <Button type="button" variant="secondary" onClick={chooseUnlistedPlan}>
-            Planım listede yok
+          <Button
+            type="button"
+            variant="secondary"
+            onClick={chooseUnlistedPlan}
+          >
+            {t("Planım listede yok")}
           </Button>
           {checkedLabel ? (
             <p className="text-muted-foreground text-sm">
-              Fiyatlar {checkedLabel} tarihinde kontrol edildi. Senin tutarın
-              farklıysa aşağıya yaz.
+              {t(
+                "Fiyatlar {tarih} tarihinde kontrol edildi. Senin tutarın farklıysa aşağıya yaz.",
+                { tarih: checkedLabel },
+              )}
             </p>
           ) : null}
           <div className="flex flex-col gap-2">
-            <Label htmlFor="elle-fiyat">Fiyatı elle değiştir</Label>
+            <Label htmlFor="elle-fiyat">{t("Fiyatı elle değiştir")}</Label>
             <Input
               id="elle-fiyat"
               inputMode="decimal"
@@ -434,11 +467,11 @@ function WizardForm({
                   priceInput: event.target.value,
                 }))
               }
-              placeholder="Plan seçince dolar, istersen değiştir"
+              placeholder={t("Plan seçince dolar, istersen değiştir")}
             />
           </div>
           <Button type="button" variant="outline" onClick={() => setStep(1)}>
-            Geri
+            {t("Geri")}
           </Button>
         </div>
       ) : null}
@@ -446,7 +479,7 @@ function WizardForm({
       {step === 2 && custom ? (
         <div className="flex flex-col gap-4">
           <div className="flex flex-col gap-2">
-            <Label htmlFor="ozel-ad">Abonelik adı</Label>
+            <Label htmlFor="ozel-ad">{t("Abonelik adı")}</Label>
             <Input
               id="ozel-ad"
               value={customName}
@@ -455,7 +488,7 @@ function WizardForm({
             />
           </div>
           <div className="flex flex-col gap-2">
-            <Label htmlFor="ozel-kategori">Kategori</Label>
+            <Label htmlFor="ozel-kategori">{t("Kategori")}</Label>
             <select
               id="ozel-kategori"
               className="border-input focus-visible:border-ring focus-visible:ring-ring/50 h-11 w-full rounded-lg border bg-transparent px-3 text-base outline-none focus-visible:ring-3"
@@ -464,13 +497,13 @@ function WizardForm({
             >
               {categories.map((item) => (
                 <option key={item.id} value={item.id}>
-                  {item.name}
+                  {t(item.name)}
                 </option>
               ))}
             </select>
           </div>
           <div className="flex flex-col gap-2">
-            <Label htmlFor="ozel-plan">Plan adı</Label>
+            <Label htmlFor="ozel-plan">{t("Plan adı")}</Label>
             <Input
               id="ozel-plan"
               value={details.planName}
@@ -484,7 +517,7 @@ function WizardForm({
             />
           </div>
           <div className="flex flex-col gap-2">
-            <Label htmlFor="ozel-tutar">Tutar</Label>
+            <Label htmlFor="ozel-tutar">{t("Tutar")}</Label>
             <Input
               id="ozel-tutar"
               inputMode="decimal"
@@ -495,15 +528,15 @@ function WizardForm({
                   priceInput: event.target.value,
                 }))
               }
-              placeholder="0 veya 149,99"
+              placeholder={t("0 veya 149,99")}
             />
           </div>
           <div className="flex gap-2">
             <Button type="button" variant="outline" onClick={() => setStep(1)}>
-              Geri
+              {t("Geri")}
             </Button>
             <Button type="button" onClick={goCustomDetails}>
-              Devam
+              {t("Devam")}
             </Button>
           </div>
         </div>
@@ -518,10 +551,10 @@ function WizardForm({
           />
           <div className="flex gap-2">
             <Button type="button" variant="outline" onClick={() => setStep(2)}>
-              Geri
+              {t("Geri")}
             </Button>
             <Button type="button" onClick={submit} disabled={pending}>
-              {pending ? "Kaydediliyor…" : "Kaydet"}
+              {pending ? t("Kaydediliyor…") : t("Kaydet")}
             </Button>
           </div>
         </div>
@@ -529,7 +562,7 @@ function WizardForm({
 
       {error ? (
         <p role="alert" className="text-danger text-sm">
-          {error}
+          {t(error)}
         </p>
       ) : null}
     </div>
@@ -545,6 +578,7 @@ function ServiceGrid({
   owned: Record<string, string>;
   onSelect: (service: CatalogService) => void;
 }) {
+  const t = useT();
   return (
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
       {services.map((item) => (
@@ -555,7 +589,7 @@ function ServiceGrid({
           className="bg-card ring-foreground/10 hover:bg-muted focus-visible:ring-ring flex min-h-11 flex-col items-start gap-3 rounded-xl p-4 text-left ring-1 focus-visible:ring-3 focus-visible:outline-none"
         >
           <ServiceAvatar name={item.name} brandColor={item.brandColor} />
-          <span className="font-medium">{item.name}</span>
+          <span className="font-medium">{t(item.name)}</span>
           <span
             className={cn(
               "rounded-full px-2 py-0.5 text-xs",
@@ -564,12 +598,12 @@ function ServiceGrid({
               ] ?? CATEGORY_TONE_CLASS.diger,
             )}
           >
-            {item.categoryName}
+            {t(item.categoryName)}
           </span>
           {owned[item.id] ? (
             <span className="text-muted-foreground inline-flex items-center gap-1 text-xs">
               <CheckIcon className="size-3.5" aria-hidden="true" />
-              Zaten kayıtlı
+              {t("Zaten kayıtlı")}
             </span>
           ) : null}
         </button>

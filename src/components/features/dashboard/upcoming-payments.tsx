@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 
 import { MoneyText } from "@/components/features/money-text";
@@ -7,6 +9,7 @@ import { toTRY, type FxRates } from "@/lib/calc";
 import type { UpcomingPayment } from "@/lib/dashboard";
 import { formatDate, formatRelative } from "@/lib/format";
 import type { DashboardSubscription } from "@/server/queries/dashboard";
+import { useT } from "@/components/i18n-provider";
 
 type UpcomingPaymentsProps = {
   items: UpcomingPayment<DashboardSubscription>[];
@@ -14,18 +17,21 @@ type UpcomingPaymentsProps = {
 };
 
 export function UpcomingPayments({ items, rates }: UpcomingPaymentsProps) {
+  const t = useT();
   return (
     <section
       aria-labelledby="yaklasan-baslik"
-      className="min-h-48 rounded-xl bg-card p-4 ring-1 ring-foreground/10"
+      className="bg-card ring-foreground/10 min-h-48 rounded-xl p-4 ring-1"
     >
       <h2 id="yaklasan-baslik" className="text-lg font-semibold">
-        Yaklaşan ödemeler
+        {t("Yaklaşan ödemeler")}
       </h2>
-      <p className="mt-1 text-sm text-muted-foreground">Önümüzdeki 7 gün</p>
+      <p className="text-muted-foreground mt-1 text-sm">
+        {t("Önümüzdeki 7 gün")}
+      </p>
       {items.length === 0 ? (
-        <p className="mt-4 text-sm text-muted-foreground">
-          Önümüzdeki 7 günde ödeme yok.
+        <p className="text-muted-foreground mt-4 text-sm">
+          {t("Önümüzdeki 7 günde ödeme yok.")}
         </p>
       ) : (
         <ul className="mt-4 flex flex-col gap-3">
@@ -36,21 +42,26 @@ export function UpcomingPayments({ items, rates }: UpcomingPaymentsProps) {
               <li key={item.id}>
                 <Link
                   href={`/abonelikler/${item.id}`}
-                  className="flex min-h-11 items-center gap-3 rounded-lg p-1 hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
+                  className="hover:bg-muted focus-visible:ring-ring flex min-h-11 items-center gap-3 rounded-lg p-1 focus-visible:ring-3 focus-visible:outline-none"
                 >
                   <ServiceAvatar
                     name={item.name}
                     brandColor={item.brandColor ?? undefined}
                   />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate font-medium">{item.name}</p>
-                    <p className="text-sm text-muted-foreground">
-                      {formatDate(item.dueDate)} · {formatRelative(item.dueDate)}
+                    <p className="truncate font-medium">{t(item.name)}</p>
+                    <p className="text-muted-foreground text-sm">
+                      {formatDate(item.dueDate, t.locale)} ·{" "}
+                      {formatRelative(item.dueDate, undefined, t.locale)}
                     </p>
                     {soon ? (
-                      <StatusCue tone="warning">Yaklaşan ödeme</StatusCue>
+                      <StatusCue tone="warning">
+                        {t("Yaklaşan ödeme")}
+                      </StatusCue>
                     ) : (
-                      <p className="text-sm text-muted-foreground">Planlandı</p>
+                      <p className="text-muted-foreground text-sm">
+                        {t("Planlandı")}
+                      </p>
                     )}
                   </div>
                   <MoneyText

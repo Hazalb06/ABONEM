@@ -8,12 +8,14 @@ import { PasswordField } from "@/components/features/auth/password-field";
 import { Button } from "@/components/ui/button";
 import { authClient } from "@/lib/auth-client";
 import { passwordIssues } from "@/lib/auth-rules";
+import { useT } from "@/components/i18n-provider";
 
 type ResetPasswordFormProps = {
   token: string;
 };
 
 export function ResetPasswordForm({ token }: ResetPasswordFormProps) {
+  const t = useT();
   const router = useRouter();
   const [formError, setFormError] = useState<string | null>(null);
   const form = useForm<{ password: string }>({
@@ -39,7 +41,9 @@ export function ResetPasswordForm({ token }: ResetPasswordFormProps) {
         });
 
         if (error) {
-          setFormError("Bağlantı geçersiz veya süresi dolmuş. Yeni bir bağlantı iste.");
+          setFormError(
+            t("Bağlantı geçersiz veya süresi dolmuş. Yeni bir bağlantı iste."),
+          );
           return;
         }
 
@@ -49,7 +53,7 @@ export function ResetPasswordForm({ token }: ResetPasswordFormProps) {
     >
       <PasswordField
         id="yeni-sifre"
-        label="Yeni şifre"
+        label={t("Yeni şifre")}
         autoComplete="new-password"
         value={password}
         error={form.formState.errors.password?.message}
@@ -57,12 +61,16 @@ export function ResetPasswordForm({ token }: ResetPasswordFormProps) {
         onChange={(value) => form.setValue("password", value)}
       />
       {formError ? (
-        <p role="alert" className="text-sm text-danger">
+        <p role="alert" className="text-danger text-sm">
           {formError}
         </p>
       ) : null}
-      <Button type="submit" className="w-full" disabled={form.formState.isSubmitting}>
-        {form.formState.isSubmitting ? "Kaydediliyor…" : "Şifreyi kaydet"}
+      <Button
+        type="submit"
+        className="w-full"
+        disabled={form.formState.isSubmitting}
+      >
+        {form.formState.isSubmitting ? t("Kaydediliyor…") : t("Şifreyi kaydet")}
       </Button>
     </form>
   );

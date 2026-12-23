@@ -7,24 +7,15 @@ import {
   isTrackableStatus,
   hasFullUsageWindow,
   resolveMonthlyUsage,
+  snapshotFor,
   usageWindowStart,
   weekStartMonday,
-  type UsageFrequencyValue,
+  type UsageSnapshot,
   type UsageStatus,
 } from "@/lib/usage";
 import { prisma } from "@/server/db";
 
-export type UsageSnapshot = {
-  subscriptionId: string;
-  checkInCount30: number;
-  fullWindow: boolean;
-  lastUsedAt: Date | null;
-  checkedInToday: boolean;
-  usedThisWeek: boolean;
-  frequency: UsageFrequencyValue | null;
-  importance: number | null;
-  usageCount: number;
-};
+export { snapshotFor, type UsageSnapshot };
 
 export type WeeklySurveyItem = {
   id: string;
@@ -140,29 +131,6 @@ export const getUsageSnapshots = cache(async function getUsageSnapshots(
 
   return snapshots;
 });
-
-export function snapshotFor(
-  snapshots: Map<string, UsageSnapshot>,
-  subscriptionId: string,
-): UsageSnapshot {
-  return (
-    snapshots.get(subscriptionId) ?? {
-      subscriptionId,
-      checkInCount30: 0,
-      fullWindow: false,
-      lastUsedAt: null,
-      checkedInToday: false,
-      usedThisWeek: false,
-      frequency: null,
-      importance: null,
-      usageCount: resolveMonthlyUsage({
-        checkInCount30: 0,
-        fullWindow: false,
-        frequency: null,
-      }).count,
-    }
-  );
-}
 
 export async function getWeeklySurveyItems(
   userId: string,

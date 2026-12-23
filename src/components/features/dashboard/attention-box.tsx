@@ -1,9 +1,12 @@
+"use client";
+
 import Link from "next/link";
 
 import { ServiceAvatar } from "@/components/features/service-avatar";
 import { StatusCue } from "@/components/features/status-cue";
 import { formatDate, formatRelative } from "@/lib/format";
 import type { DashboardSubscription } from "@/server/queries/dashboard";
+import { useT } from "@/components/i18n-provider";
 
 type AttentionBoxProps = {
   trials: DashboardSubscription[];
@@ -11,23 +14,25 @@ type AttentionBoxProps = {
 };
 
 export function AttentionBox({ trials, unused }: AttentionBoxProps) {
+  const t = useT();
   const empty = trials.length === 0 && unused.length === 0;
 
   return (
     <section
       aria-labelledby="dikkat-baslik"
-      className="min-h-48 rounded-xl bg-card p-4 ring-1 ring-foreground/10"
+      className="bg-card ring-foreground/10 min-h-48 rounded-xl p-4 ring-1"
     >
       <h2 id="dikkat-baslik" className="text-lg font-semibold">
-        Dikkat
+        {t("Dikkat")}
       </h2>
-      <p className="mt-1 text-sm text-muted-foreground">
-        Biten denemeler ve uzun süredir kullanılmayanlar
+      <p className="text-muted-foreground mt-1 text-sm">
+        {t("Biten denemeler ve uzun süredir kullanılmayanlar")}
       </p>
       {empty ? (
-        <p className="mt-4 text-sm text-muted-foreground">
-          Şu an dikkat etmen gereken bir deneme veya uzun süredir
-          kullanılmayan abonelik yok.
+        <p className="text-muted-foreground mt-4 text-sm">
+          {t(
+            "Şu an dikkat etmen gereken bir deneme veya uzun süredir kullanılmayan abonelik yok.",
+          )}
         </p>
       ) : (
         <ul className="mt-4 flex flex-col gap-3">
@@ -35,19 +40,19 @@ export function AttentionBox({ trials, unused }: AttentionBoxProps) {
             <li key={`trial-${item.id}`}>
               <Link
                 href={`/abonelikler/${item.id}`}
-                className="flex min-h-11 items-center gap-3 rounded-lg p-1 hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
+                className="hover:bg-muted focus-visible:ring-ring flex min-h-11 items-center gap-3 rounded-lg p-1 focus-visible:ring-3 focus-visible:outline-none"
               >
                 <ServiceAvatar
                   name={item.name}
                   brandColor={item.brandColor ?? undefined}
                 />
                 <div className="min-w-0 flex-1">
-                  <p className="truncate font-medium">{item.name}</p>
-                  <StatusCue tone="warning">Deneme bitiyor</StatusCue>
+                  <p className="truncate font-medium">{t(item.name)}</p>
+                  <StatusCue tone="warning">{t("Deneme bitiyor")}</StatusCue>
                   {item.trialEndsAt ? (
-                    <p className="text-sm text-muted-foreground">
-                      {formatDate(item.trialEndsAt)} ·{" "}
-                      {formatRelative(item.trialEndsAt)}
+                    <p className="text-muted-foreground text-sm">
+                      {formatDate(item.trialEndsAt, t.locale)} ·{" "}
+                      {formatRelative(item.trialEndsAt, undefined, t.locale)}
                     </p>
                   ) : null}
                 </div>
@@ -58,18 +63,26 @@ export function AttentionBox({ trials, unused }: AttentionBoxProps) {
             <li key={`unused-${item.id}`}>
               <Link
                 href={`/abonelikler/${item.id}`}
-                className="flex min-h-11 items-center gap-3 rounded-lg p-1 hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
+                className="hover:bg-muted focus-visible:ring-ring flex min-h-11 items-center gap-3 rounded-lg p-1 focus-visible:ring-3 focus-visible:outline-none"
               >
                 <ServiceAvatar
                   name={item.name}
                   brandColor={item.brandColor ?? undefined}
                 />
                 <div className="min-w-0 flex-1">
-                  <p className="truncate font-medium">{item.name}</p>
-                  <StatusCue tone="danger">Uzun süredir kullanılmadı</StatusCue>
+                  <p className="truncate font-medium">{t(item.name)}</p>
+                  <StatusCue tone="danger">
+                    {t("Uzun süredir kullanılmadı")}
+                  </StatusCue>
                   {item.lastUsedAt ? (
-                    <p className="text-sm text-muted-foreground">
-                      Son kullanım {formatRelative(item.lastUsedAt)}
+                    <p className="text-muted-foreground text-sm">
+                      {t("Son kullanım {zaman}", {
+                        zaman: formatRelative(
+                          item.lastUsedAt,
+                          undefined,
+                          t.locale,
+                        ),
+                      })}
                     </p>
                   ) : null}
                 </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { ErrorState } from "@/components/features/error-state";
+import { useT } from "@/components/i18n-provider";
 
 export default function CalendarError({
   reset,
@@ -8,9 +9,10 @@ export default function CalendarError({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  const t = useT();
   return (
     <ErrorState
-      message="Takvim yüklenemedi. Lütfen tekrar dene."
+      message={t("Takvim yüklenemedi. Lütfen tekrar dene.")}
       onRetry={reset}
     />
   );

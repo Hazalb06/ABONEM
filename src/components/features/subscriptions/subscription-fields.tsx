@@ -12,6 +12,7 @@ import {
   CYCLES,
   PAYMENT_LABELS,
 } from "@/lib/subscription";
+import { useT } from "@/components/i18n-provider";
 
 export type SubscriptionDetailsValue = {
   startDate: string;
@@ -40,6 +41,7 @@ export function SubscriptionFields({
   onChange,
   showPlanPrice = false,
 }: SubscriptionFieldsProps) {
+  const t = useT();
   const [editingCurrency, setEditingCurrency] = useState(false);
 
   function patch(partial: Partial<SubscriptionDetailsValue>) {
@@ -51,7 +53,7 @@ export function SubscriptionFields({
       {showPlanPrice ? (
         <>
           <div className="flex flex-col gap-2">
-            <Label htmlFor="plan-adi">Plan adı</Label>
+            <Label htmlFor="plan-adi">{t("Plan adı")}</Label>
             <Input
               id="plan-adi"
               value={value.planName}
@@ -60,7 +62,7 @@ export function SubscriptionFields({
             />
           </div>
           <div className="flex flex-col gap-2">
-            <Label htmlFor="plan-tutar">Tutar</Label>
+            <Label htmlFor="plan-tutar">{t("Tutar")}</Label>
             <Input
               id="plan-tutar"
               inputMode="decimal"
@@ -68,8 +70,8 @@ export function SubscriptionFields({
               onChange={(event) => patch({ priceInput: event.target.value })}
               placeholder="229,99"
             />
-            <p className="text-sm text-muted-foreground">
-              Tutarı 229,99 gibi yaz. Ücretsiz plan için 0 girebilirsin.
+            <p className="text-muted-foreground text-sm">
+              {t("Tutarı 229,99 gibi yaz. Ücretsiz plan için 0 girebilirsin.")}
             </p>
           </div>
         </>
@@ -77,7 +79,7 @@ export function SubscriptionFields({
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="flex flex-col gap-2">
-          <Label htmlFor="baslangic-tarihi">Başlangıç tarihi</Label>
+          <Label htmlFor="baslangic-tarihi">{t("Başlangıç tarihi")}</Label>
           <Input
             id="baslangic-tarihi"
             type="date"
@@ -86,72 +88,74 @@ export function SubscriptionFields({
           />
         </div>
         <div className="flex flex-col gap-2">
-          <Label htmlFor="sonraki-odeme">Sonraki ödeme tarihi</Label>
+          <Label htmlFor="sonraki-odeme">{t("Sonraki ödeme tarihi")}</Label>
           <Input
             id="sonraki-odeme"
             type="date"
             value={value.nextRenewalDate}
             onChange={(event) => patch({ nextRenewalDate: event.target.value })}
           />
-          <p className="text-sm text-muted-foreground">
-            Boş bırakırsan döngüye göre otomatik hesaplanır.
+          <p className="text-muted-foreground text-sm">
+            {t("Boş bırakırsan döngüye göre otomatik hesaplanır.")}
           </p>
         </div>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="flex flex-col gap-2">
-          <Label htmlFor="dongu">Döngü</Label>
+          <Label htmlFor="dongu">{t("Döngü")}</Label>
           <select
             id="dongu"
             className={selectClassName}
             value={value.billingCycle}
             onChange={(event) =>
               patch({
-                billingCycle: event.target.value as SubscriptionDetailsValue["billingCycle"],
+                billingCycle: event.target
+                  .value as SubscriptionDetailsValue["billingCycle"],
               })
             }
           >
             {CYCLES.map((cycle) => (
               <option key={cycle} value={cycle}>
-                {CYCLE_LABELS[cycle]}
+                {t(CYCLE_LABELS[cycle])}
               </option>
             ))}
           </select>
         </div>
         <div className="flex flex-col gap-2">
           {editingCurrency ? (
-            <Label htmlFor="para-birimi">Para birimi</Label>
+            <Label htmlFor="para-birimi">{t("Para birimi")}</Label>
           ) : (
-            <p className="text-sm font-medium">Para birimi</p>
+            <p className="text-sm font-medium">{t("Para birimi")}</p>
           )}
           {editingCurrency ? (
-          <select
-            id="para-birimi"
-            className={selectClassName}
-            value={value.currency}
-            onChange={(event) =>
-              patch({
-                currency: event.target.value as SubscriptionDetailsValue["currency"],
-              })
-            }
-          >
-            {CURRENCIES.map((currency) => (
-              <option key={currency} value={currency}>
-                {CURRENCY_LABELS[currency]}
-              </option>
-            ))}
-          </select>
+            <select
+              id="para-birimi"
+              className={selectClassName}
+              value={value.currency}
+              onChange={(event) =>
+                patch({
+                  currency: event.target
+                    .value as SubscriptionDetailsValue["currency"],
+                })
+              }
+            >
+              {CURRENCIES.map((currency) => (
+                <option key={currency} value={currency}>
+                  {t(CURRENCY_LABELS[currency])}
+                </option>
+              ))}
+            </select>
           ) : (
             <div className="flex min-h-11 items-center justify-between gap-3">
-              <span>{CURRENCY_LABELS[value.currency]}</span>
+              <span>{t(CURRENCY_LABELS[value.currency])}</span>
               <Button
                 type="button"
                 variant="ghost"
-                aria-label="Para birimini değiştir"
+                aria-label={t("Para birimini değiştir")}
                 onClick={() => setEditingCurrency(true)}
               >
-                Değiştir
+                {t("Değiştir")}
               </Button>
             </div>
           )}
@@ -159,7 +163,7 @@ export function SubscriptionFields({
       </div>
 
       <div className="flex flex-col gap-2">
-        <Label htmlFor="odeme-etiketi">Ödeme etiketi</Label>
+        <Label htmlFor="odeme-etiketi">{t("Ödeme etiketi")}</Label>
         <select
           id="odeme-etiketi"
           className={selectClassName}
@@ -174,12 +178,14 @@ export function SubscriptionFields({
         >
           {PAYMENT_LABELS.map((label) => (
             <option key={label} value={label}>
-              {label}
+              {t(label)}
             </option>
           ))}
         </select>
-        <p className="text-sm text-muted-foreground">
-          Kart numarası istenmez. Yalnızca Kredi kartı gibi bir etiket seç.
+        <p className="text-muted-foreground text-sm">
+          {t(
+            "Kart numarası istenmez. Yalnızca Kredi kartı gibi bir etiket seç.",
+          )}
         </p>
       </div>
 
@@ -188,9 +194,9 @@ export function SubscriptionFields({
           type="checkbox"
           checked={value.autoRenew}
           onChange={(event) => patch({ autoRenew: event.target.checked })}
-          className="size-5 accent-primary"
+          className="accent-primary size-5"
         />
-        Otomatik yenileme
+        {t("Otomatik yenileme")}
       </label>
 
       <label className="flex min-h-11 items-center gap-3 text-sm">
@@ -198,14 +204,14 @@ export function SubscriptionFields({
           type="checkbox"
           checked={value.isTrial}
           onChange={(event) => patch({ isTrial: event.target.checked })}
-          className="size-5 accent-primary"
+          className="accent-primary size-5"
         />
-        Ücretsiz deneme
+        {t("Ücretsiz deneme")}
       </label>
 
       {value.isTrial ? (
         <div className="flex flex-col gap-2">
-          <Label htmlFor="deneme-bitis">Deneme bitiş tarihi</Label>
+          <Label htmlFor="deneme-bitis">{t("Deneme bitiş tarihi")}</Label>
           <Input
             id="deneme-bitis"
             type="date"

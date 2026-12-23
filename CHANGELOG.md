@@ -2,6 +2,20 @@
 
 Her faz bitince buraya bir kayıt eklenir. En yeni kayıt en üstte.
 
+## [Faz 01-10] 10 dil (23.12.2026)
+
+- Türkçe, İngilizce, Almanca, Fransızca, Rusça, İtalyanca, İspanyolca, Japonca, Korece ve Portekizce; sayfa başlığındaki veya profildeki dil kutusundan değişir
+- İlk girişte tarayıcının dili kullanılır; seçim çerezde ve hesapta saklanır
+- Para, tarih, ay ve gün adları seçilen dilde yazılır; bildirim, e-posta ve takvim dosyası da bu dilde hazırlanır
+- Çeviriler `src/messages/*.json` dosyalarında; koddaki bir metnin çevirisi eksikse test hata verir
+- `UserSettings.locale` alanı için yeni veritabanı geçişi
+
+## [Faz 01-10] Silme düzeltmesi (23.12.2026)
+
+- Onaylanan abonelik hemen silinir; önceden sayfa 5 saniye içinde yenilenirse silinmiyordu. "Geri al" süresi kaldırıldı, onay penceresi kaldı
+- Abonelikler sayfasında durum, kategori ve sıralama sunucuya gitmeden anında çalışır
+- Yeni eklenen hazır servisler saatlerce değil, birkaç dakika içinde listede görünür
+
 ## [Faz 01-10] Çift kayıt engeli (23.12.2026)
 
 - Aynı abonelik ikinci kez kaydedilemez; iptal edilen servise yeniden abone olunabilir

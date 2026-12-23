@@ -6,6 +6,7 @@ import {
 import { formatMoney } from "@/lib/format";
 import type { CalendarSubscription } from "@/lib/calendar";
 import { utcDay } from "@/lib/reminders";
+import { turkish, type Translator } from "@/lib/i18n/translate";
 
 function foldIcsLine(line: string): string {
   if (line.length <= 75) {
@@ -68,7 +69,9 @@ function stampUtc(now: Date): string {
 export function buildRenewalCalendar(options: {
   items: CalendarSubscription[];
   now?: Date;
+  t?: Translator;
 }): string {
+  const t = options.t ?? turkish;
   const now = options.now ?? new Date();
   const stamp = stampUtc(now);
   const lines = [
@@ -77,7 +80,7 @@ export function buildRenewalCalendar(options: {
     "PRODID:-//Abonem//Yenileme Takvimi//TR",
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
-    "X-WR-CALNAME:Abonem yenilemeleri",
+    `X-WR-CALNAME:${escapeIcsText(t("Abonem yenilemeleri"))}`,
   ];
 
   for (const item of options.items) {
@@ -89,9 +92,9 @@ export function buildRenewalCalendar(options: {
     }
 
     const start = utcDay(item.nextRenewalDate);
-    const summary = escapeIcsText(`${item.name} yenileme`);
+    const summary = escapeIcsText(t("{ad} yenileme", { ad: t(item.name) }));
     const description = escapeIcsText(
-      `${item.name} ${formatMoney(item.priceMinor, item.currency)}`,
+      `${item.name} ${formatMoney(item.priceMinor, item.currency, t.locale)}`,
     );
 
     lines.push(

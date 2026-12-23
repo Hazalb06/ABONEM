@@ -3,6 +3,7 @@ import { z } from "zod";
 import { parseIsoDateUtc } from "@/lib/calc";
 import { formatMoney } from "@/lib/format";
 import { priceMinorSchema } from "@/lib/money";
+import { planLabel, turkish, type Translator } from "@/lib/i18n/translate";
 
 /** Doğrulanmamış fiyatlar bu tarihle saklanır; ekranda fiyat gösterilmez. */
 export const UNVERIFIED_PRICE_DATE = new Date(0);
@@ -113,11 +114,20 @@ export function priceChangeCopy(options: {
   currency: string;
   newPriceMinor: number;
   userPriceMinor: number;
+  t?: Translator;
 }): { title: string; body: string } {
-  const price = formatMoney(options.newPriceMinor, options.currency);
-  const own = formatMoney(options.userPriceMinor, options.currency);
+  const t = options.t ?? turkish;
+  const price = formatMoney(options.newPriceMinor, options.currency, t.locale);
+  const own = formatMoney(options.userPriceMinor, options.currency, t.locale);
   return {
-    title: `${options.serviceName} ${options.planName} fiyatı ${price} oldu`,
-    body: `Senin kaydında ${own} yazıyor. Aboneliği açıp tek dokunuşla güncelleyebilirsin.`,
+    title: t("{servis} {plan} fiyatı {tutar} oldu", {
+      servis: t(options.serviceName),
+      plan: planLabel(t, options.planName),
+      tutar: price,
+    }),
+    body: t(
+      "Senin kaydında {tutar} yazıyor. Aboneliği açıp tek dokunuşla güncelleyebilirsin.",
+      { tutar: own },
+    ),
   };
 }

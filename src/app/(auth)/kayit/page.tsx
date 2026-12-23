@@ -8,16 +8,22 @@ import { GoogleSignInButton } from "@/components/features/auth/google-sign-in-bu
 import { SignUpForm } from "@/components/features/auth/sign-up-form";
 import { PageFallback } from "@/components/features/page-fallback";
 import { getSession } from "@/server/session";
+import { rich } from "@/lib/i18n/rich";
+import { getT } from "@/server/i18n";
 
-export const metadata: Metadata = {
-  title: "Kayıt",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getT();
+  return { title: t("Kayıt") };
+}
 
 function googleEnabled(): boolean {
-  return Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET);
+  return Boolean(
+    process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET,
+  );
 }
 
 async function SignUpContent() {
+  const t = await getT();
   const session = await getSession();
   if (session) {
     redirect("/panel");
@@ -25,21 +31,27 @@ async function SignUpContent() {
 
   return (
     <AuthCard
-      title="Hesap oluştur"
-      description="Bir dakikada kaydol, aboneliklerini toplamaya başla."
+      title={t("Hesap oluştur")}
+      description={t("Bir dakikada kaydol, aboneliklerini toplamaya başla.")}
     >
       <SignUpForm />
-      <div className="flex items-center gap-3 text-xs text-muted-foreground">
-        <span className="h-px flex-1 bg-border" />
-        veya
-        <span className="h-px flex-1 bg-border" />
+      <div className="text-muted-foreground flex items-center gap-3 text-xs">
+        <span className="bg-border h-px flex-1" />
+        {t("veya")}
+        <span className="bg-border h-px flex-1" />
       </div>
       <GoogleSignInButton enabled={googleEnabled()} callbackURL="/karsilama" />
-      <p className="text-center text-sm text-muted-foreground">
-        Zaten hesabın var mı?{" "}
-        <Link href="/giris" className="text-primary underline-offset-4 hover:underline">
-          Giriş yap
-        </Link>
+      <p className="text-muted-foreground text-center text-sm">
+        {rich(t, "Zaten hesabın var mı? <a>Giriş yap</a>", {
+          a: (chunk) => (
+            <Link
+              href="/giris"
+              className="text-primary underline-offset-4 hover:underline"
+            >
+              {chunk}
+            </Link>
+          ),
+        })}
       </p>
     </AuthCard>
   );

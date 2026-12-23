@@ -1,3 +1,5 @@
+"use client";
+
 import { MoneyText } from "@/components/features/money-text";
 import {
   Card,
@@ -6,6 +8,8 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import type { MoneyTotal } from "@/lib/calc";
+import { rich } from "@/lib/i18n/rich";
+import { useT } from "@/components/i18n-provider";
 
 type SummaryCardsProps = {
   monthly: MoneyTotal;
@@ -22,28 +26,29 @@ export function SummaryCards({
   activeCount,
   trial,
 }: SummaryCardsProps) {
+  const t = useT();
   return (
     <section aria-labelledby="aylik-toplam-baslik">
       <h1 id="aylik-toplam-baslik" className="sr-only">
-        Aylık toplam
+        {t("Aylık toplam")}
       </h1>
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         <Card>
           <CardHeader>
-            <CardDescription>Aylık toplam</CardDescription>
+            <CardDescription>{t("Aylık toplam")}</CardDescription>
             <CardTitle className="text-2xl font-semibold tracking-tight tabular-nums">
               <MoneyText amountMinor={monthly.totalMinor} />
             </CardTitle>
           </CardHeader>
           {monthly.missingRate ? (
-            <p className="px-4 text-sm text-warning">
-              Bazı dövizli tutarlar kura eklenemedi.
+            <p className="text-warning px-4 text-sm">
+              {t("Bazı dövizli tutarlar kura eklenemedi.")}
             </p>
           ) : null}
         </Card>
         <Card>
           <CardHeader>
-            <CardDescription>Yıllık projeksiyon</CardDescription>
+            <CardDescription>{t("Yıllık projeksiyon")}</CardDescription>
             <CardTitle className="text-xl tabular-nums">
               <MoneyText amountMinor={yearly.totalMinor} />
             </CardTitle>
@@ -51,25 +56,35 @@ export function SummaryCards({
         </Card>
         <Card>
           <CardHeader>
-            <CardDescription>Aktif abonelik</CardDescription>
-            <CardTitle className="text-xl tabular-nums">{activeCount}</CardTitle>
+            <CardDescription>{t("Aktif abonelik")}</CardDescription>
+            <CardTitle className="text-xl tabular-nums">
+              {activeCount}
+            </CardTitle>
           </CardHeader>
           {trial.count > 0 ? (
-            <p className="px-4 text-sm text-muted-foreground">
-              {trial.count} ücretsiz deneme toplama eklenmedi. Devam ederse
-              aylık <MoneyText amountMinor={trial.totalMinor} /> eklenir.
+            <p className="text-muted-foreground px-4 text-sm">
+              {rich(
+                t,
+                "{sayi} ücretsiz deneme toplama eklenmedi. Devam ederse aylık {tutar} eklenir.",
+                {
+                  sayi: trial.count,
+                  tutar: <MoneyText amountMinor={trial.totalMinor} />,
+                },
+              )}
             </p>
           ) : null}
         </Card>
         <Card>
           <CardHeader>
-            <CardDescription>Bu ay kalan ödeme</CardDescription>
+            <CardDescription>{t("Bu ay kalan ödeme")}</CardDescription>
             <CardTitle className="text-xl tabular-nums">
               <MoneyText amountMinor={remaining.totalMinor} />
             </CardTitle>
           </CardHeader>
           {remaining.missingRate ? (
-            <p className="px-4 text-sm text-warning">Kur eksik tutarlar hariç.</p>
+            <p className="text-warning px-4 text-sm">
+              {t("Kur eksik tutarlar hariç.")}
+            </p>
           ) : null}
         </Card>
       </div>

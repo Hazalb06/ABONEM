@@ -8,12 +8,15 @@ import { getCatalog } from "@/server/queries/catalog";
 import { getUserSettings } from "@/server/queries/settings";
 import { getOwnedServices } from "@/server/queries/subscription";
 import { requireUser } from "@/server/session";
+import { getT } from "@/server/i18n";
 
-export const metadata: Metadata = {
-  title: "Abonelik ekle",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getT();
+  return { title: t("Abonelik ekle") };
+}
 
 async function AddSubscriptionContent() {
+  const t = await getT();
   const user = await requireUser();
   const [catalog, settings, owned] = await Promise.all([
     getCatalog(),
@@ -24,8 +27,8 @@ async function AddSubscriptionContent() {
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
-        title="Abonelik ekle"
-        description="Üç adımda servis, plan ve ödeme ayrıntısını kaydet."
+        title={t("Abonelik ekle")}
+        description={t("Üç adımda servis, plan ve ödeme ayrıntısını kaydet.")}
       />
       <AddSubscriptionWizard
         categories={catalog.categories}

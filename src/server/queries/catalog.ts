@@ -41,7 +41,7 @@ export async function getCatalog(): Promise<{
   services: CatalogService[];
 }> {
   "use cache";
-  cacheLife("hours");
+  cacheLife("minutes");
   cacheTag(CATALOG_CACHE_TAG);
 
   const [categories, services] = await Promise.all([
@@ -83,12 +83,13 @@ export async function getCatalog(): Promise<{
       brandColor: service.brandColor,
       categorySlug: service.category.slug,
       categoryName: service.category.name,
-      plans: service.plans.map(({ priceUpdatedAt, ...plan }) => ({
-        ...plan,
-        checkedAt: isVerifiedPriceDate(priceUpdatedAt)
-          ? toIsoDateUtc(priceUpdatedAt)
-          : null,
-      }))
+      plans: service.plans
+        .map(({ priceUpdatedAt, ...plan }) => ({
+          ...plan,
+          checkedAt: isVerifiedPriceDate(priceUpdatedAt)
+            ? toIsoDateUtc(priceUpdatedAt)
+            : null,
+        }))
         // Fiyatı bilinen planlar önce gelir.
         .sort((a, b) => Number(!a.checkedAt) - Number(!b.checkedAt)),
     })),

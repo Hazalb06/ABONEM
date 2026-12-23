@@ -3,21 +3,29 @@ import Link from "next/link";
 
 import { AuthCard } from "@/components/features/auth/auth-card";
 import { ForgotPasswordForm } from "@/components/features/auth/forgot-password-form";
+import { getT } from "@/server/i18n";
 
-export const metadata: Metadata = {
-  title: "Şifremi unuttum",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getT();
+  return { title: t("Şifremi unuttum") };
+}
 
-export default function ForgotPasswordPage() {
+export default async function ForgotPasswordPage() {
+  const t = await getT();
   return (
     <AuthCard
-      title="Şifremi unuttum"
-      description="E-posta adresini yaz. Kayıtlıysa sıfırlama bağlantısı gönderilir."
+      title={t("Şifremi unuttum")}
+      description={t(
+        "E-posta adresini yaz. Kayıtlıysa sıfırlama bağlantısı gönderilir.",
+      )}
     >
       <ForgotPasswordForm />
       <p className="text-center text-sm">
-        <Link href="/giris" className="text-primary underline-offset-4 hover:underline">
-          Girişe dön
+        <Link
+          href="/giris"
+          className="text-primary underline-offset-4 hover:underline"
+        >
+          {t("Girişe dön")}
         </Link>
       </p>
     </AuthCard>

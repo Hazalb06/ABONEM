@@ -12,6 +12,8 @@ import {
   type PriceService,
 } from "@/lib/price-catalog";
 import { prisma } from "@/server/db";
+import { DEFAULT_LOCALE } from "@/lib/i18n/config";
+import { getTranslator, getUserLocales } from "@/server/i18n";
 
 const DEFAULT_PRICE_URL =
   "https://raw.githubusercontent.com/Hazalb06/ABONEM/main/data/fiyatlar.json";
@@ -68,9 +70,16 @@ async function notifySubscribers(options: {
     },
   });
 
-  const data = subscriptions
-    .filter((item) => item.user.settings?.notifyPriceChanges ?? true)
-    .map((item) => ({
+  const wanted = subscriptions.filter(
+    (item) => item.user.settings?.notifyPriceChanges ?? true,
+  );
+  if (wanted.length === 0) {
+    return 0;
+  }
+
+  const locales = await getUserLocales();
+  const data = await Promise.all(
+    wanted.map(async (item) => ({
       userId: item.userId,
       subscriptionId: item.id,
       type: "price_change",
@@ -81,12 +90,10 @@ async function notifySubscribers(options: {
         currency: plan.currency,
         newPriceMinor: plan.priceMinor,
         userPriceMinor: item.priceMinor,
+        t: await getTranslator(locales.get(item.userId) ?? DEFAULT_LOCALE),
       }),
-    }));
-
-  if (data.length === 0) {
-    return 0;
-  }
+    })),
+  );
 
   const result = await prisma.notification.createMany({
     data,
@@ -157,7 +164,12 @@ export async function refreshCatalogPrices(
       const changed = hasPriceChanged(current, plan);
       // İlk kez doğrulanan fiyat zam değildir; kıyaslanmaz ve bildirilmez.
       const wasVerified = isVerifiedPriceDate(current.priceUpdatedAt);
-      if (changed && wasVerified && plan.checkedAt && isSuspiciousChange(current, plan)) {
+      if (
+        changed &&
+        wasVerified &&
+        plan.checkedAt &&
+        isSuspiciousChange(current, plan)
+      ) {
         needsReview.push(`${service.name} ${plan.name}`);
         continue;
       }

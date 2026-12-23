@@ -130,8 +130,7 @@ export function hasFullUsageWindow(
   now: Date = new Date(),
 ): boolean {
   return (
-    firstUsedAt !== null &&
-    utcDay(firstUsedAt) <= utcDay(usageWindowStart(now))
+    firstUsedAt !== null && utcDay(firstUsedAt) <= utcDay(usageWindowStart(now))
   );
 }
 
@@ -316,3 +315,38 @@ export const weeklySurveySchema = z.object({
 export type CheckInInput = z.infer<typeof checkInSchema>;
 export type UsageEstimateInput = z.infer<typeof usageEstimateSchema>;
 export type WeeklySurveyInput = z.infer<typeof weeklySurveySchema>;
+
+export type UsageSnapshot = {
+  subscriptionId: string;
+  checkInCount30: number;
+  fullWindow: boolean;
+  lastUsedAt: Date | null;
+  checkedInToday: boolean;
+  usedThisWeek: boolean;
+  frequency: UsageFrequencyValue | null;
+  importance: number | null;
+  usageCount: number;
+};
+
+export function snapshotFor(
+  snapshots: Map<string, UsageSnapshot>,
+  subscriptionId: string,
+): UsageSnapshot {
+  return (
+    snapshots.get(subscriptionId) ?? {
+      subscriptionId,
+      checkInCount30: 0,
+      fullWindow: false,
+      lastUsedAt: null,
+      checkedInToday: false,
+      usedThisWeek: false,
+      frequency: null,
+      importance: null,
+      usageCount: resolveMonthlyUsage({
+        checkInCount30: 0,
+        fullWindow: false,
+        frequency: null,
+      }).count,
+    }
+  );
+}

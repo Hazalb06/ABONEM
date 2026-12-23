@@ -8,6 +8,7 @@ import { APIError, createAuthMiddleware } from "better-auth/api";
 import { normalizeEmail, passwordIssues } from "@/lib/auth-rules";
 import { getPrismaClient } from "@/server/db";
 import { sendAppEmail } from "@/server/email";
+import { getT } from "@/server/i18n";
 
 function readSecret(): string {
   const secret = process.env.BETTER_AUTH_SECRET;
@@ -61,10 +62,11 @@ export const auth = betterAuth({
     maxPasswordLength: 128,
     revokeSessionsOnPasswordReset: true,
     sendResetPassword: async ({ user, url }) => {
+      const t = await getT();
       await sendAppEmail({
         to: user.email,
-        subject: "Abonem şifre sıfırlama",
-        text: `Şifreni sıfırlamak için bu bağlantıyı aç: ${url}\n\nBu isteği sen yapmadıysan bu e-postayı yok sayabilirsin.`,
+        subject: t("Abonem şifre sıfırlama"),
+        text: `${t("Şifreni sıfırlamak için bu bağlantıyı aç:")} ${url}\n\n${t("Bu isteği sen yapmadıysan bu e-postayı yok sayabilirsin.")}`,
       });
     },
   },

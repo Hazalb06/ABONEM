@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 
 import { MoneyText } from "@/components/features/money-text";
@@ -9,16 +11,16 @@ import { formatRelative } from "@/lib/format";
 import { CATEGORY_TONE_CLASS, subscriptionCategory } from "@/lib/subscription";
 import {
   monthlyCostTryMinor,
+  snapshotFor,
   type UsageFrequencyValue,
+  type UsageSnapshot,
   type UsageStatus,
 } from "@/lib/usage";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { SubscriptionListItem } from "@/server/queries/subscription";
-import {
-  snapshotFor,
-  type UsageSnapshot,
-} from "@/server/queries/usage";
+import { planLabel } from "@/lib/i18n/translate";
+import { useT } from "@/components/i18n-provider";
 
 function displayName(item: SubscriptionListItem): string {
   return item.customName ?? item.service?.name ?? item.planName;
@@ -37,6 +39,7 @@ export function SubscriptionList({
   rates: FxRates;
   usage: SubscriptionListUsage;
 }) {
+  const t = useT();
   return (
     <ul className="grid gap-3">
       {items.map((item) => {
@@ -74,7 +77,7 @@ export function SubscriptionList({
                   />
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <p className="font-medium text-pretty">{name}</p>
+                      <p className="font-medium text-pretty">{t(name)}</p>
                       <SubscriptionStatusBadge status={item.status} />
                       <span
                         className={cn(
@@ -84,22 +87,34 @@ export function SubscriptionList({
                           ] ?? CATEGORY_TONE_CLASS.diger,
                         )}
                       >
-                        {category.name}
+                        {t(category.name)}
                       </span>
                     </div>
                     <p className="text-muted-foreground text-sm">
-                      {item.planName}
+                      {planLabel(t, item.planName)}
                     </p>
                     <p className="text-muted-foreground text-sm">
-                      Sonraki ödeme {formatRelative(item.nextRenewalDate)}
+                      {t("Sonraki ödeme {zaman}", {
+                        zaman: formatRelative(
+                          item.nextRenewalDate,
+                          undefined,
+                          t.locale,
+                        ),
+                      })}
                     </p>
                     {snapshot.lastUsedAt ? (
                       <p className="text-muted-foreground text-sm">
-                        Son kullanım {formatRelative(snapshot.lastUsedAt)}
+                        {t("Son kullanım {zaman}", {
+                          zaman: formatRelative(
+                            snapshot.lastUsedAt,
+                            undefined,
+                            t.locale,
+                          ),
+                        })}
                       </p>
                     ) : (
                       <p className="text-muted-foreground text-sm">
-                        Henüz kullanım kaydı yok
+                        {t("Henüz kullanım kaydı yok")}
                       </p>
                     )}
                   </div>
@@ -113,13 +128,13 @@ export function SubscriptionList({
               </Link>
               <Link
                 href={`/abonelikler/${item.id}#duzenle`}
-                aria-label={`${name} aboneliğini düzenle`}
+                aria-label={t("{ad} aboneliğini düzenle", { ad: name })}
                 className={cn(
                   buttonVariants({ variant: "outline" }),
                   "self-start",
                 )}
               >
-                Düzenle
+                {t("Düzenle")}
               </Link>
               <SubscriptionUsagePanel
                 subscriptionId={item.id}

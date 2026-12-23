@@ -29,12 +29,15 @@ import {
   snapshotFor,
 } from "@/server/queries/usage";
 import { requireUser } from "@/server/session";
+import { getT } from "@/server/i18n";
 
-export const metadata: Metadata = {
-  title: "Ana sayfa",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getT();
+  return { title: t("Ana sayfa") };
+}
 
 async function PanelContent() {
+  const t = await getT();
   const user = await requireUser();
   const [data, snapshots, surveyItems] = await Promise.all([
     getDashboardData(user.id),
@@ -63,8 +66,14 @@ async function PanelContent() {
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
-        title="Ana sayfa"
-        description={`${firstName ? `Merhaba ${firstName}. ` : ""}Aboneliklerinin özeti burada.`}
+        title={t("Ana sayfa")}
+        description={
+          firstName
+            ? t("Merhaba {ad}. Aboneliklerinin özeti burada.", {
+                ad: firstName,
+              })
+            : t("Aboneliklerinin özeti burada.")
+        }
       />
       <FxRateNote
         missing={data.rates.missing}

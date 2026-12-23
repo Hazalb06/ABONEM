@@ -8,6 +8,7 @@ import { parseBudgetToMinor } from "@/lib/auth-rules";
 import { PRICE_MINOR_MAX } from "@/lib/money";
 import { prisma } from "@/server/db";
 import { requireUser } from "@/server/session";
+import { getLocale, saveUserLocale } from "@/server/i18n";
 
 const onboardingSchema = z.object({
   defaultCurrency: z.enum(["TRY", "USD", "EUR"]),
@@ -58,6 +59,8 @@ export async function saveOnboarding(
       monthlyBudgetMinor,
     },
   });
+
+  await saveUserLocale(user.id, await getLocale());
 
   revalidatePath("/panel");
   revalidatePath("/profil");

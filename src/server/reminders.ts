@@ -16,6 +16,8 @@ import {
 import { createUnsubscribeToken } from "@/lib/unsubscribe-token";
 import { prisma } from "@/server/db";
 import { canSendEmail, sendAppEmail } from "@/server/email";
+import { DEFAULT_LOCALE } from "@/lib/i18n/config";
+import { getTranslator, getUserLocales } from "@/server/i18n";
 
 type QueuedEmail = {
   to: string;
@@ -139,17 +141,20 @@ export async function runReminderJob(now: Date = new Date()): Promise<{
     byUser.set(row.userId, current);
   }
 
+  const locales = await getUserLocales();
   let created = 0;
   let skippedDuplicates = 0;
   const queued: QueuedEmail[] = [];
   const secret = signingSecret();
 
   for (const [userId, group] of byUser) {
+    const t = await getTranslator(locales.get(userId) ?? DEFAULT_LOCALE);
     const due = collectDueReminders({
       subscriptions: group.items,
       reminderDaysBefore: group.reminderDaysBefore,
       notifyRenewals: group.notifyRenewals,
       now,
+      t,
     });
 
     if (due.length === 0) {
@@ -223,11 +228,13 @@ export async function runReminderJob(now: Date = new Date()): Promise<{
             title: reminder.title,
             body: reminder.body,
             unsubscribeUrl,
+            t,
           }),
           html: reminderEmailHtml({
             title: reminder.title,
             body: reminder.body,
             unsubscribeUrl,
+            t,
           }),
         });
       }

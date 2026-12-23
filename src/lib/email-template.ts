@@ -1,14 +1,18 @@
+import { turkish, type Translator } from "@/lib/i18n/translate";
+
 export function reminderEmailHtml(options: {
   title: string;
   body: string;
   unsubscribeUrl: string;
+  t?: Translator;
 }): string {
+  const t = options.t ?? turkish;
   const title = escapeHtml(options.title);
   const body = escapeHtml(options.body);
   const unsubscribeUrl = escapeHtml(options.unsubscribeUrl);
 
   return `<!DOCTYPE html>
-<html lang="tr">
+<html lang="${t.locale}">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -25,7 +29,7 @@ export function reminderEmailHtml(options: {
                 <h1 style="margin:0 0 12px;font-size:20px;line-height:1.4;">${title}</h1>
                 <p style="margin:0 0 20px;font-size:16px;line-height:1.5;">${body}</p>
                 <p style="margin:0;font-size:14px;line-height:1.5;">
-                  <a href="${unsubscribeUrl}" style="color:#6e1a2e;">Bildirimleri kapat</a>
+                  <a href="${unsubscribeUrl}" style="color:#6e1a2e;">${escapeHtml(t("Bildirimleri kapat"))}</a>
                 </p>
               </td>
             </tr>
@@ -41,8 +45,10 @@ export function reminderEmailText(options: {
   title: string;
   body: string;
   unsubscribeUrl: string;
+  t?: Translator;
 }): string {
-  return `${options.title}\n\n${options.body}\n\nBildirimleri kapat: ${options.unsubscribeUrl}\n`;
+  const t = options.t ?? turkish;
+  return `${options.title}\n\n${options.body}\n\n${t("Bildirimleri kapat")}: ${options.unsubscribeUrl}\n`;
 }
 
 function escapeHtml(value: string): string {

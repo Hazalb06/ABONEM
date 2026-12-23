@@ -14,13 +14,15 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import {
-  MONTH_LABELS,
   WEEKDAY_LABELS,
   type CalendarDay,
   type CalendarPayment,
 } from "@/lib/calendar";
 import { formatDate } from "@/lib/format";
 import { cn } from "cn";
+import { rich } from "@/lib/i18n/rich";
+import { monthYear, weekdayNames, type Translator } from "@/lib/i18n/translate";
+import { useT } from "@/components/i18n-provider";
 
 const HEAT_CLASS = {
   0: "bg-card",
@@ -49,6 +51,7 @@ export function CalendarBoard({
   list,
   initialDay,
 }: CalendarBoardProps) {
+  const t = useT();
   const [view, setView] = useState<"liste" | "takvim">("liste");
   const [selectedIso, setSelectedIso] = useState<string | null>(
     initialDay ?? null,
@@ -65,18 +68,18 @@ export function CalendarBoard({
         <div className="flex items-center gap-2">
           <Link
             href={prevHref}
-            className="inline-flex min-h-11 items-center rounded-lg px-3 text-sm hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
+            className="hover:bg-muted focus-visible:ring-ring inline-flex min-h-11 items-center rounded-lg px-3 text-sm focus-visible:ring-3 focus-visible:outline-none"
           >
-            Önceki ay
+            {t("Önceki ay")}
           </Link>
           <h2 className="text-lg font-semibold">
-            {MONTH_LABELS[monthIndex]} {year}
+            {monthYear(t.locale, year, monthIndex)}
           </h2>
           <Link
             href={nextHref}
-            className="inline-flex min-h-11 items-center rounded-lg px-3 text-sm hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
+            className="hover:bg-muted focus-visible:ring-ring inline-flex min-h-11 items-center rounded-lg px-3 text-sm focus-visible:ring-3 focus-visible:outline-none"
           >
-            Sonraki ay
+            {t("Sonraki ay")}
           </Link>
         </div>
         <div className="flex gap-2 md:hidden">
@@ -85,41 +88,40 @@ export function CalendarBoard({
             variant={view === "liste" ? "default" : "outline"}
             onClick={() => setView("liste")}
           >
-            Liste
+            {t("Liste")}
           </Button>
           <Button
             type="button"
             variant={view === "takvim" ? "default" : "outline"}
             onClick={() => setView("takvim")}
           >
-            Takvim
+            {t("Takvim")}
           </Button>
         </div>
       </div>
 
       <div className={cn(view === "liste" ? "block" : "hidden", "md:hidden")}>
-        <PaymentList items={list} empty="Önümüzdeki günlerde ödeme yok." />
+        <PaymentList items={list} empty={t("Önümüzdeki günlerde ödeme yok.")} />
       </div>
 
-      <div
-        className={cn(
-          view === "takvim" ? "block" : "hidden",
-          "md:block",
-        )}
-      >
+      <div className={cn(view === "takvim" ? "block" : "hidden", "md:block")}>
         <div
           className="grid grid-cols-7 gap-1"
           role="grid"
-          aria-label={`${MONTH_LABELS[monthIndex]} ${year} ödeme takvimi`}
+          aria-label={t("{ay} ödeme takvimi", {
+            ay: monthYear(t.locale, year, monthIndex),
+          })}
         >
-          {WEEKDAY_LABELS.map((label) => (
-            <div
-              key={label}
-              className="px-1 py-2 text-center text-xs font-medium text-muted-foreground"
-            >
-              {label}
-            </div>
-          ))}
+          {(t.locale === "tr" ? WEEKDAY_LABELS : weekdayNames(t.locale)).map(
+            (label) => (
+              <div
+                key={label}
+                className="text-muted-foreground px-1 py-2 text-center text-xs font-medium"
+              >
+                {label}
+              </div>
+            ),
+          )}
           {days.map((day) => (
             <button
               key={day.dateIso}
@@ -127,11 +129,13 @@ export function CalendarBoard({
               disabled={!day.inMonth}
               onClick={() => setSelectedIso(day.dateIso)}
               aria-current={day.isToday ? "date" : undefined}
-              aria-label={dayLabel(day)}
+              aria-label={dayLabel(t, day)}
               className={cn(
-                "flex min-h-16 flex-col items-start gap-1 rounded-lg p-1 text-left focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none md:min-h-24 md:p-2",
-                day.inMonth ? HEAT_CLASS[day.heat] : "bg-transparent opacity-40",
-                day.isToday && "ring-2 ring-primary",
+                "focus-visible:ring-ring flex min-h-16 flex-col items-start gap-1 rounded-lg p-1 text-left focus-visible:ring-3 focus-visible:outline-none md:min-h-24 md:p-2",
+                day.inMonth
+                  ? HEAT_CLASS[day.heat]
+                  : "bg-transparent opacity-40",
+                day.isToday && "ring-primary ring-2",
               )}
             >
               <span className="text-sm font-medium">{day.day}</span>
@@ -143,7 +147,7 @@ export function CalendarBoard({
                         key={`${payment.subscriptionId}-${payment.dateIso}`}
                         name={payment.name}
                         brandColor={payment.brandColor ?? undefined}
-                        className="size-6 text-xs ring-2 ring-card"
+                        className="ring-card size-6 text-xs ring-2"
                       />
                     ))}
                   </span>
@@ -155,15 +159,16 @@ export function CalendarBoard({
             </button>
           ))}
         </div>
-        <p className="mt-3 text-xs text-muted-foreground">
-          Bugün çerçeveyle işaretli. Yoğun günler daha koyu görünür; tutar yazıyla
-          da durur.
+        <p className="text-muted-foreground mt-3 text-xs">
+          {t(
+            "Bugün çerçeveyle işaretli. Yoğun günler daha koyu görünür; tutar yazıyla da durur.",
+          )}
         </p>
       </div>
 
       <div className="hidden md:block">
-        <h2 className="mb-3 text-lg font-semibold">Yaklaşan ödemeler</h2>
-        <PaymentList items={list} empty="Önümüzdeki günlerde ödeme yok." />
+        <h2 className="mb-3 text-lg font-semibold">{t("Yaklaşan ödemeler")}</h2>
+        <PaymentList items={list} empty={t("Önümüzdeki günlerde ödeme yok.")} />
       </div>
 
       <Dialog
@@ -177,20 +182,29 @@ export function CalendarBoard({
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
             <DialogTitle>
-              {selected ? formatDate(new Date(`${selected.dateIso}T00:00:00.000Z`)) : "Gün"}
+              {selected
+                ? formatDate(
+                    new Date(`${selected.dateIso}T00:00:00.000Z`),
+                    t.locale,
+                  )
+                : t("Gün")}
             </DialogTitle>
             <DialogDescription>
-              Bu gündeki yenilemeler ve gün toplamı.
+              {t("Bu gündeki yenilemeler ve gün toplamı.")}
             </DialogDescription>
           </DialogHeader>
           {selected && selected.payments.length > 0 ? (
             <PaymentList items={selected.payments} empty="" />
           ) : (
-            <p className="text-sm text-muted-foreground">Bu günde ödeme yok.</p>
+            <p className="text-muted-foreground text-sm">
+              {t("Bu günde ödeme yok.")}
+            </p>
           )}
           {selected && selected.payments.length > 0 ? (
             <p className="font-medium">
-              Gün toplamı: <MoneyText amountMinor={selected.totalTryMinor} />
+              {rich(t, "Gün toplamı: {tutar}", {
+                tutar: <MoneyText amountMinor={selected.totalTryMinor} />,
+              })}
             </p>
           ) : null}
         </DialogContent>
@@ -199,14 +213,14 @@ export function CalendarBoard({
   );
 }
 
-function dayLabel(day: CalendarDay): string {
+function dayLabel(t: Translator, day: CalendarDay): string {
   if (!day.inMonth) {
-    return `${day.day}, bu ayın dışında`;
+    return t("{gun}, bu ayın dışında", { gun: day.day });
   }
   if (day.payments.length === 0) {
-    return `${day.day}, ödeme yok`;
+    return t("{gun}, ödeme yok", { gun: day.day });
   }
-  return `${day.day}, ${day.payments.length} ödeme`;
+  return t("{gun}, {sayi} ödeme", { gun: day.day, sayi: day.payments.length });
 }
 
 function PaymentList({
@@ -216,9 +230,10 @@ function PaymentList({
   items: CalendarPayment[];
   empty: string;
 }) {
+  const t = useT();
   if (items.length === 0) {
     return empty ? (
-      <p className="text-sm text-muted-foreground">{empty}</p>
+      <p className="text-muted-foreground text-sm">{empty}</p>
     ) : null;
   }
 
@@ -228,16 +243,16 @@ function PaymentList({
         <li key={`${item.subscriptionId}-${item.dateIso}`}>
           <Link
             href={`/abonelikler/${item.subscriptionId}`}
-            className="flex min-h-11 items-center gap-3 rounded-lg p-1 hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
+            className="hover:bg-muted focus-visible:ring-ring flex min-h-11 items-center gap-3 rounded-lg p-1 focus-visible:ring-3 focus-visible:outline-none"
           >
             <ServiceAvatar
               name={item.name}
               brandColor={item.brandColor ?? undefined}
             />
             <div className="min-w-0 flex-1">
-              <p className="truncate font-medium">{item.name}</p>
-              <p className="text-sm text-muted-foreground">
-                {formatDate(item.date)}
+              <p className="truncate font-medium">{t(item.name)}</p>
+              <p className="text-muted-foreground text-sm">
+                {formatDate(item.date, t.locale)}
               </p>
             </div>
             <MoneyText

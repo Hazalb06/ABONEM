@@ -18,6 +18,7 @@ import {
 } from "@/lib/subscription";
 import { updateSubscription } from "@/server/actions/subscription";
 import type { CatalogCategory } from "@/server/queries/catalog";
+import { useT } from "@/components/i18n-provider";
 
 type EditSubscriptionFormProps = {
   id: string;
@@ -38,6 +39,7 @@ type EditSubscriptionFormProps = {
 };
 
 export function EditSubscriptionForm(props: EditSubscriptionFormProps) {
+  const t = useT();
   const router = useRouter();
 
   // Listeden "Düzenle" ile gelince sayfa geç yüklense de forma iner.
@@ -59,7 +61,7 @@ export function EditSubscriptionForm(props: EditSubscriptionFormProps) {
     nextRenewalDate: props.nextRenewalDate,
     billingCycle: props.billingCycle,
     currency: props.currency,
-    paymentLabel: props.paymentLabel || "Kredi kartı",
+    paymentLabel: props.paymentLabel || t("Kredi kartı"),
     autoRenew: props.autoRenew,
     isTrial: props.isTrial,
     trialEndsAt: props.trialEndsAt,
@@ -72,12 +74,12 @@ export function EditSubscriptionForm(props: EditSubscriptionFormProps) {
   async function submit() {
     const priceMinor = parsePriceInput(details.priceInput);
     if (priceMinor === null) {
-      setError("Tutarı 229,99 gibi yaz.");
+      setError(t("Tutarı 229,99 gibi yaz."));
       return;
     }
 
     if (!props.serviceId && customName.trim().length > NAME_MAX_LENGTH) {
-      setError("Ad en fazla 100 karakter olabilir.");
+      setError(t("Ad en fazla 100 karakter olabilir."));
       return;
     }
 
@@ -107,7 +109,7 @@ export function EditSubscriptionForm(props: EditSubscriptionFormProps) {
       return;
     }
 
-    toast.success(result.success ?? "Abonelik güncellendi.");
+    toast.success(t(result.success ?? t("Abonelik güncellendi.")));
     router.refresh();
   }
 
@@ -122,7 +124,7 @@ export function EditSubscriptionForm(props: EditSubscriptionFormProps) {
       {!props.serviceId ? (
         <>
           <div className="flex flex-col gap-2">
-            <Label htmlFor="duzenle-ad">Abonelik adı</Label>
+            <Label htmlFor="duzenle-ad">{t("Abonelik adı")}</Label>
             <Input
               id="duzenle-ad"
               value={customName}
@@ -130,7 +132,7 @@ export function EditSubscriptionForm(props: EditSubscriptionFormProps) {
             />
           </div>
           <div className="flex flex-col gap-2">
-            <Label htmlFor="duzenle-kategori">Kategori</Label>
+            <Label htmlFor="duzenle-kategori">{t("Kategori")}</Label>
             <select
               id="duzenle-kategori"
               className="border-input focus-visible:border-ring focus-visible:ring-ring/50 h-11 w-full rounded-lg border bg-transparent px-3 text-base outline-none focus-visible:ring-3"
@@ -139,7 +141,7 @@ export function EditSubscriptionForm(props: EditSubscriptionFormProps) {
             >
               {props.categories.map((item) => (
                 <option key={item.id} value={item.id}>
-                  {item.name}
+                  {t(item.name)}
                 </option>
               ))}
             </select>
@@ -149,11 +151,11 @@ export function EditSubscriptionForm(props: EditSubscriptionFormProps) {
       <SubscriptionFields value={details} onChange={setDetails} showPlanPrice />
       {error ? (
         <p role="alert" className="text-danger text-sm">
-          {error}
+          {t(error)}
         </p>
       ) : null}
       <Button type="submit" disabled={pending}>
-        {pending ? "Kaydediliyor…" : "Değişiklikleri kaydet"}
+        {pending ? t("Kaydediliyor…") : t("Değişiklikleri kaydet")}
       </Button>
     </form>
   );

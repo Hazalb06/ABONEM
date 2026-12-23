@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { passwordStrength } from "@/lib/auth-rules";
+import { useT } from "@/components/i18n-provider";
 
 type PasswordFieldProps = {
   id: string;
@@ -27,6 +28,7 @@ export function PasswordField({
   showStrength = false,
   onChange,
 }: PasswordFieldProps) {
+  const t = useT();
   const [visible, setVisible] = useState(false);
   const strength = passwordStrength(value);
   const errorId = `${id}-hata`;
@@ -55,7 +57,7 @@ export function PasswordField({
           variant="ghost"
           size="icon"
           className="absolute top-0 right-0"
-          aria-label={visible ? "Şifreyi gizle" : "Şifreyi göster"}
+          aria-label={visible ? t("Şifreyi gizle") : t("Şifreyi göster")}
           onClick={() => setVisible((current) => !current)}
         >
           {visible ? (
@@ -73,20 +75,20 @@ export function PasswordField({
                 key={step}
                 className={
                   strength.score >= step
-                    ? "h-1 flex-1 rounded-full bg-primary"
-                    : "h-1 flex-1 rounded-full bg-muted"
+                    ? "bg-primary h-1 flex-1 rounded-full"
+                    : "bg-muted h-1 flex-1 rounded-full"
                 }
               />
             ))}
           </div>
-          <p className="text-xs text-muted-foreground">
-            Şifre gücü: {strength.label}
+          <p className="text-muted-foreground text-xs">
+            {t("Şifre gücü: {guc}", { guc: t(strength.label) })}
           </p>
         </div>
       ) : null}
       {error ? (
-        <p id={errorId} className="text-sm text-danger">
-          {error}
+        <p id={errorId} className="text-danger text-sm">
+          {t(error)}
         </p>
       ) : null}
     </div>
