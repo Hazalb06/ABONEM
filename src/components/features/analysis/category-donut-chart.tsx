@@ -4,13 +4,12 @@ import { useEffect, useState } from "react";
 import { Legend, Pie, PieChart, Tooltip } from "recharts";
 
 import { MoneyTooltip } from "@/components/features/analysis/money-tooltip";
-import {
-  CATEGORY_CHART_FILL,
-  categorySlugOf,
-} from "@/lib/category-chart";
+import { CATEGORY_CHART_FILL, categorySlugOf } from "@/lib/category-chart";
 import type { CategorySpendRow } from "@/lib/history";
+import { useT } from "@/components/i18n-provider";
 
 export function CategoryDonutChart({ rows }: { rows: CategorySpendRow[] }) {
+  const t = useT();
   const [clickTooltip, setClickTooltip] = useState(false);
 
   useEffect(() => {
@@ -23,6 +22,7 @@ export function CategoryDonutChart({ rows }: { rows: CategorySpendRow[] }) {
 
   const data = rows.map((row) => ({
     ...row,
+    name: t(row.name),
     value: row.amountMinor,
     fill: CATEGORY_CHART_FILL[categorySlugOf(row.slug)],
   }));

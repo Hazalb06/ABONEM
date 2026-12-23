@@ -14,6 +14,8 @@ YZ önerileri.
 
 ## ✅ Yapılacaklar (TODO)
 
+- [ ] `docs/YAPILACAKLAR.md` içindeki "Faz 12" maddelerini de yap ve orada işaretle
+
 ### Bütçe
 - [ ] Profil/panelde aylık bütçe belirleme; panelde ilerleme çubuğu (%80'de warning, %100'de danger token'ı; ikon ve metinle)
 - [ ] Yeni abonelik eklerken "Bu abonelikle bütçeni X ₺ aşacaksın" ön uyarısı

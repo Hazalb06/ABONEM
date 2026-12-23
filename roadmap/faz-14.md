@@ -14,6 +14,8 @@ Gerçek para tahsilatı (yalnızca sandbox).
 
 ## ✅ Yapılacaklar (TODO)
 
+- [ ] `docs/YAPILACAKLAR.md` içindeki "Faz 14" maddelerini de yap ve orada işaretle
+
 ### Model ve yetki
 - [ ] `UserPlan`: userId, plan (FREE/PREMIUM), status, currentPeriodEnd, provider, providerRef
 - [ ] `src/server/entitlements.ts`: `hasFeature(user, 'ai_suggestions' | 'ai_report' | 'export' | 'shared' | 'budget_alerts')`: tek yetki kaynağı

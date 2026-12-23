@@ -1,6 +1,7 @@
 "use client";
 
 import { ErrorState } from "@/components/features/error-state";
+import { useT } from "@/components/i18n-provider";
 
 export default function SubscriptionsError({
   reset,
@@ -8,9 +9,10 @@ export default function SubscriptionsError({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  const t = useT();
   return (
     <ErrorState
-      message="Abonelikler yüklenemedi. Lütfen tekrar dene."
+      message={t("Abonelikler yüklenemedi. Lütfen tekrar dene.")}
       onRetry={reset}
     />
   );

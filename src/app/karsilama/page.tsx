@@ -8,12 +8,16 @@ import { PageHeader } from "@/components/features/page-header";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { getUserSettings } from "@/server/queries/settings";
 import { requireUser } from "@/server/session";
+import { LanguageSelect } from "@/components/features/language-select";
+import { getT } from "@/server/i18n";
 
-export const metadata: Metadata = {
-  title: "Karşılama",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getT();
+  return { title: t("Karşılama") };
+}
 
 async function WelcomeContent() {
+  const t = await getT();
   const user = await requireUser();
   const settings = await getUserSettings(user.id);
 
@@ -22,18 +26,23 @@ async function WelcomeContent() {
   }
 
   return (
-    <div className="flex min-h-svh flex-col bg-background">
+    <div className="bg-background flex min-h-svh flex-col">
       <header className="flex h-14 items-center justify-between px-4">
         <p className="text-lg font-semibold">Abonem</p>
-        <ThemeToggle />
+        <div className="flex items-center gap-2">
+          <LanguageSelect />
+          <ThemeToggle />
+        </div>
       </header>
       <main
         id="icerik"
         className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 px-4 py-8"
       >
         <PageHeader
-          title={`Merhaba ${user.name}`}
-          description="Başlamadan önce para birimini seç. Bütçe isteğe bağlı."
+          title={t("Merhaba {ad}", { ad: user.name })}
+          description={t(
+            "Başlamadan önce para birimini seç. Bütçe isteğe bağlı.",
+          )}
         />
         <OnboardingForm />
       </main>

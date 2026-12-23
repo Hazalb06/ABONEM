@@ -1,10 +1,12 @@
 import {
   addBillingCycle,
   istanbulTodayUtc,
+  renewalAnchorDay,
   toIsoDateUtc,
   type BillingCycleValue,
 } from "@/lib/calc";
 import { formatMoney, formatRelative } from "@/lib/format";
+import { turkish, type Translator } from "@/lib/i18n/translate";
 
 export const REMINDER_DAY_OPTIONS = [1, 3, 7] as const;
 export type ReminderDayOption = (typeof REMINDER_DAY_OPTIONS)[number];
@@ -111,22 +113,36 @@ export function reminderCopy(options: {
   eventDate: Date;
   kind: "renewal" | "trial";
   now?: Date;
+  t?: Translator;
 }): { title: string; body: string } {
-  const when = formatRelative(options.eventDate, options.now);
-  const amount = formatMoney(options.priceMinor, options.currency);
+  const t = options.t ?? turkish;
+  const name = t(options.name);
+  const when = formatRelative(options.eventDate, options.now, t.locale);
+  const amount = formatMoney(options.priceMinor, options.currency, t.locale);
 
   if (options.kind === "trial") {
-    const title = `${options.name} denemesi ${when} bitecek`;
+    const title = t("{ad} denemesi {zaman} bitecek", { ad: name, zaman: when });
     return {
       title,
-      body: `${options.name} deneme süresi ${when} sona eriyor.`,
+      body: t("{ad} deneme süresi {zaman} sona eriyor.", {
+        ad: name,
+        zaman: when,
+      }),
     };
   }
 
-  const title = `${options.name} ${amount} ${when} yenilenecek`;
+  const title = t("{ad} {tutar} {zaman} yenilenecek", {
+    ad: name,
+    tutar: amount,
+    zaman: when,
+  });
   return {
     title,
-    body: `${options.name} aboneliğin ${amount} tutarıyla ${when} yenilenecek.`,
+    body: t("{ad} aboneliğin {tutar} tutarıyla {zaman} yenilenecek.", {
+      ad: name,
+      tutar: amount,
+      zaman: when,
+    }),
   };
 }
 
@@ -136,6 +152,7 @@ function occurrencesInWindow(
   to: Date,
 ): Date[] {
   const dates: Date[] = [];
+  const anchorDay = renewalAnchorDay(item.startDate, item.nextRenewalDate);
   let next = utcDay(item.nextRenewalDate);
   let steps = 0;
 
@@ -155,13 +172,13 @@ function occurrencesInWindow(
   }
 
   while (next.getTime() < from.getTime() && steps < MAX_OCCURRENCE_STEPS) {
-    next = addBillingCycle(next, item.billingCycle);
+    next = addBillingCycle(next, item.billingCycle, anchorDay);
     steps += 1;
   }
 
   while (next.getTime() <= to.getTime() && steps < MAX_OCCURRENCE_STEPS) {
     dates.push(next);
-    next = addBillingCycle(next, item.billingCycle);
+    next = addBillingCycle(next, item.billingCycle, anchorDay);
     steps += 1;
   }
 
@@ -173,6 +190,7 @@ export function collectDueReminders(options: {
   reminderDaysBefore: number;
   notifyRenewals: boolean;
   now?: Date;
+  t?: Translator;
 }): DueReminder[] {
   if (!options.notifyRenewals) {
     return [];
@@ -210,6 +228,7 @@ export function collectDueReminders(options: {
           eventDate: trialEnd,
           kind: "trial",
           now: options.now,
+          t: options.t,
         });
         due.push({
           subscriptionId: item.id,
@@ -222,7 +241,7 @@ export function collectDueReminders(options: {
       }
     }
 
-    if (!item.autoRenew && item.status !== "TRIAL") {
+    if (!item.autoRenew) {
       continue;
     }
 
@@ -245,6 +264,7 @@ export function collectDueReminders(options: {
         eventDate,
         kind: "renewal",
         now: options.now,
+        t: options.t,
       });
       due.push({
         subscriptionId: item.id,
@@ -258,6 +278,34 @@ export function collectDueReminders(options: {
   }
 
   return due;
+}
+
+/** Süresi dolan kaydın yeni durumu; değişiklik gerekmiyorsa null. */
+export function expiredStatus(
+  item: Pick<
+    ReminderSubscription,
+    "status" | "trialEndsAt" | "nextRenewalDate" | "autoRenew"
+  >,
+  now: Date = new Date(),
+): "ACTIVE" | "CANCELLED" | null {
+  const today = istanbulTodayUtc(now).getTime();
+
+  if (item.status === "TRIAL") {
+    if (!item.trialEndsAt || utcDay(item.trialEndsAt).getTime() >= today) {
+      return null;
+    }
+    return item.autoRenew ? "ACTIVE" : "CANCELLED";
+  }
+
+  if (
+    item.status === "ACTIVE" &&
+    !item.autoRenew &&
+    utcDay(item.nextRenewalDate).getTime() < today
+  ) {
+    return "CANCELLED";
+  }
+
+  return null;
 }
 
 export function notificationDedupeKey(item: {

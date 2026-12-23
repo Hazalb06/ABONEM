@@ -14,6 +14,7 @@ import {
 } from "@/lib/usage";
 import { cn } from "@/lib/utils";
 import { saveUsageEstimate } from "@/server/actions/usage";
+import { useT } from "@/components/i18n-provider";
 
 type UsageEstimateFormProps = {
   subscriptionId: string;
@@ -26,6 +27,7 @@ export function UsageEstimateForm({
   frequency,
   importance,
 }: UsageEstimateFormProps) {
+  const t = useT();
   const router = useRouter();
   const [selectedFrequency, setSelectedFrequency] =
     useState<UsageFrequencyValue>(frequency ?? "MONTHLY_FEW");
@@ -42,26 +44,29 @@ export function UsageEstimateForm({
     setPending(false);
 
     if (result.error) {
-      toast.error(result.error);
+      toast.error(t(result.error));
       return;
     }
 
-    toast.success(result.success ?? "Kullanım tercihin kaydedildi.");
+    toast.success(t(result.success ?? t("Kullanım tercihin kaydedildi.")));
     router.refresh();
   }
 
   return (
     <section className="bg-card ring-foreground/10 flex flex-col gap-4 rounded-xl p-4 ring-1">
       <div>
-        <h2 className="text-lg font-semibold">Ne sıklıkla kullanıyorsun?</h2>
+        <h2 className="text-lg font-semibold">
+          {t("Ne sıklıkla kullanıyorsun?")}
+        </h2>
         <p className="text-muted-foreground mt-1 text-sm text-pretty">
-          Bunu, her gün işaretlemesen de kullanım başı maliyeti hesaplamak için
-          soruyoruz. Check-in yaptıkça gerçek kayıtların tahmini yerini alır.
+          {t(
+            "Bunu, her gün işaretlemesen de kullanım başı maliyeti hesaplamak için soruyoruz. İlk 30 günden sonra gerçek kayıtların tahminin yerini alır.",
+          )}
         </p>
       </div>
 
       <fieldset className="flex flex-col gap-2">
-        <legend className="sr-only">Kullanım sıklığı</legend>
+        <legend className="sr-only">{t("Kullanım sıklığı")}</legend>
         <div className="flex flex-wrap gap-2">
           {USAGE_FREQUENCIES.map((value) => {
             const selected = selectedFrequency === value;
@@ -73,7 +78,7 @@ export function UsageEstimateForm({
                 aria-pressed={selected}
                 onClick={() => setSelectedFrequency(value)}
               >
-                {FREQUENCY_LABELS[value]}
+                {t(FREQUENCY_LABELS[value])}
               </Button>
             );
           })}
@@ -81,7 +86,9 @@ export function UsageEstimateForm({
       </fieldset>
 
       <div className="flex flex-col gap-2">
-        <Label id="onem-etiket">Bu abonelik senin için ne kadar önemli?</Label>
+        <Label id="onem-etiket">
+          {t("Bu abonelik senin için ne kadar önemli?")}
+        </Label>
         <div
           className="flex flex-wrap gap-1"
           role="radiogroup"
@@ -97,13 +104,15 @@ export function UsageEstimateForm({
                 size="icon"
                 role="radio"
                 aria-checked={selectedImportance === value}
-                aria-label={`${value} yıldız`}
+                aria-label={t("{sayi} yıldız", { sayi: value })}
                 onClick={() => setSelectedImportance(value)}
               >
                 <StarIcon
                   className={cn(
                     "size-5",
-                    selected ? "fill-warning text-warning" : "text-muted-foreground",
+                    selected
+                      ? "fill-warning text-warning"
+                      : "text-muted-foreground",
                   )}
                 />
               </Button>
@@ -111,12 +120,16 @@ export function UsageEstimateForm({
           })}
         </div>
         <p className="text-muted-foreground text-sm">
-          Önem derecesi: {selectedImportance} / 5
+          {t("Önem derecesi: {sayi} / 5", { sayi: selectedImportance })}
         </p>
       </div>
 
-      <Button type="button" disabled={pending} onClick={() => void handleSave()}>
-        Kaydet
+      <Button
+        type="button"
+        disabled={pending}
+        onClick={() => void handleSave()}
+      >
+        {t("Kaydet")}
       </Button>
     </section>
   );

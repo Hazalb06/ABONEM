@@ -1,18 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from "recharts";
+import { Bar, BarChart, CartesianGrid, Tooltip, XAxis, YAxis } from "recharts";
 
 import { MoneyTooltip } from "@/components/features/analysis/money-tooltip";
 import { formatMoney } from "@/lib/format";
 import type { MonthSpend } from "@/lib/history";
+import { monthYear } from "@/lib/i18n/translate";
+import { useT } from "@/components/i18n-provider";
 
 export function SpendBarChart({
   series,
@@ -21,6 +16,7 @@ export function SpendBarChart({
   series: MonthSpend[];
   fill: string;
 }) {
+  const t = useT();
   const [clickTooltip, setClickTooltip] = useState(false);
 
   useEffect(() => {
@@ -31,11 +27,13 @@ export function SpendBarChart({
     return () => media.removeEventListener("change", sync);
   }, []);
 
-  const data = series.map((item) => ({
-    ...item,
-    name: item.label,
-    value: item.totalMinor,
-  }));
+  const data = series.map((item) => {
+    const label =
+      t.locale === "tr"
+        ? item.label
+        : monthYear(t.locale, item.year, item.month - 1, "short");
+    return { ...item, label, name: label, value: item.totalMinor };
+  });
 
   return (
     <div className="h-64 w-full min-w-0">
@@ -60,14 +58,19 @@ export function SpendBarChart({
           stroke="var(--border)"
           width="auto"
           tickFormatter={(value: number) =>
-            Number.isInteger(value) ? formatMoney(value, "TRY") : ""
+            Number.isInteger(value) ? formatMoney(value, "TRY", t.locale) : ""
           }
         />
         <Tooltip
           content={MoneyTooltip}
           trigger={clickTooltip ? "click" : "hover"}
         />
-        <Bar dataKey="value" name="Tutar" fill={fill} radius={[6, 6, 0, 0]} />
+        <Bar
+          dataKey="value"
+          name={t("Tutar")}
+          fill={fill}
+          radius={[6, 6, 0, 0]}
+        />
       </BarChart>
     </div>
   );

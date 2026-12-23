@@ -3,12 +3,10 @@
 import type { TooltipContentProps } from "recharts";
 
 import { formatMoney } from "@/lib/format";
+import { useT } from "@/components/i18n-provider";
 
-export function MoneyTooltip({
-  active,
-  payload,
-  label,
-}: TooltipContentProps) {
+export function MoneyTooltip({ active, payload, label }: TooltipContentProps) {
+  const t = useT();
   const entry = payload?.[0];
   if (!active || !entry) {
     return null;
@@ -20,9 +18,7 @@ export function MoneyTooltip({
     return null;
   }
 
-  const data = entry.payload as
-    | { name?: string; label?: string }
-    | undefined;
+  const data = entry.payload as { name?: string; label?: string } | undefined;
   const title =
     data?.name ??
     data?.label ??
@@ -30,9 +26,9 @@ export function MoneyTooltip({
     (label !== undefined ? String(label) : "");
 
   return (
-    <div className="rounded-lg border border-border bg-popover px-3 py-2 text-sm text-popover-foreground shadow-md">
+    <div className="border-border bg-popover text-popover-foreground rounded-lg border px-3 py-2 text-sm shadow-md">
       {title ? <p className="font-medium">{title}</p> : null}
-      <p className="tabular-nums">{formatMoney(raw, "TRY")}</p>
+      <p className="tabular-nums">{formatMoney(raw, "TRY", t.locale)}</p>
     </div>
   );
 }

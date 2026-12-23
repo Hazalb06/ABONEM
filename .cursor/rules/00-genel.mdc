@@ -26,6 +26,7 @@ Next.js 16 (App Router) · React 19 · TypeScript 5.9 strict · Tailwind CSS 4 �
 
 ## Kod standartları
 - Dil: arayüz metinleri **Türkçe**, kod/değişken/dosya adları **İngilizce**, URL yolları Türkçe (`/abonelikler`).
+- Çeviri: ekranda görünen her metin `t("Türkçe metin")` ile yazılır (istemcide `useT()`, sunucuda `await getT()`). Yeni metnin çevirisi `src/messages/` altındaki 9 dosyanın hepsine eklenir; eksik kalırsa `npm test` hata verir. Para ve tarih biçimine `t.locale` verilir.
 - `any` yasak; dış veriler (form, API, LLM çıktısı) Zod ile doğrulanır.
 - Para: **kuruş cinsinden tamsayı** (`priceMinor: Int`). Float ile para hesabı yasak. Hesaplar `src/lib/calc.ts` içindeki saf fonksiyonlarla yapılır.
 - Tarih: veritabanında UTC, gösterimde `Europe/Istanbul`, biçim GG.AA.YYYY.

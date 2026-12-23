@@ -27,6 +27,8 @@ export type HistorySubscription = {
   startDate: Date;
   status: HistoryStatus;
   endedAt: Date | null;
+  autoRenew?: boolean;
+  trialEndsAt?: Date | null;
   categorySlug?: string;
   categoryName?: string;
 };
@@ -71,8 +73,12 @@ const MONTH_SHORT = [
 
 const MAX_BILLING_STEPS = 2400;
 
-export function isAnalysisPeriod(value: string | undefined): value is AnalysisPeriod {
-  return Boolean(value && (ANALYSIS_PERIODS as readonly string[]).includes(value));
+export function isAnalysisPeriod(
+  value: string | undefined,
+): value is AnalysisPeriod {
+  return Boolean(
+    value && (ANALYSIS_PERIODS as readonly string[]).includes(value),
+  );
 }
 
 export function isSpendingStatus(status: HistoryStatus): boolean {
@@ -126,7 +132,9 @@ export function priceAtDate(
 ): number {
   const rows = priceHistory
     .filter((entry) => entry.subscriptionId === subscription.id)
-    .sort((left, right) => left.changedAt.getTime() - right.changedAt.getTime());
+    .sort(
+      (left, right) => left.changedAt.getTime() - right.changedAt.getTime(),
+    );
 
   let price = rows[0]?.oldPriceMinor ?? subscription.priceMinor;
   for (const row of rows) {
@@ -141,6 +149,12 @@ export function priceAtDate(
 
 function isActiveOn(subscription: HistorySubscription, date: Date): boolean {
   if (utcDay(date) < utcDay(subscription.startDate)) {
+    return false;
+  }
+  if (
+    subscription.trialEndsAt &&
+    utcDay(date) < utcDay(subscription.trialEndsAt)
+  ) {
     return false;
   }
   if (subscription.endedAt && utcDay(date) > utcDay(subscription.endedAt)) {
@@ -164,7 +178,11 @@ function billingDatesInMonth(
     if (utcDay(cursor) >= utcDay(start) && isActiveOn(subscription, cursor)) {
       dates.push(cursor);
     }
-    cursor = addBillingCycle(cursor, subscription.billingCycle);
+    cursor = addBillingCycle(
+      cursor,
+      subscription.billingCycle,
+      subscription.startDate.getUTCDate(),
+    );
     steps += 1;
   }
 
@@ -193,7 +211,11 @@ function spendForMonth(
   for (const subscription of subs) {
     const dates = billingDatesInMonth(subscription, year, monthIndex);
     for (const date of dates) {
-      if (priceMode === "current" && !isSpendingStatus(subscription.status)) {
+      if (
+        priceMode === "current" &&
+        (!isSpendingStatus(subscription.status) ||
+          subscription.autoRenew === false)
+      ) {
         continue;
       }
       const price =
@@ -276,17 +298,23 @@ export function hasPastSpendHistory(
   now: Date = new Date(),
 ): boolean {
   const today = istanbulTodayUtc(now);
-  const currentStart = monthStartUtc(today.getUTCFullYear(), today.getUTCMonth());
+  const currentStart = monthStartUtc(
+    today.getUTCFullYear(),
+    today.getUTCMonth(),
+  );
   return subs.some((item) => utcDay(item.startDate) < utcDay(currentStart));
 }
 
 function spendingCalcItems(subs: HistorySubscription[]): CalcSubscription[] {
-  return subs.filter((item) => isSpendingStatus(item.status)).map((item) => ({
-    priceMinor: item.priceMinor,
-    currency: item.currency,
-    billingCycle: item.billingCycle,
-    categorySlug: categorySlugOf(item.categorySlug),
-  }));
+  // Panel toplamıyla aynı kural: ücretsiz deneme harcama sayılmaz.
+  return subs
+    .filter((item) => item.status === "ACTIVE")
+    .map((item) => ({
+      priceMinor: item.priceMinor,
+      currency: item.currency,
+      billingCycle: item.billingCycle,
+      categorySlug: categorySlugOf(item.categorySlug),
+    }));
 }
 
 export function currentMonthlyCategorySpend(
@@ -308,7 +336,11 @@ function billedCategoryTotals(
   from: Date,
   to: Date,
   rates: FxRates,
-): { totals: Record<string, number>; missingRate: boolean; totalMinor: number } {
+): {
+  totals: Record<string, number>;
+  missingRate: boolean;
+  totalMinor: number;
+} {
   const totals: Record<string, number> = {};
   let missingRate = false;
   let totalMinor = 0;
@@ -415,13 +447,7 @@ export function periodCategorySpend(
         )
       : monthStartUtc(today.getUTCFullYear(), 0);
 
-  const billed = billedCategoryTotals(
-    subs,
-    priceHistory,
-    from,
-    today,
-    rates,
-  );
+  const billed = billedCategoryTotals(subs, priceHistory, from, today, rates);
 
   return {
     rows: toCategoryRows(billed.totals, subs, billed.totalMinor),

@@ -6,7 +6,7 @@ import { CheckInButton } from "@/components/features/usage/check-in-button";
 import { CostPerUse } from "@/components/features/usage/cost-per-use";
 import {
   costPerUse,
-  monthlyUsageCount,
+  resolveMonthlyUsage,
   type UsageFrequencyValue,
   type UsageStatus,
 } from "@/lib/usage";
@@ -16,7 +16,7 @@ type SubscriptionUsagePanelProps = {
   status: UsageStatus;
   monthlyMinor: number | null;
   checkInCount30: number;
-  hasAnyCheckIn: boolean;
+  fullWindow: boolean;
   frequency: UsageFrequencyValue | null;
   checkedInToday: boolean;
   compact?: boolean;
@@ -27,18 +27,17 @@ export function SubscriptionUsagePanel({
   status,
   monthlyMinor,
   checkInCount30,
-  hasAnyCheckIn,
+  fullWindow,
   frequency,
   checkedInToday,
   compact = false,
 }: SubscriptionUsagePanelProps) {
   const [localCount, setLocalCount] = useState(checkInCount30);
-  const [localHasCheckIn, setLocalHasCheckIn] = useState(hasAnyCheckIn);
   const [localCheckedToday, setLocalCheckedToday] = useState(checkedInToday);
 
-  const usageCount = monthlyUsageCount({
+  const { count: usageCount, basis } = resolveMonthlyUsage({
     checkInCount30: localCount,
-    hasAnyCheckIn: localHasCheckIn,
+    fullWindow,
     frequency,
   });
 
@@ -59,7 +58,12 @@ export function SubscriptionUsagePanel({
           : "flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
       }
     >
-      <CostPerUse result={result} missingRate={monthlyMinor === null} />
+      <CostPerUse
+        result={result}
+        basis={basis}
+        free={status === "TRIAL"}
+        missingRate={monthlyMinor === null}
+      />
       {trackable ? (
         <CheckInButton
           subscriptionId={subscriptionId}
@@ -69,12 +73,10 @@ export function SubscriptionUsagePanel({
               return;
             }
             setLocalCheckedToday(true);
-            setLocalHasCheckIn(true);
-            setLocalCount((count) => (localHasCheckIn ? count + 1 : 1));
+            setLocalCount((count) => count + 1);
           }}
           onRevert={() => {
             setLocalCheckedToday(checkedInToday);
-            setLocalHasCheckIn(hasAnyCheckIn);
             setLocalCount(checkInCount30);
           }}
         />

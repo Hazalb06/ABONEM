@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -13,10 +13,8 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import {
-  deleteSubscription,
-  setStatus,
-} from "@/server/actions/subscription";
+import { deleteSubscription, setStatus } from "@/server/actions/subscription";
+import { useT } from "@/components/i18n-provider";
 
 type SubscriptionDetailActionsProps = {
   id: string;
@@ -27,6 +25,7 @@ export function SubscriptionDetailActions({
   id,
   status,
 }: SubscriptionDetailActionsProps) {
+  const t = useT();
   const router = useRouter();
   const [current, setCurrent] = useState(status);
   const [confirmOpen, setConfirmOpen] = useState(false);
@@ -41,58 +40,42 @@ export function SubscriptionDetailActions({
     const result = await setStatus(id, next);
     if (result.error) {
       setCurrent(previous);
-      toast.error(result.error);
+      toast.error(t(result.error));
       return;
     }
-    toast.success(success);
+    toast.success(t(success));
     router.refresh();
   }
 
-  function requestDelete() {
-    setConfirmOpen(false);
-    let cancelled = false;
-    toast("Abonelik silinecek.", {
-      duration: 5000,
-      action: {
-        label: "Geri al",
-        onClick: () => {
-          cancelled = true;
-          toast.success("Silme geri alındı.");
-          router.push(`/abonelikler/${id}`);
-        },
-      },
-    });
-    window.setTimeout(() => {
-      if (!cancelled) {
-        void finalizeDelete();
-      }
-    }, 5000);
-    router.push("/abonelikler");
-  }
-
-  async function finalizeDelete() {
-    if (pending) {
-      return;
-    }
+  // Silme hemen yapılır; sayfa yenilense de kaybolmaz.
+  async function confirmDelete() {
     setPending(true);
     const result = await deleteSubscription(id);
     setPending(false);
+    setConfirmOpen(false);
+
     if (result.error) {
-      toast.error(result.error);
+      toast.error(t(result.error));
       return;
     }
+
+    toast.success(t(result.success ?? t("Abonelik silindi.")));
+    router.push("/abonelikler");
     router.refresh();
   }
 
   return (
     <div className="flex flex-wrap gap-2">
+      <a href="#duzenle" className={buttonVariants()}>
+        {t("Düzenle")}
+      </a>
       {current === "PAUSED" ? (
         <Button
           type="button"
           variant="outline"
           onClick={() => void changeStatus("ACTIVE", "Abonelik devam ediyor.")}
         >
-          Devam ettir
+          {t("Devam ettir")}
         </Button>
       ) : (
         <Button
@@ -100,7 +83,7 @@ export function SubscriptionDetailActions({
           variant="outline"
           onClick={() => void changeStatus("PAUSED", "Abonelik durduruldu.")}
         >
-          Durdur
+          {t("Durdur")}
         </Button>
       )}
       {current !== "CANCELLED" ? (
@@ -108,10 +91,13 @@ export function SubscriptionDetailActions({
           type="button"
           variant="outline"
           onClick={() =>
-            void changeStatus("CANCELLED", "Abonelik iptal edildi olarak işaretlendi.")
+            void changeStatus(
+              "CANCELLED",
+              t("Abonelik iptal edildi olarak işaretlendi."),
+            )
           }
         >
-          İptal edildi olarak işaretle
+          {t("İptal edildi olarak işaretle")}
         </Button>
       ) : null}
       <Button
@@ -119,16 +105,17 @@ export function SubscriptionDetailActions({
         variant="destructive"
         onClick={() => setConfirmOpen(true)}
       >
-        Sil
+        {t("Sil")}
       </Button>
 
       <Dialog open={confirmOpen} onOpenChange={setConfirmOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Aboneliği sil</DialogTitle>
+            <DialogTitle>{t("Aboneliği sil")}</DialogTitle>
             <DialogDescription>
-              Bu kaydı silmek istediğine emin misin? 5 saniye içinde geri
-              alabilirsin.
+              {t(
+                "Bu kayıt, kullanım ve fiyat geçmişiyle birlikte silinir. Geri alınamaz.",
+              )}
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
@@ -137,10 +124,15 @@ export function SubscriptionDetailActions({
               variant="outline"
               onClick={() => setConfirmOpen(false)}
             >
-              Vazgeç
+              {t("Vazgeç")}
             </Button>
-            <Button type="button" variant="destructive" onClick={requestDelete}>
-              Sil
+            <Button
+              type="button"
+              variant="destructive"
+              disabled={pending}
+              onClick={() => void confirmDelete()}
+            >
+              {pending ? t("Siliniyor…") : t("Sil")}
             </Button>
           </DialogFooter>
         </DialogContent>

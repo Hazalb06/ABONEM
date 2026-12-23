@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { buildRenewalCalendar } from "@/lib/ics";
 import { getCalendarData } from "@/server/queries/calendar";
 import { getSession } from "@/server/session";
+import { getT } from "@/server/i18n";
 
 export async function GET() {
   const session = await getSession();
@@ -11,7 +12,10 @@ export async function GET() {
   }
 
   const data = await getCalendarData(session.user.id);
-  const body = buildRenewalCalendar({ items: data.subscriptions });
+  const body = buildRenewalCalendar({
+    items: data.subscriptions,
+    t: await getT(),
+  });
 
   return new NextResponse(body, {
     status: 200,

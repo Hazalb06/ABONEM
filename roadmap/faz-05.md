@@ -35,7 +35,7 @@ Döviz çevirimi (Faz 06), grafikler (Faz 08).
 |---|---|---|
 | **(i) Güvenlik** | Her işlemde abonelik sahibinin oturumdaki kullanıcı olduğu kontrol edilir; ID tahmin edilerek erişilemez (cuid); tutar üst sınırı (ör. 1.000.000 ₺) ve negatif değer engeli. | ☑ |
 | **(ii) Performans ve Hız** | Liste sunucu bileşeni; katalog araması istemcide (veri küçük) ve 200 ms debounce. | ☑ |
-| **(iii) Kullanıcı Deneyimi (UX)** | Ekleme ≤ 3 adım; iyimser (optimistic) güncelleme; silmede onay + 5 sn "Geri al" bildirimi; boş listede "İlk aboneliğini ekle" çağrısı. | ☑ |
+| **(iii) Kullanıcı Deneyimi (UX)** | Ekleme ≤ 3 adım; iyimser (optimistic) güncelleme; silmede onay penceresi; boş listede "İlk aboneliğini ekle" çağrısı. | ☑ |
 | **(iv) Front-End Tasarım Kalitesi** | Servis kartları tutarlı ızgara; deneme aboneliklerinde sarı "Deneme" rozeti; iptal edilenler soluk görünür. | ☑ |
 
 ## 🧪 Kabul Kriterleri ve Testler

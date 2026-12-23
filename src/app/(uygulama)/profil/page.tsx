@@ -10,10 +10,12 @@ import { PageHeader } from "@/components/features/page-header";
 import { formatMoney } from "@/lib/format";
 import { getUserSettings } from "@/server/queries/settings";
 import { requireUser } from "@/server/session";
+import { getT } from "@/server/i18n";
 
-export const metadata: Metadata = {
-  title: "Profil",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getT();
+  return { title: t("Profil") };
+}
 
 function budgetInput(amountMinor: number | null | undefined): string {
   if (amountMinor === null || amountMinor === undefined) {
@@ -24,14 +26,15 @@ function budgetInput(amountMinor: number | null | undefined): string {
 }
 
 async function ProfileContent() {
+  const t = await getT();
   const user = await requireUser();
   const settings = await getUserSettings(user.id);
 
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
-        title="Profil"
-        description="Adın, tercihlerin ve hesap işlemlerin."
+        title={t("Profil")}
+        description={t("Adın, tercihlerin ve hesap işlemlerin.")}
         action={<SignOutButton />}
       />
       <ProfileForm
@@ -45,10 +48,10 @@ async function ProfileContent() {
         reminderDaysBefore={settings?.reminderDaysBefore ?? 3}
       />
       <ColorblindToggle />
-      <section className="flex flex-col gap-3 rounded-xl bg-card p-4 ring-1 ring-foreground/10">
-        <h2 className="text-lg font-semibold">Hesabı sil</h2>
-        <p className="text-sm text-pretty text-muted-foreground">
-          Hesabını silersen tüm verilerin kalıcı olarak kalkar.
+      <section className="bg-card ring-foreground/10 flex flex-col gap-3 rounded-xl p-4 ring-1">
+        <h2 className="text-lg font-semibold">{t("Hesabı sil")}</h2>
+        <p className="text-muted-foreground text-sm text-pretty">
+          {t("Hesabını silersen tüm verilerin kalıcı olarak kalkar.")}
         </p>
         <DeleteAccountDialog email={user.email} />
       </section>

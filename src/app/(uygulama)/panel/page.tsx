@@ -8,6 +8,7 @@ import { ExpensiveList } from "@/components/features/dashboard/expensive-list";
 import { SummaryCards } from "@/components/features/dashboard/summary-cards";
 import { UpcomingPayments } from "@/components/features/dashboard/upcoming-payments";
 import { WelcomePanel } from "@/components/features/dashboard/welcome-panel";
+import { PageHeader } from "@/components/features/page-header";
 import { WeeklySurvey } from "@/components/features/usage/weekly-survey";
 import { FxRateNote } from "@/components/features/fx-rate-note";
 import {
@@ -16,6 +17,7 @@ import {
   endingTrials,
   remainingThisMonth,
   spendingItems,
+  trialMonthlyTotal,
   topExpensive,
   unusedSubscriptions,
   upcomingPayments,
@@ -27,12 +29,15 @@ import {
   snapshotFor,
 } from "@/server/queries/usage";
 import { requireUser } from "@/server/session";
+import { getT } from "@/server/i18n";
 
-export const metadata: Metadata = {
-  title: "Panel",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getT();
+  return { title: t("Ana sayfa") };
+}
 
 async function PanelContent() {
+  const t = await getT();
   const user = await requireUser();
   const [data, snapshots, surveyItems] = await Promise.all([
     getDashboardData(user.id),
@@ -53,12 +58,23 @@ async function PanelContent() {
     };
   });
 
+  const firstName = user.name?.trim().split(/\s+/)[0];
   const monthly = dashboardMonthlyTotal(subscriptions, data.rates);
   const yearly = dashboardYearlyTotal(subscriptions, data.rates);
   const remaining = remainingThisMonth(subscriptions, data.rates);
 
   return (
     <div className="flex flex-col gap-6">
+      <PageHeader
+        title={t("Ana sayfa")}
+        description={
+          firstName
+            ? t("Merhaba {ad}. Aboneliklerinin özeti burada.", {
+                ad: firstName,
+              })
+            : t("Aboneliklerinin özeti burada.")
+        }
+      />
       <FxRateNote
         missing={data.rates.missing}
         stale={data.rates.stale}
@@ -69,6 +85,7 @@ async function PanelContent() {
         yearly={yearly}
         remaining={remaining}
         activeCount={spendingItems(subscriptions).length}
+        trial={trialMonthlyTotal(subscriptions, data.rates)}
       />
       {data.monthlyBudgetMinor !== null ? (
         <BudgetProgress

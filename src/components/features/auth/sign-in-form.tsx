@@ -11,6 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { authClient } from "@/lib/auth-client";
 import { emailSchema } from "@/lib/auth-rules";
+import { useT } from "@/components/i18n-provider";
 
 type SignInValues = {
   email: string;
@@ -22,6 +23,7 @@ type SignInFormProps = {
 };
 
 export function SignInForm({ nextPath }: SignInFormProps) {
+  const t = useT();
   const router = useRouter();
   const [formError, setFormError] = useState<string | null>(null);
   const form = useForm<SignInValues>({
@@ -43,7 +45,7 @@ export function SignInForm({ nextPath }: SignInFormProps) {
           return;
         }
         if (!values.password) {
-          form.setError("password", { message: "Şifreni yaz." });
+          form.setError("password", { message: t("Şifreni yaz.") });
           return;
         }
 
@@ -54,10 +56,12 @@ export function SignInForm({ nextPath }: SignInFormProps) {
 
         if (error) {
           if (error.status === 429) {
-            setFormError("Çok fazla deneme yaptın. Bir dakika sonra tekrar dene.");
+            setFormError(
+              t("Çok fazla deneme yaptın. Bir dakika sonra tekrar dene."),
+            );
             return;
           }
-          setFormError("E-posta veya şifre hatalı.");
+          setFormError(t("E-posta veya şifre hatalı."));
           return;
         }
 
@@ -66,7 +70,7 @@ export function SignInForm({ nextPath }: SignInFormProps) {
       })}
     >
       <div className="flex flex-col gap-2">
-        <Label htmlFor="giris-eposta">E-posta</Label>
+        <Label htmlFor="giris-eposta">{t("E-posta")}</Label>
         <Input
           id="giris-eposta"
           type="email"
@@ -78,7 +82,7 @@ export function SignInForm({ nextPath }: SignInFormProps) {
           {...form.register("email")}
         />
         {form.formState.errors.email ? (
-          <p id="giris-eposta-hata" className="text-sm text-danger">
+          <p id="giris-eposta-hata" className="text-danger text-sm">
             {form.formState.errors.email.message}
           </p>
         ) : null}
@@ -86,7 +90,7 @@ export function SignInForm({ nextPath }: SignInFormProps) {
 
       <PasswordField
         id="giris-sifre"
-        label="Şifre"
+        label={t("Şifre")}
         autoComplete="current-password"
         value={password}
         error={form.formState.errors.password?.message}
@@ -94,13 +98,17 @@ export function SignInForm({ nextPath }: SignInFormProps) {
       />
 
       {formError ? (
-        <p role="alert" className="text-sm text-danger">
+        <p role="alert" className="text-danger text-sm">
           {formError}
         </p>
       ) : null}
 
-      <Button type="submit" className="w-full" disabled={form.formState.isSubmitting}>
-        {form.formState.isSubmitting ? "Giriş yapılıyor…" : "Giriş yap"}
+      <Button
+        type="submit"
+        className="w-full"
+        disabled={form.formState.isSubmitting}
+      >
+        {form.formState.isSubmitting ? t("Giriş yapılıyor…") : t("Giriş yap")}
       </Button>
 
       <p className="text-center text-sm">
@@ -108,7 +116,7 @@ export function SignInForm({ nextPath }: SignInFormProps) {
           href="/sifremi-unuttum"
           className="text-primary underline-offset-4 hover:underline"
         >
-          Şifremi unuttum
+          {t("Şifremi unuttum")}
         </Link>
       </p>
     </form>

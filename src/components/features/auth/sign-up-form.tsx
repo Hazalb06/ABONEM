@@ -11,6 +11,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { authClient } from "@/lib/auth-client";
 import { emailSchema, passwordIssues } from "@/lib/auth-rules";
+import { rich } from "@/lib/i18n/rich";
+import { useT } from "@/components/i18n-provider";
 
 type SignUpValues = {
   name: string;
@@ -20,6 +22,7 @@ type SignUpValues = {
 };
 
 export function SignUpForm() {
+  const t = useT();
   const router = useRouter();
   const [formError, setFormError] = useState<string | null>(null);
   const form = useForm<SignUpValues>({
@@ -36,7 +39,7 @@ export function SignUpForm() {
         let valid = true;
 
         if (values.name.trim().length < 2) {
-          form.setError("name", { message: "Ad en az 2 karakter olmalı." });
+          form.setError("name", { message: t("Ad en az 2 karakter olmalı.") });
           valid = false;
         }
 
@@ -56,7 +59,7 @@ export function SignUpForm() {
 
         if (!values.kvkk) {
           form.setError("kvkk", {
-            message: "Devam etmek için KVKK metnini onayla.",
+            message: t("Devam etmek için KVKK metnini onayla."),
           });
           valid = false;
         }
@@ -73,14 +76,18 @@ export function SignUpForm() {
 
         if (error) {
           if (error.status === 429) {
-            setFormError("Çok fazla deneme yaptın. Bir dakika sonra tekrar dene.");
+            setFormError(
+              t("Çok fazla deneme yaptın. Bir dakika sonra tekrar dene."),
+            );
             return;
           }
           if (error.status === 422 || error.code === "USER_ALREADY_EXISTS") {
-            setFormError("Bu e-posta ile zaten bir hesap var. Giriş yapmayı dene.");
+            setFormError(
+              t("Bu e-posta ile zaten bir hesap var. Giriş yapmayı dene."),
+            );
             return;
           }
-          setFormError("Kayıt tamamlanamadı. Lütfen tekrar dene.");
+          setFormError(t("Kayıt tamamlanamadı. Lütfen tekrar dene."));
           return;
         }
 
@@ -89,7 +96,7 @@ export function SignUpForm() {
       })}
     >
       <div className="flex flex-col gap-2">
-        <Label htmlFor="kayit-ad">Ad</Label>
+        <Label htmlFor="kayit-ad">{t("Ad")}</Label>
         <Input
           id="kayit-ad"
           autoComplete="name"
@@ -97,12 +104,14 @@ export function SignUpForm() {
           {...form.register("name")}
         />
         {form.formState.errors.name ? (
-          <p className="text-sm text-danger">{form.formState.errors.name.message}</p>
+          <p className="text-danger text-sm">
+            {form.formState.errors.name.message}
+          </p>
         ) : null}
       </div>
 
       <div className="flex flex-col gap-2">
-        <Label htmlFor="kayit-eposta">E-posta</Label>
+        <Label htmlFor="kayit-eposta">{t("E-posta")}</Label>
         <Input
           id="kayit-eposta"
           type="email"
@@ -111,7 +120,7 @@ export function SignUpForm() {
           {...form.register("email")}
         />
         {form.formState.errors.email ? (
-          <p className="text-sm text-danger">
+          <p className="text-danger text-sm">
             {form.formState.errors.email.message}
           </p>
         ) : null}
@@ -119,7 +128,7 @@ export function SignUpForm() {
 
       <PasswordField
         id="kayit-sifre"
-        label="Şifre"
+        label={t("Şifre")}
         autoComplete="new-password"
         value={password}
         error={form.formState.errors.password?.message}
@@ -131,36 +140,55 @@ export function SignUpForm() {
         <label className="flex min-h-11 items-start gap-3 text-sm">
           <input
             type="checkbox"
-            className="mt-1 size-5 accent-primary"
+            className="accent-primary mt-1 size-5"
             {...form.register("kvkk")}
           />
           <span>
-            <Link href="/kvkk" className="text-primary underline-offset-4 hover:underline">
-              KVKK aydınlatma metnini
-            </Link>{" "}
-            ve{" "}
-            <Link
-              href="/gizlilik"
-              className="text-primary underline-offset-4 hover:underline"
-            >
-              gizlilik politikasını
-            </Link>{" "}
-            okudum, kabul ediyorum.
+            {rich(
+              t,
+              "<kvkk>KVKK aydınlatma metnini</kvkk> ve <gizlilik>gizlilik politikasını</gizlilik> okudum, kabul ediyorum.",
+              {
+                kvkk: (chunk) => (
+                  <Link
+                    href="/kvkk"
+                    className="text-primary underline-offset-4 hover:underline"
+                  >
+                    {chunk}
+                  </Link>
+                ),
+                gizlilik: (chunk) => (
+                  <Link
+                    href="/gizlilik"
+                    className="text-primary underline-offset-4 hover:underline"
+                  >
+                    {chunk}
+                  </Link>
+                ),
+              },
+            )}
           </span>
         </label>
         {form.formState.errors.kvkk ? (
-          <p className="text-sm text-danger">{form.formState.errors.kvkk.message}</p>
+          <p className="text-danger text-sm">
+            {form.formState.errors.kvkk.message}
+          </p>
         ) : null}
       </div>
 
       {formError ? (
-        <p role="alert" className="text-sm text-danger">
+        <p role="alert" className="text-danger text-sm">
           {formError}
         </p>
       ) : null}
 
-      <Button type="submit" className="w-full" disabled={form.formState.isSubmitting}>
-        {form.formState.isSubmitting ? "Hesap oluşturuluyor…" : "Hesap oluştur"}
+      <Button
+        type="submit"
+        className="w-full"
+        disabled={form.formState.isSubmitting}
+      >
+        {form.formState.isSubmitting
+          ? t("Hesap oluşturuluyor…")
+          : t("Hesap oluştur")}
       </Button>
     </form>
   );

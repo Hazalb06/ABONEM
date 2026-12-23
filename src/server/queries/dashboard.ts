@@ -14,7 +14,9 @@ const dashboardSelect = {
   priceMinor: true,
   currency: true,
   billingCycle: true,
+  startDate: true,
   nextRenewalDate: true,
+  autoRenew: true,
   status: true,
   trialEndsAt: true,
   service: {
@@ -33,7 +35,9 @@ export type DashboardSubscription = {
   priceMinor: number;
   currency: "TRY" | "USD" | "EUR";
   billingCycle: "WEEKLY" | "MONTHLY" | "QUARTERLY" | "YEARLY";
+  startDate: Date;
   nextRenewalDate: Date;
+  autoRenew: boolean;
   status: "ACTIVE" | "TRIAL" | "PAUSED" | "CANCELLED";
   trialEndsAt: Date | null;
   lastUsedAt: Date | null;
@@ -84,7 +88,9 @@ export const getDashboardData = cache(
         priceMinor: row.priceMinor,
         currency: row.currency,
         billingCycle: row.billingCycle,
+        startDate: row.startDate,
         nextRenewalDate: row.nextRenewalDate,
+        autoRenew: row.autoRenew,
         status: row.status,
         trialEndsAt: row.trialEndsAt,
         lastUsedAt: null,

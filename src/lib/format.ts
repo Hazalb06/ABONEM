@@ -1,3 +1,5 @@
+import { LOCALE_TAGS, type Locale } from "@/lib/i18n/config";
+
 const currencyFraction = {
   minimumFractionDigits: 2,
   maximumFractionDigits: 2,
@@ -11,17 +13,22 @@ function assertMinorAmount(amountMinor: number): void {
   }
 }
 
-export function formatMoney(amountMinor: number, currency: string): string {
+export function formatMoney(
+  amountMinor: number,
+  currency: string,
+  locale: Locale = "tr",
+): string {
   assertMinorAmount(amountMinor);
   const amount = amountMinor / 100;
 
-  if (currency === "TRY") {
+  if (currency === "TRY" && locale === "tr") {
     return `${numberFormat.format(amount)} ₺`;
   }
 
-  return new Intl.NumberFormat("tr-TR", {
+  return new Intl.NumberFormat(LOCALE_TAGS[locale], {
     style: "currency",
     currency,
+    currencyDisplay: "narrowSymbol",
     ...currencyFraction,
   }).format(amount);
 }
@@ -30,13 +37,14 @@ export function formatFxMoney(
   amountMinor: number,
   currency: string,
   tryMinor: number | null,
+  locale: Locale = "tr",
 ): string {
-  const original = formatMoney(amountMinor, currency);
+  const original = formatMoney(amountMinor, currency, locale);
   if (currency === "TRY" || tryMinor === null) {
     return original;
   }
 
-  return `${original} ≈ ${formatMoney(tryMinor, "TRY")}`;
+  return `${original} ≈ ${formatMoney(tryMinor, "TRY", locale)}`;
 }
 
 function datePart(date: Date, type: Intl.DateTimeFormatPartTypes): string {
@@ -56,7 +64,16 @@ function datePart(date: Date, type: Intl.DateTimeFormatPartTypes): string {
   return part;
 }
 
-export function formatDate(date: Date): string {
+export function formatDate(date: Date, locale: Locale = "tr"): string {
+  if (locale !== "tr") {
+    return new Intl.DateTimeFormat(LOCALE_TAGS[locale], {
+      timeZone: "Europe/Istanbul",
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+    }).format(date);
+  }
+
   return `${datePart(date, "day")}.${datePart(date, "month")}.${datePart(date, "year")}`;
 }
 
@@ -67,8 +84,18 @@ function istanbulDayIndex(date: Date): number {
   return Math.floor(Date.UTC(year, month - 1, day) / 86_400_000);
 }
 
-export function formatRelative(date: Date, now: Date = new Date()): string {
+export function formatRelative(
+  date: Date,
+  now: Date = new Date(),
+  locale: Locale = "tr",
+): string {
   const diff = istanbulDayIndex(date) - istanbulDayIndex(now);
+
+  if (locale !== "tr") {
+    return new Intl.RelativeTimeFormat(LOCALE_TAGS[locale], {
+      numeric: "auto",
+    }).format(diff, "day");
+  }
 
   if (diff === 0) {
     return "bugün";

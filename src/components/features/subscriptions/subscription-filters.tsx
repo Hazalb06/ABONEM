@@ -1,10 +1,11 @@
 "use client";
 
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import type { CatalogCategory } from "@/server/queries/catalog";
+import { useT } from "@/components/i18n-provider";
 
 const STATUS_FILTERS = [
   { value: "", label: "Tümü" },
@@ -25,7 +26,7 @@ export function SubscriptionFilters({
 }: {
   categories: CatalogCategory[];
 }) {
-  const router = useRouter();
+  const t = useT();
   const searchParams = useSearchParams();
   const status = searchParams.get("durum") ?? "";
   const sort = searchParams.get("sirala") ?? "tarih";
@@ -60,7 +61,12 @@ export function SubscriptionFilters({
     }
 
     const query = params.toString();
-    router.push(query ? `/abonelikler?${query}` : "/abonelikler");
+    // Liste zaten sayfada; sunucuya gitmeden anında süzülür.
+    window.history.replaceState(
+      null,
+      "",
+      query ? `/abonelikler?${query}` : "/abonelikler",
+    );
   }
 
   return (
@@ -68,44 +74,47 @@ export function SubscriptionFilters({
       <div
         className="flex flex-wrap gap-2"
         role="group"
-        aria-label="Durum filtresi"
+        aria-label={t("Durum filtresi")}
       >
         {STATUS_FILTERS.map((item) => (
           <Button
             key={item.label}
             type="button"
             variant={status === item.value ? "default" : "outline"}
+            aria-pressed={status === item.value}
             onClick={() => update({ durum: item.value })}
           >
-            {item.label}
+            {t(item.label)}
           </Button>
         ))}
       </div>
       <div
         className="flex flex-wrap gap-2"
         role="group"
-        aria-label="Kategori filtresi"
+        aria-label={t("Kategori filtresi")}
       >
         <Button
           type="button"
           variant={category === "" ? "default" : "outline"}
+          aria-pressed={category === ""}
           onClick={() => update({ kategori: "" })}
         >
-          Tüm kategoriler
+          {t("Tüm kategoriler")}
         </Button>
         {categories.map((item) => (
           <Button
             key={item.slug}
             type="button"
             variant={category === item.slug ? "default" : "outline"}
+            aria-pressed={category === item.slug}
             onClick={() => update({ kategori: item.slug })}
           >
-            {item.name}
+            {t(item.name)}
           </Button>
         ))}
       </div>
       <div className="flex max-w-xs flex-col gap-2">
-        <Label htmlFor="siralama">Sıralama</Label>
+        <Label htmlFor="siralama">{t("Sıralama")}</Label>
         <select
           id="siralama"
           className="border-input focus-visible:border-ring focus-visible:ring-ring/50 h-11 w-full rounded-lg border bg-transparent px-3 text-base outline-none focus-visible:ring-3"
@@ -114,7 +123,7 @@ export function SubscriptionFilters({
         >
           {SORTS.map((item) => (
             <option key={item.value} value={item.value}>
-              {item.label}
+              {t(item.label)}
             </option>
           ))}
         </select>

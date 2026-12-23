@@ -116,16 +116,47 @@ export function estimatedMonthlyUses(
   return ESTIMATED_MONTHLY_USES[frequency ?? DEFAULT_FREQUENCY];
 }
 
-export function monthlyUsageCount(options: {
+export type UsageBasis = "records" | "estimate" | "assumed";
+
+export const USAGE_BASIS_LABELS: Record<UsageBasis, string> = {
+  records: "Son 30 günün kayıtlarına göre",
+  estimate: "Senin sıklık tahminine göre",
+  assumed: "Tahmini: ayda 3 kullanım varsayıldı",
+};
+
+/** İlk kayıttan bugüne 30 gün geçtiyse kayıtlar tam bir ayı temsil eder. */
+export function hasFullUsageWindow(
+  firstUsedAt: Date | null,
+  now: Date = new Date(),
+): boolean {
+  return (
+    firstUsedAt !== null && utcDay(firstUsedAt) <= utcDay(usageWindowStart(now))
+  );
+}
+
+/**
+ * Aylık kullanım: 30 günlük kayıt birikene kadar sıklık tahmini esas alınır,
+ * kayıt sayısı tahmini geçtiyse kayıt kullanılır.
+ */
+export function resolveMonthlyUsage(options: {
   checkInCount30: number;
-  hasAnyCheckIn: boolean;
+  fullWindow: boolean;
   frequency: UsageFrequencyValue | null | undefined;
-}): number {
-  if (options.hasAnyCheckIn) {
-    return Math.max(0, options.checkInCount30);
+}): { count: number; basis: UsageBasis } {
+  const recorded = Math.max(0, options.checkInCount30);
+  if (options.fullWindow) {
+    return { count: recorded, basis: "records" };
   }
 
-  return estimatedMonthlyUses(options.frequency);
+  const estimated = estimatedMonthlyUses(options.frequency);
+  if (recorded > estimated) {
+    return { count: recorded, basis: "records" };
+  }
+
+  return {
+    count: estimated,
+    basis: options.frequency ? "estimate" : "assumed",
+  };
 }
 
 export function monthlyCostMinor(options: {
@@ -284,3 +315,38 @@ export const weeklySurveySchema = z.object({
 export type CheckInInput = z.infer<typeof checkInSchema>;
 export type UsageEstimateInput = z.infer<typeof usageEstimateSchema>;
 export type WeeklySurveyInput = z.infer<typeof weeklySurveySchema>;
+
+export type UsageSnapshot = {
+  subscriptionId: string;
+  checkInCount30: number;
+  fullWindow: boolean;
+  lastUsedAt: Date | null;
+  checkedInToday: boolean;
+  usedThisWeek: boolean;
+  frequency: UsageFrequencyValue | null;
+  importance: number | null;
+  usageCount: number;
+};
+
+export function snapshotFor(
+  snapshots: Map<string, UsageSnapshot>,
+  subscriptionId: string,
+): UsageSnapshot {
+  return (
+    snapshots.get(subscriptionId) ?? {
+      subscriptionId,
+      checkInCount30: 0,
+      fullWindow: false,
+      lastUsedAt: null,
+      checkedInToday: false,
+      usedThisWeek: false,
+      frequency: null,
+      importance: null,
+      usageCount: resolveMonthlyUsage({
+        checkInCount30: 0,
+        fullWindow: false,
+        frequency: null,
+      }).count,
+    }
+  );
+}

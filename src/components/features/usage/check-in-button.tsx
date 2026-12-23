@@ -6,6 +6,7 @@ import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { checkInToday } from "@/server/actions/usage";
+import { useT } from "@/components/i18n-provider";
 
 type CheckInButtonProps = {
   subscriptionId: string;
@@ -22,6 +23,7 @@ export function CheckInButton({
   onOptimisticCheckIn,
   onRevert,
 }: CheckInButtonProps) {
+  const t = useT();
   const router = useRouter();
   const [checked, setChecked] = useState(checkedInToday);
   const [pending, setPending] = useState(false);
@@ -41,11 +43,11 @@ export function CheckInButton({
     if (result.error) {
       setChecked(false);
       onRevert?.();
-      toast.error(result.error);
+      toast.error(t(result.error));
       return;
     }
 
-    toast.success(result.success ?? "Kullanım kaydedildi.");
+    toast.success(t(result.success ?? t("Kullanım kaydedildi.")));
     router.refresh();
   }
 
@@ -57,7 +59,7 @@ export function CheckInButton({
       aria-pressed={checked}
       onClick={() => void handleClick()}
     >
-      {checked ? "Bugün kullanıldı" : "Bugün kullandım ✓"}
+      {checked ? t("Bugün kullanıldı") : t("Bugün kullandım ✓")}
     </Button>
   );
 }

@@ -14,6 +14,8 @@ Banka ekstresi içe aktarma (gelecek sürüm).
 
 ## ✅ Yapılacaklar (TODO)
 
+- [ ] `docs/YAPILACAKLAR.md` içindeki "Faz 16" maddelerini de yap ve orada işaretle
+
 ### Detaylı analiz
 - [ ] Abonelik sağlık skoru (Faz 11 skoru + YZ yorumu): her abonelik için 1–2 cümle kişisel değerlendirme
 - [ ] Aylık rapor: toplam harcama, geçen aya göre değişim, en çok/az değer veren abonelikler, uygulanabilir 3 öneri

@@ -15,29 +15,32 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { deleteAccount, type ProfileState } from "@/server/actions/profile";
+import { useT } from "@/components/i18n-provider";
 
 const initialState: ProfileState = {};
 
 export function DeleteAccountDialog({ email }: { email: string }) {
+  const t = useT();
   const [open, setOpen] = useState(false);
   const [state, action, pending] = useActionState(deleteAccount, initialState);
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger render={<Button variant="destructive" />}>
-        Hesabı sil
+        {t("Hesabı sil")}
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Hesabı sil</DialogTitle>
+          <DialogTitle>{t("Hesabı sil")}</DialogTitle>
           <DialogDescription>
-            Bu işlem geri alınamaz. Aboneliklerin ve ayarların da silinir.
-            Onaylamak için e-posta adresini yaz.
+            {t(
+              "Bu işlem geri alınamaz. Aboneliklerin ve ayarların da silinir. Onaylamak için e-posta adresini yaz.",
+            )}
           </DialogDescription>
         </DialogHeader>
         <form action={action} className="flex flex-col gap-4">
           <div className="flex flex-col gap-2">
-            <Label htmlFor="sil-eposta">E-posta adresin</Label>
+            <Label htmlFor="sil-eposta">{t("E-posta adresin")}</Label>
             <Input
               id="sil-eposta"
               name="confirmEmail"
@@ -47,13 +50,13 @@ export function DeleteAccountDialog({ email }: { email: string }) {
             />
           </div>
           {state.error ? (
-            <p role="alert" className="text-sm text-danger">
-              {state.error}
+            <p role="alert" className="text-danger text-sm">
+              {t(state.error)}
             </p>
           ) : null}
           <DialogFooter>
             <Button type="submit" variant="destructive" disabled={pending}>
-              {pending ? "Siliniyor…" : "Hesabımı kalıcı sil"}
+              {pending ? t("Siliniyor…") : t("Hesabımı kalıcı sil")}
             </Button>
           </DialogFooter>
         </form>

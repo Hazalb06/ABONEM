@@ -12,6 +12,7 @@ import { SubscriptionDetailActions } from "@/components/features/subscriptions/s
 import { SubscriptionStatusBadge } from "@/components/features/subscriptions/subscription-status-badge";
 import { SubscriptionUsagePanel } from "@/components/features/usage/subscription-usage-panel";
 import { UsageEstimateForm } from "@/components/features/usage/usage-estimate-form";
+import { CatalogPriceNotice } from "@/components/features/subscriptions/catalog-price-notice";
 import { UsageStrip } from "@/components/features/usage/usage-strip";
 import { istanbulTodayUtc, toIsoDateUtc, toTRY } from "@/lib/calc";
 import { formatDate, formatRelative } from "@/lib/format";
@@ -29,7 +30,7 @@ import {
   type UsageStatus,
 } from "@/lib/usage";
 import { cn } from "@/lib/utils";
-import { getCatalog } from "@/server/queries/catalog";
+import { getCatalog, findPriceDifference } from "@/server/queries/catalog";
 import { getLatestFxRates } from "@/server/queries/fx";
 import { getOwnedSubscriptionDetail } from "@/server/queries/subscription";
 import {
@@ -38,28 +39,31 @@ import {
   snapshotFor,
 } from "@/server/queries/usage";
 import { requireUser } from "@/server/session";
+import { planLabel } from "@/lib/i18n/translate";
+import { getT } from "@/server/i18n";
 
-export const metadata: Metadata = {
-  title: "Abonelik",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getT();
+  return { title: t("Abonelik") };
+}
 
 async function SubscriptionDetailContent({
   params,
 }: {
   params: Promise<{ id: string }>;
 }) {
+  const t = await getT();
   const user = await requireUser();
   const { id } = await params;
   const stripStart = addUtcDays(istanbulTodayUtc(), -(STRIP_DAYS - 1));
-  const [subscription, catalog, rates, snapshots, usageLogs] = await Promise.all(
-    [
+  const [subscription, catalog, rates, snapshots, usageLogs] =
+    await Promise.all([
       getOwnedSubscriptionDetail(user.id, id),
       getCatalog(),
       getLatestFxRates(),
       getUsageSnapshots(user.id),
       getOwnedUsageLogs(user.id, id, stripStart),
-    ],
-  );
+    ]);
 
   if (!subscription) {
     notFound();
@@ -83,12 +87,20 @@ async function SubscriptionDetailContent({
     rates,
   );
   const strip = usageStripDays(usageLogs);
+  const catalogPlan = findPriceDifference(subscription, catalog.services);
 
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
         title={name}
-        description={`${subscription.planName} · sonraki ödeme ${formatRelative(subscription.nextRenewalDate)}`}
+        description={t("{plan} · sonraki ödeme {zaman}", {
+          plan: planLabel(t, subscription.planName),
+          zaman: formatRelative(
+            subscription.nextRenewalDate,
+            undefined,
+            t.locale,
+          ),
+        })}
       />
       <FxRateNote
         missing={rates.missing}
@@ -115,12 +127,12 @@ async function SubscriptionDetailContent({
                     ] ?? CATEGORY_TONE_CLASS.diger,
                   )}
                 >
-                  {category.name}
+                  {t(category.name)}
                 </span>
               </div>
               <p className="text-muted-foreground text-sm">
-                {subscription.planName} ·{" "}
-                {CYCLE_LABELS[subscription.billingCycle]}
+                {planLabel(t, subscription.planName)} ·{" "}
+                {t(CYCLE_LABELS[subscription.billingCycle])}
               </p>
             </div>
           </div>
@@ -133,23 +145,34 @@ async function SubscriptionDetailContent({
         </div>
         <dl className="grid gap-3 sm:grid-cols-2">
           <div>
-            <dt className="text-muted-foreground text-sm">Başlangıç</dt>
-            <dd>{formatDate(subscription.startDate)}</dd>
+            <dt className="text-muted-foreground text-sm">{t("Başlangıç")}</dt>
+            <dd>{formatDate(subscription.startDate, t.locale)}</dd>
           </div>
           <div>
-            <dt className="text-muted-foreground text-sm">Sonraki ödeme</dt>
+            <dt className="text-muted-foreground text-sm">
+              {t("Sonraki ödeme")}
+            </dt>
             <dd>
-              {formatDate(subscription.nextRenewalDate)} (
-              {formatRelative(subscription.nextRenewalDate)})
+              {formatDate(subscription.nextRenewalDate, t.locale)} (
+              {formatRelative(
+                subscription.nextRenewalDate,
+                undefined,
+                t.locale,
+              )}
+              )
             </dd>
           </div>
           <div>
-            <dt className="text-muted-foreground text-sm">Ödeme etiketi</dt>
-            <dd>{subscription.paymentLabel ?? "Belirtilmedi"}</dd>
+            <dt className="text-muted-foreground text-sm">
+              {t("Ödeme etiketi")}
+            </dt>
+            <dd>{t(subscription.paymentLabel ?? t("Belirtilmedi"))}</dd>
           </div>
           <div>
-            <dt className="text-muted-foreground text-sm">Otomatik yenileme</dt>
-            <dd>{subscription.autoRenew ? "Açık" : "Kapalı"}</dd>
+            <dt className="text-muted-foreground text-sm">
+              {t("Otomatik yenileme")}
+            </dt>
+            <dd>{subscription.autoRenew ? t("Açık") : t("Kapalı")}</dd>
           </div>
         </dl>
         <SubscriptionUsagePanel
@@ -157,18 +180,36 @@ async function SubscriptionDetailContent({
           status={subscription.status as UsageStatus}
           monthlyMinor={monthlyMinor}
           checkInCount30={snapshot.checkInCount30}
-          hasAnyCheckIn={snapshot.hasAnyCheckIn}
+          fullWindow={snapshot.fullWindow}
           frequency={snapshot.frequency as UsageFrequencyValue | null}
           checkedInToday={snapshot.checkedInToday}
         />
+        {catalogPlan ? (
+          <CatalogPriceNotice
+            subscriptionId={subscription.id}
+            priceMinor={catalogPlan.priceMinor}
+            currency={catalogPlan.currency}
+            checkedAt={formatDate(
+              new Date(`${catalogPlan.checkedAt}T00:00:00.000Z`),
+              t.locale,
+            )}
+          />
+        ) : null}
         {snapshot.lastUsedAt ? (
           <p className="text-muted-foreground text-sm">
-            Son kullanım {formatDate(snapshot.lastUsedAt)} (
-            {formatRelative(snapshot.lastUsedAt)})
+            {t("Son kullanım {zaman}", {
+              zaman: `${formatDate(snapshot.lastUsedAt, t.locale)} (${formatRelative(snapshot.lastUsedAt, undefined, t.locale)})`,
+            })}
           </p>
         ) : (
           <p className="text-muted-foreground text-sm">
-            Henüz kullanım kaydı yok. Sıklık tahminin hesapta kullanılır.
+            {snapshot.frequency
+              ? t(
+                  "Henüz kullanım kaydı yok. Sıklık tahminin hesapta kullanılır.",
+                )
+              : t(
+                  "Henüz kullanım kaydı yok. Aşağıdan sıklığını seçersen hesap sana göre yapılır.",
+                )}
           </p>
         )}
         <SubscriptionDetailActions
@@ -187,10 +228,15 @@ async function SubscriptionDetailContent({
 
       {subscription.service?.cancelUrl || subscription.service?.cancelSteps ? (
         <section className="bg-card ring-foreground/10 flex flex-col gap-3 rounded-xl p-4 ring-1">
-          <h2 className="text-lg font-semibold">İptal rehberi</h2>
+          <h2 className="text-lg font-semibold">{t("İptal rehberi")}</h2>
           {subscription.service.cancelSteps ? (
             <p className="text-sm text-pretty">
-              {subscription.service.cancelSteps}
+              {t.locale === "tr"
+                ? subscription.service.cancelSteps
+                : t(
+                    "{servis} hesabına gir, hesap veya üyelik ayarlarından aboneliği iptal et. App Store ya da Google Play üzerinden aldıysan mağazanın Abonelikler bölümünden iptal et.",
+                    { servis: name },
+                  )}
             </p>
           ) : null}
           {subscription.service.cancelUrl ? (
@@ -200,7 +246,7 @@ async function SubscriptionDetailContent({
               rel="noreferrer"
               className="text-primary text-sm font-medium underline-offset-4 hover:underline"
             >
-              İptal sayfasını aç
+              {t("İptal sayfasını aç")}
             </a>
           ) : null}
         </section>
@@ -208,11 +254,11 @@ async function SubscriptionDetailContent({
 
       {subscription.priceHistory.length > 0 ? (
         <section className="bg-card ring-foreground/10 flex flex-col gap-3 rounded-xl p-4 ring-1">
-          <h2 className="text-lg font-semibold">Fiyat geçmişi</h2>
+          <h2 className="text-lg font-semibold">{t("Fiyat geçmişi")}</h2>
           <ul className="flex flex-col gap-2 text-sm">
             {subscription.priceHistory.map((entry) => (
               <li key={entry.id}>
-                {formatDate(entry.changedAt)}:{" "}
+                {formatDate(entry.changedAt, t.locale)}:{" "}
                 <MoneyText
                   amountMinor={entry.oldPriceMinor}
                   currency={subscription.currency}
@@ -228,9 +274,13 @@ async function SubscriptionDetailContent({
         </section>
       ) : null}
 
-      <section className="bg-card ring-foreground/10 flex flex-col gap-4 rounded-xl p-4 ring-1">
-        <h2 className="text-lg font-semibold">Düzenle</h2>
+      <section
+        id="duzenle"
+        className="bg-card ring-foreground/10 flex scroll-mt-20 flex-col gap-4 rounded-xl p-4 ring-1"
+      >
+        <h2 className="text-lg font-semibold">{t("Aboneliği düzenle")}</h2>
         <EditSubscriptionForm
+          key={`${subscription.id}-${subscription.priceMinor}`}
           id={subscription.id}
           serviceId={subscription.serviceId}
           categoryId={subscription.categoryId}

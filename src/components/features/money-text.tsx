@@ -1,7 +1,10 @@
+"use client";
+
 import { cn } from "cn";
 
 import { CurrencyBadge } from "@/components/features/currency-badge";
 import { formatFxMoney, formatMoney } from "@/lib/format";
+import { useT } from "@/components/i18n-provider";
 
 type MoneyTextProps = {
   amountMinor: number;
@@ -16,11 +19,12 @@ export function MoneyText({
   tryMinor,
   className,
 }: MoneyTextProps) {
+  const t = useT();
   const showFx = currency !== "TRY";
   const label =
     tryMinor === undefined
-      ? formatMoney(amountMinor, currency)
-      : formatFxMoney(amountMinor, currency, tryMinor);
+      ? formatMoney(amountMinor, currency, t.locale)
+      : formatFxMoney(amountMinor, currency, tryMinor, t.locale);
 
   return (
     <span

@@ -2,6 +2,51 @@
 
 Her faz bitince buraya bir kayıt eklenir. En yeni kayıt en üstte.
 
+## [Faz 01-10] 10 dil (23.12.2026)
+
+- Türkçe, İngilizce, Almanca, Fransızca, Rusça, İtalyanca, İspanyolca, Japonca, Korece ve Portekizce; sayfa başlığındaki veya profildeki dil kutusundan değişir
+- İlk girişte tarayıcının dili kullanılır; seçim çerezde ve hesapta saklanır
+- Para, tarih, ay ve gün adları seçilen dilde yazılır; bildirim, e-posta ve takvim dosyası da bu dilde hazırlanır
+- Çeviriler `src/messages/*.json` dosyalarında; koddaki bir metnin çevirisi eksikse test hata verir
+- `UserSettings.locale` alanı için yeni veritabanı geçişi
+
+## [Faz 01-10] Silme düzeltmesi (23.12.2026)
+
+- Onaylanan abonelik hemen silinir; önceden sayfa 5 saniye içinde yenilenirse silinmiyordu. "Geri al" süresi kaldırıldı, onay penceresi kaldı
+- Abonelikler sayfasında durum, kategori ve sıralama sunucuya gitmeden anında çalışır
+- Yeni eklenen hazır servisler saatlerce değil, birkaç dakika içinde listede görünür
+
+## [Faz 01-10] Çift kayıt engeli (23.12.2026)
+
+- Aynı abonelik ikinci kez kaydedilemez; iptal edilen servise yeniden abone olunabilir
+- Kayıtlı servisler ekleme sayfasında "Zaten kayıtlı" yazar, tıklanınca kendi sayfası açılır
+- Ekleme formu her açılışta boş başlar; kayıttan sonra eski bilgiler dolu gelmez
+- "Panel" menüde "Ana sayfa" adını ve ev simgesini aldı
+- Para birimi kayıtta seçilenden gelir, her abonelikte sorulmaz; gerekirse "Değiştir" ile açılır
+- Abonelik listesinde ve ayrıntıda "Düzenle" düğmesi
+- Ekleme adımlarına (1. Servis, 2. Plan) tıklayarak geri dönülebilir
+
+## [Faz 01-10] Güncel fiyatlar ve fiyat takibi (23.12.2026)
+
+- Katalog fiyatları Aralık 2026'ya göre yenilendi; liste `data/fiyatlar.json` dosyasında tek yerde durur
+- `/api/cron/prices` her gün listeyi okur; değişen fiyatı kataloğa yazar ve o planı kullananlara bildirim verir
+- Yazım hatası gibi görünen büyük değişimler (3 kattan fazla) otomatik uygulanmaz
+- Abonelik ayrıntısında güncel fiyat farklıysa "Fiyatı güncelle" düğmesi çıkar; eski tutar fiyat geçmişine yazılır
+- Hazır servis sayısı 29'dan 189'a çıktı; alışveriş, güzellik, spor, yemek, internet, sosyal ve ulaşım kategorileri eklendi (`data/servisler.json`)
+- Servislerin bilinen bütün planları listelenir; "Planım listede yok" ile başka plan yazılabilir
+- Doğrulanamayan fiyatlar gösterilmez, kullanıcı ödediği tutarı yazar
+
+## [Faz 01-10] Hata düzeltmeleri (23.12.2026)
+
+- Plan veya servis değiştirilince fiyat yeni plana göre güncellenir; elle yazılan fiyat korunur
+- Süresi dolan deneme günlük görevde aktife döner; otomatik yenilemesi kapalıysa biter
+- 29, 30 ve 31'inde yenilenen aboneliklerin günü kısa aylardan sonra kaymaz (`.ics` dahil)
+- Otomatik yenilemesi kapalı abonelik takvimde ve tahminlerde tekrar etmez, tarihi geçince biter
+- Ücretsiz denemeler harcama toplamına girmez, panelde ayrı yazılır
+- Kullanım başı maliyetin neye göre hesaplandığı yazılır; ilk 30 gün sıklık tahmini esas alınır
+- Mobil alt menüde "Abonelikler" yazısı sığar
+- Bu durumlar için yeni birim testleri
+
 ## [Faz 10] Kullanım takibi (22.12.2026)
 
 - Abonelik kartında "Bugün kullandım" check-in'i günde bir kez sayılır ve kullanım başı maliyeti anında günceller

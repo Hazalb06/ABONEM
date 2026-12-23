@@ -20,6 +20,7 @@ import {
   markNotificationRead,
 } from "@/server/actions/notifications";
 import type { NotificationItem } from "@/server/queries/notifications";
+import { useT } from "@/components/i18n-provider";
 
 type NotificationBellProps = {
   unreadCount: number;
@@ -30,12 +31,13 @@ export function NotificationBell({
   unreadCount,
   items,
 }: NotificationBellProps) {
+  const t = useT();
   const [open, setOpen] = useState(false);
   const [pending, startTransition] = useTransition();
   const label =
     unreadCount > 0
-      ? `Bildirimler, ${unreadCount} okunmamış`
-      : "Bildirimler";
+      ? t("Bildirimler, {sayi} okunmamış", { sayi: unreadCount })
+      : t("Bildirimler");
 
   return (
     <DropdownMenu open={open} onOpenChange={setOpen}>
@@ -50,7 +52,7 @@ export function NotificationBell({
           >
             <BellIcon className="size-5" aria-hidden="true" />
             {unreadCount > 0 ? (
-              <span className="absolute top-1 right-1 flex min-h-5 min-w-5 items-center justify-center rounded-full bg-danger px-1 text-xs font-semibold text-danger-foreground">
+              <span className="bg-danger text-danger-foreground absolute top-1 right-1 flex min-h-5 min-w-5 items-center justify-center rounded-full px-1 text-xs font-semibold">
                 {unreadCount > 9 ? "9+" : unreadCount}
               </span>
             ) : null}
@@ -59,10 +61,10 @@ export function NotificationBell({
       />
       <DropdownMenuContent align="end" className="w-80 min-w-80">
         <DropdownMenuGroup>
-          <DropdownMenuLabel>Bildirimler</DropdownMenuLabel>
+          <DropdownMenuLabel>{t("Bildirimler")}</DropdownMenuLabel>
           {items.length === 0 ? (
-            <p className="px-2.5 py-3 text-sm text-muted-foreground">
-              Henüz bildirimin yok.
+            <p className="text-muted-foreground px-2.5 py-3 text-sm">
+              {t("Henüz bildirimin yok.")}
             </p>
           ) : (
             items.map((item) => (
@@ -101,7 +103,7 @@ export function NotificationBell({
                   });
                 }}
               >
-                Tümünü okundu işaretle
+                {t("Tümünü okundu işaretle")}
               </DropdownMenuItem>
             </>
           ) : null}
@@ -112,17 +114,18 @@ export function NotificationBell({
 }
 
 function NotificationText({ item }: { item: NotificationItem }) {
+  const t = useT();
   return (
     <>
       <span className={item.readAt ? "font-normal" : "font-semibold"}>
         {item.title}
       </span>
       {item.body ? (
-        <span className="text-xs text-muted-foreground">{item.body}</span>
+        <span className="text-muted-foreground text-xs">{item.body}</span>
       ) : null}
-      <span className="text-xs text-muted-foreground">
-        {formatRelative(item.createdAt)}
-        {item.readAt ? "" : " · Okunmadı"}
+      <span className="text-muted-foreground text-xs">
+        {formatRelative(item.createdAt, undefined, t.locale)}
+        {item.readAt ? "" : ` · ${t("Okunmadı")}`}
       </span>
     </>
   );

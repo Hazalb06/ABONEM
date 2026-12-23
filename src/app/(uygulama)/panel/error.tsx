@@ -1,6 +1,7 @@
 "use client";
 
 import { ErrorState } from "@/components/features/error-state";
+import { useT } from "@/components/i18n-provider";
 
 export default function PanelError({
   reset,
@@ -8,9 +9,10 @@ export default function PanelError({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  const t = useT();
   return (
     <ErrorState
-      message="Panel yüklenemedi. Lütfen tekrar dene."
+      message={t("Ana sayfa yüklenemedi. Lütfen tekrar dene.")}
       onRetry={reset}
     />
   );

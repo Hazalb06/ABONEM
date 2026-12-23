@@ -2,18 +2,22 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 
 import { ThemeToggle } from "@/components/theme-toggle";
+import { LanguageSelect } from "@/components/features/language-select";
 
 export default function AuthLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="flex min-h-svh flex-col bg-background">
+    <div className="bg-background flex min-h-svh flex-col">
       <header className="flex h-14 items-center justify-between px-4">
         <Link
           href="/"
-          className="text-lg font-semibold focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
+          className="focus-visible:ring-ring text-lg font-semibold focus-visible:ring-3 focus-visible:outline-none"
         >
           Abonem
         </Link>
-        <ThemeToggle />
+        <div className="flex items-center gap-2">
+          <LanguageSelect />
+          <ThemeToggle />
+        </div>
       </header>
       <main
         id="icerik"

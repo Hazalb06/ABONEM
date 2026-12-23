@@ -5,8 +5,10 @@ import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { authClient } from "@/lib/auth-client";
+import { useT } from "@/components/i18n-provider";
 
 export function SignOutButton() {
+  const t = useT();
   const router = useRouter();
   const [pending, setPending] = useState(false);
 
@@ -22,7 +24,7 @@ export function SignOutButton() {
         router.refresh();
       }}
     >
-      {pending ? "Çıkış yapılıyor…" : "Çıkış yap"}
+      {pending ? t("Çıkış yapılıyor…") : t("Çıkış yap")}
     </Button>
   );
 }

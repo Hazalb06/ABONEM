@@ -68,18 +68,59 @@ export function istanbulTodayUtc(now: Date = new Date()): Date {
   return parsed;
 }
 
-export function addBillingCycle(date: Date, cycle: BillingCycleValue): Date {
+function clampedDay(year: number, monthIndex: number, day: number): number {
+  const lastDay = utcFromParts(year, monthIndex + 1, 0).getUTCDate();
+  return Math.min(day, lastDay);
+}
+
+function withAnchorDay(date: Date, anchorDay: number): Date {
+  const year = date.getUTCFullYear();
+  const monthIndex = date.getUTCMonth();
+  return utcFromParts(
+    year,
+    monthIndex,
+    clampedDay(year, monthIndex, anchorDay),
+  );
+}
+
+/**
+ * Kısa aylarda 28'e çekilen yenileme, sonraki ayda asıl gününe dönmelidir.
+ * Kayıtlı tarih başlangıç gününün kırpılmış hâliyse başlangıç günü esas alınır;
+ * kullanıcı başka bir gün seçtiyse o gün korunur.
+ */
+export function renewalAnchorDay(startDate: Date, renewalDate: Date): number {
+  const startDay = startDate.getUTCDate();
+  const renewalDay = renewalDate.getUTCDate();
+  const expected = clampedDay(
+    renewalDate.getUTCFullYear(),
+    renewalDate.getUTCMonth(),
+    startDay,
+  );
+  return renewalDay === expected ? startDay : renewalDay;
+}
+
+export function addBillingCycle(
+  date: Date,
+  cycle: BillingCycleValue,
+  anchorDay: number = date.getUTCDate(),
+): Date {
   const local = localCalendarFromUtc(date);
 
   switch (cycle) {
     case "WEEKLY":
       return utcFromLocalCalendar(addWeeks(local, 1));
     case "MONTHLY":
-      return utcFromLocalCalendar(addMonths(local, 1));
+      return withAnchorDay(
+        utcFromLocalCalendar(addMonths(local, 1)),
+        anchorDay,
+      );
     case "QUARTERLY":
-      return utcFromLocalCalendar(addMonths(local, 3));
+      return withAnchorDay(
+        utcFromLocalCalendar(addMonths(local, 3)),
+        anchorDay,
+      );
     case "YEARLY":
-      return utcFromLocalCalendar(addYears(local, 1));
+      return withAnchorDay(utcFromLocalCalendar(addYears(local, 1)), anchorDay);
   }
 }
 
@@ -87,13 +128,14 @@ export function advanceRenewalToFuture(
   renewalDate: Date,
   cycle: BillingCycleValue,
   now: Date = new Date(),
+  anchorDay: number = renewalDate.getUTCDate(),
 ): Date {
   const today = istanbulTodayUtc(now);
   let next = renewalDate;
   let steps = 0;
 
   while (next.getTime() < today.getTime() && steps < MAX_ADVANCE_STEPS) {
-    next = addBillingCycle(next, cycle);
+    next = addBillingCycle(next, cycle, anchorDay);
     steps += 1;
   }
 
@@ -109,11 +151,21 @@ export function computeNextRenewalDate(options: {
   const now = options.now ?? new Date();
 
   if (options.nextRenewalDate) {
-    return advanceRenewalToFuture(options.nextRenewalDate, options.cycle, now);
+    return advanceRenewalToFuture(
+      options.nextRenewalDate,
+      options.cycle,
+      now,
+      renewalAnchorDay(options.startDate, options.nextRenewalDate),
+    );
   }
 
   const firstRenewal = addBillingCycle(options.startDate, options.cycle);
-  return advanceRenewalToFuture(firstRenewal, options.cycle, now);
+  return advanceRenewalToFuture(
+    firstRenewal,
+    options.cycle,
+    now,
+    options.startDate.getUTCDate(),
+  );
 }
 
 export const CURRENCY_CODES = ["TRY", "USD", "EUR"] as const;

@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { parseIsoDateUtc, toIsoDateUtc } from "@/lib/calc";
 import {
   collectDueReminders,
+  expiredStatus,
   reminderCopy,
   reminderDateForEvent,
   yearlyOccurrenceInYear,
@@ -65,7 +66,9 @@ describe("reminderDateForEvent", () => {
 describe("yearlyOccurrenceInYear", () => {
   it("artık olmayan yılda 29 Şubat'ı 28 Şubat yapar", () => {
     expect(
-      toIsoDateUtc(yearlyOccurrenceInYear(parseIsoDateUtc("2024-02-29")!, 2026)),
+      toIsoDateUtc(
+        yearlyOccurrenceInYear(parseIsoDateUtc("2024-02-29")!, 2026),
+      ),
     ).toBe("2026-02-28");
   });
 });
@@ -142,5 +145,61 @@ describe("collectDueReminders", () => {
     });
     expect(due).toHaveLength(1);
     expect(toIsoDateUtc(due[0]!.scheduledFor)).toBe("2026-02-28");
+  });
+});
+
+describe("expiredStatus", () => {
+  const day = (iso: string) => parseIsoDateUtc(iso)!;
+  const today = new Date("2026-12-23T09:00:00.000Z");
+
+  it("süresi dolan denemeyi aktife çevirir, yenilenmiyorsa bitirir", () => {
+    const trial = {
+      status: "TRIAL" as const,
+      trialEndsAt: day("2026-12-20"),
+      nextRenewalDate: day("2026-12-20"),
+    };
+    expect(expiredStatus({ ...trial, autoRenew: true }, today)).toBe("ACTIVE");
+    expect(expiredStatus({ ...trial, autoRenew: false }, today)).toBe(
+      "CANCELLED",
+    );
+  });
+
+  it("bugün biten denemeye ve yenilenen aboneliğe dokunmaz", () => {
+    expect(
+      expiredStatus(
+        {
+          status: "TRIAL",
+          trialEndsAt: day("2026-12-23"),
+          nextRenewalDate: day("2026-12-23"),
+          autoRenew: true,
+        },
+        today,
+      ),
+    ).toBeNull();
+    expect(
+      expiredStatus(
+        {
+          status: "ACTIVE",
+          trialEndsAt: null,
+          nextRenewalDate: day("2026-12-20"),
+          autoRenew: true,
+        },
+        today,
+      ),
+    ).toBeNull();
+  });
+
+  it("otomatik yenilemesi kapalı ve tarihi geçen aboneliği bitirir", () => {
+    expect(
+      expiredStatus(
+        {
+          status: "ACTIVE",
+          trialEndsAt: null,
+          nextRenewalDate: day("2026-12-20"),
+          autoRenew: false,
+        },
+        today,
+      ),
+    ).toBe("CANCELLED");
   });
 });

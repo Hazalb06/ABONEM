@@ -99,3 +99,22 @@ export type SubscriptionListItem = Awaited<
 export type SubscriptionDetail = NonNullable<
   Awaited<ReturnType<typeof getOwnedSubscriptionDetail>>
 >;
+
+/** Bir kez kaydedilen servis tekrar eklenmesin diye: servis → abonelik. */
+export async function getOwnedServices(
+  userId: string,
+): Promise<Record<string, string>> {
+  const rows = await prisma.subscription.findMany({
+    where: {
+      userId,
+      serviceId: { not: null },
+      status: { not: "CANCELLED" },
+    },
+    orderBy: { createdAt: "desc" },
+    select: { id: true, serviceId: true },
+  });
+
+  return Object.fromEntries(
+    rows.flatMap((row) => (row.serviceId ? [[row.serviceId, row.id]] : [])),
+  );
+}

@@ -7,7 +7,8 @@ import {
   isFutureUsageDate,
   isUnusedForDays,
   monthlyCostMinor,
-  monthlyUsageCount,
+  hasFullUsageWindow,
+  resolveMonthlyUsage,
   resolveCheckInDate,
   usageStripDays,
   usageWindowStart,
@@ -16,39 +17,62 @@ import {
 
 const now = new Date("2026-12-22T12:00:00.000Z");
 
-describe("monthlyUsageCount", () => {
-  it("check-in varsa son 30 gün sayısını kullanır", () => {
+describe("resolveMonthlyUsage", () => {
+  it("30 günlük kayıt varsa kayıt sayısını kullanır", () => {
     expect(
-      monthlyUsageCount({
+      resolveMonthlyUsage({
         checkInCount30: 4,
-        hasAnyCheckIn: true,
+        fullWindow: true,
         frequency: "DAILY",
       }),
-    ).toBe(4);
+    ).toEqual({ count: 4, basis: "records" });
   });
 
-  it("check-in yoksa tahmini sıklığı kullanır", () => {
+  it("ilk 30 gün dolmadan tek check-in tahmini ezmez", () => {
     expect(
-      monthlyUsageCount({
-        checkInCount30: 0,
-        hasAnyCheckIn: false,
+      resolveMonthlyUsage({
+        checkInCount30: 1,
+        fullWindow: false,
+        frequency: "WEEKLY_FEW",
+      }),
+    ).toEqual({ count: 12, basis: "estimate" });
+  });
+
+  it("kayıt tahmini geçtiyse kaydı kullanır", () => {
+    expect(
+      resolveMonthlyUsage({
+        checkInCount30: 5,
+        fullWindow: false,
         frequency: "MONTHLY_FEW",
       }),
-    ).toBe(3);
+    ).toEqual({ count: 5, basis: "records" });
   });
 
-  it("sıklık yoksa varsayılan ayda birkaç tahminini kullanır", () => {
+  it("sıklık girilmediyse varsayımı belirtir", () => {
     expect(estimatedMonthlyUses(null)).toBe(3);
+    expect(
+      resolveMonthlyUsage({
+        checkInCount30: 0,
+        fullWindow: false,
+        frequency: null,
+      }),
+    ).toEqual({ count: 3, basis: "assumed" });
   });
 
-  it("check-in geçmişi olup son 30 günde yoksa 0 döner", () => {
+  it("kayıt geçmişi olup son 30 günde yoksa 0 döner", () => {
     expect(
-      monthlyUsageCount({
+      resolveMonthlyUsage({
         checkInCount30: 0,
-        hasAnyCheckIn: true,
+        fullWindow: true,
         frequency: "DAILY",
-      }),
+      }).count,
     ).toBe(0);
+  });
+
+  it("30 günlük pencereyi ilk kayda göre belirler", () => {
+    expect(hasFullUsageWindow(null, now)).toBe(false);
+    expect(hasFullUsageWindow(parseIsoDateUtc("2026-11-24")!, now)).toBe(false);
+    expect(hasFullUsageWindow(parseIsoDateUtc("2026-11-23")!, now)).toBe(true);
   });
 });
 

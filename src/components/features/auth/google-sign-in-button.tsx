@@ -5,6 +5,7 @@ import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { authClient } from "@/lib/auth-client";
+import { useT } from "@/components/i18n-provider";
 
 type GoogleSignInButtonProps = {
   enabled: boolean;
@@ -15,6 +16,7 @@ export function GoogleSignInButton({
   enabled,
   callbackURL,
 }: GoogleSignInButtonProps) {
+  const t = useT();
   const [pending, setPending] = useState(false);
 
   return (
@@ -25,7 +27,7 @@ export function GoogleSignInButton({
       disabled={pending}
       onClick={async () => {
         if (!enabled) {
-          toast.error("Google ile giriş henüz ayarlanmadı.");
+          toast.error(t("Google ile giriş henüz ayarlanmadı."));
           return;
         }
 
@@ -35,12 +37,12 @@ export function GoogleSignInButton({
           callbackURL,
         });
         if (error) {
-          toast.error("Google ile giriş yapılamadı. Lütfen tekrar dene.");
+          toast.error(t("Google ile giriş yapılamadı. Lütfen tekrar dene."));
           setPending(false);
         }
       }}
     >
-      {pending ? "Google'a yönlendiriliyor…" : "Google ile devam et"}
+      {pending ? t("Google'a yönlendiriliyor…") : t("Google ile devam et")}
     </Button>
   );
 }

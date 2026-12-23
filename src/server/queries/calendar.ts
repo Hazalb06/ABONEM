@@ -32,6 +32,7 @@ export async function getCalendarData(userId: string): Promise<{
         startDate: true,
         nextRenewalDate: true,
         status: true,
+        autoRenew: true,
         service: { select: { name: true, brandColor: true } },
       },
       orderBy: { nextRenewalDate: "asc" },
@@ -50,6 +51,7 @@ export async function getCalendarData(userId: string): Promise<{
       startDate: row.startDate,
       nextRenewalDate: row.nextRenewalDate,
       status: row.status,
+      autoRenew: row.autoRenew,
     })),
     rates,
   };

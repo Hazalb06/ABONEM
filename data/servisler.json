@@ -1,0 +1,1372 @@
+[
+  {
+    "slug": "netflix",
+    "name": "Netflix",
+    "categorySlug": "video",
+    "website": "https://www.netflix.com/tr",
+    "cancelUrl": "https://www.netflix.com/cancelplan",
+    "cancelSteps": "Netflix hesabına gir, Profil > Hesap > Üyeliği iptal et adımlarını izle.",
+    "brandColor": "#E50914"
+  },
+  {
+    "slug": "spotify",
+    "name": "Spotify",
+    "categorySlug": "muzik",
+    "website": "https://www.spotify.com/tr",
+    "cancelUrl": "https://www.spotify.com/tr/account/subscription/",
+    "cancelSteps": "Spotify hesabına gir, Planını yönet > Premium'u iptal et adımlarını izle.",
+    "brandColor": "#1DB954"
+  },
+  {
+    "slug": "youtube-premium",
+    "name": "YouTube Premium",
+    "categorySlug": "video",
+    "website": "https://www.youtube.com/premium",
+    "cancelUrl": "https://www.youtube.com/paid_memberships",
+    "cancelSteps": "YouTube'da profil fotoğrafına dokun, Satın alınanlar ve üyelikler > YouTube Premium > İptal et.",
+    "brandColor": "#FF0000"
+  },
+  {
+    "slug": "disney-plus",
+    "name": "Disney+",
+    "categorySlug": "video",
+    "website": "https://www.disneyplus.com/tr-tr",
+    "cancelUrl": "https://www.disneyplus.com/account",
+    "cancelSteps": "Disney+ hesabına gir, Hesap > Abonelik > İptal et.",
+    "brandColor": "#113CCF"
+  },
+  {
+    "slug": "amazon-prime",
+    "name": "Amazon Prime",
+    "categorySlug": "video",
+    "website": "https://www.amazon.com.tr/prime",
+    "cancelUrl": "https://www.amazon.com.tr/gp/primecentral",
+    "cancelSteps": "Amazon hesabına gir, Prime üyeliği > Üyeliği sonlandır.",
+    "brandColor": "#00A8E1"
+  },
+  {
+    "slug": "apple-music",
+    "name": "Apple Music",
+    "categorySlug": "muzik",
+    "website": "https://music.apple.com/tr",
+    "cancelUrl": "https://apps.apple.com/account/subscriptions",
+    "cancelSteps": "iPhone'da Ayarlar > adına dokun > Abonelikler > Apple Music > Aboneliği iptal et.",
+    "brandColor": "#FA243C"
+  },
+  {
+    "slug": "icloud-plus",
+    "name": "iCloud+",
+    "categorySlug": "bulut",
+    "website": "https://www.icloud.com",
+    "cancelUrl": "https://apps.apple.com/account/subscriptions",
+    "cancelSteps": "Ayarlar > adına dokun > iCloud > Hesap Depolama Alanını Yönet > Planı değiştir > Ücretsiz plana geç.",
+    "brandColor": "#3693F3"
+  },
+  {
+    "slug": "google-one",
+    "name": "Google One",
+    "categorySlug": "bulut",
+    "website": "https://one.google.com",
+    "cancelUrl": "https://one.google.com/settings",
+    "cancelSteps": "Google One > Ayarlar > Üyeliği iptal et.",
+    "brandColor": "#1A73E8"
+  },
+  {
+    "slug": "chatgpt-plus",
+    "name": "ChatGPT",
+    "categorySlug": "yapay-zeka",
+    "website": "https://chatgpt.com",
+    "cancelUrl": "https://chatgpt.com/#settings/Account",
+    "cancelSteps": "ChatGPT > Ayarlar > Hesap > Planı yönet > İptal et.",
+    "brandColor": "#10A37F"
+  },
+  {
+    "slug": "claude-pro",
+    "name": "Claude",
+    "categorySlug": "yapay-zeka",
+    "website": "https://claude.ai",
+    "cancelUrl": "https://claude.ai/settings/billing",
+    "cancelSteps": "Claude > Ayarlar > Faturalama > Planı iptal et.",
+    "brandColor": "#D97757"
+  },
+  {
+    "slug": "gemini",
+    "name": "Gemini",
+    "categorySlug": "yapay-zeka",
+    "website": "https://gemini.google.com",
+    "cancelUrl": "https://one.google.com/settings",
+    "cancelSteps": "Google One üyeliğinden Gemini Advanced planını iptal et.",
+    "brandColor": "#8E75B2"
+  },
+  {
+    "slug": "xbox-game-pass",
+    "name": "Xbox Game Pass",
+    "categorySlug": "oyun",
+    "website": "https://www.xbox.com/tr-TR/xbox-game-pass",
+    "cancelUrl": "https://account.microsoft.com/services",
+    "cancelSteps": "Microsoft hesabı > Hizmetler ve abonelikler > Xbox Game Pass > İptal et.",
+    "brandColor": "#107C10"
+  },
+  {
+    "slug": "playstation-plus",
+    "name": "PlayStation Plus",
+    "categorySlug": "oyun",
+    "website": "https://www.playstation.com/tr-tr/ps-plus/",
+    "cancelUrl": "https://www.playstation.com/acct/management/",
+    "cancelSteps": "PlayStation hesabı > Abonelik yönetimi > PlayStation Plus > İptal et.",
+    "brandColor": "#0070D1"
+  },
+  {
+    "slug": "exxen",
+    "name": "Exxen",
+    "categorySlug": "video",
+    "website": "https://www.exxen.com",
+    "cancelUrl": "https://www.exxen.com/tr/account",
+    "cancelSteps": "Exxen hesabına gir, Üyelik > İptal et.",
+    "brandColor": "#F5C518"
+  },
+  {
+    "slug": "hbo-max",
+    "name": "HBO Max",
+    "categorySlug": "video",
+    "website": "https://www.max.com/tr/tr",
+    "cancelUrl": "https://www.max.com/account",
+    "cancelSteps": "Max hesabına gir, Abonelik > Aboneliği iptal et.",
+    "brandColor": "#002BE7"
+  },
+  {
+    "slug": "tod",
+    "name": "TOD",
+    "categorySlug": "video",
+    "website": "https://www.todtv.com.tr",
+    "cancelUrl": "https://www.todtv.com.tr/hesabim",
+    "cancelSteps": "TOD hesabına gir, Paketim > İptal et.",
+    "brandColor": "#6C2BD9"
+  },
+  {
+    "slug": "duolingo",
+    "name": "Duolingo",
+    "categorySlug": "egitim",
+    "website": "https://www.duolingo.com",
+    "cancelUrl": "https://www.duolingo.com/settings/super",
+    "cancelSteps": "Duolingo > Ayarlar > Super Duolingo > Aboneliği yönet > İptal et.",
+    "brandColor": "#58CC02"
+  },
+  {
+    "slug": "canva",
+    "name": "Canva",
+    "categorySlug": "yazilim",
+    "website": "https://www.canva.com/tr_tr/",
+    "cancelUrl": "https://www.canva.com/settings/billing-and-plans",
+    "cancelSteps": "Canva > Hesap ayarları > Faturalama ve planlar > Planı iptal et.",
+    "brandColor": "#00C4CC"
+  },
+  {
+    "slug": "microsoft-365",
+    "name": "Microsoft 365",
+    "categorySlug": "yazilim",
+    "website": "https://www.microsoft.com/tr-tr/microsoft-365",
+    "cancelUrl": "https://account.microsoft.com/services",
+    "cancelSteps": "Microsoft hesabı > Hizmetler ve abonelikler > Microsoft 365 > İptal et.",
+    "brandColor": "#D83B01"
+  },
+  {
+    "slug": "adobe",
+    "name": "Adobe",
+    "categorySlug": "yazilim",
+    "website": "https://www.adobe.com/tr/",
+    "cancelUrl": "https://account.adobe.com/plans",
+    "cancelSteps": "Adobe hesabı > Planlar > Planı yönet > Planını iptal et.",
+    "brandColor": "#EB1000"
+  },
+  {
+    "slug": "tabii",
+    "name": "tabii",
+    "categorySlug": "video",
+    "website": "https://www.tabii.com",
+    "cancelUrl": "https://www.tabii.com/account",
+    "cancelSteps": "tabii hesabına gir, Üyelik > İptal et.",
+    "brandColor": "#00A651"
+  },
+  {
+    "slug": "gain",
+    "name": "Gain",
+    "categorySlug": "video",
+    "website": "https://www.gain.tv",
+    "cancelUrl": "https://www.gain.tv/hesabim",
+    "cancelSteps": "Gain hesabına gir, Üyelik bilgileri > İptal et.",
+    "brandColor": "#111111"
+  },
+  {
+    "slug": "storytel",
+    "name": "Storytel",
+    "categorySlug": "egitim",
+    "website": "https://www.storytel.com/tr",
+    "cancelUrl": "https://www.storytel.com/tr/account",
+    "cancelSteps": "Storytel hesabına gir, Abonelik > İptal et.",
+    "brandColor": "#F28C28"
+  },
+  {
+    "slug": "udemy",
+    "name": "Udemy",
+    "categorySlug": "egitim",
+    "website": "https://www.udemy.com",
+    "cancelUrl": "https://www.udemy.com/dashboard/personal-plan/",
+    "cancelSteps": "Udemy > Kişisel Plan > Planı yönet > İptal et.",
+    "brandColor": "#A435F0"
+  },
+  {
+    "slug": "coursera",
+    "name": "Coursera",
+    "categorySlug": "egitim",
+    "website": "https://www.coursera.org",
+    "cancelUrl": "https://www.coursera.org/my-purchases",
+    "cancelSteps": "Coursera > Satın alımlarım > Coursera Plus > İptal et.",
+    "brandColor": "#0056D2"
+  },
+  {
+    "slug": "notion",
+    "name": "Notion",
+    "categorySlug": "yazilim",
+    "website": "https://www.notion.com",
+    "cancelUrl": "https://www.notion.so/profile/billing",
+    "cancelSteps": "Notion > Ayarlar > Plan > Planı değiştir > Ücretsiz plana geç.",
+    "brandColor": "#111111"
+  },
+  {
+    "slug": "apple-tv-plus",
+    "name": "Apple TV+",
+    "categorySlug": "video",
+    "website": "https://tv.apple.com/tr",
+    "cancelUrl": "https://apps.apple.com/account/subscriptions",
+    "cancelSteps": "Ayarlar > adına dokun > Abonelikler > Apple TV+ > Aboneliği iptal et.",
+    "brandColor": "#555555"
+  },
+  {
+    "slug": "bloomberght",
+    "name": "Bloomberg HT",
+    "categorySlug": "haber",
+    "website": "https://www.bloomberght.com",
+    "cancelUrl": "https://www.bloomberght.com",
+    "cancelSteps": "Üyeliğini açtığın uygulama veya site üzerinden iptal talebi oluştur.",
+    "brandColor": "#2800D7"
+  },
+  {
+    "slug": "linkedin-premium",
+    "name": "LinkedIn Premium",
+    "categorySlug": "sosyal",
+    "website": "https://www.linkedin.com/premium",
+    "cancelUrl": "https://www.linkedin.com/premium/manage/",
+    "cancelSteps": "LinkedIn > Premium'u yönet > Aboneliği iptal et.",
+    "brandColor": "#0A66C2"
+  },
+  {
+    "slug": "grok",
+    "name": "Grok",
+    "categorySlug": "yapay-zeka",
+    "website": "https://grok.com",
+    "brandColor": "#111111"
+  },
+  {
+    "slug": "cursor",
+    "name": "Cursor",
+    "categorySlug": "yapay-zeka",
+    "website": "https://cursor.com",
+    "brandColor": "#1F1F1F"
+  },
+  {
+    "slug": "github-copilot",
+    "name": "GitHub Copilot",
+    "categorySlug": "yapay-zeka",
+    "website": "https://github.com/features/copilot",
+    "brandColor": "#24292F"
+  },
+  {
+    "slug": "perplexity",
+    "name": "Perplexity",
+    "categorySlug": "yapay-zeka",
+    "website": "https://www.perplexity.ai",
+    "brandColor": "#20808D"
+  },
+  {
+    "slug": "mistral",
+    "name": "Mistral Le Chat",
+    "categorySlug": "yapay-zeka",
+    "website": "https://mistral.ai",
+    "brandColor": "#FA520F"
+  },
+  {
+    "slug": "midjourney",
+    "name": "Midjourney",
+    "categorySlug": "yapay-zeka",
+    "website": "https://www.midjourney.com",
+    "brandColor": "#25304A"
+  },
+  {
+    "slug": "leonardo-ai",
+    "name": "Leonardo.Ai",
+    "categorySlug": "yapay-zeka",
+    "website": "https://leonardo.ai",
+    "brandColor": "#7C3AED"
+  },
+  {
+    "slug": "runway",
+    "name": "Runway",
+    "categorySlug": "yapay-zeka",
+    "website": "https://runwayml.com",
+    "brandColor": "#222222"
+  },
+  {
+    "slug": "kling-ai",
+    "name": "Kling AI",
+    "categorySlug": "yapay-zeka",
+    "website": "https://klingai.com",
+    "brandColor": "#2F6BFF"
+  },
+  {
+    "slug": "elevenlabs",
+    "name": "ElevenLabs",
+    "categorySlug": "yapay-zeka",
+    "website": "https://elevenlabs.io",
+    "brandColor": "#2B2B2B"
+  },
+  {
+    "slug": "suno",
+    "name": "Suno",
+    "categorySlug": "yapay-zeka",
+    "website": "https://suno.com",
+    "brandColor": "#E8590C"
+  },
+  {
+    "slug": "gamma",
+    "name": "Gamma",
+    "categorySlug": "yapay-zeka",
+    "website": "https://gamma.app",
+    "brandColor": "#7B3FE4"
+  },
+  {
+    "slug": "higgsfield",
+    "name": "Higgsfield",
+    "categorySlug": "yapay-zeka",
+    "website": "https://higgsfield.ai",
+    "brandColor": "#4D7C0F"
+  },
+  {
+    "slug": "quillbot",
+    "name": "QuillBot",
+    "categorySlug": "yapay-zeka",
+    "website": "https://quillbot.com",
+    "brandColor": "#499557"
+  },
+  {
+    "slug": "grammarly",
+    "name": "Grammarly",
+    "categorySlug": "yapay-zeka",
+    "website": "https://www.grammarly.com",
+    "brandColor": "#11A683"
+  },
+  {
+    "slug": "otter-ai",
+    "name": "Otter.ai",
+    "categorySlug": "yapay-zeka",
+    "website": "https://otter.ai",
+    "brandColor": "#1D6BF3"
+  },
+  {
+    "slug": "poe",
+    "name": "Poe",
+    "categorySlug": "yapay-zeka",
+    "website": "https://poe.com",
+    "brandColor": "#5D5CDE"
+  },
+  {
+    "slug": "replit",
+    "name": "Replit",
+    "categorySlug": "yapay-zeka",
+    "website": "https://replit.com",
+    "brandColor": "#F26207"
+  },
+  {
+    "slug": "lovable",
+    "name": "Lovable",
+    "categorySlug": "yapay-zeka",
+    "website": "https://lovable.dev",
+    "brandColor": "#E11D72"
+  },
+  {
+    "slug": "deepl",
+    "name": "DeepL",
+    "categorySlug": "yapay-zeka",
+    "website": "https://www.deepl.com",
+    "brandColor": "#0F2B46"
+  },
+  {
+    "slug": "photoroom",
+    "name": "Photoroom",
+    "categorySlug": "yapay-zeka",
+    "website": "https://www.photoroom.com",
+    "brandColor": "#6D3BEB"
+  },
+  {
+    "slug": "trendyol-plus",
+    "name": "Trendyol Plus",
+    "categorySlug": "alisveris",
+    "website": "https://www.trendyol.com",
+    "brandColor": "#F27A1A"
+  },
+  {
+    "slug": "hepsiburada-premium",
+    "name": "Hepsiburada Premium",
+    "categorySlug": "alisveris",
+    "website": "https://www.hepsiburada.com",
+    "brandColor": "#FF6000"
+  },
+  {
+    "slug": "n11",
+    "name": "n11",
+    "categorySlug": "alisveris",
+    "website": "https://www.n11.com",
+    "brandColor": "#E6007E"
+  },
+  {
+    "slug": "ciceksepeti",
+    "name": "ÇiçekSepeti",
+    "categorySlug": "alisveris",
+    "website": "https://www.ciceksepeti.com",
+    "brandColor": "#1E9E4A"
+  },
+  {
+    "slug": "pazarama",
+    "name": "Pazarama",
+    "categorySlug": "alisveris",
+    "website": "https://www.pazarama.com",
+    "brandColor": "#D6004D"
+  },
+  {
+    "slug": "pttavm",
+    "name": "PttAVM",
+    "categorySlug": "alisveris",
+    "website": "https://www.pttavm.com",
+    "brandColor": "#0095A8"
+  },
+  {
+    "slug": "aliexpress",
+    "name": "AliExpress",
+    "categorySlug": "alisveris",
+    "website": "https://tr.aliexpress.com",
+    "brandColor": "#E43225"
+  },
+  {
+    "slug": "temu",
+    "name": "Temu",
+    "categorySlug": "alisveris",
+    "website": "https://www.temu.com",
+    "brandColor": "#F26A1B"
+  },
+  {
+    "slug": "teknosa",
+    "name": "Teknosa",
+    "categorySlug": "alisveris",
+    "website": "https://www.teknosa.com",
+    "brandColor": "#F47B20"
+  },
+  {
+    "slug": "mediamarkt",
+    "name": "MediaMarkt",
+    "categorySlug": "alisveris",
+    "website": "https://www.mediamarkt.com.tr",
+    "brandColor": "#DF0000"
+  },
+  {
+    "slug": "boyner",
+    "name": "Boyner",
+    "categorySlug": "alisveris",
+    "website": "https://www.boyner.com.tr",
+    "brandColor": "#1A1A1A"
+  },
+  {
+    "slug": "dolap",
+    "name": "Dolap",
+    "categorySlug": "alisveris",
+    "website": "https://dolap.com",
+    "brandColor": "#17A398"
+  },
+  {
+    "slug": "ikea",
+    "name": "IKEA",
+    "categorySlug": "alisveris",
+    "website": "https://www.ikea.com.tr",
+    "brandColor": "#0058A3"
+  },
+  {
+    "slug": "gratis",
+    "name": "Gratis",
+    "categorySlug": "guzellik",
+    "website": "https://www.gratis.com",
+    "brandColor": "#7B2D8B"
+  },
+  {
+    "slug": "watsons",
+    "name": "Watsons",
+    "categorySlug": "guzellik",
+    "website": "https://www.watsons.com.tr",
+    "brandColor": "#00A19B"
+  },
+  {
+    "slug": "rossmann",
+    "name": "Rossmann",
+    "categorySlug": "guzellik",
+    "website": "https://www.rossmann.com.tr",
+    "brandColor": "#C3002D"
+  },
+  {
+    "slug": "sephora",
+    "name": "Sephora",
+    "categorySlug": "guzellik",
+    "website": "https://www.sephora.com.tr",
+    "brandColor": "#111111"
+  },
+  {
+    "slug": "eve-shop",
+    "name": "Eve",
+    "categorySlug": "guzellik",
+    "website": "https://www.eveshop.com.tr",
+    "brandColor": "#D81B7A"
+  },
+  {
+    "slug": "flormar",
+    "name": "Flormar",
+    "categorySlug": "guzellik",
+    "website": "https://www.flormar.com.tr",
+    "brandColor": "#C2185B"
+  },
+  {
+    "slug": "yves-rocher",
+    "name": "Yves Rocher",
+    "categorySlug": "guzellik",
+    "website": "https://www.yvesrocher.com.tr",
+    "brandColor": "#00693C"
+  },
+  {
+    "slug": "guzellik-salonu",
+    "name": "Güzellik salonu",
+    "categorySlug": "guzellik",
+    "brandColor": "#B0567E"
+  },
+  {
+    "slug": "kuafor",
+    "name": "Kuaför ve berber",
+    "categorySlug": "guzellik",
+    "brandColor": "#8C5A3C"
+  },
+  {
+    "slug": "macfit",
+    "name": "MACFit",
+    "categorySlug": "spor",
+    "website": "https://www.macfit.com",
+    "brandColor": "#E4002B"
+  },
+  {
+    "slug": "marsathletic",
+    "name": "MAC",
+    "categorySlug": "spor",
+    "website": "https://www.marsathletic.com",
+    "brandColor": "#333333"
+  },
+  {
+    "slug": "spor-salonu",
+    "name": "Spor salonu",
+    "categorySlug": "spor",
+    "brandColor": "#2E7D32"
+  },
+  {
+    "slug": "pilates",
+    "name": "Pilates ve yoga stüdyosu",
+    "categorySlug": "spor",
+    "brandColor": "#7E57C2"
+  },
+  {
+    "slug": "yuzme-havuzu",
+    "name": "Yüzme havuzu",
+    "categorySlug": "spor",
+    "brandColor": "#0277BD"
+  },
+  {
+    "slug": "strava",
+    "name": "Strava",
+    "categorySlug": "spor",
+    "website": "https://www.strava.com",
+    "brandColor": "#FC4C02"
+  },
+  {
+    "slug": "fitbit-premium",
+    "name": "Fitbit Premium",
+    "categorySlug": "spor",
+    "website": "https://www.fitbit.com",
+    "brandColor": "#00858C"
+  },
+  {
+    "slug": "apple-fitness",
+    "name": "Apple Fitness+",
+    "categorySlug": "spor",
+    "website": "https://www.apple.com/apple-fitness-plus/",
+    "brandColor": "#3F8F1F"
+  },
+  {
+    "slug": "myfitnesspal",
+    "name": "MyFitnessPal",
+    "categorySlug": "spor",
+    "website": "https://www.myfitnesspal.com",
+    "brandColor": "#0066EE"
+  },
+  {
+    "slug": "calm",
+    "name": "Calm",
+    "categorySlug": "spor",
+    "website": "https://www.calm.com",
+    "brandColor": "#3A6EA5"
+  },
+  {
+    "slug": "headspace",
+    "name": "Headspace",
+    "categorySlug": "spor",
+    "website": "https://www.headspace.com",
+    "brandColor": "#E8650A"
+  },
+  {
+    "slug": "meditopia",
+    "name": "Meditopia",
+    "categorySlug": "spor",
+    "website": "https://meditopia.com",
+    "brandColor": "#5B4B8A"
+  },
+  {
+    "slug": "flo",
+    "name": "Flo",
+    "categorySlug": "spor",
+    "website": "https://flo.health",
+    "brandColor": "#E8537A"
+  },
+  {
+    "slug": "adidas-running",
+    "name": "adidas Running",
+    "categorySlug": "spor",
+    "website": "https://www.runtastic.com",
+    "brandColor": "#1C1C1C"
+  },
+  {
+    "slug": "getir",
+    "name": "Getir",
+    "categorySlug": "yemek",
+    "website": "https://getir.com",
+    "brandColor": "#5D3EBC"
+  },
+  {
+    "slug": "yemeksepeti",
+    "name": "Yemeksepeti",
+    "categorySlug": "yemek",
+    "website": "https://www.yemeksepeti.com",
+    "brandColor": "#EA004B"
+  },
+  {
+    "slug": "trendyol-go",
+    "name": "Trendyol Go",
+    "categorySlug": "yemek",
+    "website": "https://tgoyemek.com",
+    "brandColor": "#F27A1A"
+  },
+  {
+    "slug": "migros",
+    "name": "Migros",
+    "categorySlug": "yemek",
+    "website": "https://www.migros.com.tr",
+    "brandColor": "#F58220"
+  },
+  {
+    "slug": "carrefoursa",
+    "name": "CarrefourSA",
+    "categorySlug": "yemek",
+    "website": "https://www.carrefoursa.com",
+    "brandColor": "#1E5BAA"
+  },
+  {
+    "slug": "kahve-aboneligi",
+    "name": "Kahve aboneliği",
+    "categorySlug": "yemek",
+    "brandColor": "#6F4E37"
+  },
+  {
+    "slug": "yemek-paketi",
+    "name": "Yemek ve diyet paketi",
+    "categorySlug": "yemek",
+    "brandColor": "#558B2F"
+  },
+  {
+    "slug": "su-aboneligi",
+    "name": "Damacana su",
+    "categorySlug": "yemek",
+    "brandColor": "#0288D1"
+  },
+  {
+    "slug": "turkcell",
+    "name": "Turkcell",
+    "categorySlug": "iletisim",
+    "website": "https://www.turkcell.com.tr",
+    "brandColor": "#B38600"
+  },
+  {
+    "slug": "vodafone",
+    "name": "Vodafone",
+    "categorySlug": "iletisim",
+    "website": "https://www.vodafone.com.tr",
+    "brandColor": "#E60000"
+  },
+  {
+    "slug": "turk-telekom",
+    "name": "Türk Telekom",
+    "categorySlug": "iletisim",
+    "website": "https://www.turktelekom.com.tr",
+    "brandColor": "#003D7D"
+  },
+  {
+    "slug": "superonline",
+    "name": "Turkcell Superonline",
+    "categorySlug": "iletisim",
+    "website": "https://www.superonline.net",
+    "brandColor": "#0072CE"
+  },
+  {
+    "slug": "turknet",
+    "name": "TurkNet",
+    "categorySlug": "iletisim",
+    "website": "https://turk.net",
+    "brandColor": "#D81E5B"
+  },
+  {
+    "slug": "millenicom",
+    "name": "Millenicom",
+    "categorySlug": "iletisim",
+    "website": "https://www.milleni.com.tr",
+    "brandColor": "#E2571E"
+  },
+  {
+    "slug": "kablonet",
+    "name": "Kablonet",
+    "categorySlug": "iletisim",
+    "website": "https://www.turksatkablo.com.tr",
+    "brandColor": "#00578A"
+  },
+  {
+    "slug": "pttcell",
+    "name": "Pttcell",
+    "categorySlug": "iletisim",
+    "website": "https://www.pttcell.com.tr",
+    "brandColor": "#00838F"
+  },
+  {
+    "slug": "bimcell",
+    "name": "Bimcell",
+    "categorySlug": "iletisim",
+    "website": "https://www.bimcell.com.tr",
+    "brandColor": "#C62828"
+  },
+  {
+    "slug": "digiturk",
+    "name": "Digiturk",
+    "categorySlug": "iletisim",
+    "website": "https://www.digiturk.com.tr",
+    "brandColor": "#5C2D91"
+  },
+  {
+    "slug": "dsmart",
+    "name": "D-Smart",
+    "categorySlug": "iletisim",
+    "website": "https://www.dsmart.com.tr",
+    "brandColor": "#1B75BC"
+  },
+  {
+    "slug": "tivibu",
+    "name": "Tivibu",
+    "categorySlug": "iletisim",
+    "website": "https://www.tivibu.com.tr",
+    "brandColor": "#0A8CCF"
+  },
+  {
+    "slug": "turkcell-tv-plus",
+    "name": "TV+",
+    "categorySlug": "iletisim",
+    "website": "https://tvplus.com.tr",
+    "brandColor": "#1565A7"
+  },
+  {
+    "slug": "x-premium",
+    "name": "X Premium",
+    "categorySlug": "sosyal",
+    "website": "https://x.com",
+    "brandColor": "#14171A"
+  },
+  {
+    "slug": "discord-nitro",
+    "name": "Discord Nitro",
+    "categorySlug": "sosyal",
+    "website": "https://discord.com/nitro",
+    "brandColor": "#5865F2"
+  },
+  {
+    "slug": "telegram-premium",
+    "name": "Telegram Premium",
+    "categorySlug": "sosyal",
+    "website": "https://telegram.org",
+    "brandColor": "#229ED9"
+  },
+  {
+    "slug": "snapchat-plus",
+    "name": "Snapchat+",
+    "categorySlug": "sosyal",
+    "website": "https://www.snapchat.com",
+    "brandColor": "#8A7F00"
+  },
+  {
+    "slug": "instagram",
+    "name": "Instagram",
+    "categorySlug": "sosyal",
+    "website": "https://www.instagram.com",
+    "brandColor": "#C13584"
+  },
+  {
+    "slug": "whatsapp",
+    "name": "WhatsApp",
+    "categorySlug": "sosyal",
+    "website": "https://www.whatsapp.com",
+    "brandColor": "#1DA851"
+  },
+  {
+    "slug": "reddit-premium",
+    "name": "Reddit Premium",
+    "categorySlug": "sosyal",
+    "website": "https://www.reddit.com/premium",
+    "brandColor": "#FF4500"
+  },
+  {
+    "slug": "twitch",
+    "name": "Twitch",
+    "categorySlug": "sosyal",
+    "website": "https://www.twitch.tv",
+    "brandColor": "#9146FF"
+  },
+  {
+    "slug": "kick",
+    "name": "Kick",
+    "categorySlug": "sosyal",
+    "website": "https://kick.com",
+    "brandColor": "#2E8B0E"
+  },
+  {
+    "slug": "patreon",
+    "name": "Patreon",
+    "categorySlug": "sosyal",
+    "website": "https://www.patreon.com",
+    "brandColor": "#E0503A"
+  },
+  {
+    "slug": "tinder",
+    "name": "Tinder",
+    "categorySlug": "sosyal",
+    "website": "https://tinder.com",
+    "brandColor": "#E8425A"
+  },
+  {
+    "slug": "bumble",
+    "name": "Bumble",
+    "categorySlug": "sosyal",
+    "website": "https://bumble.com",
+    "brandColor": "#B8860B"
+  },
+  {
+    "slug": "zoom",
+    "name": "Zoom",
+    "categorySlug": "sosyal",
+    "website": "https://zoom.us",
+    "brandColor": "#0B5CFF"
+  },
+  {
+    "slug": "slack",
+    "name": "Slack",
+    "categorySlug": "sosyal",
+    "website": "https://slack.com",
+    "brandColor": "#4A154B"
+  },
+  {
+    "slug": "mubi",
+    "name": "MUBI",
+    "categorySlug": "video",
+    "website": "https://mubi.com/tr",
+    "brandColor": "#001489"
+  },
+  {
+    "slug": "crunchyroll",
+    "name": "Crunchyroll",
+    "categorySlug": "video",
+    "website": "https://www.crunchyroll.com",
+    "brandColor": "#E8650A"
+  },
+  {
+    "slug": "s-sport-plus",
+    "name": "S Sport Plus",
+    "categorySlug": "video",
+    "website": "https://www.ssportplus.com",
+    "brandColor": "#C8102E"
+  },
+  {
+    "slug": "f1-tv",
+    "name": "F1 TV",
+    "categorySlug": "video",
+    "website": "https://f1tv.formula1.com",
+    "brandColor": "#E10600"
+  },
+  {
+    "slug": "nba-league-pass",
+    "name": "NBA League Pass",
+    "categorySlug": "video",
+    "website": "https://www.nba.com",
+    "brandColor": "#1D428A"
+  },
+  {
+    "slug": "curiositystream",
+    "name": "Curiosity Stream",
+    "categorySlug": "video",
+    "website": "https://curiositystream.com",
+    "brandColor": "#B8700A"
+  },
+  {
+    "slug": "letterboxd",
+    "name": "Letterboxd",
+    "categorySlug": "video",
+    "website": "https://letterboxd.com",
+    "brandColor": "#00A03E"
+  },
+  {
+    "slug": "youtube-music",
+    "name": "YouTube Music",
+    "categorySlug": "muzik",
+    "website": "https://music.youtube.com",
+    "brandColor": "#FF0000"
+  },
+  {
+    "slug": "deezer",
+    "name": "Deezer",
+    "categorySlug": "muzik",
+    "website": "https://www.deezer.com",
+    "brandColor": "#A238FF"
+  },
+  {
+    "slug": "fizy",
+    "name": "fizy",
+    "categorySlug": "muzik",
+    "website": "https://fizy.com",
+    "brandColor": "#C99700"
+  },
+  {
+    "slug": "soundcloud",
+    "name": "SoundCloud",
+    "categorySlug": "muzik",
+    "website": "https://soundcloud.com",
+    "brandColor": "#FF5500"
+  },
+  {
+    "slug": "amazon-music",
+    "name": "Amazon Music",
+    "categorySlug": "muzik",
+    "website": "https://music.amazon.com",
+    "brandColor": "#1595A3"
+  },
+  {
+    "slug": "moises",
+    "name": "Moises",
+    "categorySlug": "muzik",
+    "website": "https://moises.ai",
+    "brandColor": "#2563EB"
+  },
+  {
+    "slug": "yousician",
+    "name": "Yousician",
+    "categorySlug": "muzik",
+    "website": "https://yousician.com",
+    "brandColor": "#26883F"
+  },
+  {
+    "slug": "dropbox",
+    "name": "Dropbox",
+    "categorySlug": "bulut",
+    "website": "https://www.dropbox.com",
+    "brandColor": "#0061FF"
+  },
+  {
+    "slug": "onedrive",
+    "name": "OneDrive",
+    "categorySlug": "bulut",
+    "website": "https://www.microsoft.com/microsoft-365/onedrive",
+    "brandColor": "#0078D4"
+  },
+  {
+    "slug": "mega",
+    "name": "MEGA",
+    "categorySlug": "bulut",
+    "website": "https://mega.io",
+    "brandColor": "#D9272E"
+  },
+  {
+    "slug": "pcloud",
+    "name": "pCloud",
+    "categorySlug": "bulut",
+    "website": "https://www.pcloud.com",
+    "brandColor": "#17A9C6"
+  },
+  {
+    "slug": "proton",
+    "name": "Proton",
+    "categorySlug": "bulut",
+    "website": "https://proton.me",
+    "brandColor": "#6D4AFF"
+  },
+  {
+    "slug": "lifebox",
+    "name": "lifebox",
+    "categorySlug": "bulut",
+    "website": "https://mylifebox.com",
+    "brandColor": "#0A7FAF"
+  },
+  {
+    "slug": "alan-adi-hosting",
+    "name": "Alan adı ve hosting",
+    "categorySlug": "bulut",
+    "brandColor": "#455A64"
+  },
+  {
+    "slug": "nintendo-switch-online",
+    "name": "Nintendo Switch Online",
+    "categorySlug": "oyun",
+    "website": "https://www.nintendo.com",
+    "brandColor": "#E60012"
+  },
+  {
+    "slug": "ea-play",
+    "name": "EA Play",
+    "categorySlug": "oyun",
+    "website": "https://www.ea.com/ea-play",
+    "brandColor": "#FF4747"
+  },
+  {
+    "slug": "ubisoft-plus",
+    "name": "Ubisoft+",
+    "categorySlug": "oyun",
+    "website": "https://www.ubisoft.com",
+    "brandColor": "#0070FF"
+  },
+  {
+    "slug": "geforce-now",
+    "name": "GeForce NOW",
+    "categorySlug": "oyun",
+    "website": "https://www.nvidia.com/geforce-now/",
+    "brandColor": "#5C8F00"
+  },
+  {
+    "slug": "apple-arcade",
+    "name": "Apple Arcade",
+    "categorySlug": "oyun",
+    "website": "https://www.apple.com/apple-arcade/",
+    "brandColor": "#D6336C"
+  },
+  {
+    "slug": "google-play-pass",
+    "name": "Google Play Pass",
+    "categorySlug": "oyun",
+    "website": "https://play.google.com",
+    "brandColor": "#01875F"
+  },
+  {
+    "slug": "fortnite-crew",
+    "name": "Fortnite Crew",
+    "categorySlug": "oyun",
+    "website": "https://www.fortnite.com",
+    "brandColor": "#7A3FF2"
+  },
+  {
+    "slug": "roblox-premium",
+    "name": "Roblox Premium",
+    "categorySlug": "oyun",
+    "website": "https://www.roblox.com",
+    "brandColor": "#335FFF"
+  },
+  {
+    "slug": "minecraft-realms",
+    "name": "Minecraft Realms",
+    "categorySlug": "oyun",
+    "website": "https://www.minecraft.net",
+    "brandColor": "#4A7A2C"
+  },
+  {
+    "slug": "world-of-warcraft",
+    "name": "World of Warcraft",
+    "categorySlug": "oyun",
+    "website": "https://worldofwarcraft.blizzard.com",
+    "brandColor": "#B07A00"
+  },
+  {
+    "slug": "chess-com",
+    "name": "Chess.com",
+    "categorySlug": "oyun",
+    "website": "https://www.chess.com",
+    "brandColor": "#5D8A3A"
+  },
+  {
+    "slug": "figma",
+    "name": "Figma",
+    "categorySlug": "yazilim",
+    "website": "https://www.figma.com",
+    "brandColor": "#A259FF"
+  },
+  {
+    "slug": "capcut",
+    "name": "CapCut",
+    "categorySlug": "yazilim",
+    "website": "https://www.capcut.com",
+    "brandColor": "#1A1A1A"
+  },
+  {
+    "slug": "picsart",
+    "name": "Picsart",
+    "categorySlug": "yazilim",
+    "website": "https://picsart.com",
+    "brandColor": "#C209C1"
+  },
+  {
+    "slug": "freepik",
+    "name": "Freepik",
+    "categorySlug": "yazilim",
+    "website": "https://www.freepik.com",
+    "brandColor": "#1273EB"
+  },
+  {
+    "slug": "envato",
+    "name": "Envato",
+    "categorySlug": "yazilim",
+    "website": "https://elements.envato.com",
+    "brandColor": "#5E8E22"
+  },
+  {
+    "slug": "nordvpn",
+    "name": "NordVPN",
+    "categorySlug": "yazilim",
+    "website": "https://nordvpn.com",
+    "brandColor": "#4687FF"
+  },
+  {
+    "slug": "surfshark",
+    "name": "Surfshark",
+    "categorySlug": "yazilim",
+    "website": "https://surfshark.com",
+    "brandColor": "#178BA5"
+  },
+  {
+    "slug": "expressvpn",
+    "name": "ExpressVPN",
+    "categorySlug": "yazilim",
+    "website": "https://www.expressvpn.com",
+    "brandColor": "#DA3940"
+  },
+  {
+    "slug": "1password",
+    "name": "1Password",
+    "categorySlug": "yazilim",
+    "website": "https://1password.com",
+    "brandColor": "#0572EC"
+  },
+  {
+    "slug": "kaspersky",
+    "name": "Kaspersky",
+    "categorySlug": "yazilim",
+    "website": "https://www.kaspersky.com.tr",
+    "brandColor": "#00806A"
+  },
+  {
+    "slug": "eset",
+    "name": "ESET",
+    "categorySlug": "yazilim",
+    "website": "https://www.eset.com/tr",
+    "brandColor": "#0096A1"
+  },
+  {
+    "slug": "todoist",
+    "name": "Todoist",
+    "categorySlug": "yazilim",
+    "website": "https://www.todoist.com",
+    "brandColor": "#E44332"
+  },
+  {
+    "slug": "evernote",
+    "name": "Evernote",
+    "categorySlug": "yazilim",
+    "website": "https://evernote.com",
+    "brandColor": "#00A82D"
+  },
+  {
+    "slug": "goodnotes",
+    "name": "Goodnotes",
+    "categorySlug": "yazilim",
+    "website": "https://www.goodnotes.com",
+    "brandColor": "#2F80A8"
+  },
+  {
+    "slug": "setapp",
+    "name": "Setapp",
+    "categorySlug": "yazilim",
+    "website": "https://setapp.com",
+    "brandColor": "#5C6470"
+  },
+  {
+    "slug": "github",
+    "name": "GitHub",
+    "categorySlug": "yazilim",
+    "website": "https://github.com",
+    "brandColor": "#24292F"
+  },
+  {
+    "slug": "vercel",
+    "name": "Vercel",
+    "categorySlug": "yazilim",
+    "website": "https://vercel.com",
+    "brandColor": "#000000"
+  },
+  {
+    "slug": "quizlet",
+    "name": "Quizlet",
+    "categorySlug": "egitim",
+    "website": "https://quizlet.com",
+    "brandColor": "#4255FF"
+  },
+  {
+    "slug": "cambly",
+    "name": "Cambly",
+    "categorySlug": "egitim",
+    "website": "https://www.cambly.com",
+    "brandColor": "#B58900"
+  },
+  {
+    "slug": "busuu",
+    "name": "Busuu",
+    "categorySlug": "egitim",
+    "website": "https://www.busuu.com",
+    "brandColor": "#116EEE"
+  },
+  {
+    "slug": "babbel",
+    "name": "Babbel",
+    "categorySlug": "egitim",
+    "website": "https://www.babbel.com",
+    "brandColor": "#E0600A"
+  },
+  {
+    "slug": "skillshare",
+    "name": "Skillshare",
+    "categorySlug": "egitim",
+    "website": "https://www.skillshare.com",
+    "brandColor": "#008F58"
+  },
+  {
+    "slug": "masterclass",
+    "name": "MasterClass",
+    "categorySlug": "egitim",
+    "website": "https://www.masterclass.com",
+    "brandColor": "#D91C44"
+  },
+  {
+    "slug": "photomath",
+    "name": "Photomath",
+    "categorySlug": "egitim",
+    "website": "https://photomath.com",
+    "brandColor": "#D32F2F"
+  },
+  {
+    "slug": "wattpad",
+    "name": "Wattpad",
+    "categorySlug": "egitim",
+    "website": "https://www.wattpad.com",
+    "brandColor": "#FF500A"
+  },
+  {
+    "slug": "kindle-unlimited",
+    "name": "Kindle Unlimited",
+    "categorySlug": "egitim",
+    "website": "https://www.amazon.com.tr",
+    "brandColor": "#B36B00"
+  },
+  {
+    "slug": "scribd",
+    "name": "Scribd ve Everand",
+    "categorySlug": "egitim",
+    "website": "https://www.everand.com",
+    "brandColor": "#1E7B85"
+  },
+  {
+    "slug": "medium",
+    "name": "Medium",
+    "categorySlug": "haber",
+    "website": "https://medium.com",
+    "brandColor": "#1A1A1A"
+  },
+  {
+    "slug": "new-york-times",
+    "name": "The New York Times",
+    "categorySlug": "haber",
+    "website": "https://www.nytimes.com",
+    "brandColor": "#111111"
+  },
+  {
+    "slug": "economist",
+    "name": "The Economist",
+    "categorySlug": "haber",
+    "website": "https://www.economist.com",
+    "brandColor": "#E3120B"
+  },
+  {
+    "slug": "substack",
+    "name": "Substack",
+    "categorySlug": "haber",
+    "website": "https://substack.com",
+    "brandColor": "#E05A00"
+  },
+  {
+    "slug": "aposto",
+    "name": "Aposto",
+    "categorySlug": "haber",
+    "website": "https://aposto.com",
+    "brandColor": "#2457D6"
+  },
+  {
+    "slug": "marti",
+    "name": "Martı",
+    "categorySlug": "ulasim",
+    "website": "https://www.marti.tech",
+    "brandColor": "#00853E"
+  },
+  {
+    "slug": "togg",
+    "name": "Trugo ve Togg",
+    "categorySlug": "ulasim",
+    "website": "https://www.trugo.com.tr",
+    "brandColor": "#007C89"
+  },
+  {
+    "slug": "sehir-karti",
+    "name": "Öğrenci ulaşım kartı",
+    "categorySlug": "ulasim",
+    "brandColor": "#37698C"
+  },
+  {
+    "slug": "otopark",
+    "name": "Otopark",
+    "categorySlug": "ulasim",
+    "brandColor": "#546E7A"
+  }
+]

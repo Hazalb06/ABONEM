@@ -14,6 +14,8 @@ Abonem'i Vercel'e yükleyip alan adına bağlamak, SSL'in aktif olduğunu ve tü
 
 ## ✅ Yapılacaklar (TODO)
 
+- [ ] `docs/YAPILACAKLAR.md` içindeki "Faz 20" maddelerini de yap ve orada işaretle
+
 ### Yayın
 - [ ] Vercel'de GitHub reposunu içe aktar; production dalı `main`
 - [ ] Production ortam değişkenlerini Vercel paneline gir (DATABASE_URL, BETTER_AUTH_SECRET, BETTER_AUTH_URL, Google, Resend, Upstash, iyzico sandbox, AI Gateway, CRON_SECRET, VAPID)

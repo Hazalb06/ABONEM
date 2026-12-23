@@ -59,6 +59,13 @@ export const CATEGORY_TONE_CLASS = {
   yazilim: "bg-warning/15 text-warning",
   egitim: "bg-primary/10 text-primary",
   haber: "bg-danger/10 text-danger",
+  alisveris: "bg-accent text-accent-foreground",
+  guzellik: "bg-primary/15 text-primary",
+  spor: "bg-success/15 text-success",
+  yemek: "bg-warning/15 text-warning",
+  iletisim: "bg-secondary text-secondary-foreground",
+  sosyal: "bg-accent text-accent-foreground",
+  ulasim: "bg-muted text-foreground",
   diger: "bg-muted text-muted-foreground",
 } as const;
 
@@ -170,6 +177,16 @@ export type SubscriptionWriteInput = z.infer<typeof subscriptionWriteSchema>;
 
 export function firstZodError(error: z.ZodError): string {
   return error.issues[0]?.message ?? "Bilgileri kontrol et.";
+}
+
+/** "Spotify", " spotify " ve "SPOTİFY" aynı abonelik sayılır. */
+export function subscriptionNameKey(name: string): string {
+  const plain = name
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .replaceAll("ı", "i");
+  return plain.replace(/[^\p{L}\p{N}+]/gu, "") || plain.trim();
 }
 
 export function subscriptionCategory(item: {

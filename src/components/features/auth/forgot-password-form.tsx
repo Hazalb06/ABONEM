@@ -8,8 +8,10 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { authClient } from "@/lib/auth-client";
 import { emailSchema } from "@/lib/auth-rules";
+import { useT } from "@/components/i18n-provider";
 
 export function ForgotPasswordForm() {
+  const t = useT();
   const [done, setDone] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
   const form = useForm<{ email: string }>({
@@ -18,9 +20,10 @@ export function ForgotPasswordForm() {
 
   if (done) {
     return (
-      <p className="text-sm text-pretty text-muted-foreground">
-        Bu e-posta kayıtlıysa sıfırlama bağlantısı gönderildi. Gelen kutunu
-        kontrol et.
+      <p className="text-muted-foreground text-sm text-pretty">
+        {t(
+          "Bu e-posta kayıtlıysa sıfırlama bağlantısı gönderildi. Gelen kutunu kontrol et.",
+        )}
       </p>
     );
   }
@@ -45,7 +48,7 @@ export function ForgotPasswordForm() {
         });
 
         if (error?.status === 429) {
-          setFormError("Çok fazla deneme yaptın. Biraz sonra tekrar dene.");
+          setFormError(t("Çok fazla deneme yaptın. Biraz sonra tekrar dene."));
           return;
         }
 
@@ -53,7 +56,7 @@ export function ForgotPasswordForm() {
       })}
     >
       <div className="flex flex-col gap-2">
-        <Label htmlFor="sifre-eposta">E-posta</Label>
+        <Label htmlFor="sifre-eposta">{t("E-posta")}</Label>
         <Input
           id="sifre-eposta"
           type="email"
@@ -62,18 +65,24 @@ export function ForgotPasswordForm() {
           {...form.register("email")}
         />
         {form.formState.errors.email ? (
-          <p className="text-sm text-danger">
+          <p className="text-danger text-sm">
             {form.formState.errors.email.message}
           </p>
         ) : null}
       </div>
       {formError ? (
-        <p role="alert" className="text-sm text-danger">
+        <p role="alert" className="text-danger text-sm">
           {formError}
         </p>
       ) : null}
-      <Button type="submit" className="w-full" disabled={form.formState.isSubmitting}>
-        {form.formState.isSubmitting ? "Gönderiliyor…" : "Bağlantı gönder"}
+      <Button
+        type="submit"
+        className="w-full"
+        disabled={form.formState.isSubmitting}
+      >
+        {form.formState.isSubmitting
+          ? t("Gönderiliyor…")
+          : t("Bağlantı gönder")}
       </Button>
     </form>
   );

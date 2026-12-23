@@ -6,12 +6,16 @@ import { computeNextRenewalDate, parseIsoDateUtc } from "@/lib/calc";
 import {
   firstZodError,
   statusSchema,
+  subscriptionNameKey,
   subscriptionIdSchema,
   subscriptionWriteSchema,
   type SubscriptionWriteInput,
 } from "@/lib/subscription";
+import { Prisma } from "@/generated/prisma/client";
 import { prisma } from "@/server/db";
+import { findPriceDifference, getCatalog } from "@/server/queries/catalog";
 import { requireUser } from "@/server/session";
+import { getT } from "@/server/i18n";
 
 export type SubscriptionActionState = {
   error?: string;
@@ -56,6 +60,7 @@ async function resolveCatalogLink(data: SubscriptionWriteInput) {
 
     return {
       serviceId: null as string | null,
+      name: data.customName ?? "",
       customName: data.customName,
       categoryId: category.id,
     };
@@ -63,7 +68,7 @@ async function resolveCatalogLink(data: SubscriptionWriteInput) {
 
   const service = await prisma.service.findUnique({
     where: { id: data.serviceId },
-    select: { id: true },
+    select: { id: true, name: true },
   });
 
   if (!service) {
@@ -72,9 +77,53 @@ async function resolveCatalogLink(data: SubscriptionWriteInput) {
 
   return {
     serviceId: service.id,
+    name: service.name,
     customName: null as string | null,
     categoryId: null as string | null,
   };
+}
+
+/**
+ * Aynı kullanıcının kayıtlarını sıraya sokar; çift tıklama iki kayıt açamaz.
+ * Kilit işlem bitince kendiliğinden kalkar.
+ */
+async function lockUserSubscriptions(
+  tx: Prisma.TransactionClient,
+  userId: string,
+) {
+  await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${`subscription:${userId}`}))`;
+}
+
+/** İptal edilenler sayılmaz: bırakılan servise yeniden abone olunabilir. */
+async function findDuplicate(
+  tx: Prisma.TransactionClient,
+  options: { userId: string; name: string; exceptId?: string },
+): Promise<string | null> {
+  const others = await tx.subscription.findMany({
+    where: {
+      userId: options.userId,
+      status: { not: "CANCELLED" },
+      id: options.exceptId ? { not: options.exceptId } : undefined,
+    },
+    select: { customName: true, service: { select: { name: true } } },
+  });
+  const key = subscriptionNameKey(options.name);
+
+  for (const item of others) {
+    const name = item.service?.name ?? item.customName;
+    if (name && subscriptionNameKey(name) === key) {
+      return name;
+    }
+  }
+  return null;
+}
+
+async function duplicateMessage(name: string): Promise<string> {
+  const t = await getT();
+  return t(
+    "{servis} zaten kayıtlı. Abonelikler sayfasından onu düzenleyebilirsin.",
+    { servis: name },
+  );
 }
 
 function toStoredDates(data: SubscriptionWriteInput) {
@@ -126,25 +175,40 @@ export async function createSubscription(
     return { error: "Tarihleri kontrol et." };
   }
 
-  const created = await prisma.subscription.create({
-    data: {
+  const created = await prisma.$transaction(async (tx) => {
+    await lockUserSubscriptions(tx, user.id);
+    const duplicate = await findDuplicate(tx, {
       userId: user.id,
-      serviceId: catalog.serviceId,
-      categoryId: catalog.categoryId,
-      customName: catalog.customName,
-      planName: parsed.data.planName,
-      priceMinor: parsed.data.priceMinor,
-      currency: parsed.data.currency,
-      billingCycle: parsed.data.billingCycle,
-      startDate: dates.startDate,
-      nextRenewalDate: dates.nextRenewalDate,
-      status: parsed.data.isTrial ? "TRIAL" : "ACTIVE",
-      trialEndsAt: dates.trialEndsAt,
-      autoRenew: parsed.data.autoRenew,
-      paymentLabel: parsed.data.paymentLabel || null,
-    },
-    select: { id: true },
+      name: catalog.name,
+    });
+    if (duplicate) {
+      return { duplicate };
+    }
+
+    return tx.subscription.create({
+      data: {
+        userId: user.id,
+        serviceId: catalog.serviceId,
+        categoryId: catalog.categoryId,
+        customName: catalog.customName,
+        planName: parsed.data.planName,
+        priceMinor: parsed.data.priceMinor,
+        currency: parsed.data.currency,
+        billingCycle: parsed.data.billingCycle,
+        startDate: dates.startDate,
+        nextRenewalDate: dates.nextRenewalDate,
+        status: parsed.data.isTrial ? "TRIAL" : "ACTIVE",
+        trialEndsAt: dates.trialEndsAt,
+        autoRenew: parsed.data.autoRenew,
+        paymentLabel: parsed.data.paymentLabel || null,
+      },
+      select: { id: true },
+    });
   });
+
+  if ("duplicate" in created) {
+    return { error: await duplicateMessage(created.duplicate) };
+  }
 
   refreshSubscriptionPages(created.id);
   return { success: "Abonelik eklendi.", id: created.id };
@@ -167,7 +231,13 @@ export async function updateSubscription(
 
   const existing = await prisma.subscription.findFirst({
     where: { id: parsedId.data, userId: user.id },
-    select: { id: true, priceMinor: true, status: true },
+    select: {
+      id: true,
+      priceMinor: true,
+      status: true,
+      customName: true,
+      service: { select: { name: true } },
+    },
   });
 
   if (!existing) {
@@ -194,7 +264,24 @@ export async function updateSubscription(
       ? "ACTIVE"
       : existing.status;
 
-  await prisma.$transaction(async (tx) => {
+  // Ad değişmediyse bakılmaz; eskiden kalan çift kayıtlar düzenlenebilsin.
+  const previousName = existing.service?.name ?? existing.customName ?? "";
+  const nameChanged =
+    subscriptionNameKey(previousName) !== subscriptionNameKey(catalog.name);
+
+  const duplicate = await prisma.$transaction(async (tx) => {
+    if (nameChanged && existing.status !== "CANCELLED") {
+      await lockUserSubscriptions(tx, user.id);
+      const found = await findDuplicate(tx, {
+        userId: user.id,
+        name: catalog.name,
+        exceptId: existing.id,
+      });
+      if (found) {
+        return found;
+      }
+    }
+
     if (existing.priceMinor !== parsed.data.priceMinor) {
       await tx.priceHistory.create({
         data: {
@@ -223,7 +310,12 @@ export async function updateSubscription(
         paymentLabel: parsed.data.paymentLabel || null,
       },
     });
+    return null;
   });
+
+  if (duplicate) {
+    return { error: await duplicateMessage(duplicate) };
+  }
 
   refreshSubscriptionPages(existing.id);
   return { success: "Abonelik güncellendi.", id: existing.id };
@@ -264,7 +356,13 @@ export async function setStatus(
 
   const existing = await prisma.subscription.findFirst({
     where: { id: parsedId.data, userId: user.id },
-    select: { id: true, trialEndsAt: true },
+    select: {
+      id: true,
+      trialEndsAt: true,
+      status: true,
+      customName: true,
+      service: { select: { name: true } },
+    },
   });
 
   if (!existing) {
@@ -278,10 +376,32 @@ export async function setStatus(
       ? "TRIAL"
       : parsedStatus.data;
 
-  const result = await prisma.subscription.updateMany({
-    where: { id: existing.id, userId: user.id },
-    data: { status: nextStatus },
+  const name = existing.service?.name ?? existing.customName ?? "";
+  const reopening =
+    existing.status === "CANCELLED" && nextStatus !== "CANCELLED";
+
+  const result = await prisma.$transaction(async (tx) => {
+    if (reopening) {
+      await lockUserSubscriptions(tx, user.id);
+      const duplicate = await findDuplicate(tx, {
+        userId: user.id,
+        name,
+        exceptId: existing.id,
+      });
+      if (duplicate) {
+        return { duplicate };
+      }
+    }
+
+    return tx.subscription.updateMany({
+      where: { id: existing.id, userId: user.id },
+      data: { status: nextStatus },
+    });
   });
+
+  if ("duplicate" in result) {
+    return { error: await duplicateMessage(result.duplicate) };
+  }
 
   if (result.count === 0) {
     return { error: "Abonelik bulunamadı." };
@@ -289,4 +409,56 @@ export async function setStatus(
 
   refreshSubscriptionPages(existing.id);
   return { success: "Durum güncellendi." };
+}
+
+export async function applyCatalogPrice(
+  id: string,
+): Promise<SubscriptionActionState> {
+  const user = await requireUser();
+  const parsedId = subscriptionIdSchema.safeParse(id);
+  if (!parsedId.success) {
+    return { error: "Abonelik bulunamadı." };
+  }
+
+  const [existing, catalog] = await Promise.all([
+    prisma.subscription.findFirst({
+      where: { id: parsedId.data, userId: user.id },
+      select: {
+        id: true,
+        serviceId: true,
+        planName: true,
+        priceMinor: true,
+        currency: true,
+        billingCycle: true,
+        status: true,
+      },
+    }),
+    getCatalog(),
+  ]);
+
+  if (!existing) {
+    return { error: "Abonelik bulunamadı." };
+  }
+
+  const plan = findPriceDifference(existing, catalog.services);
+  if (!plan) {
+    return { success: "Fiyat zaten güncel.", id: existing.id };
+  }
+
+  await prisma.$transaction([
+    prisma.priceHistory.create({
+      data: {
+        subscriptionId: existing.id,
+        oldPriceMinor: existing.priceMinor,
+        newPriceMinor: plan.priceMinor,
+      },
+    }),
+    prisma.subscription.updateMany({
+      where: { id: existing.id, userId: user.id },
+      data: { priceMinor: plan.priceMinor },
+    }),
+  ]);
+
+  refreshSubscriptionPages(existing.id);
+  return { success: "Fiyat güncellendi.", id: existing.id };
 }

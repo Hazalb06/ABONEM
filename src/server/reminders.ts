@@ -1,9 +1,14 @@
 import "server-only";
 
-import { advanceRenewalToFuture, istanbulTodayUtc } from "@/lib/calc";
+import {
+  advanceRenewalToFuture,
+  istanbulTodayUtc,
+  renewalAnchorDay,
+} from "@/lib/calc";
 import { reminderEmailHtml, reminderEmailText } from "@/lib/email-template";
 import {
   collectDueReminders,
+  expiredStatus,
   notificationDedupeKey,
   normalizeReminderDays,
   type ReminderSubscription,
@@ -11,6 +16,8 @@ import {
 import { createUnsubscribeToken } from "@/lib/unsubscribe-token";
 import { prisma } from "@/server/db";
 import { canSendEmail, sendAppEmail } from "@/server/email";
+import { DEFAULT_LOCALE } from "@/lib/i18n/config";
+import { getTranslator, getUserLocales } from "@/server/i18n";
 
 type QueuedEmail = {
   to: string;
@@ -28,7 +35,10 @@ function displayName(item: {
 }
 
 function appUrl(): string {
-  return process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, "") ?? "http://localhost:3000";
+  return (
+    process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, "") ??
+    "http://localhost:3000"
+  );
 }
 
 function signingSecret(): string | null {
@@ -43,6 +53,7 @@ export async function runReminderJob(now: Date = new Date()): Promise<{
   created: number;
   emailed: number;
   advanced: number;
+  expired: number;
   skippedDuplicates: number;
 }> {
   const today = istanbulTodayUtc(now);
@@ -80,6 +91,20 @@ export async function runReminderJob(now: Date = new Date()): Promise<{
     },
   });
 
+  let expired = 0;
+  for (const row of rows) {
+    const nextStatus = expiredStatus(row, now);
+    if (!nextStatus) {
+      continue;
+    }
+    await prisma.subscription.update({
+      where: { id: row.id },
+      data: { status: nextStatus },
+    });
+    row.status = nextStatus;
+    expired += 1;
+  }
+
   const byUser = new Map<
     string,
     {
@@ -116,17 +141,20 @@ export async function runReminderJob(now: Date = new Date()): Promise<{
     byUser.set(row.userId, current);
   }
 
+  const locales = await getUserLocales();
   let created = 0;
   let skippedDuplicates = 0;
   const queued: QueuedEmail[] = [];
   const secret = signingSecret();
 
   for (const [userId, group] of byUser) {
+    const t = await getTranslator(locales.get(userId) ?? DEFAULT_LOCALE);
     const due = collectDueReminders({
       subscriptions: group.items,
       reminderDaysBefore: group.reminderDaysBefore,
       notifyRenewals: group.notifyRenewals,
       now,
+      t,
     });
 
     if (due.length === 0) {
@@ -200,11 +228,13 @@ export async function runReminderJob(now: Date = new Date()): Promise<{
             title: reminder.title,
             body: reminder.body,
             unsubscribeUrl,
+            t,
           }),
           html: reminderEmailHtml({
             title: reminder.title,
             body: reminder.body,
             unsubscribeUrl,
+            t,
           }),
         });
       }
@@ -236,6 +266,7 @@ export async function runReminderJob(now: Date = new Date()): Promise<{
       row.nextRenewalDate,
       row.billingCycle,
       now,
+      renewalAnchorDay(row.startDate, row.nextRenewalDate),
     );
     if (next.getTime() === row.nextRenewalDate.getTime()) {
       continue;
@@ -247,5 +278,5 @@ export async function runReminderJob(now: Date = new Date()): Promise<{
     advanced += 1;
   }
 
-  return { created, emailed, advanced, skippedDuplicates };
+  return { created, emailed, advanced, expired, skippedDuplicates };
 }

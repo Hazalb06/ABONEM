@@ -1,8 +1,12 @@
 import "server-only";
 
-import { cacheLife } from "next/cache";
+import { cacheLife, cacheTag } from "next/cache";
 
+import { toIsoDateUtc } from "@/lib/calc";
+import { isVerifiedPriceDate } from "@/lib/price-catalog";
 import { prisma } from "@/server/db";
+
+export const CATALOG_CACHE_TAG = "catalog";
 
 export type CatalogPlan = {
   id: string;
@@ -12,6 +16,8 @@ export type CatalogPlan = {
   billingCycle: "WEEKLY" | "MONTHLY" | "QUARTERLY" | "YEARLY";
   maxMembers: number;
   isStudent: boolean;
+  /** Fiyatın doğrulandığı gün; doğrulanmadıysa null. */
+  checkedAt: string | null;
 };
 
 export type CatalogService = {
@@ -35,7 +41,8 @@ export async function getCatalog(): Promise<{
   services: CatalogService[];
 }> {
   "use cache";
-  cacheLife("hours");
+  cacheLife("minutes");
+  cacheTag(CATALOG_CACHE_TAG);
 
   const [categories, services] = await Promise.all([
     prisma.category.findMany({
@@ -60,6 +67,7 @@ export async function getCatalog(): Promise<{
             billingCycle: true,
             maxMembers: true,
             isStudent: true,
+            priceUpdatedAt: true,
           },
         },
       },
@@ -75,7 +83,47 @@ export async function getCatalog(): Promise<{
       brandColor: service.brandColor,
       categorySlug: service.category.slug,
       categoryName: service.category.name,
-      plans: service.plans,
+      plans: service.plans
+        .map(({ priceUpdatedAt, ...plan }) => ({
+          ...plan,
+          checkedAt: isVerifiedPriceDate(priceUpdatedAt)
+            ? toIsoDateUtc(priceUpdatedAt)
+            : null,
+        }))
+        // Fiyatı bilinen planlar önce gelir.
+        .sort((a, b) => Number(!a.checkedAt) - Number(!b.checkedAt)),
     })),
   };
+}
+
+/** Kullanıcının planı katalogda farklı bir doğrulanmış fiyatla duruyorsa onu döner. */
+export function findPriceDifference(
+  subscription: {
+    serviceId: string | null;
+    planName: string;
+    priceMinor: number;
+    currency: string;
+    billingCycle: string;
+    status: string;
+  },
+  services: CatalogService[],
+): CatalogPlan | null {
+  if (!subscription.serviceId || subscription.status === "CANCELLED") {
+    return null;
+  }
+
+  const plan = services
+    .find((service) => service.id === subscription.serviceId)
+    ?.plans.find((item) => item.name === subscription.planName);
+
+  if (
+    !plan?.checkedAt ||
+    plan.currency !== subscription.currency ||
+    plan.billingCycle !== subscription.billingCycle ||
+    plan.priceMinor === subscription.priceMinor
+  ) {
+    return null;
+  }
+
+  return plan;
 }
