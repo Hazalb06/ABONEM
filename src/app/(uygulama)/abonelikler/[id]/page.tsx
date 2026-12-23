@@ -13,6 +13,8 @@ import { SubscriptionStatusBadge } from "@/components/features/subscriptions/sub
 import { SubscriptionUsagePanel } from "@/components/features/usage/subscription-usage-panel";
 import { UsageEstimateForm } from "@/components/features/usage/usage-estimate-form";
 import { CatalogPriceNotice } from "@/components/features/subscriptions/catalog-price-notice";
+import { PlanCompareCard } from "@/components/features/subscriptions/plan-compare-card";
+import { SharedSubscriptionPanel } from "@/components/features/subscriptions/shared-subscription-panel";
 import { PriceHistoryChartLoader } from "@/components/features/subscriptions/price-history-chart-loader";
 import { UsageStrip } from "@/components/features/usage/usage-strip";
 import { istanbulTodayUtc, toIsoDateUtc, toBase } from "@/lib/calc";
@@ -93,6 +95,21 @@ async function SubscriptionDetailContent({
   );
   const strip = usageStripDays(usageLogs);
   const catalogPlan = findPriceDifference(subscription, catalog.services);
+  const catalogService = catalog.services.find(
+    (service) => service.id === subscription.serviceId,
+  );
+  const currentPlan = catalogService?.plans.find(
+    (plan) => plan.name === subscription.planName,
+  );
+  const planHints = (catalogService?.plans ?? []).map((plan) => ({
+    name: plan.name,
+    priceMinor: plan.priceMinor,
+    currency: plan.currency,
+    billingCycle: plan.billingCycle,
+    maxMembers: plan.maxMembers,
+    isStudent: plan.isStudent,
+    checkedAt: plan.checkedAt,
+  }));
 
   return (
     <div className="flex flex-col gap-6">
@@ -230,6 +247,37 @@ async function SubscriptionDetailContent({
           status={subscription.status}
         />
       </section>
+
+      {catalogService ? (
+        <PlanCompareCard plans={planHints} rates={rates} />
+      ) : null}
+
+      <SharedSubscriptionPanel
+        key={`${subscription.id}-${subscription.isShared}-${subscription.shareMode}-${subscription.sharedMembers.map((member) => `${member.id}:${member.shareMinor}`).join(",")}`}
+        subscriptionId={subscription.id}
+        priceMinor={subscription.priceMinor}
+        currency={subscription.currency}
+        rates={rates}
+        isShared={subscription.isShared}
+        shareMode={subscription.shareMode}
+        members={subscription.sharedMembers.map((member) => ({
+          id: member.id,
+          name: member.name,
+          shareMinor: member.shareMinor,
+          sharePercent: member.sharePercent,
+          paid: member.payments.some(
+            (payment) =>
+              payment.isPaid &&
+              toIsoDateUtc(payment.periodDate) ===
+                toIsoDateUtc(subscription.nextRenewalDate),
+          ),
+        }))}
+        maxMembers={currentPlan?.maxMembers ?? 0}
+        periodIso={toIsoDateUtc(subscription.nextRenewalDate)}
+        serviceName={subscription.service?.name ?? name}
+        planName={subscription.planName}
+        nextRenewalDate={toIsoDateUtc(subscription.nextRenewalDate)}
+      />
 
       <UsageEstimateForm
         subscriptionId={subscription.id}

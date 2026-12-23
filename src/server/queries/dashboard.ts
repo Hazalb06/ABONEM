@@ -3,6 +3,7 @@ import "server-only";
 import { cache } from "react";
 
 import type { CurrencyCode } from "@/lib/calc";
+import { countedSubscriptionPrice } from "@/server/queries/own-share";
 import { POPULAR_SERVICE_SLUGS } from "@/lib/subscription";
 import { prisma } from "@/server/db";
 import { getCatalog, type CatalogService } from "@/server/queries/catalog";
@@ -20,6 +21,8 @@ const dashboardSelect = {
   autoRenew: true,
   status: true,
   trialEndsAt: true,
+  isShared: true,
+  sharedMembers: { select: { shareMinor: true } },
   service: {
     select: {
       name: true,
@@ -48,6 +51,7 @@ export type DashboardSubscription = {
 export type DashboardData = {
   subscriptions: DashboardSubscription[];
   monthlyBudgetMinor: number | null;
+  countOwnShareOnly: boolean;
   rates: Awaited<ReturnType<typeof getUserFxRates>>;
   popularServices: CatalogService[];
 };
@@ -70,7 +74,7 @@ export const getDashboardData = cache(
       }),
       prisma.userSettings.findUnique({
         where: { userId },
-        select: { monthlyBudgetMinor: true },
+        select: { monthlyBudgetMinor: true, countOwnShareOnly: true },
       }),
       getUserFxRates(userId),
       getCatalog(),
@@ -79,6 +83,7 @@ export const getDashboardData = cache(
     const popularServices = POPULAR_SERVICE_SLUGS.map((slug) =>
       catalog.services.find((service) => service.slug === slug),
     ).filter((service): service is CatalogService => Boolean(service));
+    const countOwnShareOnly = settings?.countOwnShareOnly ?? true;
 
     return {
       subscriptions: rows.map((row) => ({
@@ -86,7 +91,12 @@ export const getDashboardData = cache(
         name: displayName(row),
         brandColor: row.service?.brandColor ?? null,
         planName: row.planName,
-        priceMinor: row.priceMinor,
+        priceMinor: countedSubscriptionPrice({
+          priceMinor: row.priceMinor,
+          isShared: row.isShared,
+          memberShareMinors: row.sharedMembers.map((member) => member.shareMinor),
+          countOwnShareOnly,
+        }),
         currency: row.currency,
         billingCycle: row.billingCycle,
         startDate: row.startDate,
@@ -98,6 +108,7 @@ export const getDashboardData = cache(
         frequency: null,
       })),
       monthlyBudgetMinor: settings?.monthlyBudgetMinor ?? null,
+      countOwnShareOnly,
       rates,
       popularServices,
     };

@@ -22,6 +22,7 @@ type ProfileFormProps = {
   notifyEmail: boolean;
   reminderDaysBefore: number;
   isStudent: boolean;
+  countOwnShareOnly: boolean;
 };
 
 const initialState: ProfileState = {};
@@ -36,6 +37,7 @@ export function ProfileForm({
   notifyEmail,
   reminderDaysBefore,
   isStudent,
+  countOwnShareOnly,
 }: ProfileFormProps) {
   const t = useT();
   const [state, action, pending] = useActionState(updateProfile, initialState);
@@ -93,6 +95,15 @@ export function ProfileForm({
           className="accent-primary size-5"
         />
         {t("Öğrenciyim, öğrenci fiyatlarını göster")}
+      </label>
+      <label className="flex min-h-11 items-center gap-3 text-sm">
+        <input
+          type="checkbox"
+          name="countOwnShareOnly"
+          defaultChecked={countOwnShareOnly}
+          className="accent-primary size-5"
+        />
+        {t("Toplamlarda yalnızca kendi payımı say")}
       </label>
       <fieldset className="flex flex-col gap-3">
         <legend className="text-sm font-medium">

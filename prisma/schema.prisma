@@ -57,6 +57,12 @@ enum UserRole {
   ADMIN
 }
 
+enum ShareMode {
+  EQUAL
+  AMOUNT
+  PERCENT
+}
+
 model Category {
   id            String         @id @default(cuid())
   slug          String         @unique
@@ -118,6 +124,8 @@ model Subscription {
   autoRenew       Boolean            @default(true)
   paymentLabel    String?
   notes           String?
+  isShared        Boolean            @default(false)
+  shareMode       ShareMode          @default(EQUAL)
   createdAt       DateTime           @default(now())
   updatedAt       DateTime           @updatedAt
   usageLogs       UsageLog[]
@@ -170,14 +178,27 @@ model ExchangeRate {
 }
 
 model SharedMember {
-  id             String       @id @default(cuid())
+  id             String                @id @default(cuid())
   subscriptionId String
-  subscription   Subscription @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+  subscription   Subscription          @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
   name           String
   shareMinor     Int
-  isPaid         Boolean      @default(false)
+  sharePercent   Int?
+  payments       SharedMemberPayment[]
 
   @@index([subscriptionId])
+}
+
+model SharedMemberPayment {
+  id         String       @id @default(cuid())
+  memberId   String
+  member     SharedMember @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  periodDate DateTime
+  isPaid     Boolean      @default(false)
+  updatedAt  DateTime     @updatedAt
+
+  @@unique([memberId, periodDate])
+  @@index([memberId, periodDate])
 }
 
 model Notification {
@@ -202,6 +223,7 @@ model UserSettings {
   user               User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   monthlyBudgetMinor Int?
   isStudent          Boolean  @default(false)
+  countOwnShareOnly  Boolean  @default(true)
   defaultCurrency    Currency @default(TRY)
   notifyRenewals     Boolean  @default(true)
   notifyPriceChanges Boolean  @default(true)

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   formatDate,
+  formatDayMonth,
   formatFxMoney,
   formatMoney,
   formatRelative,
@@ -30,6 +31,14 @@ describe("formatFxMoney", () => {
 
   it("kur yoksa yalnızca orijinal tutarı yazar", () => {
     expect(formatFxMoney(2000, "USD", null)).toBe("$20,00");
+  });
+});
+
+describe("formatDayMonth", () => {
+  it("günü ve ay adını yazar", () => {
+    expect(formatDayMonth(new Date("2026-12-15T00:00:00.000Z"))).toBe(
+      "15 Aralık",
+    );
   });
 });
 

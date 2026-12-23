@@ -10,6 +10,7 @@ import { getValuePageData } from "@/server/queries/value";
 import { requireUser } from "@/server/session";
 import { syncBudgetNotification } from "@/server/budget-alerts";
 import { notifyPriceUpdated } from "@/server/price-alerts";
+import { refreshSharedShares } from "@/server/share-sync";
 
 const applySchema = z.object({
   subscriptionId: subscriptionIdSchema,
@@ -166,6 +167,7 @@ export async function applyValueDecision(
     });
   }
 
+  await refreshSharedShares(existing.id, user.id);
   refreshValuePages(existing.id);
   await syncBudgetNotification(user.id);
   return {

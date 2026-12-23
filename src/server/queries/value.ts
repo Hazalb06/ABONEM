@@ -14,6 +14,10 @@ import { resolveMonthlyUsage } from "@/lib/usage";
 import { prisma } from "@/server/db";
 import { getCatalog } from "@/server/queries/catalog";
 import { getUserFxRates, type UserFxSnapshot } from "@/server/queries/fx";
+import {
+  countedSubscriptionPrice,
+  getCountOwnShareOnly,
+} from "@/server/queries/own-share";
 import { getUsageSnapshots, snapshotFor } from "@/server/queries/usage";
 
 export type ValuePageData = ValueReport & {
@@ -24,7 +28,7 @@ export type ValuePageData = ValueReport & {
 
 export const getValuePageData = cache(
   async (userId: string, now: Date = new Date()): Promise<ValuePageData> => {
-    const [rows, snapshots, catalog, rates] = await Promise.all([
+    const [rows, snapshots, catalog, rates, countOwnShareOnly] = await Promise.all([
       prisma.subscription.findMany({
         where: {
           userId,
@@ -50,12 +54,15 @@ export const getValuePageData = cache(
             },
           },
           category: { select: { slug: true, name: true } },
+          isShared: true,
+          sharedMembers: { select: { shareMinor: true } },
         },
         orderBy: { nextRenewalDate: "asc" },
       }),
       getUsageSnapshots(userId, now),
       getCatalog(),
       getUserFxRates(userId),
+      getCountOwnShareOnly(userId),
     ]);
 
     const plansByService = new Map<string, CatalogPlanHint[]>(
@@ -88,7 +95,12 @@ export const getValuePageData = cache(
         serviceSlug: row.service?.slug ?? null,
         categorySlug: category.slug,
         planName: row.planName,
-        priceMinor: row.priceMinor,
+        priceMinor: countedSubscriptionPrice({
+          priceMinor: row.priceMinor,
+          isShared: row.isShared,
+          memberShareMinors: row.sharedMembers.map((member) => member.shareMinor),
+          countOwnShareOnly,
+        }),
         currency: row.currency as CurrencyCode,
         billingCycle: row.billingCycle,
         status: row.status,
@@ -99,6 +111,7 @@ export const getValuePageData = cache(
         lastUsedAt: snapshot.lastUsedAt,
         checkInCount30: snapshot.checkInCount30,
         plans: row.serviceId ? (plansByService.get(row.serviceId) ?? []) : [],
+        alreadyShared: row.isShared && row.sharedMembers.length > 0,
       };
     });
 

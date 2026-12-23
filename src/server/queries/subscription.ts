@@ -69,6 +69,20 @@ export async function getOwnedSubscriptionDetail(userId: string, id: string) {
       autoRenew: true,
       paymentLabel: true,
       notes: true,
+      isShared: true,
+      shareMode: true,
+      sharedMembers: {
+        orderBy: { name: "asc" },
+        select: {
+          id: true,
+          name: true,
+          shareMinor: true,
+          sharePercent: true,
+          payments: {
+            select: { periodDate: true, isPaid: true },
+          },
+        },
+      },
       service: {
         select: {
           name: true,

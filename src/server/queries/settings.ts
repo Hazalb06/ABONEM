@@ -11,6 +11,7 @@ export const getUserSettings = cache(async (userId: string) => {
       defaultCurrency: true,
       monthlyBudgetMinor: true,
       isStudent: true,
+      countOwnShareOnly: true,
       notifyRenewals: true,
       notifyPriceChanges: true,
       notifyEmail: true,

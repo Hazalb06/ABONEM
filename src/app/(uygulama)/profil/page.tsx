@@ -52,6 +52,7 @@ async function ProfileContent() {
         notifyEmail={settings?.notifyEmail ?? true}
         reminderDaysBefore={settings?.reminderDaysBefore ?? 3}
         isStudent={settings?.isStudent ?? false}
+        countOwnShareOnly={settings?.countOwnShareOnly ?? true}
       />
       {role === "ADMIN" ? (
         <Link href="/yonetim/katalog" className={buttonVariants({ variant: "outline" })}>

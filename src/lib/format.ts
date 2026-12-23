@@ -71,6 +71,14 @@ function datePart(date: Date, type: Intl.DateTimeFormatPartTypes): string {
   return part;
 }
 
+export function formatDayMonth(date: Date, locale: Locale = "tr"): string {
+  return new Intl.DateTimeFormat(LOCALE_TAGS[locale], {
+    timeZone: "Europe/Istanbul",
+    day: "numeric",
+    month: "long",
+  }).format(date);
+}
+
 export function formatDate(date: Date, locale: Locale = "tr"): string {
   if (locale !== "tr") {
     return new Intl.DateTimeFormat(LOCALE_TAGS[locale], {

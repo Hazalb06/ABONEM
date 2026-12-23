@@ -4,6 +4,7 @@ import {
   buildValueReport,
   computeValueScore,
   findOverlaps,
+  findPlanComparison,
   findShareOffer,
   findYearlyOffer,
   hasUsageInfo,
@@ -46,6 +47,7 @@ function sub(
     lastUsedAt: new Date("2026-12-22T00:00:00.000Z"),
     checkInCount30: 18,
     plans: [],
+    alreadyShared: false,
     ...partial,
   };
 }
@@ -224,6 +226,36 @@ describe("karar türleri", () => {
     );
     expect(offer).not.toBeNull();
     expect(offer?.perPersonMinor).toBeLessThan(7999);
+  });
+
+  it("katalogdaki bireysel ve aile planını kişi başı karşılaştırır", () => {
+    const comparison = findPlanComparison(
+      {
+        plans: [
+          plan({ name: "Bireysel", priceMinor: 5999 }),
+          plan({ name: "Aile", priceMinor: 9999, maxMembers: 6 }),
+        ],
+      },
+      rates,
+    );
+    expect(comparison?.familyCheaper).toBe(true);
+    expect(comparison?.familyPerPersonMinor).toBe(1667);
+  });
+
+  it("aile planında kişi başı en ucuz seçeneği alır", () => {
+    const comparison = findPlanComparison(
+      {
+        plans: [
+          plan({ name: "Temel", priceMinor: 25999 }),
+          plan({ name: "Standart", priceMinor: 38999, maxMembers: 2 }),
+          plan({ name: "Özel", priceMinor: 49999, maxMembers: 4 }),
+        ],
+      },
+      rates,
+    );
+    expect(comparison?.familyName).toBe("Özel");
+    expect(comparison?.familyMembers).toBe(4);
+    expect(comparison?.familyPerPersonMinor).toBe(12500);
   });
 
   it("düşük skor ve kullanım bilgisi varsa iptal önerir", () => {

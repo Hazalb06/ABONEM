@@ -91,6 +91,11 @@ async function PanelContent() {
         activeCount={spendingItems(subscriptions).length}
         trial={trialMonthlyTotal(subscriptions, data.rates)}
       />
+      {data.countOwnShareOnly ? (
+        <p className="text-muted-foreground text-sm">
+          {t("Paylaşılan aboneliklerde toplam yalnızca senin payını sayar.")}
+        </p>
+      ) : null}
       <MonthSpendSummary history={analysis.history} />
       {isBudgetActive(data.monthlyBudgetMinor) ? (
         <BudgetProgress

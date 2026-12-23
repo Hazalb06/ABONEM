@@ -42,10 +42,12 @@ export function ReasonText({ reason }: { reason: ReasonPart }) {
       );
     case "share":
       return (
-        <span>
-          {t("Aile planında kişi başı maliyet {kisi} kişiye bölününce düşer.", {
-            kisi: reason.members,
-          })}
+        <span className="inline-flex flex-wrap items-center gap-1">
+          {t("Bireysel")}
+          <MoneyText amountMinor={reason.individualMinor} />
+          {t("iken aile planında kişi başı")}
+          <MoneyText amountMinor={reason.familyPerPersonMinor} />
+          {t("olur ({kisi} kişi).", { kisi: reason.members })}
         </span>
       );
     case "uses":

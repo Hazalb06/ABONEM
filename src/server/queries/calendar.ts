@@ -2,6 +2,10 @@ import "server-only";
 
 import { prisma } from "@/server/db";
 import { getUserFxRates } from "@/server/queries/fx";
+import {
+  countedSubscriptionPrice,
+  getCountOwnShareOnly,
+} from "@/server/queries/own-share";
 import type { CalendarSubscription } from "@/lib/calendar";
 
 function displayName(item: {
@@ -16,7 +20,7 @@ export async function getCalendarData(userId: string): Promise<{
   subscriptions: CalendarSubscription[];
   rates: Awaited<ReturnType<typeof getUserFxRates>>;
 }> {
-  const [rows, rates] = await Promise.all([
+  const [rows, rates, countOwnShareOnly] = await Promise.all([
     prisma.subscription.findMany({
       where: {
         userId,
@@ -33,11 +37,14 @@ export async function getCalendarData(userId: string): Promise<{
         nextRenewalDate: true,
         status: true,
         autoRenew: true,
+        isShared: true,
+        sharedMembers: { select: { shareMinor: true } },
         service: { select: { name: true, brandColor: true } },
       },
       orderBy: { nextRenewalDate: "asc" },
     }),
     getUserFxRates(userId),
+    getCountOwnShareOnly(userId),
   ]);
 
   return {
@@ -45,7 +52,12 @@ export async function getCalendarData(userId: string): Promise<{
       id: row.id,
       name: displayName(row),
       brandColor: row.service?.brandColor ?? null,
-      priceMinor: row.priceMinor,
+      priceMinor: countedSubscriptionPrice({
+        priceMinor: row.priceMinor,
+        isShared: row.isShared,
+        memberShareMinors: row.sharedMembers.map((member) => member.shareMinor),
+        countOwnShareOnly,
+      }),
       currency: row.currency,
       billingCycle: row.billingCycle,
       startDate: row.startDate,

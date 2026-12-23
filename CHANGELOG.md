@@ -2,6 +2,17 @@
 
 Her faz bitince buraya bir kayıt eklenir. En yeni kayıt en üstte.
 
+## [Faz 13] Ortak abonelik bölüşümü (23.12.2026)
+
+- Abonelik ayrıntısında paylaşım anahtarı; üyeler yalnızca ad ile eklenir
+- Pay eşit, özel tutar veya yüzde olabilir; eşit bölüşümde kuruş farkı sahibine eklenir
+- 100 ₺ / 3 kişi → 33,34 + 33,33 + 33,33; paylar %100 değilse kayıt yapılmaz
+- Özel tutar paylaşımında fiyat düşünce paylar yeni tutarı aşarsa ayrıntıda uyarı çıkar
+- Her dönem için ödedi / ödemedi ayrı tutulur; toplam alacak özeti gösterilir
+- WhatsApp hatırlatması istemcide oluşur; e-posta veya telefon istenmez
+- Profilde "yalnızca kendi payımı say" ayarı ana sayfa, bütçe, analiz, takvim ve kâr/zararda aynı toplamı kullanır
+- Katalogdaki bireysel ve aile planı kişi başı karşılaştırılır; karar matrisindeki Paylaş önerisi bu hesaba bağlıdır
+
 ## [Faz 12] Bütçe ve uyarılar (23.12.2026)
 
 - Ana sayfada aylık özet: bu ay ne harcandığı ve geçen aya göre fark

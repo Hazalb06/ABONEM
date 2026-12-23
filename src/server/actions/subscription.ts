@@ -18,6 +18,7 @@ import { requireUser } from "@/server/session";
 import { getT } from "@/server/i18n";
 import { syncBudgetNotification } from "@/server/budget-alerts";
 import { notifyPriceUpdated } from "@/server/price-alerts";
+import { refreshSharedShares } from "@/server/share-sync";
 
 export type SubscriptionActionState = {
   error?: string;
@@ -345,6 +346,7 @@ export async function updateSubscription(
     });
   }
 
+  await refreshSharedShares(existing.id, user.id);
   refreshSubscriptionPages(existing.id);
   await syncBudgetNotification(user.id);
   return { success: "Abonelik güncellendi.", id: existing.id };
@@ -502,6 +504,7 @@ export async function applyCatalogPrice(
     billingCycle: existing.billingCycle,
   });
 
+  await refreshSharedShares(existing.id, user.id);
   refreshSubscriptionPages(existing.id);
   await syncBudgetNotification(user.id);
   return { success: "Fiyat güncellendi.", id: existing.id };

@@ -33,6 +33,7 @@ const profileSchema = z.object({
       message: "Hatırlatma 1, 3 veya 7 gün önce olmalı.",
     }),
   isStudent: z.boolean(),
+  countOwnShareOnly: z.boolean(),
 });
 
 export type ProfileState = {
@@ -80,6 +81,7 @@ export async function updateProfile(
     notifyEmail: formData.get("notifyEmail") === "on",
     reminderDaysBefore: formData.get("reminderDaysBefore"),
     isStudent: formData.get("isStudent") === "on",
+    countOwnShareOnly: formData.get("countOwnShareOnly") === "on",
   });
 
   if (!parsed.success) {
@@ -121,6 +123,7 @@ export async function updateProfile(
       notifyEmail: parsed.data.notifyEmail,
       reminderDaysBefore: parsed.data.reminderDaysBefore,
       isStudent: parsed.data.isStudent,
+      countOwnShareOnly: parsed.data.countOwnShareOnly,
     },
     update: {
       defaultCurrency: parsed.data.defaultCurrency,
@@ -130,6 +133,7 @@ export async function updateProfile(
       notifyEmail: parsed.data.notifyEmail,
       reminderDaysBefore: parsed.data.reminderDaysBefore,
       isStudent: parsed.data.isStudent,
+      countOwnShareOnly: parsed.data.countOwnShareOnly,
     },
   });
 

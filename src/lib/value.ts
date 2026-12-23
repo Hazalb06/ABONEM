@@ -8,6 +8,7 @@ import {
   type CurrencyCode,
   type FxRates,
 } from "@/lib/calc";
+import { comparePlanCosts } from "@/lib/split";
 import {
   daysBetween,
   isUnusedForDays,
@@ -159,6 +160,7 @@ export type ValueInput = {
   lastUsedAt: Date | null;
   checkInCount30: number;
   plans: CatalogPlanHint[];
+  alreadyShared: boolean;
 };
 
 export type ScoreBreakdown = {
@@ -180,6 +182,8 @@ export type ShareOffer = {
   planName: string;
   maxMembers: number;
   perPersonMinor: number;
+  individualMonthlyMinor: number;
+  familyMonthlyMinor: number;
 };
 
 export type ReasonPart =
@@ -191,7 +195,12 @@ export type ReasonPart =
   | { kind: "low-score"; score: number }
   | { kind: "keep"; score: number }
   | { kind: "on-demand" }
-  | { kind: "share"; members: number }
+  | {
+      kind: "share";
+      members: number;
+      individualMinor: number;
+      familyPerPersonMinor: number;
+    }
   | { kind: "uses"; count: number; costPerUseMinor: number | null }
   | { kind: "yearly"; saveMinor: number };
 
@@ -435,7 +444,11 @@ export function findShareOffer(
   input: ValueInput,
   rates: FxRates,
 ): ShareOffer | null {
-  if (input.priceMinor === 0 || currentPlanMembers(input) > 1) {
+  if (
+    input.priceMinor === 0 ||
+    input.alreadyShared ||
+    currentPlanMembers(input) > 1
+  ) {
     return null;
   }
 
@@ -447,7 +460,7 @@ export function findShareOffer(
   let best: ShareOffer | null = null;
 
   for (const plan of input.plans) {
-    if (plan.maxMembers <= 1 || plan.isStudent) {
+    if (plan.maxMembers <= 1 || plan.isStudent || !plan.checkedAt) {
       continue;
     }
 
@@ -466,11 +479,83 @@ export function findShareOffer(
         planName: plan.name,
         maxMembers: plan.maxMembers,
         perPersonMinor: perPerson,
+        individualMonthlyMinor: currentMonthly,
+        familyMonthlyMinor: monthly,
       };
     }
   }
 
   return best;
+}
+
+export function findPlanComparison(
+  input: Pick<ValueInput, "plans">,
+  rates: FxRates,
+): {
+  individualName: string;
+  familyName: string;
+  individualMonthlyMinor: number;
+  familyMonthlyMinor: number;
+  familyMembers: number;
+  familyPerPersonMinor: number;
+  familyCheaper: boolean;
+} | null {
+  const verified = input.plans.filter(
+    (plan) => plan.checkedAt && !plan.isStudent,
+  );
+
+  let individual: { name: string; monthlyMinor: number } | null = null;
+  let family: {
+    name: string;
+    monthlyMinor: number;
+    maxMembers: number;
+    perPersonMinor: number;
+  } | null = null;
+
+  for (const plan of verified) {
+    const monthly = planMonthlyBase(plan, rates);
+    if (monthly === null) {
+      continue;
+    }
+    if (plan.maxMembers <= 1) {
+      if (!individual || monthly < individual.monthlyMinor) {
+        individual = { name: plan.name, monthlyMinor: monthly };
+      }
+    } else {
+      const perPersonMinor = roundRatio(
+        BigInt(monthly),
+        BigInt(plan.maxMembers),
+      );
+      if (!family || perPersonMinor < family.perPersonMinor) {
+        family = {
+          name: plan.name,
+          monthlyMinor: monthly,
+          maxMembers: plan.maxMembers,
+          perPersonMinor,
+        };
+      }
+    }
+  }
+
+  if (!individual || !family) {
+    return null;
+  }
+
+  const compared = comparePlanCosts({
+    individualMonthlyMinor: individual.monthlyMinor,
+    familyMonthlyMinor: family.monthlyMinor,
+    familyMembers: family.maxMembers,
+  });
+
+  return {
+    individualName: individual.name,
+    familyName: family.name,
+    individualMonthlyMinor: compared.individualPerPersonMinor,
+    familyMonthlyMinor: family.monthlyMinor,
+    familyMembers: family.maxMembers,
+    familyPerPersonMinor: compared.familyPerPersonMinor,
+    familyCheaper: compared.familyCheaper,
+  };
 }
 
 function yearlyNameCandidates(planName: string): string[] {
@@ -702,7 +787,12 @@ function decide(options: {
   if (!usageKnown) {
     reasons.push({ kind: "no-usage" });
     if (shareOffer) {
-      reasons.push({ kind: "share", members: shareOffer.maxMembers });
+      reasons.push({
+        kind: "share",
+        members: shareOffer.maxMembers,
+        individualMinor: shareOffer.individualMonthlyMinor,
+        familyPerPersonMinor: shareOffer.perPersonMinor,
+      });
       return { decision: "SHARE", reasons, trialWarning };
     }
     reasons.push({ kind: "keep", score });
@@ -736,7 +826,12 @@ function decide(options: {
   }
 
   if (shareOffer) {
-    reasons.push({ kind: "share", members: shareOffer.maxMembers });
+    reasons.push({
+      kind: "share",
+      members: shareOffer.maxMembers,
+      individualMinor: shareOffer.individualMonthlyMinor,
+      familyPerPersonMinor: shareOffer.perPersonMinor,
+    });
     return { decision: "SHARE", reasons, trialWarning };
   }
 

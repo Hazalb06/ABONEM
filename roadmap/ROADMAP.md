@@ -60,5 +60,5 @@ Node.js 24 LTS · Next.js 16 · React 19 · TypeScript 5.9 · Tailwind CSS 4 · 
 ## İlerleme
 - [x] Faz 01 · [x] Faz 02 · [x] Faz 03 · [x] Faz 04 anahtar bekliyor · [x] Faz 05
 - [x] Faz 06 anahtar bekliyor · [x] Faz 07 · [x] Faz 08 · [x] Faz 09 anahtar bekliyor · [x] Faz 10
-- [x] Faz 11 · [x] Faz 12 · [ ] Faz 13 · [ ] Faz 14 · [ ] Faz 15
+- [x] Faz 11 · [x] Faz 12 · [x] Faz 13 · [ ] Faz 14 · [ ] Faz 15
 - [ ] Faz 16 · [ ] Faz 17 · [ ] Faz 18 · [ ] Faz 19 · [ ] Faz 20
