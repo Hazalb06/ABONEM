@@ -10,6 +10,7 @@ import { formatMoney } from "@/lib/format";
 import { prisma } from "@/server/db";
 import { DEFAULT_LOCALE } from "@/lib/i18n/config";
 import { getTranslator, getUserLocales } from "@/server/i18n";
+import { hasFeature } from "@/server/entitlements";
 import { getDashboardData } from "@/server/queries/dashboard";
 
 function monthStart(now: Date): Date {
@@ -22,6 +23,10 @@ export async function syncBudgetNotification(
   userId: string,
   now: Date = new Date(),
 ): Promise<void> {
+  if (!(await hasFeature({ id: userId }, "budget_alerts"))) {
+    return;
+  }
+
   const data = await getDashboardData(userId);
   const spent = dashboardMonthlyTotal(data.subscriptions, data.rates);
   const level = budgetLevel(spent.totalMinor, data.monthlyBudgetMinor);

@@ -10,6 +10,7 @@ import {
 } from "@/lib/split";
 import { parsePriceInput, subscriptionIdSchema } from "@/lib/subscription";
 import { prisma } from "@/server/db";
+import { hasFeature } from "@/server/entitlements";
 import { requireUser } from "@/server/session";
 import { syncBudgetNotification } from "@/server/budget-alerts";
 
@@ -46,6 +47,9 @@ export async function saveSharedSplit(
   input: unknown,
 ): Promise<ShareActionState> {
   const user = await requireUser();
+  if (!(await hasFeature(user, "shared"))) {
+    return { error: "Bu özellik Premium ile açılır." };
+  }
   const parsed = saveSchema.safeParse(input);
   if (!parsed.success) {
     return { error: "Paylaşım bilgilerini kontrol et." };
@@ -162,6 +166,9 @@ export async function setMemberPaid(
   paid: boolean,
 ): Promise<ShareActionState> {
   const user = await requireUser();
+  if (!(await hasFeature(user, "shared"))) {
+    return { error: "Bu özellik Premium ile açılır." };
+  }
   const id = z.string().trim().min(8).max(64).safeParse(memberId);
   const paidFlag = z.boolean().safeParse(paid);
   if (!id.success || !paidFlag.success) {

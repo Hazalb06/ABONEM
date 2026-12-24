@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 
 import { computeNextRenewalDate, parseIsoDateUtc } from "@/lib/calc";
+import { canAddCountedSubscription, isPremiumActive } from "@/lib/premium";
 import {
   firstZodError,
   statusSchema,
@@ -14,6 +15,7 @@ import {
 import { Prisma } from "@/generated/prisma/client";
 import { prisma } from "@/server/db";
 import { findPriceDifference, getCatalog } from "@/server/queries/catalog";
+import { getUserPlan } from "@/server/entitlements";
 import { requireUser } from "@/server/session";
 import { getT } from "@/server/i18n";
 import { syncBudgetNotification } from "@/server/budget-alerts";
@@ -130,6 +132,30 @@ async function duplicateMessage(name: string): Promise<string> {
   );
 }
 
+async function countedSubscriptionCount(
+  tx: Prisma.TransactionClient,
+  userId: string,
+): Promise<number> {
+  return tx.subscription.count({
+    where: { userId, status: { not: "CANCELLED" } },
+  });
+}
+
+async function freeLimitBlocksAdd(
+  tx: Prisma.TransactionClient,
+  userId: string,
+): Promise<boolean> {
+  const plan = await getUserPlan(userId);
+  const countedCount = await countedSubscriptionCount(tx, userId);
+  return !canAddCountedSubscription({
+    premiumActive: isPremiumActive(plan),
+    countedCount,
+  });
+}
+
+const FREE_LIMIT_ERROR =
+  "Ücretsiz planda en fazla 5 abonelik olabilir. Premium ile aç.";
+
 function toStoredDates(data: SubscriptionWriteInput) {
   const startDate = parseIsoDateUtc(data.startDate);
   if (!startDate) {
@@ -181,6 +207,9 @@ export async function createSubscription(
 
   const created = await prisma.$transaction(async (tx) => {
     await lockUserSubscriptions(tx, user.id);
+    if (await freeLimitBlocksAdd(tx, user.id)) {
+      return { limit: true as const };
+    }
     const duplicate = await findDuplicate(tx, {
       userId: user.id,
       name: catalog.name,
@@ -210,6 +239,10 @@ export async function createSubscription(
       select: { id: true },
     });
   });
+
+  if ("limit" in created) {
+    return { error: FREE_LIMIT_ERROR };
+  }
 
   if ("duplicate" in created) {
     return { error: await duplicateMessage(created.duplicate) };
@@ -271,22 +304,31 @@ export async function updateSubscription(
     : existing.status === "TRIAL"
       ? "ACTIVE"
       : existing.status;
+  const reopening =
+    existing.status === "CANCELLED" && nextStatus !== "CANCELLED";
 
   // Ad değişmediyse bakılmaz; eskiden kalan çift kayıtlar düzenlenebilsin.
   const previousName = existing.service?.name ?? existing.customName ?? "";
   const nameChanged =
     subscriptionNameKey(previousName) !== subscriptionNameKey(catalog.name);
 
-  const duplicate = await prisma.$transaction(async (tx) => {
-    if (nameChanged && existing.status !== "CANCELLED") {
+  const blocked = await prisma.$transaction(async (tx) => {
+    if (reopening || (nameChanged && existing.status !== "CANCELLED")) {
       await lockUserSubscriptions(tx, user.id);
+    }
+
+    if (reopening && (await freeLimitBlocksAdd(tx, user.id))) {
+      return { limit: true as const };
+    }
+
+    if (nameChanged && existing.status !== "CANCELLED") {
       const found = await findDuplicate(tx, {
         userId: user.id,
         name: catalog.name,
         exceptId: existing.id,
       });
       if (found) {
-        return found;
+        return { duplicate: found };
       }
     }
 
@@ -326,8 +368,12 @@ export async function updateSubscription(
     return null;
   });
 
-  if (duplicate) {
-    return { error: await duplicateMessage(duplicate) };
+  if (blocked && "limit" in blocked) {
+    return { error: FREE_LIMIT_ERROR };
+  }
+
+  if (blocked && "duplicate" in blocked) {
+    return { error: await duplicateMessage(blocked.duplicate) };
   }
 
   if (
@@ -415,6 +461,9 @@ export async function setStatus(
   const result = await prisma.$transaction(async (tx) => {
     if (reopening) {
       await lockUserSubscriptions(tx, user.id);
+      if (await freeLimitBlocksAdd(tx, user.id)) {
+        return { limit: true as const };
+      }
       const duplicate = await findDuplicate(tx, {
         userId: user.id,
         name,
@@ -430,6 +479,10 @@ export async function setStatus(
       data: { status: nextStatus },
     });
   });
+
+  if ("limit" in result) {
+    return { error: FREE_LIMIT_ERROR };
+  }
 
   if ("duplicate" in result) {
     return { error: await duplicateMessage(result.duplicate) };

@@ -63,6 +63,29 @@ enum ShareMode {
   PERCENT
 }
 
+enum PlanKind {
+  FREE
+  PREMIUM
+}
+
+enum PlanStatus {
+  ACTIVE
+  TRIALING
+  CANCELED
+  EXPIRED
+}
+
+enum BillingInterval {
+  MONTHLY
+  YEARLY
+}
+
+enum CheckoutStatus {
+  PENDING
+  SUCCESS
+  FAILED
+}
+
 model Category {
   id            String         @id @default(cuid())
   slug          String         @unique
@@ -246,6 +269,39 @@ model AiInsight {
   @@index([userId])
 }
 
+model UserPlan {
+  id                String           @id @default(cuid())
+  userId            String           @unique
+  user              User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  plan              PlanKind         @default(FREE)
+  status            PlanStatus       @default(ACTIVE)
+  currentPeriodEnd  DateTime?
+  provider          String?
+  providerRef       String?          @unique
+  interval          BillingInterval?
+  cancelAtPeriodEnd Boolean          @default(false)
+  trialUsed         Boolean          @default(false)
+  createdAt         DateTime         @default(now())
+  updatedAt         DateTime         @updatedAt
+}
+
+model PaymentCheckout {
+  id              String          @id @default(cuid())
+  userId          String
+  user            User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  token           String?         @unique
+  conversationId  String          @unique
+  interval        BillingInterval
+  amountMinor     Int
+  studentDiscount Boolean         @default(false)
+  status          CheckoutStatus  @default(PENDING)
+  paymentId       String?         @unique
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+
+  @@index([userId, createdAt])
+}
+
 // Prisma 7 şemada CHECK kısıtı tanımlamaz.
 // priceMinor / shareMinor / monthlyBudgetMinor için CHECK'ler init migration SQL'indedir.
 
@@ -260,10 +316,12 @@ model User {
   updatedAt     DateTime  @updatedAt
   sessions      Session[]
   accounts      Account[]
-  subscriptions Subscription[]
-  settings      UserSettings?
-  notifications Notification[]
-  aiInsights    AiInsight[]
+  subscriptions    Subscription[]
+  settings         UserSettings?
+  notifications    Notification[]
+  aiInsights       AiInsight[]
+  plan             UserPlan?
+  paymentCheckouts PaymentCheckout[]
 
   @@unique([email])
   @@map("user")

@@ -61,6 +61,7 @@ export function SharedSubscriptionPanel({
   serviceName,
   planName,
   nextRenewalDate,
+  locked = false,
 }: {
   subscriptionId: string;
   priceMinor: number;
@@ -74,6 +75,7 @@ export function SharedSubscriptionPanel({
   serviceName: string;
   planName: string;
   nextRenewalDate: string;
+  locked?: boolean;
 }) {
   const t = useT();
   const router = useRouter();
@@ -97,20 +99,21 @@ export function SharedSubscriptionPanel({
   );
   const [pending, setPending] = useState(false);
 
+  const namedDrafts = drafts.filter((draft) => draft.name.trim());
   const preview = useMemo(() => {
     return splitShares({
       totalMinor: priceMinor,
       mode,
       ownerPercent: Number.parseInt(ownerPercent, 10),
-      members: drafts.map((draft) => ({
-        name: draft.name || " ",
+      members: namedDrafts.map((draft) => ({
+        name: draft.name,
         amountMinor: parsePriceInput(draft.amount) ?? -1,
         percent: Number.parseInt(draft.percent, 10),
       })),
     });
-  }, [drafts, mode, ownerPercent, priceMinor]);
+  }, [namedDrafts, mode, ownerPercent, priceMinor]);
 
-  const people = peopleCount(drafts.filter((draft) => draft.name.trim()).length);
+  const people = peopleCount(namedDrafts.length);
   const overLimit = shared && exceedsPlanLimit(people, maxMembers);
   const savedSharesExceed =
     isShared &&
@@ -125,7 +128,7 @@ export function SharedSubscriptionPanel({
       paid: member.paid,
     })),
   );
-  const canSave = !pending && (!shared || preview.ok);
+  const canSave = !locked && !pending && (!shared || preview.ok);
 
   async function save() {
     setPending(true);
@@ -176,7 +179,18 @@ export function SharedSubscriptionPanel({
   return (
     <section className="bg-card ring-foreground/10 flex flex-col gap-4 rounded-xl p-4 ring-1">
       <div className="flex flex-col gap-2">
-        <h2 className="text-lg font-semibold">{t("Paylaşılan abonelik")}</h2>
+        <div className="flex flex-wrap items-center gap-2">
+          <h2 className="text-lg font-semibold">{t("Paylaşılan abonelik")}</h2>
+          {locked ? <Badge>{t("Premium")}</Badge> : null}
+        </div>
+        {locked ? (
+          <p className="text-sm text-pretty">
+            {t("Paylaşımı kullanmak için Premium gerekir.")}{" "}
+            <a href="/premium" className="text-primary underline-offset-4 hover:underline">
+              {t("Premium ile aç")}
+            </a>
+          </p>
+        ) : null}
         {savedSharesExceed ? (
           <p role="alert" className="text-warning text-sm">
             {t("Paylar yeni fiyatı aşıyor, payları güncelle")}
@@ -187,6 +201,7 @@ export function SharedSubscriptionPanel({
             type="checkbox"
             checked={shared}
             onChange={(event) => setShared(event.target.checked)}
+            disabled={locked}
             className="accent-primary size-5"
           />
           {t("Bu aboneliği başkalarıyla paylaşıyorum")}
@@ -208,6 +223,7 @@ export function SharedSubscriptionPanel({
                     name={`pay-bicimi-${subscriptionId}`}
                     checked={mode === item}
                     onChange={() => setMode(item)}
+                    disabled={locked}
                     className="accent-primary size-5"
                   />
                   {t(MODE_LABELS[item])}
@@ -225,6 +241,7 @@ export function SharedSubscriptionPanel({
                 id={`sahip-yuzde-${subscriptionId}`}
                 inputMode="numeric"
                 value={ownerPercent}
+                disabled={locked}
                 onChange={(event) => setOwnerPercent(event.target.value)}
               />
             </div>
@@ -238,6 +255,7 @@ export function SharedSubscriptionPanel({
                   id={`uye-ad-${draft.key}`}
                   value={draft.name}
                   maxLength={40}
+                  disabled={locked}
                   onChange={(event) =>
                     setDrafts((current) =>
                       current.map((item) =>
@@ -257,6 +275,7 @@ export function SharedSubscriptionPanel({
                       id={`uye-tutar-${draft.key}`}
                       inputMode="decimal"
                       value={draft.amount}
+                      disabled={locked}
                       onChange={(event) =>
                         setDrafts((current) =>
                           current.map((item) =>
@@ -278,6 +297,7 @@ export function SharedSubscriptionPanel({
                       id={`uye-yuzde-${draft.key}`}
                       inputMode="numeric"
                       value={draft.percent}
+                      disabled={locked}
                       onChange={(event) =>
                         setDrafts((current) =>
                           current.map((item) =>
@@ -293,6 +313,7 @@ export function SharedSubscriptionPanel({
                 <Button
                   type="button"
                   variant="ghost"
+                  disabled={locked}
                   onClick={() =>
                     setDrafts((current) =>
                       current.filter((item) => item.key !== draft.key),
@@ -308,6 +329,7 @@ export function SharedSubscriptionPanel({
           <Button
             type="button"
             variant="outline"
+            disabled={locked}
             onClick={() =>
               setDrafts((current) => [
                 ...current,
@@ -426,6 +448,7 @@ export function SharedSubscriptionPanel({
                     <Button
                       type="button"
                       variant="outline"
+                      disabled={locked}
                       onClick={() => void togglePaid(member, !member.paid)}
                     >
                       {member.paid

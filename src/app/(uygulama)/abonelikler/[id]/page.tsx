@@ -41,6 +41,7 @@ import {
   getUsageSnapshots,
   snapshotFor,
 } from "@/server/queries/usage";
+import { hasFeature } from "@/server/entitlements";
 import { requireUser } from "@/server/session";
 import { planLabel } from "@/lib/i18n/translate";
 import { getT } from "@/server/i18n";
@@ -59,13 +60,14 @@ async function SubscriptionDetailContent({
   const user = await requireUser();
   const { id } = await params;
   const stripStart = addUtcDays(istanbulTodayUtc(), -(STRIP_DAYS - 1));
-  const [subscription, catalog, rates, snapshots, usageLogs] =
+  const [subscription, catalog, rates, snapshots, usageLogs, canShare] =
     await Promise.all([
       getOwnedSubscriptionDetail(user.id, id),
       getCatalog(),
       getUserFxRates(user.id),
       getUsageSnapshots(user.id),
       getOwnedUsageLogs(user.id, id, stripStart),
+      hasFeature(user, "shared"),
     ]);
 
   if (!subscription) {
@@ -277,6 +279,7 @@ async function SubscriptionDetailContent({
         serviceName={subscription.service?.name ?? name}
         planName={subscription.planName}
         nextRenewalDate={toIsoDateUtc(subscription.nextRenewalDate)}
+        locked={!canShare}
       />
 
       <UsageEstimateForm

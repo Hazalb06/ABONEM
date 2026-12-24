@@ -115,6 +115,15 @@ export type SubscriptionDetail = NonNullable<
   Awaited<ReturnType<typeof getOwnedSubscriptionDetail>>
 >;
 
+/** İptal edilenler hariç; ücretsiz plan sınırı bu sayıya bakar. */
+export async function countCountedSubscriptions(
+  userId: string,
+): Promise<number> {
+  return prisma.subscription.count({
+    where: { userId, status: { not: "CANCELLED" } },
+  });
+}
+
 /** Bir kez kaydedilen servis tekrar eklenmesin diye: servis → abonelik. */
 export async function getOwnedServices(
   userId: string,

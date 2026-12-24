@@ -7,8 +7,11 @@ import { SignOutButton } from "@/components/features/auth/sign-out-button";
 import { ColorblindToggle } from "@/components/features/colorblind-toggle";
 import { PageFallback } from "@/components/features/page-fallback";
 import { PageHeader } from "@/components/features/page-header";
-import { formatMoney } from "@/lib/format";
+import { formatDate, formatMoney } from "@/lib/format";
 import { getUserSettings } from "@/server/queries/settings";
+import { PremiumManage } from "@/components/features/premium/premium-manage";
+import { isPremiumActive } from "@/lib/premium";
+import { getUserPlan } from "@/server/entitlements";
 import { getUserRole, requireUser } from "@/server/session";
 import { getT } from "@/server/i18n";
 import Link from "next/link";
@@ -30,10 +33,12 @@ function budgetInput(amountMinor: number | null | undefined): string {
 async function ProfileContent() {
   const t = await getT();
   const user = await requireUser();
-  const [settings, role] = await Promise.all([
+  const [settings, role, plan] = await Promise.all([
     getUserSettings(user.id),
     getUserRole(user.id),
+    getUserPlan(user.id),
   ]);
+  const premiumActive = isPremiumActive(plan);
 
   return (
     <div className="flex flex-col gap-6">
@@ -53,6 +58,14 @@ async function ProfileContent() {
         reminderDaysBefore={settings?.reminderDaysBefore ?? 3}
         isStudent={settings?.isStudent ?? false}
         countOwnShareOnly={settings?.countOwnShareOnly ?? true}
+      />
+      <PremiumManage
+        premiumActive={premiumActive}
+        trial={plan.status === "TRIALING"}
+        periodEndLabel={
+          plan.currentPeriodEnd ? formatDate(plan.currentPeriodEnd, t.locale) : null
+        }
+        cancelAtPeriodEnd={plan.cancelAtPeriodEnd}
       />
       {role === "ADMIN" ? (
         <Link href="/yonetim/katalog" className={buttonVariants({ variant: "outline" })}>

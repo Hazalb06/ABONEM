@@ -7,6 +7,7 @@ import { isVerifiedPriceDate } from "@/lib/price-catalog";
 import { subscriptionIdSchema } from "@/lib/subscription";
 import { prisma } from "@/server/db";
 import { getValuePageData } from "@/server/queries/value";
+import { hasFeature } from "@/server/entitlements";
 import { requireUser } from "@/server/session";
 import { syncBudgetNotification } from "@/server/budget-alerts";
 import { notifyPriceUpdated } from "@/server/price-alerts";
@@ -121,6 +122,9 @@ export async function applyValueDecision(
   });
 
   if (parsed.data.action === "SHARE") {
+    if (!(await hasFeature(user, "shared"))) {
+      return { error: "Bu özellik Premium ile açılır." };
+    }
     if (item.decision !== "SHARE" || !item.shareOffer || !catalog) {
       return { error: "Bu öneri artık geçerli değil." };
     }

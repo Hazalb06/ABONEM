@@ -2,6 +2,19 @@
 
 Her faz bitince buraya bir kayıt eklenir. En yeni kayıt en üstte.
 
+## [Faz 14] Premium üyelik altyapısı (24.12.2026)
+
+- Aylık 49,99 ₺ ve yıllık 499,99 ₺ fiyat kartları; doğrulanmış `.edu.tr` e-postasına %50 indirim
+- 7 günlük kartsız deneme bir kez; süre bitince plan ücretsize döner
+- Paylaşım ve bütçe uyarıları arayüzde kilit rozetiyle, sunucuda `hasFeature` ile korunur
+- iyzico Checkout Form kartı uygulamaya almaz; sonuç sunucuda doğrulanır, aynı ödeme ikinci kez yazılmaz
+- Profilde bitiş tarihi ve dönem sonunda iptal; demo düğmesi yalnızca `DEMO_MODE=true` iken
+- Ücretsiz planda en fazla 5 abonelik; iptal edilenler sayılmaz, yeniden açmak da sınıra takılır
+- Sınırdaki kullanıcı mevcut kayıtlarını görür, düzenler ve siler; yenisini eklemek için Premium gerekir
+- Deneme sürerken Premium satın alınabilir; kalan deneme günleri ücretli süreye eklenir
+- Ücretli Premium sürerken ikinci ödeme sunucuda da kesilir
+- `IYZICO_BASE_URL` yalnızca `https://sandbox-api.iyzipay.com` olabilir; başka adres ödemeyi kapatır
+
 ## [Faz 13] Ortak abonelik bölüşümü (23.12.2026)
 
 - Abonelik ayrıntısında paylaşım anahtarı; üyeler yalnızca ad ile eklenir

@@ -31,7 +31,9 @@ import {
   getWeeklySurveyItems,
   snapshotFor,
 } from "@/server/queries/usage";
+import { hasFeature } from "@/server/entitlements";
 import { requireUser } from "@/server/session";
+import { PremiumLock } from "@/components/features/premium/premium-lock";
 import { getT } from "@/server/i18n";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -42,12 +44,14 @@ export async function generateMetadata(): Promise<Metadata> {
 async function PanelContent() {
   const t = await getT();
   const user = await requireUser();
-  const [data, snapshots, surveyItems, analysis] = await Promise.all([
-    getDashboardData(user.id),
-    getUsageSnapshots(user.id),
-    getWeeklySurveyItems(user.id),
-    getAnalysisData(user.id, "bu-ay"),
-  ]);
+  const [data, snapshots, surveyItems, analysis, budgetAlerts] =
+    await Promise.all([
+      getDashboardData(user.id),
+      getUsageSnapshots(user.id),
+      getWeeklySurveyItems(user.id),
+      getAnalysisData(user.id, "bu-ay"),
+      hasFeature(user, "budget_alerts"),
+    ]);
 
   if (data.subscriptions.length === 0) {
     return <WelcomePanel services={data.popularServices} />;
@@ -97,15 +101,30 @@ async function PanelContent() {
         </p>
       ) : null}
       <MonthSpendSummary history={analysis.history} />
-      {isBudgetActive(data.monthlyBudgetMinor) ? (
-        <BudgetProgress
-          spentMinor={monthly.totalMinor}
-          budgetMinor={data.monthlyBudgetMinor}
-        />
+      {budgetAlerts ? (
+        isBudgetActive(data.monthlyBudgetMinor) ? (
+          <BudgetProgress
+            spentMinor={monthly.totalMinor}
+            budgetMinor={data.monthlyBudgetMinor}
+          />
+        ) : (
+          <p className="text-muted-foreground text-sm">
+            {t("Aylık bütçe isteğe bağlı. Profilden belirleyebilirsin.")}
+          </p>
+        )
       ) : (
-        <p className="text-muted-foreground text-sm">
-          {t("Aylık bütçe isteğe bağlı. Profilden belirleyebilirsin.")}
-        </p>
+        <PremiumLock
+          title={t("Bütçe uyarıları")}
+          description={t("Bütçe uyarılarını görmek için Premium gerekir.")}
+          preview={
+            isBudgetActive(data.monthlyBudgetMinor) ? (
+              <BudgetProgress
+                spentMinor={monthly.totalMinor}
+                budgetMinor={data.monthlyBudgetMinor}
+              />
+            ) : undefined
+          }
+        />
       )}
       <WeeklySurvey items={surveyItems} />
       <div className="grid gap-4 lg:grid-cols-2">

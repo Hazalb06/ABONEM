@@ -51,6 +51,7 @@ type AddSubscriptionWizardProps = {
   monthlyBudgetMinor: number | null;
   currentMonthlyMinor: number;
   rates: FxRates;
+  budgetAlertsEnabled: boolean;
 };
 
 function todayIso(): string {
@@ -101,6 +102,7 @@ function WizardForm({
   monthlyBudgetMinor,
   currentMonthlyMinor,
   rates,
+  budgetAlertsEnabled,
 }: AddSubscriptionWizardProps) {
   const t = useT();
   const router = useRouter();
@@ -585,15 +587,17 @@ function WizardForm({
             onChange={setDetails}
             showPlanPrice
           />
-          <BudgetAddWarning
-            priceInput={details.priceInput}
-            currency={details.currency}
-            billingCycle={details.billingCycle}
-            isTrial={details.isTrial}
-            currentMonthlyMinor={currentMonthlyMinor}
-            budgetMinor={monthlyBudgetMinor}
-            rates={rates}
-          />
+          {budgetAlertsEnabled ? (
+            <BudgetAddWarning
+              priceInput={details.priceInput}
+              currency={details.currency}
+              billingCycle={details.billingCycle}
+              isTrial={details.isTrial}
+              currentMonthlyMinor={currentMonthlyMinor}
+              budgetMinor={monthlyBudgetMinor}
+              rates={rates}
+            />
+          ) : null}
           <div className="flex gap-2">
             <Button type="button" variant="outline" onClick={() => setStep(2)}>
               {t("Geri")}

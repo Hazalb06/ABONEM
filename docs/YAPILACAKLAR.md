@@ -38,8 +38,8 @@ Hazal'ın istekleri ve fikirleri (23.12.2026). Her madde, yanında yazan fazda y
 
 ## Faz 14: Premium
 
-- [ ] Ücretsiz sürümde abonelik sayısı sınırı (öneri: 5), fazlası Premium. Karar Hazal'ın
-- [ ] `.edu.tr` e-postasıyla doğrulanan öğrenciye indirimli Premium
+- [x] Ücretsiz sürümde en fazla 5 abonelik; fazlası Premium. İptal edilenler sayılmaz
+- [x] `.edu.tr` e-postasıyla doğrulanan öğrenciye indirimli Premium
 
 ## Faz 15: Yapay zekâ önerisi
 
