@@ -18,7 +18,7 @@
 | 11 | Kâr/Zarar Şeması ve Karar Matrisi | 23.12.2026 | Faz 11 ayrı sohbet | `a565078` | lint, typecheck, test, build ve kabul testleri geçti | ☐ |
 | 12 | Bütçe ve Uyarılar | 23.12.2026 | Faz 12 ayrı sohbet | `79d08a4` | lint, typecheck, test, build ve kabul testleri geçti; yönetici sayfası geçici ADMIN rolüyle denendi, rol sonra USER'a alındı | ☐ |
 | 13 | Ortak Abonelik Bölüşümü | 23.12.2026 | Faz 13 ayrı sohbet | `a0670e8` | lint, typecheck, test, build ve kabul testleri geçti | ☐ |
-| 14 | Premium Üyelik Altyapısı | 24.12.2026 | Faz 14 ayrı sohbet | commit bekliyor | lint, typecheck, test, build ve kabul testleri geçti; iyzico sandbox anahtarı bekliyor | ☐ |
+| 14 | Premium Üyelik Altyapısı | 24.12.2026 | Faz 14 ayrı sohbet | `61274de` | lint, typecheck, test, build ve kabul testleri geçti; iyzico sandbox anahtarı bekliyor | ☐ |
 | 15 | Yapay Zekâ: Alternatif Abonelik Önerisi | | | | ☐ | ☐ |
 | 16 | Yapay Zekâ: Detaylı Tasarruf Raporu ve Dışa Aktarma | | | | ☐ | ☐ |
 | 17 | PWA, Mobil Uyum ve Erişilebilirlik | | | | ☐ | ☐ |
