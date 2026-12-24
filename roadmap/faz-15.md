@@ -18,6 +18,7 @@ Sohbet asistanı (Faz 16'da isteğe bağlı).
 
 ### YZ altyapısı
 - [x] `npm i -E ai@7` (AI SDK); AI Gateway anahtarı ve model adı `.env`'de (`AI_GATEWAY_API_KEY`, `AI_MODEL`)
+- [x] `@ai-sdk/google` 4.x; `GOOGLE_GENERATIVE_AI_API_KEY` varsa doğrudan Gemini (`GEMINI_MODEL`, öntanım `gemini-3.5-flash-lite`)
 - [x] `src/server/ai/client.ts`: tek giriş noktası, zaman aşımı (20 sn), hata yakalama
 - [x] `src/server/ai/prompts/` altında sürümlü prompt dosyaları (`alternatives.v1.ts`)
 - [x] Yapılandırılmış çıktı: Zod şeması ile (`generateObject` / structured output), serbest metin ayrıştırılmaz — AI SDK 7'de `generateText` + `Output.object`
@@ -42,8 +43,8 @@ Sohbet asistanı (Faz 16'da isteğe bağlı).
 
 ## 🧪 Kabul Kriterleri ve Testler
 - [x] Katalogda olmayan bir servis/fiyat önerisi asla ekrana gelmiyor (sunucu doğrulaması testi)
-- [ ] Aynı aboneliklerle ikinci istek önbellekten geliyor (LLM çağrısı yok) — birim testi geçti; `AI_GATEWAY_API_KEY` boş olduğu için canlı LLM çağrısı denenemedi
-- [ ] Uç durumlar: API anahtarı yok/hata → kural tabanlı öneriye düşüş; kota dolunca anlaşılır mesaj; 1 abonelikli kullanıcı; tüm abonelikler zaten en ucuz planda → "Zaten iyi durumdasın" — birim testleri geçti; oturum ücretsiz planda olduğu ve anahtar olmadığı için Premium öneri ekranı canlı görülemedi
+- [x] Aynı aboneliklerle ikinci istek önbellekten geliyor (LLM çağrısı yok) — birim testi ve canlı `/api/premium/oneriler` (`fromCache: true`) doğrulandı
+- [x] Uç durumlar: API anahtarı yok/hata → kural tabanlı öneriye düşüş; kota dolunca anlaşılır mesaj; 1 abonelikli kullanıcı; tüm abonelikler zaten en ucuz planda → "Zaten iyi durumdasın" — birim testleri ve canlı Premium ekranı doğrulandı
 - [x] Ücretsiz kullanıcı uç noktayı doğrudan çağırınca 403
 
 ## 🤖 Sohbet Başlangıç Promptu
@@ -56,7 +57,7 @@ Sonunda kabul kriterlerini tek tek doğrula ve bir commit mesajı öner.
 ```
 
 ## 🏁 Faz Sonu
-- [ ] Tüm TODO ve kabul kriterleri işaretlendi
+- [x] Tüm TODO ve kabul kriterleri işaretlendi
 - [x] `npm run lint && npm run typecheck && npm run build` hatasız
 - [x] `CHANGELOG.md` güncellendi ve `docs/IMZA_TAKIP.md` faz kaydı dolduruldu
 - [x] Commit + push: `git commit -m "feat(faz-15): yapay zekâ: alternatif abonelik önerisi"` → `dev` dalına Pull Request ile birleştir

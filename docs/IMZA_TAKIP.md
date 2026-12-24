@@ -19,7 +19,7 @@
 | 12 | Bütçe ve Uyarılar | 23.12.2026 | Faz 12 ayrı sohbet | `79d08a4` | lint, typecheck, test, build ve kabul testleri geçti; yönetici sayfası geçici ADMIN rolüyle denendi, rol sonra USER'a alındı | ☐ |
 | 13 | Ortak Abonelik Bölüşümü | 23.12.2026 | Faz 13 ayrı sohbet | `a0670e8` | lint, typecheck, test, build ve kabul testleri geçti | ☐ |
 | 14 | Premium Üyelik Altyapısı | 24.12.2026 | Faz 14 ayrı sohbet | `61274de` | lint, typecheck, test, build ve kabul testleri geçti; iyzico sandbox anahtarı bekliyor | ☐ |
-| 15 | Yapay Zekâ: Alternatif Abonelik Önerisi | 24.12.2026 | Faz 15 ayrı sohbet | `a8387f5` · [PR #6](https://github.com/Hazalb06/ABONEM/pull/6) | lint, typecheck, 248 test ve build geçti; ücretsiz kullanıcı 403 ve kilit ekranı doğrulandı; AI_GATEWAY_API_KEY boş, canlı YZ çağrısı bekliyor | ☐ |
+| 15 | Yapay Zekâ: Alternatif Abonelik Önerisi | 25.12.2026 | Faz 15 ayrı sohbet | `a8387f5` · [PR #6](https://github.com/Hazalb06/ABONEM/pull/6) | lint, typecheck, 252 test ve build geçti; canlı Gemini ile "YZ önerisi", önbellek, tek abonelik, kota, anahtar yok/hata ve "Zaten iyi durumdasın" doğrulandı | ☐ |
 | 16 | Yapay Zekâ: Detaylı Tasarruf Raporu ve Dışa Aktarma | | | | ☐ | ☐ |
 | 17 | PWA, Mobil Uyum ve Erişilebilirlik | | | | ☐ | ☐ |
 | 18 | Güvenlik ve Performans Sertleştirme | | | | ☐ | ☐ |

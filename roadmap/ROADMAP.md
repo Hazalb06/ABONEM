@@ -11,7 +11,7 @@
 6. 4 ilke her fazda ayrı bir tabloyla kontrol edilir; kuralları `.cursor/rules/` içindedir ([genel](../.cursor/rules/00-genel.mdc) · [güvenlik](../.cursor/rules/01-guvenlik.mdc) · [performans](../.cursor/rules/02-performans.mdc) · [UX](../.cursor/rules/03-ux.mdc) · [tasarım](../.cursor/rules/04-frontend-tasarim.mdc)) (C-d).
 
 ## Teknoloji özeti
-Node.js 24 LTS · Next.js 16 · React 19 · TypeScript 5.9 · Tailwind CSS 4 · shadcn/ui · Recharts 3 · Zod 4 · PostgreSQL 17 (Neon) · Prisma ORM 7 · Better Auth 1 · AI SDK 7 + AI Gateway · Resend · Upstash · iyzico (sandbox) · Vitest 4 · Playwright · Vercel
+Node.js 24 LTS · Next.js 16 · React 19 · TypeScript 5.9 · Tailwind CSS 4 · shadcn/ui · Recharts 3 · Zod 4 · PostgreSQL 17 (Neon) · Prisma ORM 7 · Better Auth 1 · AI SDK 7 + Gemini / AI Gateway · Resend · Upstash · iyzico (sandbox) · Vitest 4 · Playwright · Vercel
 
 ## 4 Öncelikli İlke
 | Sıra | İlke | Kural dosyası | Her fazda kontrol |
@@ -60,5 +60,5 @@ Node.js 24 LTS · Next.js 16 · React 19 · TypeScript 5.9 · Tailwind CSS 4 · 
 ## İlerleme
 - [x] Faz 01 · [x] Faz 02 · [x] Faz 03 · [x] Faz 04 anahtar bekliyor · [x] Faz 05
 - [x] Faz 06 anahtar bekliyor · [x] Faz 07 · [x] Faz 08 · [x] Faz 09 anahtar bekliyor · [x] Faz 10
-- [x] Faz 11 · [x] Faz 12 · [x] Faz 13 · [x] Faz 14 anahtar bekliyor · [x] Faz 15 anahtar bekliyor
+- [x] Faz 11 · [x] Faz 12 · [x] Faz 13 · [x] Faz 14 anahtar bekliyor · [x] Faz 15
 - [ ] Faz 16 · [ ] Faz 17 · [ ] Faz 18 · [ ] Faz 19 · [ ] Faz 20
