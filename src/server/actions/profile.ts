@@ -5,6 +5,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
+import { accountDeleteGate } from "@/lib/account-delete";
 import { normalizeEmail, parseBudgetToMinor } from "@/lib/auth-rules";
 import { CURRENCY_CODES, toBase, type CurrencyCode } from "@/lib/calc";
 import { PRICE_MINOR_MAX } from "@/lib/money";
@@ -12,7 +13,7 @@ import { auth } from "@/server/auth";
 import { prisma } from "@/server/db";
 import { getUserFxRates } from "@/server/queries/fx";
 import { getUserSettings } from "@/server/queries/settings";
-import { requireUser } from "@/server/session";
+import { getSession, requireUser } from "@/server/session";
 import { syncBudgetNotification } from "@/server/budget-alerts";
 
 const profileSchema = z.object({
@@ -149,24 +150,62 @@ export async function deleteAccount(
   _prev: ProfileState,
   formData: FormData,
 ): Promise<ProfileState> {
-  const user = await requireUser();
+  const session = await getSession();
+  if (!session) {
+    redirect("/giris");
+  }
+
+  const user = session.user;
   const typedEmail = normalizeEmail(String(formData.get("confirmEmail") ?? ""));
+  const password = String(formData.get("password") ?? "");
 
   if (typedEmail !== normalizeEmail(user.email)) {
     return { error: "Hesabı silmek için e-posta adresini aynı şekilde yaz." };
   }
 
-  await prisma.$transaction([
-    prisma.subscription.deleteMany({ where: { userId: user.id } }),
-    prisma.notification.deleteMany({ where: { userId: user.id } }),
-    prisma.aiInsight.deleteMany({ where: { userId: user.id } }),
-    prisma.userSettings.deleteMany({ where: { userId: user.id } }),
-  ]);
-
-  await auth.api.deleteUser({
-    body: {},
-    headers: await headers(),
+  const credential = await prisma.account.findFirst({
+    where: {
+      userId: user.id,
+      providerId: "credential",
+      password: { not: null },
+    },
+    select: { id: true },
   });
+  const hasPassword = Boolean(credential);
+  const gate = accountDeleteGate({
+    hasPassword,
+    password,
+    sessionCreatedAt: new Date(session.session.createdAt),
+  });
+
+  if (!gate.ok) {
+    return {
+      error:
+        gate.reason === "password"
+          ? "Hesabı silmek için şifreni yaz."
+          : "Hesabı silmek için Google ile yeniden giriş yap.",
+    };
+  }
+
+  if (hasPassword) {
+    try {
+      await auth.api.verifyPassword({
+        body: { password },
+        headers: await headers(),
+      });
+    } catch {
+      return { error: "Şifre hatalı." };
+    }
+  }
+
+  try {
+    await auth.api.deleteUser({
+      body: hasPassword ? { password } : {},
+      headers: await headers(),
+    });
+  } catch {
+    return { error: "Hesap silinemedi. Verilerin duruyor." };
+  }
 
   redirect("/");
 }

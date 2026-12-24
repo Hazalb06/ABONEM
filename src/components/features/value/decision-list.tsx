@@ -17,7 +17,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import type { SubscriptionValue } from "@/lib/value";
+import { valueShareSetupHref, type SubscriptionValue } from "@/lib/value";
 import { applyValueDecision } from "@/server/actions/value";
 import { useT } from "@/components/i18n-provider";
 
@@ -125,9 +125,7 @@ export function DecisionList({
     <ul className="flex flex-col gap-4">
       {visible.map((item) => {
         const canApply =
-          item.decision === "CANCEL" ||
-          item.decision === "ON_DEMAND" ||
-          item.decision === "SHARE";
+          item.decision === "CANCEL" || item.decision === "ON_DEMAND";
         return (
           <li
             key={item.id}
@@ -173,14 +171,19 @@ export function DecisionList({
                       setConfirmId(item.id);
                       return;
                     }
-                    void apply(
-                      item,
-                      item.decision === "SHARE" ? "SHARE" : "ON_DEMAND",
-                    );
+                    void apply(item, "ON_DEMAND");
                   }}
                 >
                   {t("Uygula")}
                 </Button>
+              ) : null}
+              {item.decision === "SHARE" ? (
+                <Link
+                  href={valueShareSetupHref(item.id)}
+                  className={buttonVariants()}
+                >
+                  {t("Paylaşımı ayarla")}
+                </Link>
               ) : null}
               {item.yearlyOffer ? (
                 <Button

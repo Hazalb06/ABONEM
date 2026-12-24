@@ -254,33 +254,35 @@ async function SubscriptionDetailContent({
         <PlanCompareCard plans={planHints} rates={rates} />
       ) : null}
 
-      <SharedSubscriptionPanel
-        key={`${subscription.id}-${subscription.isShared}-${subscription.shareMode}-${subscription.sharedMembers.map((member) => `${member.id}:${member.shareMinor}`).join(",")}`}
-        subscriptionId={subscription.id}
-        priceMinor={subscription.priceMinor}
-        currency={subscription.currency}
-        rates={rates}
-        isShared={subscription.isShared}
-        shareMode={subscription.shareMode}
-        members={subscription.sharedMembers.map((member) => ({
-          id: member.id,
-          name: member.name,
-          shareMinor: member.shareMinor,
-          sharePercent: member.sharePercent,
-          paid: member.payments.some(
-            (payment) =>
-              payment.isPaid &&
-              toIsoDateUtc(payment.periodDate) ===
-                toIsoDateUtc(subscription.nextRenewalDate),
-          ),
-        }))}
-        maxMembers={currentPlan?.maxMembers ?? 0}
-        periodIso={toIsoDateUtc(subscription.nextRenewalDate)}
-        serviceName={subscription.service?.name ?? name}
-        planName={subscription.planName}
-        nextRenewalDate={toIsoDateUtc(subscription.nextRenewalDate)}
-        locked={!canShare}
-      />
+      <div id="ortak-abonelik" className="scroll-mt-20">
+        <SharedSubscriptionPanel
+          key={`${subscription.id}-${subscription.isShared}-${subscription.shareMode}-${subscription.sharedMembers.map((member) => `${member.id}:${member.shareMinor}`).join(",")}`}
+          subscriptionId={subscription.id}
+          priceMinor={subscription.priceMinor}
+          currency={subscription.currency}
+          rates={rates}
+          isShared={subscription.isShared}
+          shareMode={subscription.shareMode}
+          members={subscription.sharedMembers.map((member) => ({
+            id: member.id,
+            name: member.name,
+            shareMinor: member.shareMinor,
+            sharePercent: member.sharePercent,
+            paid: member.payments.some(
+              (payment) =>
+                payment.isPaid &&
+                toIsoDateUtc(payment.periodDate) ===
+                  toIsoDateUtc(subscription.nextRenewalDate),
+            ),
+          }))}
+          maxMembers={currentPlan?.maxMembers ?? 0}
+          periodIso={toIsoDateUtc(subscription.nextRenewalDate)}
+          serviceName={subscription.service?.name ?? name}
+          planName={subscription.planName}
+          nextRenewalDate={toIsoDateUtc(subscription.nextRenewalDate)}
+          locked={!canShare}
+        />
+      </div>
 
       <UsageEstimateForm
         subscriptionId={subscription.id}

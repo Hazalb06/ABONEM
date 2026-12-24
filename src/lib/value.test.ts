@@ -8,6 +8,8 @@ import {
   findShareOffer,
   findYearlyOffer,
   hasUsageInfo,
+  valueActionWritesRecord,
+  valueShareSetupHref,
   type CatalogPlanHint,
   type ValueInput,
 } from "@/lib/value";
@@ -431,3 +433,14 @@ describe("uç durumlar", () => {
     expect(offer?.monthlySaveMinor).toBeGreaterThan(0);
   });
 });
+
+describe("SHARE uygula", () => {
+  it("paylaş önerisinde kaydı değiştirmez ve ortak bölüme yönlendirir", () => {
+    expect(valueActionWritesRecord("SHARE")).toBe(false);
+    expect(valueActionWritesRecord("YEARLY")).toBe(true);
+    expect(valueShareSetupHref("sub-1")).toBe(
+      "/abonelikler/sub-1#ortak-abonelik",
+    );
+  });
+});
+

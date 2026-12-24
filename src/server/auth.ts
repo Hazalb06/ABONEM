@@ -6,6 +6,7 @@ import { nextCookies } from "better-auth/next-js";
 import { APIError, createAuthMiddleware } from "better-auth/api";
 
 import { normalizeEmail, passwordIssues } from "@/lib/auth-rules";
+import { REQUIRE_EMAIL_VERIFICATION_TO_SIGN_IN } from "@/lib/email-verification";
 import { getPrismaClient } from "@/server/db";
 import { sendAppEmail } from "@/server/email";
 import { getT } from "@/server/i18n";
@@ -60,6 +61,7 @@ export const auth = betterAuth({
     enabled: true,
     minPasswordLength: 8,
     maxPasswordLength: 128,
+    requireEmailVerification: REQUIRE_EMAIL_VERIFICATION_TO_SIGN_IN,
     revokeSessionsOnPasswordReset: true,
     sendResetPassword: async ({ user, url }) => {
       const t = await getT();
@@ -67,6 +69,18 @@ export const auth = betterAuth({
         to: user.email,
         subject: t("Abonem şifre sıfırlama"),
         text: `${t("Şifreni sıfırlamak için bu bağlantıyı aç:")} ${url}\n\n${t("Bu isteği sen yapmadıysan bu e-postayı yok sayabilirsin.")}`,
+      });
+    },
+  },
+  emailVerification: {
+    sendOnSignUp: true,
+    autoSignInAfterVerification: true,
+    sendVerificationEmail: async ({ user, url }) => {
+      const t = await getT();
+      await sendAppEmail({
+        to: user.email,
+        subject: t("Abonem e-posta doğrulama"),
+        text: `${t("E-postanı doğrulamak için bu bağlantıyı aç:")} ${url}\n\n${t("Bu isteği sen yapmadıysan bu e-postayı yok sayabilirsin.")}`,
       });
     },
   },
@@ -84,6 +98,7 @@ export const auth = betterAuth({
       "/sign-in/email": { window: 60, max: 5 },
       "/sign-up/email": { window: 60, max: 5 },
       "/request-password-reset": { window: 3600, max: 3 },
+      "/send-verification-email": { window: 3600, max: 3 },
     },
   },
   advanced: {

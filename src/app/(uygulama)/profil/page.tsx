@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { DeleteAccountDialog } from "@/components/features/auth/delete-account-dialog";
 import { ProfileForm } from "@/components/features/auth/profile-form";
 import { SignOutButton } from "@/components/features/auth/sign-out-button";
+import { VerifyEmailButton } from "@/components/features/auth/verify-email-button";
 import { ColorblindToggle } from "@/components/features/colorblind-toggle";
 import { PageFallback } from "@/components/features/page-fallback";
 import { PageHeader } from "@/components/features/page-header";
@@ -12,9 +13,13 @@ import { getUserSettings } from "@/server/queries/settings";
 import { PremiumManage } from "@/components/features/premium/premium-manage";
 import { isPremiumActive } from "@/lib/premium";
 import { getUserPlan } from "@/server/entitlements";
-import { getUserRole, requireUser } from "@/server/session";
+import { isAccountDeleteSessionFresh } from "@/lib/account-delete";
+import { shouldShowVerifyEmailButton } from "@/lib/email-verification";
+import { prisma } from "@/server/db";
+import { getSession, getUserRole } from "@/server/session";
 import { getT } from "@/server/i18n";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { buttonVariants } from "@/components/ui/button";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -30,13 +35,31 @@ function budgetInput(amountMinor: number | null | undefined): string {
   return formatMoney(amountMinor, "TRY").replace(" ₺", "");
 }
 
+function googleEnabled(): boolean {
+  return Boolean(
+    process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET,
+  );
+}
+
 async function ProfileContent() {
   const t = await getT();
-  const user = await requireUser();
-  const [settings, role, plan] = await Promise.all([
+  const session = await getSession();
+  if (!session) {
+    redirect("/giris");
+  }
+  const user = session.user;
+  const [settings, role, plan, credential] = await Promise.all([
     getUserSettings(user.id),
     getUserRole(user.id),
     getUserPlan(user.id),
+    prisma.account.findFirst({
+      where: {
+        userId: user.id,
+        providerId: "credential",
+        password: { not: null },
+      },
+      select: { id: true },
+    }),
   ]);
   const premiumActive = isPremiumActive(plan);
 
@@ -59,6 +82,17 @@ async function ProfileContent() {
         isStudent={settings?.isStudent ?? false}
         countOwnShareOnly={settings?.countOwnShareOnly ?? true}
       />
+      {shouldShowVerifyEmailButton(user.emailVerified) ? (
+        <section className="bg-card ring-foreground/10 flex flex-col gap-3 rounded-xl p-4 ring-1">
+          <h2 className="text-lg font-semibold">{t("E-posta doğrulama")}</h2>
+          <p className="text-muted-foreground text-sm text-pretty">
+            {t("E-postan henüz doğrulanmadı. Öğrenci indirimi için doğrula.")}
+          </p>
+          <VerifyEmailButton email={user.email} />
+        </section>
+      ) : (
+        <p className="text-success text-sm">{t("E-postan doğrulandı.")}</p>
+      )}
       <PremiumManage
         premiumActive={premiumActive}
         trial={plan.status === "TRIALING"}
@@ -78,7 +112,14 @@ async function ProfileContent() {
         <p className="text-muted-foreground text-sm text-pretty">
           {t("Hesabını silersen tüm verilerin kalıcı olarak kalkar.")}
         </p>
-        <DeleteAccountDialog email={user.email} />
+        <DeleteAccountDialog
+          email={user.email}
+          hasPassword={Boolean(credential)}
+          sessionFresh={isAccountDeleteSessionFresh(
+            new Date(session.session.createdAt),
+          )}
+          googleEnabled={googleEnabled()}
+        />
       </section>
     </div>
   );

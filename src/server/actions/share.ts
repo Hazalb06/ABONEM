@@ -40,6 +40,7 @@ function refreshSharePages(id: string) {
   revalidatePath("/panel");
   revalidatePath("/kar-zarar");
   revalidatePath("/analiz");
+  revalidatePath("/analiz/oneriler");
   revalidatePath("/takvim");
 }
 

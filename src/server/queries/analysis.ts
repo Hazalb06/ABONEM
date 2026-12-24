@@ -49,6 +49,8 @@ const analysisSelect = {
     select: {
       oldPriceMinor: true,
       newPriceMinor: true,
+      oldBillingCycle: true,
+      newBillingCycle: true,
       changedAt: true,
     },
   },
@@ -130,6 +132,8 @@ export const getAnalysisData = cache(
           share.full,
           share.counted,
         ),
+        oldBillingCycle: entry.oldBillingCycle,
+        newBillingCycle: entry.newBillingCycle,
         changedAt: entry.changedAt,
       }));
     });
