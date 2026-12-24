@@ -58,6 +58,19 @@ export const COST_SCORE_ZERO_AT_TRY_MINOR = 20_000;
 export const DECISIONS = ["KEEP", "ON_DEMAND", "SHARE", "CANCEL"] as const;
 export type DecisionKind = (typeof DECISIONS)[number];
 
+export const SHARE_SETUP_SECTION_ID = "ortak-abonelik";
+
+/** Paylaş önerisi kaydı değiştirmez; ortak abonelik bölümüne gider. */
+export function valueShareSetupHref(subscriptionId: string): string {
+  return `/abonelikler/${subscriptionId}#${SHARE_SETUP_SECTION_ID}`;
+}
+
+export function valueActionWritesRecord(
+  action: "CANCEL" | "ON_DEMAND" | "SHARE" | "YEARLY",
+): boolean {
+  return action !== "SHARE";
+}
+
 export const MATRIX_REGIONS = [
   "valuable",
   "costly-used",

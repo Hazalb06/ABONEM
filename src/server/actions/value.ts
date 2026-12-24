@@ -7,7 +7,6 @@ import { isVerifiedPriceDate } from "@/lib/price-catalog";
 import { subscriptionIdSchema } from "@/lib/subscription";
 import { prisma } from "@/server/db";
 import { getValuePageData } from "@/server/queries/value";
-import { hasFeature } from "@/server/entitlements";
 import { requireUser } from "@/server/session";
 import { syncBudgetNotification } from "@/server/budget-alerts";
 import { notifyPriceUpdated } from "@/server/price-alerts";
@@ -29,6 +28,7 @@ function refreshValuePages(id: string) {
   revalidatePath(`/abonelikler/${id}`);
   revalidatePath("/panel");
   revalidatePath("/analiz");
+  revalidatePath("/analiz/oneriler");
   revalidatePath("/takvim");
 }
 
@@ -100,6 +100,10 @@ export async function applyValueDecision(
     return { success: "Otomatik yenileme kapatıldı." };
   }
 
+  if (parsed.data.action === "SHARE") {
+    return { error: "Paylaşımı abonelik sayfasından ayarlayabilirsin." };
+  }
+
   if (!existing.serviceId) {
     return { error: "Bu öneri artık geçerli değil." };
   }
@@ -107,10 +111,7 @@ export async function applyValueDecision(
   const catalog = await prisma.servicePlan.findFirst({
     where: {
       serviceId: existing.serviceId,
-      name:
-        parsed.data.action === "SHARE"
-          ? item.shareOffer?.planName
-          : item.yearlyOffer?.planName,
+      name: item.yearlyOffer?.planName,
     },
     select: {
       name: true,
@@ -121,14 +122,7 @@ export async function applyValueDecision(
     },
   });
 
-  if (parsed.data.action === "SHARE") {
-    if (!(await hasFeature(user, "shared"))) {
-      return { error: "Bu özellik Premium ile açılır." };
-    }
-    if (item.decision !== "SHARE" || !item.shareOffer || !catalog) {
-      return { error: "Bu öneri artık geçerli değil." };
-    }
-  } else if (!item.yearlyOffer || !catalog) {
+  if (!item.yearlyOffer || !catalog) {
     return { error: "Bu öneri artık geçerli değil." };
   }
 
@@ -145,6 +139,8 @@ export async function applyValueDecision(
         subscriptionId: existing.id,
         oldPriceMinor: existing.priceMinor,
         newPriceMinor: catalog.priceMinor,
+        oldBillingCycle: existing.billingCycle,
+        newBillingCycle: catalog.billingCycle,
       },
     }),
     prisma.subscription.updateMany({
@@ -174,10 +170,5 @@ export async function applyValueDecision(
   await refreshSharedShares(existing.id, user.id);
   refreshValuePages(existing.id);
   await syncBudgetNotification(user.id);
-  return {
-    success:
-      parsed.data.action === "SHARE"
-        ? "Aile planına geçildi."
-        : "Yıllık plana geçildi.",
-  };
+  return { success: "Yıllık plana geçildi." };
 }

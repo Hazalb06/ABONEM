@@ -2,6 +2,23 @@
 
 Her faz bitince buraya bir kayıt eklenir. En yeni kayıt en üstte.
 
+## [Faz 15] Yapay zekâ: alternatif abonelik önerisi (24.12.2026)
+
+- Premium kullanıcı `/analiz/oneriler` sayfasında daha ucuz plan, öğrenci/aile/yıllık plan, muadil servis, paylaşım ve rotasyon önerisi görür
+- Modele yalnızca servis, plan, tutar ve kullanım sıklığı gider; ad, e-posta, not ve özel servis adı gitmez
+- Dönen her öneri katalogdaki doğrulanmış fiyatla sunucuda yeniden hesaplanır; eşleşmeyen atılır
+- Öğrenci planı yalnızca öğrenciye önerilir; fiyatı doğrulanmamış plan önerilmez
+- Sonuç `AiInsight` tablosunda saklanır; abonelik, fiyat, kur, kullanım veya dil değişince yenilenir
+- Anahtar yoksa veya model hata verirse sayfa bozulmaz, Faz 11 kural önerileri görünür
+- Günlük kota ve dakikalık hız sınırı sunucuda; ücretsiz kullanıcı uç noktayı çağırınca 403
+- "Uygula" önce onay ister ve yalnızca Abonem kaydının değişeceğini yazar
+- Paylaş önerisi kaydı değiştirmez; "Paylaşımı ayarla" abonelikteki ortak bölüme gider
+- Ücretsiz kullanıcı bulanık önizleme ve "Premium ile aç" görür
+- Hesap silme şifre veya taze Google oturumu ister; silme olmazsa veri durur
+- Harcama geçmişi o tarihteki ödeme döngüsünü kullanır
+- Kâr/zarar Paylaş önerisi de kaydı değiştirmez
+- Doğrulanmamış e-postaya doğrulama iletisi gider; giriş yine açıktır
+
 ## [Faz 14] Premium üyelik altyapısı (24.12.2026)
 
 - Aylık 49,99 ₺ ve yıllık 499,99 ₺ fiyat kartları; doğrulanmış `.edu.tr` e-postasına %50 indirim

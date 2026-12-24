@@ -181,12 +181,14 @@ model UsageEstimate {
 }
 
 model PriceHistory {
-  id             String       @id @default(cuid())
-  subscriptionId String
-  subscription   Subscription @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
-  oldPriceMinor  Int
-  newPriceMinor  Int
-  changedAt      DateTime     @default(now())
+  id               String        @id @default(cuid())
+  subscriptionId   String
+  subscription     Subscription  @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+  oldPriceMinor    Int
+  newPriceMinor    Int
+  oldBillingCycle  BillingCycle?
+  newBillingCycle  BillingCycle?
+  changedAt        DateTime      @default(now())
 
   @@index([subscriptionId, changedAt])
 }

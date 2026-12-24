@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 
 import { computeNextRenewalDate, parseIsoDateUtc } from "@/lib/calc";
+import { shouldRecordPriceHistory } from "@/lib/history";
 import { canAddCountedSubscription, isPremiumActive } from "@/lib/premium";
 import {
   firstZodError,
@@ -32,6 +33,7 @@ function refreshSubscriptionPages(id?: string) {
   revalidatePath("/abonelikler");
   revalidatePath("/panel");
   revalidatePath("/analiz");
+  revalidatePath("/analiz/oneriler");
   revalidatePath("/kar-zarar");
   revalidatePath("/takvim");
   if (id) {
@@ -332,16 +334,21 @@ export async function updateSubscription(
       }
     }
 
-    // Para birimi değişince eski ve yeni tutar kıyaslanamaz.
+    // Para birimi değişince eski ve yeni tutar kıyaslanamaz; döngü yine yazılır.
     if (
-      existing.currency === parsed.data.currency &&
-      existing.priceMinor !== parsed.data.priceMinor
+      shouldRecordPriceHistory({
+        currencyChanged: existing.currency !== parsed.data.currency,
+        priceChanged: existing.priceMinor !== parsed.data.priceMinor,
+        cycleChanged: existing.billingCycle !== parsed.data.billingCycle,
+      })
     ) {
       await tx.priceHistory.create({
         data: {
           subscriptionId: existing.id,
           oldPriceMinor: existing.priceMinor,
           newPriceMinor: parsed.data.priceMinor,
+          oldBillingCycle: existing.billingCycle,
+          newBillingCycle: parsed.data.billingCycle,
         },
       });
     }
@@ -539,6 +546,8 @@ export async function applyCatalogPrice(
         subscriptionId: existing.id,
         oldPriceMinor: existing.priceMinor,
         newPriceMinor: plan.priceMinor,
+        oldBillingCycle: existing.billingCycle,
+        newBillingCycle: existing.billingCycle,
       },
     }),
     prisma.subscription.updateMany({

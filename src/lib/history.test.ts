@@ -8,7 +8,9 @@ import {
   monthlySpendHistory,
   monthlySpendProjection,
   periodCategorySpend,
+  cycleAtDate,
   priceAtDate,
+  shouldRecordPriceHistory,
   type HistorySubscription,
   type PriceHistoryEntry,
 } from "@/lib/history";
@@ -145,6 +147,89 @@ describe("monthlySpendHistory", () => {
     );
 
     expect(series.find((item) => item.key === "2026-12")?.totalMinor).toBe(69040);
+  });
+
+  it("aylıktan yıllığa geçince geçmiş ayları eski döngüyle hesaplar", () => {
+    const subscription = sub({
+      id: "netflix",
+      priceMinor: 120000,
+      billingCycle: "YEARLY",
+      startDate: parseIsoDateUtc("2026-01-10")!,
+    });
+    const history: PriceHistoryEntry[] = [
+      {
+        subscriptionId: "netflix",
+        oldPriceMinor: 10000,
+        newPriceMinor: 120000,
+        oldBillingCycle: "MONTHLY",
+        newBillingCycle: "YEARLY",
+        changedAt: new Date("2026-06-15T00:00:00.000Z"),
+      },
+    ];
+
+    const series = monthlySpendHistory(
+      [subscription],
+      history,
+      12,
+      rates,
+      now,
+    );
+
+    expect(cycleAtDate(subscription, history, parseIsoDateUtc("2026-05-10")!)).toBe(
+      "MONTHLY",
+    );
+    expect(series.find((item) => item.key === "2026-04")?.totalMinor).toBe(10000);
+    expect(series.find((item) => item.key === "2026-05")?.totalMinor).toBe(10000);
+    expect(series.find((item) => item.key === "2026-06")?.totalMinor).toBe(10000);
+  });
+
+  it("döngüsü olmayan eski fiyat kaydını güncel döngüyle okur", () => {
+    const subscription = sub({
+      id: "legacy",
+      priceMinor: 10000,
+      billingCycle: "MONTHLY",
+      startDate: parseIsoDateUtc("2026-01-10")!,
+    });
+    const history: PriceHistoryEntry[] = [
+      {
+        subscriptionId: "legacy",
+        oldPriceMinor: 8000,
+        newPriceMinor: 10000,
+        changedAt: new Date("2026-06-15T00:00:00.000Z"),
+      },
+    ];
+
+    expect(cycleAtDate(subscription, history, parseIsoDateUtc("2026-05-10")!)).toBe(
+      "MONTHLY",
+    );
+    const series = monthlySpendHistory(
+      [subscription],
+      history,
+      12,
+      rates,
+      now,
+    );
+    expect(series.find((item) => item.key === "2026-05")?.totalMinor).toBe(8000);
+    expect(series.find((item) => item.key === "2026-07")?.totalMinor).toBe(10000);
+  });
+});
+
+describe("shouldRecordPriceHistory", () => {
+  it("yalnızca döngü değişince de geçmiş yazar", () => {
+    expect(
+      shouldRecordPriceHistory({
+        currencyChanged: false,
+        priceChanged: false,
+        cycleChanged: true,
+      }),
+    ).toBe(true);
+    expect(
+      shouldRecordPriceHistory({
+        currencyChanged: true,
+        priceChanged: true,
+        cycleChanged: false,
+      }),
+    ).toBe(false);
   });
 });
 

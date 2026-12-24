@@ -43,7 +43,7 @@ Hazal'ın istekleri ve fikirleri (23.12.2026). Her madde, yanında yazan fazda y
 
 ## Faz 15: Yapay zekâ önerisi
 
-- [ ] "Şu aboneliği bırakırsan ayda şu kadar kazanırsın" önerisi
+- [x] "Şu aboneliği bırakırsan ayda şu kadar kazanırsın" önerisi
 
 ## Faz 16: Rapor
 

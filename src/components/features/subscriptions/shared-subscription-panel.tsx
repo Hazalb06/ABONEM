@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 
@@ -79,6 +79,14 @@ export function SharedSubscriptionPanel({
 }) {
   const t = useT();
   const router = useRouter();
+
+  // Öneri kartından gelince sayfa geç yüklense de ortak bölüme iner.
+  useEffect(() => {
+    if (window.location.hash === "#ortak-abonelik") {
+      document.getElementById("ortak-abonelik")?.scrollIntoView();
+    }
+  }, []);
+
   const [shared, setShared] = useState(isShared);
   const [mode, setMode] = useState<ShareMode>(shareMode);
   const [ownerPercent, setOwnerPercent] = useState(() => {
