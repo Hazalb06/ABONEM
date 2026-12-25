@@ -2,14 +2,17 @@
 
 Her faz bitince buraya bir kayıt eklenir. En yeni kayıt en üstte.
 
-## [Faz 15] Yapay zekâ: alternatif abonelik önerisi (24.12.2026)
+## [Faz 15] Yapay zekâ: alternatif abonelik önerisi (25.12.2026)
 
+- Google Gemini anahtarı varsa öneri doğrudan Gemini'den gelir; yoksa mevcut AI Gateway yolu çalışır
 - Premium kullanıcı `/analiz/oneriler` sayfasında daha ucuz plan, öğrenci/aile/yıllık plan, muadil servis, paylaşım ve rotasyon önerisi görür
 - Modele yalnızca servis, plan, tutar ve kullanım sıklığı gider; ad, e-posta, not ve özel servis adı gitmez
 - Dönen her öneri katalogdaki doğrulanmış fiyatla sunucuda yeniden hesaplanır; eşleşmeyen atılır
 - Öğrenci planı yalnızca öğrenciye önerilir; fiyatı doğrulanmamış plan önerilmez
 - Sonuç `AiInsight` tablosunda saklanır; abonelik, fiyat, kur, kullanım veya dil değişince yenilenir
 - Anahtar yoksa veya model hata verirse sayfa bozulmaz, Faz 11 kural önerileri görünür
+- Hata olursa sunucu loguna yalnızca hata türü ve HTTP kodu yazılır
+- Gizlilik ve KVKK sayfalarında öneri için Gemini'ye giden alanlar ve ücretsiz katman kullanımı yazar
 - Günlük kota ve dakikalık hız sınırı sunucuda; ücretsiz kullanıcı uç noktayı çağırınca 403
 - "Uygula" önce onay ister ve yalnızca Abonem kaydının değişeceğini yazar
 - Paylaş önerisi kaydı değiştirmez; "Paylaşımı ayarla" abonelikteki ortak bölüme gider

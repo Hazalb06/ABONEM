@@ -86,6 +86,7 @@
   "Oturum çerezi httpOnly olur; tarayıcı betikleri bu çerezi okuyamaz. Giriş yaptığında oturumun güvenli şekilde tutulur.": "セッションCookieはhttpOnlyで、ブラウザのスクリプトからは読めません。ログイン状態は安全に保持されます。",
   "Üçüncü taraflar": "第三者",
   "Google ile giriş seçersen Google kimlik doğrulaması kullanılır. Şifre sıfırlama e-postası için e-posta sağlayıcısı kullanılabilir.": "Googleでログインする場合はGoogle認証を使います。パスワード再設定メールの送信にメール事業者を使うことがあります。",
+  "Premium öneri için servis, plan, tutar ve kullanım sıklığı Google Gemini'ye gider. Adın ve e-postan gitmez. Ücretsiz katmanda Google bu veriyi ürün geliştirmede kullanabilir.": "Premiumの提案では、サービス、プラン、金額、利用頻度がGoogle Geminiに送られます。名前とメールは送られません。無料枠では、Googleがこのデータを製品改善に使うことがあります。",
   "Saklama ve silme": "保存と削除",
   "Hesabını sildiğinde profil, oturum ve abonelik kayıtların silinir.": "アカウントを削除すると、プロフィール・セッション・サブスクの記録も削除されます。",
   "KVKK aydınlatma metni": "個人データ保護に関する通知（KVKK）",
