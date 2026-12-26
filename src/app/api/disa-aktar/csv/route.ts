@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { hasFeature } from "@/server/entitlements";
+import { getT } from "@/server/i18n";
 import { buildSubscriptionsCsv } from "@/server/queries/export";
 import { getSession } from "@/server/session";
 
@@ -17,7 +18,7 @@ export async function GET() {
     );
   }
 
-  const csv = await buildSubscriptionsCsv(session.user.id);
+  const csv = await buildSubscriptionsCsv(session.user.id, await getT());
   return new NextResponse(csv, {
     status: 200,
     headers: {

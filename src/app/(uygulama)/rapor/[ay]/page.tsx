@@ -6,7 +6,7 @@ import { PageFallback } from "@/components/features/page-fallback";
 import { ReportView } from "@/components/features/report/report-view";
 import { PremiumLock } from "@/components/features/premium/premium-lock";
 import { PageHeader } from "@/components/features/page-header";
-import { parseMonthKey } from "@/lib/history";
+import { currentMonthKey, parseMonthKey } from "@/lib/history";
 import { hasFeature } from "@/server/entitlements";
 import { getT } from "@/server/i18n";
 import { getMonthlyReportPageData } from "@/server/queries/report";
@@ -25,7 +25,7 @@ async function ReportMonthContent({
   const t = await getT();
   const user = await requireUser();
   const { ay } = await params;
-  if (!parseMonthKey(ay)) {
+  if (!parseMonthKey(ay) || ay > currentMonthKey()) {
     notFound();
   }
 

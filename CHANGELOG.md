@@ -2,6 +2,18 @@
 
 Her faz bitince buraya bir kayıt eklenir. En yeni kayıt en üstte.
 
+## [Faz 16] Kontrol sonrası düzeltmeler (26.12.2026)
+
+- CSV'de tutar kuruş yerine lira yazar (389,99); Türkçe Excel'de sütunlara ayrılır, başlık ve durumlar seçilen dildedir
+- Asistan "En pahalı aboneliğim hangisi?" gibi soruları ve diğer dilleri reddetmez; yapay zekâ hata verirse hazır özet görünür
+- Yapay zekâ yorumu kur veya kullanım değişince değil, ayda bir üretilir; içinde sayı olan yorum atılır
+- Ay bitince o ayın son raporu saklanır; gelecek ay ve yıl açılmaz
+- Son 6 ayın karşılaştırma tablosu eklendi; önerilerde abonelik adı yazar
+- "Yılın aboneliği" son 30 güne değil, o yılın kullanım işaretlerine bakar
+- Kullanım bilgisi olmayan abonelik en az değer veren seçilmez
+- JSON dosyasına fiyat geçmişi, paylaşım, plan ve ödeme kayıtları eklendi; kullanıcının yazdığı plan adı modele gitmez
+- Rapor yorumları 10 dilde; yazdırma koyu temada da beyaz
+
 ## [Faz 16] Yapay zekâ: detaylı tasarruf raporu ve dışa aktarma (26.12.2026)
 
 - Premium kullanıcı `/rapor` sayfasında aylık tasarruf raporu, sağlık skoru yorumu ve 3 uygulanabilir öneri görür

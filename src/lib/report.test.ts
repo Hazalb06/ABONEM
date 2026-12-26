@@ -4,8 +4,12 @@ import { parseIsoDateUtc, type FxRates } from "@/lib/calc";
 import type { HistorySubscription } from "@/lib/history";
 import {
   buildMonthlyReportNumbers,
+  buildMonthRows,
   buildYearSummary,
+  isNumberFree,
   isReportInsightHash,
+  pickExtremes,
+  validateReportComments,
   isSuggestionInsightHash,
   reportInsightHash,
   reportPayloadHasPersonalData,
@@ -150,7 +154,6 @@ describe("aylık rapor", () => {
     });
     const payload = buildReportModelPayload({
       locale: "tr",
-      currency: "TRY",
       monthKey: "2026-12",
       numbers,
       catalogNames: { netflix: null },
@@ -186,5 +189,77 @@ describe("yılın aboneliği", () => {
     expect(summary.total.totalMinor).toBeGreaterThan(0);
     expect(summary.mostUsed?.name).toBe("Spotify");
     expect(summary.mostUsed?.usageCount).toBe(40);
+  });
+
+  it("kullanım işareti yoksa kimseyi seçmez", () => {
+    const summary = buildYearSummary({
+      year: 2026,
+      historySubs: [],
+      priceHistory: [],
+      usageById: { a: { name: "A", usageCount: 0 } },
+      rates,
+      now,
+    });
+    expect(summary.mostUsed).toBeNull();
+  });
+});
+
+describe("rapor ayrıntıları", () => {
+  it("son altı ayı farklarıyla verir", () => {
+    const rows = buildMonthRows({
+      monthKey: "2026-12",
+      historySubs: [
+        historySub({
+          id: "a",
+          priceMinor: 120000,
+          billingCycle: "YEARLY",
+          startDate: parseIsoDateUtc("2026-11-10")!,
+        }),
+      ],
+      priceHistory: [],
+      rates,
+      now,
+    });
+    expect(rows).toHaveLength(6);
+    expect(rows.slice(-3)).toEqual([
+      { monthKey: "2026-10", totalMinor: 0, deltaMinor: 0 },
+      { monthKey: "2026-11", totalMinor: 10000, deltaMinor: 10000 },
+      { monthKey: "2026-12", totalMinor: 10000, deltaMinor: 0 },
+    ]);
+  });
+
+  it("rakam içeren yapay zekâ yorumunu atar", () => {
+    expect(isNumberFree("Ayda 389,99 ₺")).toBe(false);
+    const result = validateReportComments(
+      {
+        summary: "İyi gidiyor.",
+        items: [
+          { id: "a", comment: "Sık kullanıyorsun." },
+          { id: "b", comment: "Ayda 38999 ödüyorsun." },
+        ],
+      },
+      new Set(["a", "b"]),
+    );
+    expect(result?.items.map((item) => item.id)).toEqual(["a"]);
+  });
+
+  it("kullanım bilgisi olmayan aboneliği en düşük saymaz", () => {
+    const item = (id: string, score: number, hasUsageInfo: boolean) => ({
+      id,
+      name: id,
+      score,
+      hasUsageInfo,
+      decision: "KEEP" as const,
+      monthlyMinor: 0,
+      usageCount: 0,
+      comment: "",
+    });
+    const result = pickExtremes([
+      item("a", 90, true),
+      item("b", 50, true),
+      item("c", 5, false),
+    ]);
+    expect(result.mostValuable?.id).toBe("a");
+    expect(result.leastValuable?.id).toBe("b");
   });
 });

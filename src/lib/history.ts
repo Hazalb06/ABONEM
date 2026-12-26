@@ -606,8 +606,10 @@ export function monthlyEquivalentSpend(
     if (!equivalentActiveOn(subscription, snapshot)) {
       continue;
     }
-    const price = priceAtDate(subscription, priceHistory, snapshot);
-    const cycle = cycleAtDate(subscription, priceHistory, snapshot);
+    // Gün içinde yapılan fiyat değişikliği de o güne sayılır.
+    const endOfDay = new Date(snapshot.getTime() + 86_400_000 - 1);
+    const price = priceAtDate(subscription, priceHistory, endOfDay);
+    const cycle = cycleAtDate(subscription, priceHistory, endOfDay);
     const converted = convertSpend(
       toMonthly(price, cycle),
       subscription.currency,

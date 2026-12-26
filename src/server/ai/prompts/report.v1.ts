@@ -6,7 +6,7 @@ export const REPORT_PROMPT_VERSION = "report.v1";
 
 export const REPORT_INSTRUCTIONS = [
   "Sen Abonem için aylık tasarruf raporu yorumu yazan bir yardımcısın.",
-  "Rakamları sen hesaplama. Verilen JSON içindeki tutar, skor ve kararları kullan.",
+  "Hiçbir metinde rakam, tutar, yüzde veya para birimi yazma; rakamları uygulama gösterir. Verilen skor ve kararları kullan.",
   "Her abonelik için 1-2 cümle kişisel değerlendirme yaz.",
   "Kullanım bilgisi yoksa bırak veya iptal önerme.",
   "Karar CANCEL değilse bırak deme.",
@@ -18,7 +18,7 @@ export const REPORT_INSTRUCTIONS = [
 export function buildReportPrompt(payload: ReportModelPayload): string {
   return [
     `Sürüm: ${REPORT_PROMPT_VERSION}`,
-    "Aşağıdaki JSON dışında bilgi kullanma. Tutarlar kuruştur.",
+    "Aşağıdaki JSON dışında bilgi kullanma.",
     JSON.stringify(payload),
   ].join("\n");
 }

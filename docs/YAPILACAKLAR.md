@@ -61,6 +61,7 @@ Hazal'ın istekleri ve fikirleri (23.12.2026). Her madde, yanında yazan fazda y
 
 ## Sonraya
 
+- [ ] En son: ücretsiz sürümü genişletme (bütçe uyarıları, Excel'e aktarma ve ayda bir yorumsuz rapor ücretsiz; yapay zekâ ve sınırsız abonelik Premium'da kalır)
 - [ ] E-posta kutusundaki faturadan aboneliği kendiliğinden ekleme
 - [ ] Ülkeye göre farklı hazır fiyatlar
 - [ ] Maaşa göre hesap: "Bu abonelik ayda şu kadar saatlik emeğine mal oluyor" (bütçe bölümüne ek). Hazal: en son eklenecek

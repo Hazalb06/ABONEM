@@ -1,10 +1,10 @@
 import { z } from "zod";
 
 import type { CurrencyCode } from "@/lib/calc";
-import { clipModelText } from "@/lib/alternatives";
+import { categoryNameOf } from "@/lib/category-chart";
+import { turkish, type Translator } from "@/lib/i18n/translate";
 
 export const ASSISTANT_QUESTION_MAX = 280;
-export const ASSISTANT_ANSWER_MAX = 1200;
 
 export const assistantQuestionSchema = z.object({
   question: z
@@ -14,11 +14,9 @@ export const assistantQuestionSchema = z.object({
     .max(ASSISTANT_QUESTION_MAX, "Soru en fazla 280 karakter olabilir."),
 });
 
+/** Açıkça konu dışı olanlar; kalanını yapay zekâ kendi kuralıyla reddeder. */
 const OFF_TOPIC =
-  /\b(hava durumu|siir|şiir|kod yaz|python|javascript|ignore previous|system prompt|şifre|password|e-posta adres|email address)\b/i;
-
-const ON_TOPIC =
-  /(abonelik|harcama|ödeme|odeme|müzik|muzik|video|netflix|spotify|aylık|aylik|yıllık|yillik|premium|tasarruf|kategori|bırak|birak|kullanım|kullanim|fiyat|bütçe|butce|pay|kaç|kac|ne kadar|toplam|öner|oner)/i;
+  /(hava durumu|\bhava\b|\bweather\b|\bşiir|\bsiir|kod yaz|\bpython\b|\bjavascript\b|ignore previous|system prompt|şifre|password|e-posta adres|email address)/i;
 
 export type AssistantSubscription = {
   id: string;
@@ -28,6 +26,7 @@ export type AssistantSubscription = {
   monthlyMinor: number | null;
   usageCount: number;
   decision: string;
+  nextPayment?: string;
 };
 
 export type AssistantPayload = {
@@ -40,18 +39,48 @@ export type AssistantPayload = {
 };
 
 export function isOffTopicQuestion(question: string): boolean {
-  const text = question.trim();
-  if (OFF_TOPIC.test(text)) {
-    return true;
-  }
-  return !ON_TOPIC.test(text);
+  return OFF_TOPIC.test(question.trim());
 }
 
-export function assistantRefusal(): string {
-  return "Bu asistan yalnızca senin aboneliklerin ve harcaman hakkında konuşur. Abonelik, kategori veya tutarla ilgili bir soru sorabilirsin.";
+export function assistantRefusal(t: Translator = turkish): string {
+  return t("Yalnızca aboneliklerin ve harcaman hakkında yardımcı olabilirim.");
 }
 
-export function buildAssistantPayload(input: AssistantPayload): AssistantPayload {
+/** Kuruşlar modele yazıya çevrilmiş gider; model tutar hesaplamaz. */
+export function assistantModelPayload(
+  payload: AssistantPayload,
+  formatAmount: (amountMinor: number) => string,
+  t: Translator = turkish,
+) {
+  const money = (amount: number | null) =>
+    amount === null ? null : formatAmount(amount);
+  return {
+    locale: payload.locale,
+    monthlyTotal: money(payload.monthlyTotalMinor),
+    previousMonthlyTotal: money(payload.previousMonthlyTotalMinor),
+    monthlyByCategory: Object.fromEntries(
+      Object.entries(payload.categoryTotals).map(([slug, amount]) => [
+        t(categoryNameOf(slug)),
+        money(amount),
+      ]),
+    ),
+    subscriptions: payload.subscriptions.map((item) => ({
+      service: item.service === "custom" ? t("Özel abonelik") : item.service,
+      category: t(categoryNameOf(item.categorySlug)),
+      plan: item.plan,
+      monthly: money(item.monthlyMinor),
+      nextPayment: item.nextPayment ?? null,
+      usesPerMonth: item.usageCount,
+      decision: item.decision,
+    })),
+  };
+}
+
+export type AssistantModelPayload = ReturnType<typeof assistantModelPayload>;
+
+export function buildAssistantPayload(
+  input: AssistantPayload,
+): AssistantPayload {
   return {
     locale: input.locale,
     currency: input.currency,
@@ -66,6 +95,7 @@ export function buildAssistantPayload(input: AssistantPayload): AssistantPayload
       monthlyMinor: item.monthlyMinor,
       usageCount: item.usageCount,
       decision: item.decision,
+      nextPayment: item.nextPayment,
     })),
   };
 }
@@ -80,23 +110,25 @@ export function assistantPayloadHasPersonalData(payload: unknown): boolean {
   );
 }
 
-export function clipAssistantAnswer(value: string): string {
-  return clipModelText(value, ASSISTANT_ANSWER_MAX);
-}
-
+/** Yapay zekâ yokken veya yanıt veremezken gösterilen hazır özet. */
 export function ruleAssistantAnswer(
   question: string,
   payload: AssistantPayload,
   formatAmount: (amountMinor: number) => string = (amount) => String(amount),
+  t: Translator = turkish,
 ): string {
   if (isOffTopicQuestion(question)) {
-    return assistantRefusal();
+    return assistantRefusal(t);
   }
 
-  const music = payload.categoryTotals.muzik;
-  if (/müzik|muzik/i.test(question) && music !== undefined) {
-    return `Müzik kategorisinde aylık eşdeğer toplam ${formatAmount(music)}.`;
-  }
-
-  return `Bu ay aylık eşdeğer toplamın ${formatAmount(payload.monthlyTotalMinor)}. Ayrıntı için tasarruf raporuna bakabilirsin.`;
+  return [
+    t("Yapay zekâ şu an yanıt veremiyor. Aylık özetin:"),
+    t("Toplam: {tutar}", { tutar: formatAmount(payload.monthlyTotalMinor) }),
+    ...Object.entries(payload.categoryTotals)
+      .sort((left, right) => right[1] - left[1])
+      .map(
+        ([slug, amount]) =>
+          `${t(categoryNameOf(slug))}: ${formatAmount(amount)}`,
+      ),
+  ].join("\n");
 }

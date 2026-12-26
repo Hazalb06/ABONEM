@@ -1,7 +1,8 @@
 import { z } from "zod";
 
 import { clipModelText } from "@/lib/alternatives";
-import type { CurrencyCode, FxRates, MoneyTotal } from "@/lib/calc";
+import type { FxRates, MoneyTotal } from "@/lib/calc";
+import { turkish, type Translator } from "@/lib/i18n/translate";
 import {
   billedSpendBySubscription,
   billedSpendInRange,
@@ -15,6 +16,7 @@ import {
 } from "@/lib/history";
 import {
   buildValueReport,
+  DECISIONS,
   type DecisionKind,
   type ValueInput,
   type ValueReport,
@@ -24,6 +26,7 @@ export const REPORT_INSIGHT_PREFIX = "report:";
 export const REPORT_COMMENT_MAX = 280;
 export const REPORT_SUMMARY_MAX = 400;
 export const REPORT_SUGGESTION_LIMIT = 3;
+export const REPORT_COMPARE_MONTHS = 6;
 
 export const reportCommentSchema = z.object({
   summary: z.string().trim().min(1).max(REPORT_SUMMARY_MAX),
@@ -39,9 +42,32 @@ export const reportCommentSchema = z.object({
 
 export type ReportComments = z.infer<typeof reportCommentSchema>;
 
+/** Ay bitince skorlar değişmesin diye raporun son hâli de saklanır. */
 export const cachedReportSchema = z.object({
   source: z.enum(["ai", "rules"]),
-  comments: reportCommentSchema,
+  comments: reportCommentSchema.extend({ summary: z.string() }),
+  currency: z.string(),
+  health: z.array(
+    z.object({
+      id: z.string(),
+      name: z.string(),
+      score: z.number(),
+      decision: z.enum(DECISIONS),
+      hasUsageInfo: z.boolean(),
+      monthlyMinor: z.number().int().nullable(),
+      usageCount: z.number(),
+      comment: z.string(),
+    }),
+  ),
+  suggestions: z.array(
+    z.object({
+      id: z.string(),
+      name: z.string(),
+      title: z.string(),
+      reason: z.string(),
+      monthlySaveMinor: z.number().int(),
+    }),
+  ),
 });
 
 export type CachedReport = z.infer<typeof cachedReportSchema>;
@@ -59,6 +85,7 @@ export type ReportHealthItem = {
 
 export type ReportSuggestion = {
   id: string;
+  name: string;
   title: string;
   reason: string;
   monthlySaveMinor: number;
@@ -95,7 +122,11 @@ export type YearSummary = {
   } | null;
 };
 
-export function reportInsightHash(kind: "month" | "year", period: string, fingerprint: string): string {
+export function reportInsightHash(
+  kind: "month" | "year",
+  period: string,
+  fingerprint: string,
+): string {
   return `${REPORT_INSIGHT_PREFIX}${kind}:${period}:${fingerprint}`;
 }
 
@@ -107,43 +138,51 @@ export function isSuggestionInsightHash(hash: string): boolean {
   return !isReportInsightHash(hash);
 }
 
-function ruleComment(item: {
-  score: number;
-  decision: DecisionKind;
-  hasUsageInfo: boolean;
-}): string {
+function ruleComment(
+  item: { score: number; decision: DecisionKind; hasUsageInfo: boolean },
+  t: Translator,
+): string {
+  const skor = { skor: item.score };
   if (!item.hasUsageInfo) {
-    return "Kullanım bilgisi yok. Skor kararıyla çelişmemek için bırak önerisi yok.";
+    return t("Kullanım bilgisi girilmediği için iptal önerilmez.");
   }
   if (item.decision === "CANCEL") {
-    return `Değer skoru ${item.score}. Kullanıma göre bırakmayı düşünebilirsin.`;
+    return t("Değer skoru {skor}. İptal etmeyi düşünebilirsin.", skor);
   }
   if (item.decision === "SHARE") {
-    return `Değer skoru ${item.score}. Paylaşmak maliyeti düşürebilir.`;
+    return t("Değer skoru {skor}. Paylaşmak maliyeti düşürebilir.", skor);
   }
   if (item.decision === "ON_DEMAND") {
-    return `Değer skoru ${item.score}. İhtiyaç oldukça kullanmak daha uygun olabilir.`;
+    return t("Değer skoru {skor}. İhtiyaç oldukça kullanabilirsin.", skor);
   }
-  return `Değer skoru ${item.score}. Kullanımına göre tutmak mantıklı görünüyor.`;
+  return t("Değer skoru {skor}. Tutmak mantıklı görünüyor.", skor);
+}
+
+/** Rakamlar koddan gelir; içinde sayı veya para simgesi olan yorum atılır. */
+export function isNumberFree(text: string): boolean {
+  return !/[\p{Nd}\p{Sc}%]/u.test(text);
 }
 
 export function ruleReportComments(
-  health: Array<Pick<ReportHealthItem, "id" | "score" | "decision" | "hasUsageInfo">>,
+  health: Array<
+    Pick<ReportHealthItem, "id" | "score" | "decision" | "hasUsageInfo">
+  >,
   comparison: MonthComparison | null,
+  t: Translator = turkish,
 ): ReportComments {
   const summary = comparison
     ? comparison.deltaMinor === 0
-      ? "Bu ay geçen ayla aynı aylık eşdeğer harcama görünüyor."
+      ? t("Bu ay harcaman geçen ayla aynı.")
       : comparison.deltaMinor > 0
-        ? "Bu ay geçen aya göre aylık eşdeğer harcama artmış."
-        : "Bu ay geçen aya göre aylık eşdeğer harcama azalmış."
-    : "Bu ayın rakamları aşağıda. Öneriler kurala göre hazırlandı.";
+        ? t("Bu ay harcaman geçen aya göre arttı.")
+        : t("Bu ay harcaman geçen aya göre azaldı.")
+    : "";
 
   return {
     summary,
     items: health.map((item) => ({
       id: item.id,
-      comment: ruleComment(item),
+      comment: ruleComment(item, t),
     })),
   };
 }
@@ -151,6 +190,7 @@ export function ruleReportComments(
 export function applyReportComments(
   health: ReportHealthItem[],
   comments: ReportComments,
+  t: Translator = turkish,
 ): { summary: string; health: ReportHealthItem[] } {
   const byId = new Map(comments.items.map((item) => [item.id, item.comment]));
   return {
@@ -158,7 +198,7 @@ export function applyReportComments(
     health: health.map((item) => ({
       ...item,
       comment: clipModelText(
-        byId.get(item.id) ?? ruleComment(item),
+        byId.get(item.id) ?? ruleComment(item, t),
         REPORT_COMMENT_MAX,
       ),
     })),
@@ -176,7 +216,7 @@ export function validateReportComments(
   return {
     summary: clipModelText(parsed.data.summary, REPORT_SUMMARY_MAX),
     items: parsed.data.items
-      .filter((item) => allowedIds.has(item.id))
+      .filter((item) => allowedIds.has(item.id) && isNumberFree(item.comment))
       .map((item) => ({
         id: item.id,
         comment: clipModelText(item.comment, REPORT_COMMENT_MAX),
@@ -184,22 +224,23 @@ export function validateReportComments(
   };
 }
 
-function pickExtremes(health: ReportHealthItem[]): {
+export function pickExtremes(health: ReportHealthItem[]): {
   mostValuable: ReportHealthItem | null;
   leastValuable: ReportHealthItem | null;
 } {
-  if (health.length === 0) {
-    return { mostValuable: null, leastValuable: null };
-  }
-  const ranked = [...health].sort((left, right) => {
-    if (right.score !== left.score) {
-      return right.score - left.score;
-    }
-    return left.name.localeCompare(right.name, "tr");
-  });
+  // Kullanım bilgisi girilmemiş aboneliğin skoru karşılaştırılmaz.
+  const ranked = health
+    .filter((item) => item.hasUsageInfo)
+    .sort((left, right) => {
+      if (right.score !== left.score) {
+        return right.score - left.score;
+      }
+      return left.name.localeCompare(right.name, "tr");
+    });
   return {
     mostValuable: ranked[0] ?? null,
-    leastValuable: ranked[ranked.length - 1] ?? null,
+    leastValuable:
+      ranked.length > 1 ? (ranked[ranked.length - 1] ?? null) : null,
   };
 }
 
@@ -217,6 +258,7 @@ export function reportSuggestionsFromValue(
     ) {
       suggestions.push({
         id: `cancel:${item.id}`,
+        name: item.name,
         title: "Bu aboneliği bırakmayı düşünebilirsin",
         reason: "Kullanımına göre bu abonelik şu an az değer veriyor.",
         monthlySaveMinor: item.monthlyMinor,
@@ -225,6 +267,7 @@ export function reportSuggestionsFromValue(
     if (item.yearlyOffer && item.yearlyOffer.monthlySaveMinor > 0) {
       suggestions.push({
         id: `yearly:${item.id}`,
+        name: item.name,
         title: "Yıllık plana geçmeyi düşünebilirsin",
         reason: "Katalogdaki yıllık plan aylık eşdeğerde daha ucuz.",
         monthlySaveMinor: item.yearlyOffer.monthlySaveMinor,
@@ -236,6 +279,7 @@ export function reportSuggestionsFromValue(
       if (save > 0) {
         suggestions.push({
           id: `share:${item.id}`,
+          name: item.name,
           title: "Paylaşmayı düşünebilirsin",
           reason: "Kişi başı maliyet paylaşınca daha düşük.",
           monthlySaveMinor: save,
@@ -256,6 +300,7 @@ export function buildMonthlyReportNumbers(input: {
   valueInputs: ValueInput[];
   rates: FxRates;
   now?: Date;
+  t?: Translator;
 }): MonthlyReportNumbers {
   const now = input.now ?? new Date();
   const parsed = parseMonthKey(input.monthKey);
@@ -309,7 +354,7 @@ export function buildMonthlyReportNumbers(input: {
     hasUsageInfo: item.hasUsageInfo,
     monthlyMinor: item.monthlyMinor,
     usageCount: item.usageCount,
-    comment: ruleComment(item),
+    comment: ruleComment(item, input.t ?? turkish),
   }));
   const extremes = pickExtremes(health);
 
@@ -331,6 +376,47 @@ export function buildMonthlyReportNumbers(input: {
     suggestions: reportSuggestionsFromValue(value),
     missingRate: total.missingRate || Boolean(previous?.missingRate),
   };
+}
+
+export type ReportMonthRow = {
+  monthKey: string;
+  totalMinor: number;
+  deltaMinor: number;
+};
+
+/** Seçilen ayda biten son aylar, aylık karşılıklarıyla. */
+export function buildMonthRows(input: {
+  monthKey: string;
+  historySubs: HistorySubscription[];
+  priceHistory: PriceHistoryEntry[];
+  rates: FxRates;
+  now?: Date;
+}): ReportMonthRow[] {
+  const totals: Array<{ monthKey: string; totalMinor: number }> = [];
+  let key: string | null = input.monthKey;
+  while (key && totals.length <= REPORT_COMPARE_MONTHS) {
+    const parsed = parseMonthKey(key);
+    if (!parsed) {
+      break;
+    }
+    totals.unshift({
+      monthKey: key,
+      totalMinor: monthlyEquivalentSpend(
+        input.historySubs,
+        input.priceHistory,
+        parsed.year,
+        parsed.month,
+        input.rates,
+        input.now,
+      ).totalMinor,
+    });
+    key = previousMonthKey(key);
+  }
+  // İlk ay yalnızca farkı hesaplamak içindir.
+  return totals.slice(1).map((row, index) => ({
+    ...row,
+    deltaMinor: row.totalMinor - (totals[index]?.totalMinor ?? 0),
+  }));
 }
 
 export function buildYearSummary(input: {
@@ -362,6 +448,9 @@ export function buildYearSummary(input: {
   let mostUsed: YearSummary["mostUsed"] = null;
   for (const [id, usage] of Object.entries(input.usageById)) {
     const billedMinor = billedById.get(id) ?? 0;
+    if (usage.usageCount <= 0) {
+      continue;
+    }
     if (
       !mostUsed ||
       usage.usageCount > mostUsed.usageCount ||
@@ -387,15 +476,12 @@ export function buildYearSummary(input: {
 
 export type ReportModelPayload = {
   locale: string;
-  currency: CurrencyCode;
   monthKey: string;
-  monthlyTotalMinor: number;
-  previousMonthlyTotalMinor: number | null;
+  trend: "up" | "down" | "same" | "unknown";
   subscriptions: Array<{
     id: string;
     service: string;
     plan: string;
-    monthlyMinor: number | null;
     score: number;
     decision: DecisionKind;
     usageCount: number;
@@ -405,7 +491,6 @@ export type ReportModelPayload = {
 
 export function buildReportModelPayload(input: {
   locale: string;
-  currency: CurrencyCode;
   monthKey: string;
   numbers: MonthlyReportNumbers;
   catalogNames: Record<string, string | null>;
@@ -413,15 +498,19 @@ export function buildReportModelPayload(input: {
 }): ReportModelPayload {
   return {
     locale: input.locale,
-    currency: input.currency,
     monthKey: input.monthKey,
-    monthlyTotalMinor: input.numbers.total.totalMinor,
-    previousMonthlyTotalMinor: input.numbers.comparison?.lastMonthMinor ?? null,
+    trend:
+      !input.numbers.comparison || input.numbers.missingRate
+        ? "unknown"
+        : input.numbers.comparison.deltaMinor > 0
+          ? "up"
+          : input.numbers.comparison.deltaMinor < 0
+            ? "down"
+            : "same",
     subscriptions: input.numbers.health.map((item) => ({
       id: item.id,
       service: input.catalogNames[item.id] ?? "custom",
       plan: input.plans[item.id] ?? "",
-      monthlyMinor: item.monthlyMinor,
       score: item.score,
       decision: item.decision,
       usageCount: item.usageCount,

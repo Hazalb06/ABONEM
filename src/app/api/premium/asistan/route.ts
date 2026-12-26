@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
 
 import {
+  assistantModelPayload,
   assistantQuestionSchema,
   assistantRefusal,
-  clipAssistantAnswer,
   isOffTopicQuestion,
   ruleAssistantAnswer,
 } from "@/lib/assistant";
@@ -23,9 +23,7 @@ import { getSession } from "@/server/session";
 
 export async function POST(request: Request) {
   const session = await getSession();
-  const premium = session
-    ? await hasFeature(session.user, "ai_report")
-    : false;
+  const premium = session ? await hasFeature(session.user, "ai_report") : false;
   const status = aiEndpointStatus({
     loggedIn: Boolean(session),
     premium,
@@ -52,7 +50,10 @@ export async function POST(request: Request) {
 
   const question = parsed.data.question;
   if (isOffTopicQuestion(question)) {
-    return NextResponse.json({ answer: assistantRefusal(), source: "rules" });
+    return NextResponse.json({
+      answer: assistantRefusal(await getT()),
+      source: "rules",
+    });
   }
 
   const payload = await getAssistantPayload(session.user.id);
@@ -62,7 +63,7 @@ export async function POST(request: Request) {
 
   if (!isAiConfigured()) {
     return NextResponse.json({
-      answer: ruleAssistantAnswer(question, payload, formatAmount),
+      answer: ruleAssistantAnswer(question, payload, formatAmount, t),
       source: "rules",
     });
   }
@@ -82,24 +83,40 @@ export async function POST(request: Request) {
     )
   ) {
     return NextResponse.json(
-      { error: "Bugünkü yapay zekâ hakkın doldu. Yarın yeniden deneyebilirsin." },
+      {
+        error: "Bugünkü yapay zekâ hakkın doldu. Yarın yeniden deneyebilirsin.",
+      },
       { status: 429 },
     );
   }
 
-  try {
-    const result = streamAssistantAnswer(payload, question);
-    return result.toTextStreamResponse({
-      headers: {
-        "Cache-Control": "private, no-store",
-      },
-    });
-  } catch {
-    return NextResponse.json({
-      answer: clipAssistantAnswer(
-        ruleAssistantAnswer(question, payload, formatAmount),
-      ),
-      source: "rules",
-    });
-  }
+  const encoder = new TextEncoder();
+  const stream = new ReadableStream<Uint8Array>({
+    async start(controller) {
+      let answered = false;
+      for await (const part of streamAssistantAnswer(
+        assistantModelPayload(payload, formatAmount, t),
+        question,
+      )) {
+        answered ||= part.trim().length > 0;
+        controller.enqueue(encoder.encode(part));
+      }
+      // Yapay zekâ hata verirse kullanıcı boş ekran görmez.
+      if (!answered) {
+        controller.enqueue(
+          encoder.encode(
+            ruleAssistantAnswer(question, payload, formatAmount, t),
+          ),
+        );
+      }
+      controller.close();
+    },
+  });
+
+  return new Response(stream, {
+    headers: {
+      "Content-Type": "text/plain; charset=utf-8",
+      "Cache-Control": "private, no-store",
+    },
+  });
 }

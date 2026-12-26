@@ -1,25 +1,25 @@
 import "server-only";
 
-import { createHash } from "node:crypto";
-
 import { toIsoDateUtc } from "@/lib/calc";
-import {
-  currentMonthKey,
-  parseMonthKey,
-} from "@/lib/history";
+import { currentMonthKey, yearDateRange } from "@/lib/history";
 import {
   applyReportComments,
   buildMonthlyReportNumbers,
+  buildMonthRows,
   buildReportModelPayload,
   buildYearSummary,
   cachedReportSchema,
-  isReportInsightHash,
+  isNumberFree,
+  pickExtremes,
   reportInsightHash,
   ruleReportComments,
   validateReportComments,
   type CachedReport,
   type MonthlyReportNumbers,
+  type ReportComments,
   type ReportHealthItem,
+  type ReportModelPayload,
+  type ReportMonthRow,
   type YearSummary,
 } from "@/lib/report";
 import { visibleCatalogPlans } from "@/lib/subscription";
@@ -33,16 +33,17 @@ import { consumeDailyQuota, consumeRateLimit } from "@/server/rate-limit";
 import { getUserFxRates, type UserFxSnapshot } from "@/server/queries/fx";
 import { loadPortfolio } from "@/server/queries/portfolio";
 import { getUserSettings } from "@/server/queries/settings";
-import { getLocale } from "@/server/i18n";
+import { getLocale, getT } from "@/server/i18n";
 
 export type MonthlyReportPageData = {
   rates: UserFxSnapshot;
   monthKey: string;
+  isCurrent: boolean;
   numbers: MonthlyReportNumbers;
+  months: ReportMonthRow[];
   summary: string;
   health: ReportHealthItem[];
   source: "ai" | "rules";
-  fromCache: boolean;
   fallback: boolean;
   quotaExceeded: boolean;
   rateLimited: boolean;
@@ -57,8 +58,56 @@ export type YearReportPageData = {
   hasSubscriptions: boolean;
 };
 
-function fingerprintOf(value: unknown): string {
-  return createHash("sha256").update(JSON.stringify(value)).digest("hex");
+async function readStoredReport(
+  userId: string,
+  monthKey: string,
+  locale?: string,
+): Promise<CachedReport | null> {
+  const row = await prisma.aiInsight.findFirst({
+    where: {
+      userId,
+      inputHash: {
+        startsWith: reportInsightHash("month", monthKey, locale ?? ""),
+      },
+    },
+    orderBy: { createdAt: "desc" },
+    select: { payload: true },
+  });
+  const parsed = cachedReportSchema.safeParse(row?.payload);
+  return parsed.success ? parsed.data : null;
+}
+
+async function requestComments(
+  userId: string,
+  payload: ReportModelPayload,
+  now: Date,
+): Promise<{
+  comments: ReportComments | null;
+  quotaExceeded: boolean;
+  rateLimited: boolean;
+}> {
+  const none = { comments: null, quotaExceeded: false, rateLimited: false };
+  if (!isAiConfigured() || payload.subscriptions.length === 0) {
+    return none;
+  }
+  if (!consumeRateLimit(`ai:${userId}`, 10, 60_000)) {
+    return { ...none, rateLimited: true };
+  }
+  if (
+    !consumeDailyQuota(`ai:${userId}`, dailyQuotaLimit(), toIsoDateUtc(now))
+  ) {
+    return { ...none, quotaExceeded: true };
+  }
+  const generated = await generateReportComments(payload);
+  return {
+    ...none,
+    comments: generated
+      ? validateReportComments(
+          generated,
+          new Set(payload.subscriptions.map((item) => item.id)),
+        )
+      : null,
+  };
 }
 
 export async function getMonthlyReportPageData(
@@ -66,54 +115,66 @@ export async function getMonthlyReportPageData(
   monthKey: string,
   now: Date = new Date(),
 ): Promise<MonthlyReportPageData> {
-  const parsed = parseMonthKey(monthKey) ? monthKey : currentMonthKey(now);
-  const [portfolio, rates, locale] = await Promise.all([
+  const [portfolio, rates, locale, t] = await Promise.all([
     loadPortfolio(userId, now),
     getUserFxRates(userId),
     getLocale(),
+    getT(),
   ]);
 
   const numbers = buildMonthlyReportNumbers({
-    monthKey: parsed,
+    monthKey,
     historySubs: portfolio.historySubs,
     priceHistory: portfolio.priceHistory,
     valueInputs: portfolio.valueInputs,
     rates,
     now,
+    t,
   });
-
-  const catalogNames = Object.fromEntries(
-    portfolio.items.map((item) => [item.id, item.catalogServiceName]),
-  );
-  const plans = Object.fromEntries(
-    portfolio.items.map((item) => [item.id, item.planName]),
-  );
-  const payload = buildReportModelPayload({
-    locale,
-    currency: rates.base,
-    monthKey: parsed,
-    numbers,
-    catalogNames,
-    plans,
-  });
-  const fingerprint = fingerprintOf({
-    payload,
-    countOwnShareOnly: portfolio.countOwnShareOnly,
-    currency: rates.base,
-    ratesDateIso: rates.dateIso,
-  });
-  const inputHash = reportInsightHash("month", parsed, fingerprint);
-
-  const emptyComments = ruleReportComments(numbers.health, numbers.comparison);
+  const isCurrent = monthKey === currentMonthKey(now);
   const base = {
     rates,
-    monthKey: parsed,
+    monthKey,
+    isCurrent,
     numbers,
+    months: buildMonthRows({
+      monthKey,
+      historySubs: portfolio.historySubs,
+      priceHistory: portfolio.priceHistory,
+      rates,
+      now,
+    }),
     countOwnShareOnly: portfolio.countOwnShareOnly,
     hasSubscriptions: portfolio.items.length > 0,
     quotaExceeded: false,
     rateLimited: false,
   };
+  const ruleSummary = ruleReportComments(
+    numbers.health,
+    numbers.comparison,
+    t,
+  ).summary;
+
+  // Skor bugünkü kullanıma bakar; geçmiş ayda o ay saklanan rapor gösterilir.
+  if (!isCurrent) {
+    const stored =
+      (await readStoredReport(userId, monthKey, locale)) ??
+      (await readStoredReport(userId, monthKey));
+    const health = stored?.health ?? [];
+    return {
+      ...base,
+      numbers: {
+        ...numbers,
+        health,
+        ...pickExtremes(health),
+        suggestions: stored?.currency === rates.base ? stored.suggestions : [],
+      },
+      summary: stored?.comments.summary || ruleSummary,
+      health,
+      source: stored?.source ?? "rules",
+      fallback: false,
+    };
+  }
 
   if (!numbers.hasData) {
     return {
@@ -121,100 +182,83 @@ export async function getMonthlyReportPageData(
       summary: "",
       health: numbers.health,
       source: "rules",
-      fromCache: false,
       fallback: false,
     };
   }
 
-  const cachedRow = await prisma.aiInsight.findUnique({
-    where: { userId_inputHash: { userId, inputHash } },
-    select: { payload: true, inputHash: true },
-  });
+  // Yorum ayda bir üretilir; rakamlar her açılışta yeniden hesaplanır.
+  const stored = await readStoredReport(userId, monthKey, locale);
+  let comments = stored?.source === "ai" ? stored.comments : null;
+  let quotaExceeded = false;
+  let rateLimited = false;
 
-  if (cachedRow && isReportInsightHash(cachedRow.inputHash)) {
-    const cached = cachedReportSchema.safeParse(cachedRow.payload);
-    if (cached.success) {
-      const applied = applyReportComments(numbers.health, cached.data.comments);
-      return {
-        ...base,
-        summary: applied.summary,
-        health: applied.health,
-        source: cached.data.source,
-        fromCache: true,
-        fallback: cached.data.source !== "ai",
-      };
-    }
-  }
-
-  const rules = (): CachedReport => ({
-    source: "rules",
-    comments: emptyComments,
-  });
-
-  if (!isAiConfigured()) {
-    const applied = applyReportComments(numbers.health, emptyComments);
-    return {
-      ...base,
-      summary: applied.summary,
-      health: applied.health,
-      source: "rules",
-      fromCache: false,
-      fallback: true,
+  if (comments && stored) {
+    // Karar değiştiyse eski yorum artık geçerli değildir.
+    const decisions = new Map(
+      stored.health.map((item) => [item.id, item.decision]),
+    );
+    const current = new Map(
+      numbers.health.map((item) => [item.id, item.decision]),
+    );
+    comments = {
+      ...comments,
+      items: comments.items.filter(
+        (item) => decisions.get(item.id) === current.get(item.id),
+      ),
     };
+  } else {
+    const payload = buildReportModelPayload({
+      locale,
+      monthKey,
+      numbers,
+      catalogNames: Object.fromEntries(
+        portfolio.items.map((item) => [item.id, item.catalogServiceName]),
+      ),
+      plans: Object.fromEntries(
+        portfolio.items.map((item) => [item.id, item.catalogPlan ?? ""]),
+      ),
+    });
+    const result = await requestComments(userId, payload, now);
+    comments = result.comments;
+    quotaExceeded = result.quotaExceeded;
+    rateLimited = result.rateLimited;
   }
 
-  const dayIso = toIsoDateUtc(now);
-  if (!consumeRateLimit(`ai:${userId}`, 10, 60_000)) {
-    const applied = applyReportComments(numbers.health, emptyComments);
-    return {
-      ...base,
-      summary: applied.summary,
-      health: applied.health,
-      source: "rules",
-      fromCache: false,
-      fallback: true,
-      rateLimited: true,
-    };
-  }
+  const source = comments ? "ai" : "rules";
+  const summary =
+    comments && isNumberFree(comments.summary) ? comments.summary : ruleSummary;
+  const applied = applyReportComments(
+    numbers.health,
+    { summary, items: comments?.items ?? [] },
+    t,
+  );
+  const next: CachedReport = {
+    source,
+    comments: { summary: applied.summary, items: comments?.items ?? [] },
+    currency: rates.base,
+    health: applied.health,
+    suggestions: numbers.suggestions,
+  };
 
-  if (!consumeDailyQuota(`ai:${userId}`, dailyQuotaLimit(), dayIso)) {
-    const applied = applyReportComments(numbers.health, emptyComments);
-    return {
-      ...base,
-      summary: applied.summary,
-      health: applied.health,
-      source: "rules",
-      fromCache: false,
-      fallback: true,
-      quotaExceeded: true,
-    };
-  }
-
-  const generated = await generateReportComments(payload);
-  const allowed = new Set(numbers.health.map((item) => item.id));
-  const comments = generated
-    ? validateReportComments(generated, allowed)
-    : null;
-  const stored: CachedReport = comments
-    ? { source: "ai", comments }
-    : rules();
-
-  if (stored.source === "ai") {
+  if (
+    JSON.stringify(stored) !== JSON.stringify(cachedReportSchema.parse(next))
+  ) {
+    const inputHash = reportInsightHash("month", monthKey, locale);
     await prisma.aiInsight.upsert({
       where: { userId_inputHash: { userId, inputHash } },
-      create: { userId, inputHash, payload: stored },
-      update: { payload: stored },
+      create: { userId, inputHash, payload: next },
+      update: { payload: next },
     });
   }
 
-  const applied = applyReportComments(numbers.health, stored.comments);
   return {
     ...base,
     summary: applied.summary,
     health: applied.health,
-    source: stored.source,
-    fromCache: false,
-    fallback: stored.source !== "ai",
+    source,
+    fallback: source !== "ai",
+    quotaExceeded,
+    rateLimited,
   };
 }
 
@@ -223,15 +267,28 @@ export async function getYearReportPageData(
   year: number,
   now: Date = new Date(),
 ): Promise<YearReportPageData> {
-  const [portfolio, rates] = await Promise.all([
+  const range = yearDateRange(year, now);
+  const [portfolio, rates, usage] = await Promise.all([
     loadPortfolio(userId, now),
     getUserFxRates(userId),
+    prisma.usageLog.groupBy({
+      by: ["subscriptionId"],
+      where: {
+        subscription: { userId },
+        usedAt: { gte: range.from, lte: range.to },
+      },
+      _count: { _all: true },
+    }),
   ]);
 
+  // Son 30 gün değil, o yıl "Bugün kullandım" denen günler sayılır.
+  const days = new Map(
+    usage.map((row) => [row.subscriptionId, row._count._all]),
+  );
   const usageById = Object.fromEntries(
-    portfolio.valueInputs.map((item) => [
+    portfolio.items.map((item) => [
       item.id,
-      { name: item.name, usageCount: item.usageCount },
+      { name: item.displayName, usageCount: days.get(item.id) ?? 0 },
     ]),
   );
 

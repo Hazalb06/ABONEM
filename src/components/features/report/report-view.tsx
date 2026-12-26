@@ -15,10 +15,25 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { monthYear, type Translator } from "@/lib/i18n/translate";
+import { parseMonthKey, previousMonthKey } from "@/lib/history";
 import { DECISION_LABELS } from "@/lib/value";
 import type { MonthlyReportPageData } from "@/server/queries/report";
 import { getT } from "@/server/i18n";
 import { FileTextIcon } from "lucide-react";
+
+function MonthChange({ t, deltaMinor }: { t: Translator; deltaMinor: number }) {
+  if (deltaMinor === 0) {
+    return <span>{t("Değişmedi")}</span>;
+  }
+  return (
+    <span className={deltaMinor > 0 ? "text-danger" : "text-success"}>
+      {deltaMinor > 0 ? "↑ " : "↓ "}
+      <MoneyText amountMinor={Math.abs(deltaMinor)} />{" "}
+      {deltaMinor > 0 ? t("arttı") : t("azaldı")}
+    </span>
+  );
+}
 
 export async function ReportView({
   data,
@@ -28,6 +43,13 @@ export async function ReportView({
   canExport: boolean;
 }) {
   const t = await getT();
+  const monthName = (key: string, style: "long" | "short" = "long") => {
+    const month = parseMonthKey(key);
+    return month
+      ? monthYear(t.locale, month.year, month.month - 1, style)
+      : key;
+  };
+  const previousKey = previousMonthKey(data.monthKey);
 
   if (!data.hasSubscriptions) {
     return (
@@ -55,9 +77,9 @@ export async function ReportView({
       <div className="flex flex-col gap-6">
         <PageHeader
           title={t("Tasarruf raporu")}
-          description={t("{ay} raporu", { ay: data.monthKey })}
+          description={t("{ay} raporu", { ay: monthName(data.monthKey) })}
         />
-        <ReportNav monthKey={data.monthKey} />
+        <ReportNav />
         <EmptyState
           icon={<FileTextIcon className="size-8" />}
           title={t("Bu ay veri yok")}
@@ -71,9 +93,18 @@ export async function ReportView({
     <div className="report-print flex flex-col gap-6">
       <PageHeader
         title={t("Tasarruf raporu")}
-        description={t("{ay} raporu", { ay: data.monthKey })}
+        description={t("{ay} raporu", { ay: monthName(data.monthKey) })}
         action={
           <div className="flex flex-wrap gap-2 print:hidden">
+            {previousKey ? (
+              <Link
+                href={`/rapor/${previousKey}`}
+                prefetch={false}
+                className={buttonVariants({ variant: "outline" })}
+              >
+                {t("Önceki ay")}
+              </Link>
+            ) : null}
             <PrintButton />
             {canExport ? (
               <DownloadLink href="/api/disa-aktar/csv">
@@ -83,7 +114,7 @@ export async function ReportView({
           </div>
         }
       />
-      <ReportNav monthKey={data.monthKey} />
+      <ReportNav />
       <FxRateNote
         missing={data.rates.missing}
         stale={data.rates.stale}
@@ -107,14 +138,12 @@ export async function ReportView({
         </p>
         {data.numbers.comparison ? (
           <p className="mt-2 text-sm text-pretty">
-            {data.numbers.comparison.deltaMinor === 0
-              ? t("Geçen ayla aynı.")
-              : data.numbers.comparison.deltaMinor > 0
-                ? t("Geçen aydan fazla.")
-                : t("Geçen aydan az.")}{" "}
             {t("Geçen ay")}{" "}
-            <MoneyText
-              amountMinor={data.numbers.comparison.lastMonthMinor}
+            <MoneyText amountMinor={data.numbers.comparison.lastMonthMinor} />
+            {" · "}
+            <MonthChange
+              t={t}
+              deltaMinor={data.numbers.comparison.deltaMinor}
             />
           </p>
         ) : null}
@@ -123,17 +152,23 @@ export async function ReportView({
         ) : null}
       </section>
 
+      {data.numbers.missingRate ? (
+        <p className="text-warning text-sm">
+          {t("Bazı dövizli tutarlar kura eklenemedi.")}
+        </p>
+      ) : null}
+
       {data.fallback ? (
         <p className="text-sm text-pretty print:hidden">
           {t(
             "Yapay zekâ şu an kullanılamıyor. Rakamlar ve kural tabanlı öneriler gösteriliyor.",
           )}
         </p>
-      ) : (
+      ) : data.source === "ai" ? (
         <p className="text-muted-foreground text-sm print:hidden">
           {t("YZ yorumudur, rakamlar uygulamadan gelir.")}
         </p>
-      )}
+      ) : null}
 
       <div className="grid gap-4 md:grid-cols-2">
         <Card>
@@ -176,9 +211,19 @@ export async function ReportView({
           </CardDescription>
         </CardHeader>
         <CardContent>
+          {data.health.length === 0 ? (
+            <p className="text-sm text-pretty">
+              {t(
+                "Bu ay için kayıtlı skor yok. Skorlar, raporu ay içinde açtığında saklanır.",
+              )}
+            </p>
+          ) : null}
           <ul className="flex flex-col gap-3">
             {data.health.map((item) => (
-              <li key={item.id} className="border-border border-b pb-3 last:border-0">
+              <li
+                key={item.id}
+                className="border-border border-b pb-3 last:border-0"
+              >
                 <p className="font-medium">
                   {item.name} · {t("Skor")} {item.score} ·{" "}
                   {t(DECISION_LABELS[item.decision])}
@@ -203,9 +248,11 @@ export async function ReportView({
             <ul className="flex flex-col gap-3">
               {data.numbers.suggestions.map((item) => (
                 <li key={item.id}>
-                  <p className="font-medium">{t(item.title)}</p>
+                  <p className="font-medium">
+                    {item.name}: {t(item.title)}
+                  </p>
                   <p className="text-muted-foreground text-sm">
-                    {t(item.reason)} {t("Neden?")}
+                    {t("Neden?")} {t(item.reason)}
                   </p>
                   <p className="text-success mt-1 text-sm">
                     {t("Aylık tasarruf")}{" "}
@@ -215,6 +262,47 @@ export async function ReportView({
               ))}
             </ul>
           )}
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>{t("Aylar arası karşılaştırma")}</CardTitle>
+          <CardDescription>
+            {t("Dövizli tutarlar bugünkü kurla çevrilir.")}
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="overflow-x-auto">
+          <table className="w-full text-left text-sm">
+            <thead>
+              <tr className="border-border border-b">
+                <th scope="col" className="py-2 pr-3 font-medium">
+                  {t("Ay")}
+                </th>
+                <th scope="col" className="py-2 pr-3 font-medium">
+                  {t("Aylık karşılığı")}
+                </th>
+                <th scope="col" className="py-2 font-medium">
+                  {t("Değişim")}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.months.map((row) => (
+                <tr key={row.monthKey} className="border-border border-b">
+                  <th scope="row" className="py-2 pr-3 font-normal">
+                    {monthName(row.monthKey, "short")}
+                  </th>
+                  <td className="py-2 pr-3">
+                    <MoneyText amountMinor={row.totalMinor} />
+                  </td>
+                  <td className="py-2">
+                    <MonthChange t={t} deltaMinor={row.deltaMinor} />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </CardContent>
       </Card>
     </div>

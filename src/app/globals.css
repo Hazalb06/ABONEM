@@ -274,6 +274,18 @@
 }
 
 @media print {
+  html {
+    color-scheme: light !important;
+    --background: white !important;
+    --foreground: black !important;
+    --card: white !important;
+    --card-foreground: black !important;
+    --muted-foreground: black !important;
+    --success: black !important;
+    --warning: black !important;
+    --danger: black !important;
+  }
+
   aside,
   header,
   nav {

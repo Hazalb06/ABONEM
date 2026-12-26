@@ -1,11 +1,13 @@
 import "server-only";
 
-import { byCategory, toBase, toMonthly } from "@/lib/calc";
+import { byCategory, toBase, toIsoDateUtc, toMonthly } from "@/lib/calc";
+import { buildAssistantPayload, type AssistantPayload } from "@/lib/assistant";
 import {
-  buildAssistantPayload,
-  type AssistantPayload,
-} from "@/lib/assistant";
-import { monthlyEquivalentSpend, currentMonthKey, parseMonthKey, previousMonthKey } from "@/lib/history";
+  monthlyEquivalentSpend,
+  currentMonthKey,
+  parseMonthKey,
+  previousMonthKey,
+} from "@/lib/history";
 import { buildValueReport } from "@/lib/value";
 import { getUserFxRates } from "@/server/queries/fx";
 import { loadPortfolio } from "@/server/queries/portfolio";
@@ -74,10 +76,11 @@ export async function getAssistantPayload(
         id: item.id,
         service: row?.catalogServiceName ?? "custom",
         categorySlug: row?.categorySlug ?? "diger",
-        plan: row?.planName ?? "",
+        plan: row?.catalogPlan ?? "",
         monthlyMinor: monthly,
         usageCount: item.usageCount,
         decision: item.decision,
+        nextPayment: row ? toIsoDateUtc(row.nextRenewalDate) : undefined,
       };
     }),
   });

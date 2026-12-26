@@ -34,7 +34,11 @@ export function ReportAssistant() {
           error?: string;
         };
         if (!response.ok) {
-          setError(data.error ?? t("Bir sorun oluştu, lütfen tekrar dene."));
+          setError(
+            data.error
+              ? t(data.error)
+              : t("Bir sorun oluştu, lütfen tekrar dene."),
+          );
           return;
         }
         setAnswer(data.answer ?? "");
@@ -85,7 +89,10 @@ export function ReportAssistant() {
         </p>
       ) : null}
       {answer ? (
-        <p className="bg-card ring-foreground/10 rounded-xl p-4 text-sm text-pretty ring-1">
+        <p
+          aria-live="polite"
+          className="bg-card ring-foreground/10 rounded-xl p-4 text-sm text-pretty whitespace-pre-line ring-1"
+        >
           {answer}
         </p>
       ) : null}

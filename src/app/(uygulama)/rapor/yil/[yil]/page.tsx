@@ -9,6 +9,7 @@ import { PageFallback } from "@/components/features/page-fallback";
 import { PageHeader } from "@/components/features/page-header";
 import { PremiumLock } from "@/components/features/premium/premium-lock";
 import { ReportNav } from "@/components/features/report/report-nav";
+import { currentMonthKey } from "@/lib/history";
 import { hasFeature } from "@/server/entitlements";
 import { getT } from "@/server/i18n";
 import { getYearReportPageData } from "@/server/queries/report";
@@ -20,16 +21,16 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("Yılın aboneliği") };
 }
 
-async function YearContent({
-  params,
-}: {
-  params: Promise<{ yil: string }>;
-}) {
+async function YearContent({ params }: { params: Promise<{ yil: string }> }) {
   const t = await getT();
   const user = await requireUser();
   const { yil } = await params;
   const year = Number(yil);
-  if (!Number.isInteger(year) || year < 2020 || year > 2100) {
+  if (
+    !Number.isInteger(year) ||
+    year < 2020 ||
+    String(year) > currentMonthKey().slice(0, 4)
+  ) {
     notFound();
   }
 
@@ -76,20 +77,32 @@ async function YearContent({
       ) : (
         <>
           <section>
-            <p className="text-muted-foreground text-sm">{t("Toplam harcama")}</p>
+            <p className="text-muted-foreground text-sm">
+              {t("Toplam harcama")}
+            </p>
             <p className="text-2xl font-semibold tracking-tight tabular-nums">
               <MoneyText amountMinor={data.summary.total.totalMinor} />
             </p>
           </section>
           {data.summary.mostUsed ? (
             <section className="bg-card ring-foreground/10 rounded-xl p-4 ring-1">
-              <h2 className="text-lg font-semibold">{t("En çok kullanılan")}</h2>
+              <h2 className="text-lg font-semibold">
+                {t("En çok kullanılan")}
+              </h2>
               <p className="mt-2">
-                {data.summary.mostUsed.name} · {data.summary.mostUsed.usageCount}{" "}
-                {t("kullanım")}
+                {data.summary.mostUsed.name} ·{" "}
+                {t("{adet} gün kullandın", {
+                  adet: data.summary.mostUsed.usageCount,
+                })}
               </p>
             </section>
-          ) : null}
+          ) : (
+            <p className="text-sm text-pretty">
+              {t(
+                "Bu yıl kullanım işareti yok. Aboneliğini kullandığın gün işaretlersen burada görünür.",
+              )}
+            </p>
+          )}
         </>
       )}
     </div>

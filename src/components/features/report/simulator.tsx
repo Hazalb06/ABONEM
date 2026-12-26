@@ -65,7 +65,10 @@ export function ScenarioSimulator({
                 />
                 <span>{item.name}</span>
               </Label>
-              <MoneyText amountMinor={item.priceMinor} currency={item.currency} />
+              <MoneyText
+                amountMinor={item.priceMinor}
+                currency={item.currency}
+              />
             </div>
             {item.plans.length > 0 ? (
               <div className="flex flex-col gap-1">
@@ -80,7 +83,9 @@ export function ScenarioSimulator({
                     )
                   }
                 >
-                  {item.plans.some((plan) => plan.name === item.planName) ? null : (
+                  {item.plans.some(
+                    (plan) => plan.name === item.planName,
+                  ) ? null : (
                     <option value={item.planName}>{item.planName}</option>
                   )}
                   {item.plans.map((plan) => (

@@ -4,7 +4,7 @@ import { google } from "@ai-sdk/google";
 import { generateText, Output, streamText } from "ai";
 
 import { llmOutputSchema, type LlmSuggestion } from "@/lib/alternatives";
-import type { AssistantPayload } from "@/lib/assistant";
+import type { AssistantModelPayload } from "@/lib/assistant";
 import {
   reportCommentSchema,
   type ReportComments,
@@ -170,12 +170,25 @@ export async function generateReportComments(
   }
 }
 
-export function streamAssistantAnswer(payload: AssistantPayload, question: string) {
-  return streamText({
-    model: languageModel(),
-    instructions: ASSISTANT_INSTRUCTIONS,
-    prompt: buildAssistantPrompt(payload, question),
-    timeout: AI_TIMEOUT_MS,
-    maxRetries: 0,
-  });
+/** Yanıtı parça parça verir. Hata olursa sessizce biter; çağıran boşluğu doldurur. */
+export async function* streamAssistantAnswer(
+  payload: AssistantModelPayload,
+  question: string,
+): AsyncGenerator<string> {
+  try {
+    const result = streamText({
+      model: languageModel(),
+      instructions: ASSISTANT_INSTRUCTIONS,
+      prompt: buildAssistantPrompt(payload, question),
+      timeout: AI_TIMEOUT_MS,
+      maxOutputTokens: 1000,
+      maxRetries: 0,
+      onError: ({ error }) => {
+        logAiFailure(error);
+      },
+    });
+    yield* result.textStream;
+  } catch (error) {
+    logAiFailure(error);
+  }
 }

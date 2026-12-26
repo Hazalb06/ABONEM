@@ -83,6 +83,8 @@ export type PortfolioRow = {
   serviceSlug: string | null;
   categorySlug: string;
   planName: string;
+  /** Katalogdaki plan adı; kullanıcının yazdığı ad modele gitmez. */
+  catalogPlan: string | null;
   priceMinor: number;
   countedMinor: number;
   currency: CurrencyCode;
@@ -189,6 +191,12 @@ export async function loadPortfolio(userId: string, now: Date = new Date()) {
       serviceSlug: row.service?.slug ?? null,
       categorySlug: category.slug,
       planName: row.planName,
+      catalogPlan: (row.serviceId
+        ? (plansByService.get(row.serviceId) ?? [])
+        : []
+      ).some((plan) => plan.name === row.planName)
+        ? row.planName
+        : null,
       priceMinor: row.priceMinor,
       countedMinor: counted,
       currency: row.currency as CurrencyCode,

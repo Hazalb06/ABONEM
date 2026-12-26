@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  assistantModelPayload,
   assistantPayloadHasPersonalData,
   assistantRefusal,
   buildAssistantPayload,
@@ -36,7 +37,26 @@ describe("Abonem'e sor", () => {
   });
 
   it("müzik harcaması sorusunu kabul eder", () => {
-    expect(isOffTopicQuestion("Müzik için ne kadar ödüyorum?")).toBe(false);
+    for (const question of [
+      "Müzik için ne kadar ödüyorum?",
+      "En pahalı aboneliğim hangisi?",
+      "How much do I pay for music?",
+    ]) {
+      expect(isOffTopicQuestion(question)).toBe(false);
+    }
+  });
+
+  it("modele kuruş değil hazır yazılmış tutar verir", () => {
+    const model = assistantModelPayload(payload, (n) => `${n / 100} ₺`);
+    expect(model.monthlyTotal).toBe("289.98 ₺");
+    expect(model.monthlyByCategory).toMatchObject({ Müzik: "59.99 ₺" });
+    expect(JSON.stringify(model)).not.toContain("28998");
+  });
+
+  it("yapay zekâ yoksa kategori özetini gösterir", () => {
+    expect(
+      ruleAssistantAnswer("Ne kadar?", payload, (n) => `${n / 100} ₺`),
+    ).toContain("Müzik: 59.99 ₺");
   });
 
   it("modele kişisel alan göndermez", () => {
