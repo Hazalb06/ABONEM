@@ -225,7 +225,7 @@ export async function runReminderJob(now: Date = new Date()): Promise<{
             url: "/takvim",
           });
         } catch {
-          // Push gitmese de e-posta kuyruğu durur.
+          // Push gitmese de e-posta gönderilir.
         }
       }
 

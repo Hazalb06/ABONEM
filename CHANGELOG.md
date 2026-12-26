@@ -2,6 +2,19 @@
 
 Her faz bitince buraya bir kayıt eklenir. En yeni kayıt en üstte.
 
+## [Faz 17] Kontrol sonrası düzeltmeler (26.12.2026)
+
+- Yeni logo: kartını patileriyle tutan "Bekçi kedi". Telefon ikonu, tarayıcı sekmesi ve sayfa üstü yenilendi; küçük boylarda yalnızca yüzü görünür
+- Service worker olmayan tarayıcıda "Çıkış yap" düğmesi takılmaz
+- Ana sayfaya ilk girişten sonra da çevrimdışı kopya hazırdır; kayıt, sayfanın açılışını bekletmez
+- Çevrimdışıyken başka sayfa açılırsa ana sayfaya yönlenir; çevrimdışı mesajı 10 dildedir
+- "Uygulamayı yükle" isteği sayfa hazır olmadan gelirse kaçmaz; yeni iPad'ler de tanınır
+- Bildirim adresi yalnızca bilinen servislerden (Google, Apple, Mozilla, Microsoft) kabul edilir; hesap başına en çok 10 cihaz
+- Bildirim düğmesi bu hesabın kaydına bakar; başka hesaptan kalan kayıt "açık" görünmez
+- Yanlış şifreyle hesap silme denemesi telefon bildirimini kapatmaz
+- Bozuk VAPID anahtarı veya yanıt vermeyen cihaz e-posta hatırlatmalarını durdurmaz
+- KVKK ve gizlilik metnine telefon bildirimi maddesi eklendi
+
 ## [Faz 17] PWA, mobil uyum ve erişilebilirlik (26.12.2026)
 
 - Abonem telefona uygulama gibi eklenebilir; ikon bordo zemin üzerinde krem "A" harfidir

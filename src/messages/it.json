@@ -894,7 +894,7 @@
   "Bugünkü yapay zekâ hakkın doldu. Yarın yeniden deneyebilirsin.": "Hai esaurito le richieste IA di oggi. Riprova domani.",
   "Sorunu biraz daha açık yaz.": "Scrivi la domanda in modo un po' più chiaro.",
   "Soru en fazla 280 karakter olabilir.": "Una domanda può avere al massimo 280 caratteri.",
-  "Çevrimdışısın. Son gördüğün ana sayfa gösteriliyor.": "Sei offline. Viene mostrata l'ultima home page vista.",
+  "Çevrimdışısın. Son gördüğün bilgiler gösteriliyor.": "Sei offline. Vengono mostrate le ultime informazioni viste.",
   "Ana ekrana ekle": "Aggiungi alla schermata Home",
   "Abonem'i telefonuna uygulama gibi ekleyebilirsin.": "Puoi aggiungere Abonem al telefono come un'app.",
   "iPhone'da Paylaş düğmesine bas, sonra Ana Ekrana Ekle'yi seç.": "Su iPhone tocca Condividi, poi Aggiungi alla schermata Home.",
@@ -908,5 +908,6 @@
   "Telefon bildirimleri": "Notifiche del telefono",
   "Açınca yenileme hatırlatmaları telefona da gelir. İzin yalnızca bu düğmeye basınca istenir.": "Se è attivo, i promemoria di rinnovo arrivano anche sul telefono. Il permesso si chiede solo dopo aver premuto questo pulsante.",
   "Telefon bildirimlerini kapat": "Disattiva le notifiche del telefono",
-  "Telefon bildirimlerini aç": "Attiva le notifiche del telefono"
+  "Telefon bildirimlerini aç": "Attiva le notifiche del telefono",
+  "Telefon bildirimini açarsan cihazının bildirim adresi saklanır. Hatırlatma, tarayıcının bildirim servisi (Google, Apple, Mozilla veya Microsoft) üzerinden şifreli gider. Bildirimi kapatınca ya da çıkış yapınca bu adres silinir.": "Se attivi le notifiche sul telefono, viene salvato l'indirizzo di notifica del tuo dispositivo. I promemoria sono inviati cifrati tramite il servizio di notifica del browser (Google, Apple, Mozilla o Microsoft). L'indirizzo viene eliminato quando disattivi le notifiche o esci."
 }

@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 
 import { ThemeToggle } from "@/components/theme-toggle";
+import { BrandMark } from "@/components/features/brand-mark";
 import { LanguageSelect } from "@/components/features/language-select";
 
 export default function AuthLayout({ children }: { children: ReactNode }) {
@@ -12,7 +13,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
           href="/"
           className="focus-visible:ring-ring text-lg font-semibold focus-visible:ring-3 focus-visible:outline-none"
         >
-          Abonem
+          <BrandMark />
         </Link>
         <div className="flex items-center gap-2">
           <LanguageSelect />

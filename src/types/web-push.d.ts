@@ -15,5 +15,6 @@ declare module "web-push" {
       keys: { p256dh: string; auth: string };
     },
     payload?: string,
+    options?: { timeout?: number; TTL?: number; urgency?: string },
   ): Promise<unknown>;
 }

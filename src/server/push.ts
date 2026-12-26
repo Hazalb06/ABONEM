@@ -17,7 +17,7 @@ function vapidPrivateKey(): string | null {
 }
 
 export function canSendPush(): boolean {
-  return Boolean(vapidPublicKey() && vapidPrivateKey());
+  return ensureVapid();
 }
 
 function vapidSubject(): string {
@@ -33,8 +33,13 @@ function ensureVapid(): boolean {
   if (!publicKey || !privateKey) {
     return false;
   }
-  setVapidDetails(vapidSubject(), publicKey, privateKey);
-  return true;
+  try {
+    setVapidDetails(vapidSubject(), publicKey, privateKey);
+    return true;
+  } catch {
+    console.error("[push] VAPID anahtarları geçersiz.");
+    return false;
+  }
 }
 
 export async function sendPushToUser(
@@ -59,6 +64,8 @@ export async function sendPushToUser(
           keys: { p256dh: row.p256dh, auth: row.auth },
         },
         JSON.stringify(payload),
+        // Yanıt vermeyen cihaz diğer hatırlatmaları bekletmez.
+        { timeout: 10_000, TTL: 24 * 60 * 60 },
       );
       sent += 1;
     } catch (error) {
@@ -72,7 +79,7 @@ export async function sendPushToUser(
             ? error.statusCode
             : 0;
       if (isGonePushStatus(status)) {
-        await prisma.pushSubscription.delete({ where: { id: row.id } });
+        await prisma.pushSubscription.deleteMany({ where: { id: row.id } });
       }
     }
   }

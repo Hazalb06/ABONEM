@@ -36,7 +36,14 @@ export function DeleteAccountDialog({
   const t = useT();
   const [open, setOpen] = useState(false);
   const [reauthPending, setReauthPending] = useState(false);
-  const [state, action, pending] = useActionState(deleteAccount, initialState);
+  const [state, action, pending] = useActionState(
+    async (prev: ProfileState, formData: FormData) => {
+      // Cihaz kaydı hesapla birlikte silinir; yanlış şifrede bildirim kapanmaz.
+      await clearPanelCache();
+      return deleteAccount(prev, formData);
+    },
+    initialState,
+  );
   const needsGoogleReauth = !hasPassword && !sessionFresh;
 
   return (
@@ -90,14 +97,7 @@ export function DeleteAccountDialog({
             </DialogFooter>
           </div>
         ) : (
-          <form
-            action={async (formData) => {
-              await clearPushSubscription();
-              await clearPanelCache();
-              return action(formData);
-            }}
-            className="flex flex-col gap-4"
-          >
+          <form action={action} className="flex flex-col gap-4">
             <div className="flex flex-col gap-2">
               <Label htmlFor="sil-eposta">{t("E-posta adresin")}</Label>
               <Input

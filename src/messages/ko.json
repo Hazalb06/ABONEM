@@ -894,7 +894,7 @@
   "Bugünkü yapay zekâ hakkın doldu. Yarın yeniden deneyebilirsin.": "오늘 AI 사용 횟수를 모두 썼어요. 내일 다시 시도해 주세요.",
   "Sorunu biraz daha açık yaz.": "질문을 조금 더 분명하게 적어 주세요.",
   "Soru en fazla 280 karakter olabilir.": "질문은 최대 280자까지 가능해요.",
-  "Çevrimdışısın. Son gördüğün ana sayfa gösteriliyor.": "오프라인입니다. 마지막으로 본 홈 화면을 보여 줍니다.",
+  "Çevrimdışısın. Son gördüğün bilgiler gösteriliyor.": "오프라인 상태입니다. 마지막으로 본 정보를 표시합니다.",
   "Ana ekrana ekle": "홈 화면에 추가",
   "Abonem'i telefonuna uygulama gibi ekleyebilirsin.": "Abonem을 앱처럼 휴대폰에 추가할 수 있습니다.",
   "iPhone'da Paylaş düğmesine bas, sonra Ana Ekrana Ekle'yi seç.": "iPhone에서는 공유를 누른 뒤 홈 화면에 추가를 선택하세요.",
@@ -908,5 +908,6 @@
   "Telefon bildirimleri": "휴대폰 알림",
   "Açınca yenileme hatırlatmaları telefona da gelir. İzin yalnızca bu düğmeye basınca istenir.": "켜면 갱신 알림이 휴대폰으로도 옵니다. 권한은 이 버튼을 누른 뒤에만 묻습니다.",
   "Telefon bildirimlerini kapat": "휴대폰 알림 끄기",
-  "Telefon bildirimlerini aç": "휴대폰 알림 켜기"
+  "Telefon bildirimlerini aç": "휴대폰 알림 켜기",
+  "Telefon bildirimini açarsan cihazının bildirim adresi saklanır. Hatırlatma, tarayıcının bildirim servisi (Google, Apple, Mozilla veya Microsoft) üzerinden şifreli gider. Bildirimi kapatınca ya da çıkış yapınca bu adres silinir.": "휴대폰 알림을 켜면 기기의 알림 주소가 저장됩니다. 알림은 브라우저의 알림 서비스(Google, Apple, Mozilla 또는 Microsoft)를 통해 암호화되어 전송됩니다. 알림을 끄거나 로그아웃하면 이 주소는 삭제됩니다."
 }

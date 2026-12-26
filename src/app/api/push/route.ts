@@ -1,6 +1,10 @@
 import { NextResponse } from "next/server";
 
-import { pushSubscribeSchema, pushUnsubscribeSchema } from "@/lib/push";
+import {
+  MAX_PUSH_DEVICES,
+  pushSubscribeSchema,
+  pushUnsubscribeSchema,
+} from "@/lib/push";
 import { consumeRateLimit } from "@/server/rate-limit";
 import { canSendPush } from "@/server/push";
 import { prisma } from "@/server/db";
@@ -52,6 +56,18 @@ export async function POST(request: Request) {
       auth: parsed.data.keys.auth,
     },
   });
+
+  const extra = await prisma.pushSubscription.findMany({
+    where: { userId: session.user.id },
+    orderBy: { createdAt: "desc" },
+    skip: MAX_PUSH_DEVICES,
+    select: { id: true },
+  });
+  if (extra.length > 0) {
+    await prisma.pushSubscription.deleteMany({
+      where: { id: { in: extra.map((row) => row.id) } },
+    });
+  }
 
   return NextResponse.json({ ok: true });
 }

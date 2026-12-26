@@ -4,8 +4,9 @@ export async function clearPushSubscription(): Promise<void> {
   }
 
   try {
-    const registration = await navigator.serviceWorker.ready;
-    const subscription = await registration.pushManager.getSubscription();
+    // `ready` kayıt yoksa hiç bitmez; çıkış düğmesi takılmasın.
+    const registration = await navigator.serviceWorker.getRegistration();
+    const subscription = await registration?.pushManager?.getSubscription();
     if (!subscription) {
       return;
     }

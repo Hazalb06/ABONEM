@@ -1,9 +1,23 @@
 /* Abonem service worker: ek paket yok. API, giriş ve ödeme önbelleğe alınmaz. */
-const VERSION = "abonem-pwa-2";
+const VERSION = "abonem-pwa-3";
 const STATIC_CACHE = VERSION + "-static";
 const PANEL_CACHE = VERSION + "-panel";
 const PANEL_KEY = "/panel";
 const SESSION_KEY = "/__abonem_panel_session";
+const WARM_INTERVAL_MS = 10 * 60 * 1000;
+const STATIC_LIMIT = 300;
+const OFFLINE_TEXT = {
+  tr: "Çevrimdışısın. İnternet gelince ana sayfan yeniden açılır.",
+  en: "You are offline. Your home page will open again when you are back online.",
+  de: "Du bist offline. Deine Startseite öffnet sich wieder, sobald du online bist.",
+  fr: "Tu es hors ligne. Ta page d'accueil s'ouvrira de nouveau une fois en ligne.",
+  ru: "Нет подключения. Главная страница откроется снова, когда появится интернет.",
+  it: "Sei offline. La tua pagina iniziale si riaprirà quando tornerai online.",
+  es: "Estás sin conexión. Tu página de inicio se abrirá de nuevo al volver la conexión.",
+  ja: "オフラインです。インターネットに接続すると、ホームが再び開きます。",
+  ko: "오프라인 상태입니다. 인터넷에 연결되면 홈 화면이 다시 열립니다.",
+  pt: "Estás offline. A tua página inicial volta a abrir quando tiveres ligação.",
+};
 const NEVER_CACHE_PREFIXES = [
   "/api/",
   "/giris",
@@ -24,6 +38,7 @@ self.addEventListener("install", (event) => {
           "/icons/icon-maskable-192.png",
           "/icons/icon-maskable-512.png",
           "/icons/apple-touch-icon.png",
+          "/icons/abonem-yuz.svg",
         ]),
       )
       .then(() => self.skipWaiting()),
@@ -48,6 +63,9 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("message", (event) => {
   if (event.data && event.data.type === "CLEAR_PANEL") {
     event.waitUntil(caches.delete(PANEL_CACHE));
+  }
+  if (event.data && event.data.type === "WARM_PANEL") {
+    event.waitUntil(warmPanel(event.data.assets));
   }
   if (event.data && event.data.type === "SKIP_WAITING") {
     self.skipWaiting();
@@ -82,7 +100,8 @@ async function currentUserId() {
       return { online: true, userId: null };
     }
     const data = await response.json();
-    const userId = data && data.user && data.user.id ? String(data.user.id) : null;
+    const userId =
+      data && data.user && data.user.id ? String(data.user.id) : null;
     return { online: true, userId };
   } catch {
     return { online: false, userId: null };
@@ -125,22 +144,74 @@ async function storePanel(response) {
     return;
   }
   const cache = await caches.open(PANEL_CACHE);
-  await cache.put(PANEL_KEY, response.clone());
-  await cache.put(SESSION_KEY, new Response(current.userId));
+  await cache.put(PANEL_KEY, response);
+  await cache.put(
+    SESSION_KEY,
+    new Response(current.userId, {
+      headers: { "X-Abonem-Saved": String(Date.now()) },
+    }),
+  );
+}
+
+/** İlk girişte ve uygulama içi geçişte de panelin çevrimdışı kopyası olsun. */
+async function warmPanel(assets) {
+  try {
+    const statics = await caches.open(STATIC_CACHE);
+    const paths = (Array.isArray(assets) ? assets : []).filter(
+      (path) => typeof path === "string" && path.startsWith("/_next/static/"),
+    );
+    await Promise.all(
+      paths.slice(0, STATIC_LIMIT).map(async (path) => {
+        if (!(await statics.match(path))) {
+          await statics.add(path).catch(() => undefined);
+        }
+      }),
+    );
+    const keys = await statics.keys();
+    const old = keys.filter((key) =>
+      new URL(key.url).pathname.startsWith("/_next/static/"),
+    );
+    await Promise.all(
+      old
+        .slice(0, Math.max(0, old.length - STATIC_LIMIT))
+        .map((key) => statics.delete(key)),
+    );
+
+    const panel = await caches.open(PANEL_CACHE);
+    const saved = await panel.match(SESSION_KEY);
+    const savedAt = saved ? Number(saved.headers.get("X-Abonem-Saved")) : 0;
+    if (saved && Date.now() - savedAt < WARM_INTERVAL_MS) {
+      const current = await currentUserId();
+      if (current.userId === (await saved.text())) {
+        return;
+      }
+    }
+    const response = await fetch(PANEL_KEY, {
+      credentials: "same-origin",
+      headers: { Accept: "text/html" },
+    });
+    if (response.ok && new URL(response.url).pathname === PANEL_KEY) {
+      await storePanel(response);
+    }
+  } catch {
+    // Kopya alınamasa da uygulama çalışır.
+  }
 }
 
 function offlineFallback() {
+  const code = String(self.navigator.language || "tr").slice(0, 2);
+  const lang = OFFLINE_TEXT[code] ? code : "tr";
   return new Response(
-    "<!doctype html><html lang=\"tr\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Abonem</title></head><body style=\"font-family:sans-serif;padding:24px;background:#f3ecdc;color:#2b1519\"><p>Çevrimdışısın. İnternet gelince ana sayfan yeniden açılır.</p></body></html>",
+    '<!doctype html><html lang="' +
+      lang +
+      '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Abonem</title></head><body style="font-family:sans-serif;padding:24px;background:#f3ecdc;color:#2b1519"><p>' +
+      OFFLINE_TEXT[lang] +
+      "</p></body></html>",
     { headers: { "Content-Type": "text/html; charset=utf-8" } },
   );
 }
 
-async function handleNavigate(request, url) {
-  if (shouldNeverCache(url.pathname)) {
-    return fetch(request);
-  }
-
+async function handleNavigate(request, url, event) {
   try {
     const response = await fetch(request);
     const finalUrl = new URL(response.url);
@@ -149,13 +220,17 @@ async function handleNavigate(request, url) {
       finalUrl.pathname === "/panel" &&
       response.ok
     ) {
-      await storePanel(response);
+      // Sayfa kaydı beklemeden açılır; kopya arkada saklanır.
+      event.waitUntil(storePanel(response.clone()).catch(() => undefined));
     }
     return response;
   } catch {
     const cached = await readCachedPanel();
     if (cached) {
-      return cached;
+      // Kopya yalnızca ana sayfanındır; başka adreste açılırsa sayfa karışır.
+      return url.pathname === PANEL_KEY
+        ? cached
+        : Response.redirect(PANEL_KEY, 302);
     }
     return offlineFallback();
   }
@@ -183,7 +258,15 @@ self.addEventListener("notificationclick", (event) => {
   event.notification.close();
   const target =
     (event.notification.data && event.notification.data.url) || "/panel";
-  event.waitUntil(self.clients.openWindow(target));
+  event.waitUntil(
+    self.clients
+      .matchAll({ type: "window", includeUncontrolled: true })
+      .then((windows) => {
+        const url = new URL(target, self.location.origin).href;
+        const open = windows.find((client) => client.url === url);
+        return open ? open.focus() : self.clients.openWindow(url);
+      }),
+  );
 });
 
 self.addEventListener("fetch", (event) => {
@@ -201,7 +284,7 @@ self.addEventListener("fetch", (event) => {
   }
 
   if (request.mode === "navigate") {
-    event.respondWith(handleNavigate(request, url));
+    event.respondWith(handleNavigate(request, url, event));
     return;
   }
 

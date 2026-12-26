@@ -894,7 +894,7 @@
   "Bugünkü yapay zekâ hakkın doldu. Yarın yeniden deneyebilirsin.": "今日のAI利用回数を使い切りました。明日もう一度お試しください。",
   "Sorunu biraz daha açık yaz.": "質問をもう少し分かりやすく書いてください。",
   "Soru en fazla 280 karakter olabilir.": "質問は280文字までです。",
-  "Çevrimdışısın. Son gördüğün ana sayfa gösteriliyor.": "オフラインです。最後に見たホーム画面を表示しています。",
+  "Çevrimdışısın. Son gördüğün bilgiler gösteriliyor.": "オフラインです。最後に表示した情報を表示しています。",
   "Ana ekrana ekle": "ホーム画面に追加",
   "Abonem'i telefonuna uygulama gibi ekleyebilirsin.": "Abonemをアプリのようにスマホへ追加できます。",
   "iPhone'da Paylaş düğmesine bas, sonra Ana Ekrana Ekle'yi seç.": "iPhoneでは共有を押し、ホーム画面に追加を選んでください。",
@@ -908,5 +908,6 @@
   "Telefon bildirimleri": "スマホ通知",
   "Açınca yenileme hatırlatmaları telefona da gelir. İzin yalnızca bu düğmeye basınca istenir.": "オンにすると更新リマインダーがスマホにも届きます。許可はこのボタンを押したときだけ求めます。",
   "Telefon bildirimlerini kapat": "スマホ通知をオフにする",
-  "Telefon bildirimlerini aç": "スマホ通知をオンにする"
+  "Telefon bildirimlerini aç": "スマホ通知をオンにする",
+  "Telefon bildirimini açarsan cihazının bildirim adresi saklanır. Hatırlatma, tarayıcının bildirim servisi (Google, Apple, Mozilla veya Microsoft) üzerinden şifreli gider. Bildirimi kapatınca ya da çıkış yapınca bu adres silinir.": "スマホ通知をオンにすると、端末の通知先アドレスが保存されます。リマインダーはブラウザの通知サービス（Google、Apple、Mozilla、Microsoft）を通じて暗号化して送信されます。通知をオフにするかログアウトすると、このアドレスは削除されます。"
 }

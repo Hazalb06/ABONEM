@@ -894,7 +894,7 @@
   "Bugünkü yapay zekâ hakkın doldu. Yarın yeniden deneyebilirsin.": "Já usaste os pedidos de IA de hoje. Tenta novamente amanhã.",
   "Sorunu biraz daha açık yaz.": "Escreve a tua pergunta com um pouco mais de clareza.",
   "Soru en fazla 280 karakter olabilir.": "Uma pergunta pode ter no máximo 280 caracteres.",
-  "Çevrimdışısın. Son gördüğün ana sayfa gösteriliyor.": "Estás offline. É mostrada a última página inicial que viste.",
+  "Çevrimdışısın. Son gördüğün bilgiler gösteriliyor.": "Estás offline. São mostradas as últimas informações que viste.",
   "Ana ekrana ekle": "Adicionar ao ecrã principal",
   "Abonem'i telefonuna uygulama gibi ekleyebilirsin.": "Podes adicionar o Abonem ao telemóvel como uma aplicação.",
   "iPhone'da Paylaş düğmesine bas, sonra Ana Ekrana Ekle'yi seç.": "No iPhone, toca em Partilhar e depois em Adicionar ao ecrã principal.",
@@ -908,5 +908,6 @@
   "Telefon bildirimleri": "Notificações do telemóvel",
   "Açınca yenileme hatırlatmaları telefona da gelir. İzin yalnızca bu düğmeye basınca istenir.": "Se estiver ativo, os lembretes de renovação também chegam ao telemóvel. A permissão só é pedida depois de carregares neste botão.",
   "Telefon bildirimlerini kapat": "Desativar notificações do telemóvel",
-  "Telefon bildirimlerini aç": "Ativar notificações do telemóvel"
+  "Telefon bildirimlerini aç": "Ativar notificações do telemóvel",
+  "Telefon bildirimini açarsan cihazının bildirim adresi saklanır. Hatırlatma, tarayıcının bildirim servisi (Google, Apple, Mozilla veya Microsoft) üzerinden şifreli gider. Bildirimi kapatınca ya da çıkış yapınca bu adres silinir.": "Se ativares as notificações no telemóvel, o endereço de notificação do teu dispositivo é guardado. Os lembretes são enviados cifrados através do serviço de notificações do navegador (Google, Apple, Mozilla ou Microsoft). O endereço é apagado quando desativas as notificações ou terminas a sessão."
 }

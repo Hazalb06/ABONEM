@@ -37,7 +37,13 @@ function urlBase64ToUint8Array(base64: string): BufferSource {
   return output;
 }
 
-export function PushToggle({ vapidPublicKey }: { vapidPublicKey: string }) {
+export function PushToggle({
+  vapidPublicKey,
+  registeredEndpoints,
+}: {
+  vapidPublicKey: string;
+  registeredEndpoints: string[];
+}) {
   const t = useT();
   const supported = useSyncExternalStore(
     subscribeNoop,
@@ -56,14 +62,20 @@ export function PushToggle({ vapidPublicKey }: { vapidPublicKey: string }) {
       .then((registration) => registration.pushManager.getSubscription())
       .then((subscription) => {
         if (!cancelled) {
-          setEnabled(Boolean(subscription));
+          // Tarayıcı kaydı başka hesaptan kalmış olabilir; sunucuya da bakılır.
+          setEnabled(
+            Boolean(
+              subscription &&
+              registeredEndpoints.includes(subscription.endpoint),
+            ),
+          );
         }
       })
       .catch(() => undefined);
     return () => {
       cancelled = true;
     };
-  }, [supported]);
+  }, [supported, registeredEndpoints]);
 
   if (!supported) {
     return null;
@@ -80,7 +92,11 @@ export function PushToggle({ vapidPublicKey }: { vapidPublicKey: string }) {
         return;
       }
 
-      const registration = await navigator.serviceWorker.ready;
+      const registration = await navigator.serviceWorker.getRegistration();
+      if (!registration?.active) {
+        toast.error(t("Telefon bildirimi açılamadı. Lütfen tekrar dene."));
+        return;
+      }
       const subscription = await registration.pushManager.subscribe({
         userVisibleOnly: true,
         applicationServerKey: urlBase64ToUint8Array(vapidPublicKey),
@@ -110,14 +126,18 @@ export function PushToggle({ vapidPublicKey }: { vapidPublicKey: string }) {
   async function disable() {
     setPending(true);
     try {
-      const registration = await navigator.serviceWorker.ready;
-      const subscription = await registration.pushManager.getSubscription();
+      const registration = await navigator.serviceWorker.getRegistration();
+      const subscription = await registration?.pushManager.getSubscription();
       if (subscription) {
-        await fetch("/api/push", {
+        const response = await fetch("/api/push", {
           method: "DELETE",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ endpoint: subscription.endpoint }),
         });
+        if (!response.ok) {
+          toast.error(t("Telefon bildirimi kapatılamadı. Lütfen tekrar dene."));
+          return;
+        }
         await subscription.unsubscribe();
       }
       setEnabled(false);

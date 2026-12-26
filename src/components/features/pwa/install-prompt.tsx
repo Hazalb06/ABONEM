@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
 
 import { Button } from "@/components/ui/button";
 import { useT } from "@/components/i18n-provider";
@@ -9,6 +9,12 @@ type BeforeInstallPromptEvent = Event & {
   prompt: () => Promise<void>;
   userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
 };
+
+declare global {
+  interface Window {
+    abonemInstall?: BeforeInstallPromptEvent | null;
+  }
+}
 
 const DISMISS_KEY = "abonem-install-dismissed";
 
@@ -21,15 +27,40 @@ function isStandalone(): boolean {
 }
 
 function isIos(): boolean {
-  return /iphone|ipad|ipod/i.test(navigator.userAgent);
+  // Yeni iPad'ler kendini Mac gibi tanıtır; dokunma sayısı ayırır.
+  return (
+    /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+    (/macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1)
+  );
 }
 
 function subscribeNoop() {
   return () => undefined;
 }
 
+function subscribeInstall(onStoreChange: () => void) {
+  window.addEventListener("abonem-install", onStoreChange);
+  return () => window.removeEventListener("abonem-install", onStoreChange);
+}
+
+function getDeferred() {
+  return window.abonemInstall ?? null;
+}
+
+function getServerDeferred() {
+  return null;
+}
+
+function wasDismissed(): boolean {
+  try {
+    return localStorage.getItem(DISMISS_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
 function getInstallEnvironment() {
-  if (isStandalone() || localStorage.getItem(DISMISS_KEY) === "1") {
+  if (isStandalone() || wasDismissed()) {
     return "hidden";
   }
   return isIos() ? "ios" : "browser";
@@ -46,20 +77,12 @@ export function InstallPrompt() {
     getInstallEnvironment,
     getServerInstallEnvironment,
   );
-  const [deferred, setDeferred] = useState<BeforeInstallPromptEvent | null>(
-    null,
+  const deferred = useSyncExternalStore(
+    subscribeInstall,
+    getDeferred,
+    getServerDeferred,
   );
   const [dismissed, setDismissed] = useState(false);
-
-  useEffect(() => {
-    function onPrompt(event: Event) {
-      event.preventDefault();
-      setDeferred(event as BeforeInstallPromptEvent);
-    }
-
-    window.addEventListener("beforeinstallprompt", onPrompt);
-    return () => window.removeEventListener("beforeinstallprompt", onPrompt);
-  }, []);
 
   if (dismissed || environment === "hidden") {
     return null;
@@ -70,7 +93,11 @@ export function InstallPrompt() {
   }
 
   function dismiss() {
-    localStorage.setItem(DISMISS_KEY, "1");
+    try {
+      localStorage.setItem(DISMISS_KEY, "1");
+    } catch {
+      // Depolama kapalıysa kart yalnızca bu sayfada gizlenir.
+    }
     setDismissed(true);
   }
 
@@ -89,7 +116,7 @@ export function InstallPrompt() {
             onClick={async () => {
               await deferred.prompt();
               await deferred.userChoice;
-              setDeferred(null);
+              window.abonemInstall = null;
               setDismissed(true);
             }}
           >

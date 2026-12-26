@@ -60,6 +60,10 @@ async function Document({ children }: { children: React.ReactNode }) {
         <Script id="abonem-colorblind" strategy="beforeInteractive">
           {`try{if(localStorage.getItem("abonem-colorblind")==="1")document.documentElement.classList.add("colorblind")}catch(e){}`}
         </Script>
+        {/* Tarayıcı kurulum isteğini sayfa hazır olmadan gönderir; kaçmasın. */}
+        <Script id="abonem-install" strategy="beforeInteractive">
+          {`addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.abonemInstall=e;dispatchEvent(new Event("abonem-install"))});addEventListener("appinstalled",function(){window.abonemInstall=null;dispatchEvent(new Event("abonem-install"))})`}
+        </Script>
         <I18nProvider locale={locale} messages={messages}>
           <ThemeProvider>
             <TooltipProvider>

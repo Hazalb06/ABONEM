@@ -1,6 +1,6 @@
 /** Service worker ile aynı önbellek kuralları. Kişisel yanıtlar burada tutulmaz. */
 
-export const PWA_CACHE_VERSION = "abonem-pwa-2";
+export const PWA_CACHE_VERSION = "abonem-pwa-3";
 
 export const NEVER_CACHE_PREFIXES = [
   "/api/",

@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useSyncExternalStore } from "react";
 
 import { useT } from "@/components/i18n-provider";
@@ -21,8 +22,22 @@ function getServerOfflineSnapshot() {
   return false;
 }
 
+function loadedStaticAssets(): string[] {
+  const paths = performance
+    .getEntriesByType("resource")
+    .map((entry) => new URL(entry.name, window.location.href))
+    .filter(
+      (url) =>
+        url.origin === window.location.origin &&
+        url.pathname.startsWith("/_next/static/"),
+    )
+    .map((url) => url.pathname + url.search);
+  return [...new Set(paths)];
+}
+
 export function PwaRuntime() {
   const t = useT();
+  const pathname = usePathname();
   const offline = useSyncExternalStore(
     subscribeOnline,
     getOfflineSnapshot,
@@ -60,6 +75,27 @@ export function PwaRuntime() {
     };
   }, []);
 
+  // Panele ilk girişte de çevrimdışı kopya hazır olsun.
+  useEffect(() => {
+    if (pathname !== "/panel" || !("serviceWorker" in navigator)) {
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      if (!navigator.onLine) {
+        return;
+      }
+      navigator.serviceWorker.ready
+        .then((registration) => {
+          registration.active?.postMessage({
+            type: "WARM_PANEL",
+            assets: loadedStaticAssets(),
+          });
+        })
+        .catch(() => undefined);
+    }, 2000);
+    return () => window.clearTimeout(timer);
+  }, [pathname]);
+
   if (!offline) {
     return null;
   }
@@ -69,7 +105,7 @@ export function PwaRuntime() {
       role="status"
       className="bg-warning text-warning-foreground px-4 py-2 text-center text-sm"
     >
-      {t("Çevrimdışısın. Son gördüğün ana sayfa gösteriliyor.")}
+      {t("Çevrimdışısın. Son gördüğün bilgiler gösteriliyor.")}
     </div>
   );
 }

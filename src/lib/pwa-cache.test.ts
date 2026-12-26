@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 import {
+  PWA_CACHE_VERSION,
   canServeCachedPanel,
   isPanelPath,
   isStaticAssetPath,
@@ -43,6 +44,7 @@ describe("PWA önbellek kuralları", () => {
     expect(sw).toContain('"/api/"');
     expect(sw).toContain('"/giris"');
     expect(sw).toContain('"/premium"');
+    expect(sw).toContain(`"${PWA_CACHE_VERSION}"`);
     expect(sw).toContain("skipWaiting");
     expect(sw).toContain("CLEAR_PANEL");
     expect(sw).toContain("showNotification");
