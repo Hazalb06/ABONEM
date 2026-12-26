@@ -47,8 +47,8 @@ Hazal'ın istekleri ve fikirleri (23.12.2026). Her madde, yanında yazan fazda y
 
 ## Faz 16: Rapor
 
-- [ ] Premium: aylar arası karşılaştırma; yıllık ödemeler aylık karşılığıyla
-- [ ] "Yılın aboneliği" yıl sonu özeti (toplam harcama, en çok kullanılan)
+- [x] Premium: aylar arası karşılaştırma; yıllık ödemeler aylık karşılığıyla
+- [x] "Yılın aboneliği" yıl sonu özeti (toplam harcama, en çok kullanılan)
 
 ## Faz 19: Yayın hazırlığı
 

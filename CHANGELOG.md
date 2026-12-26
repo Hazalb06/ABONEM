@@ -2,6 +2,20 @@
 
 Her faz bitince buraya bir kayıt eklenir. En yeni kayıt en üstte.
 
+## [Faz 16] Yapay zekâ: detaylı tasarruf raporu ve dışa aktarma (26.12.2026)
+
+- Premium kullanıcı `/rapor` sayfasında aylık tasarruf raporu, sağlık skoru yorumu ve 3 uygulanabilir öneri görür
+- Aylar arası karşılaştırma yıllık ödemeleri aylık karşılığıyla sayar; tutarlar koddan gelir, yapay zekâ yalnızca yorum yazar
+- Aylık rapor `AiInsight` içinde `report:` önekiyle ayda bir saklanır; Faz 15 öneri kayıtlarıyla karışmaz
+- Yapay zekâ çalışmazsa rapor rakamlar ve kural tabanlı önerilerle açılır
+- Kullanım bilgisi olmayan aboneliğe bırak önerisi gösterilmez
+- `/rapor/senaryo` aboneliği kapatınca veya plan değişince toplamı tarayıcıda hesaplar
+- `/rapor/asistan` yalnızca abonelik verisi hakkında soru kabul eder; konu dışı soruya kibar ret verir
+- `/rapor/yil` yılın toplam harcamasını ve en çok kullanılan aboneliği gösterir
+- CSV UTF-8 BOM ile iner; `=`, `+`, `-`, `@` ile başlayan hücreler kaçışlanır
+- Profilde "Tüm verimi indir (JSON)" KVKK hakkı olarak ücretsiz kullanıcıya da açıktır; şifre, oturum ve token dosyaya girmez
+- "Yalnızca kendi payımı say" ve kullanıcının para birimi rapor, simülatör ve yıl özetinde geçerlidir
+
 ## [Faz 15] Yapay zekâ: alternatif abonelik önerisi (25.12.2026)
 
 - Google Gemini anahtarı varsa öneri doğrudan Gemini'den gelir; yoksa mevcut AI Gateway yolu çalışır

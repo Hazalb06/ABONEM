@@ -5,6 +5,7 @@ import {
   currentMonthlyCategorySpend,
   hasPastSpendHistory,
   monthSpendChange,
+  monthlyEquivalentSpend,
   monthlySpendHistory,
   monthlySpendProjection,
   periodCategorySpend,
@@ -105,6 +106,25 @@ describe("monthlySpendHistory", () => {
     const april = series.find((item) => item.key === "2026-04");
     expect(march?.totalMinor).toBe(120000);
     expect(april?.totalMinor).toBe(0);
+  });
+
+  it("karşılaştırmada yıllık ödemeyi aylık karşılığıyla sayar", () => {
+    const spend = monthlyEquivalentSpend(
+      [
+        sub({
+          id: "year",
+          priceMinor: 120000,
+          billingCycle: "YEARLY",
+          startDate: parseIsoDateUtc("2026-03-08")!,
+        }),
+      ],
+      [],
+      2026,
+      4,
+      rates,
+      now,
+    );
+    expect(spend.totalMinor).toBe(10000);
   });
 
   it("iptal tarihinden sonraki ödemeleri saymaz", () => {
