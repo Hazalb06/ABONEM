@@ -8,6 +8,7 @@ import {
   isVerifiedPriceDate,
   parsePriceCatalog,
   priceChangeCopy,
+  shouldApplyCatalogPrice,
   type PricePlan,
   type PriceService,
 } from "@/lib/price-catalog";
@@ -158,6 +159,15 @@ export async function refreshCatalogPrices(
           data: { serviceId: service.id, name: plan.name, ...data },
         });
         updated += 1;
+        continue;
+      }
+
+      if (
+        !shouldApplyCatalogPrice({
+          catalogCheckedAt: plan.checkedAt,
+          currentPriceUpdatedAt: current.priceUpdatedAt,
+        })
+      ) {
         continue;
       }
 

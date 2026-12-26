@@ -2,7 +2,7 @@ import "server-only";
 
 import { cacheLife, cacheTag } from "next/cache";
 
-import { toIsoDateUtc } from "@/lib/calc";
+import { toIsoDateUtc, type CurrencyCode } from "@/lib/calc";
 import { isVerifiedPriceDate } from "@/lib/price-catalog";
 import { prisma } from "@/server/db";
 
@@ -12,7 +12,7 @@ export type CatalogPlan = {
   id: string;
   name: string;
   priceMinor: number;
-  currency: "TRY" | "USD" | "EUR";
+  currency: CurrencyCode;
   billingCycle: "WEEKLY" | "MONTHLY" | "QUARTERLY" | "YEARLY";
   maxMembers: number;
   isStudent: boolean;

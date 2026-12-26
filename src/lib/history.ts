@@ -3,7 +3,7 @@ import {
   byCategory,
   istanbulTodayUtc,
   monthlyTotal,
-  toTRY,
+  toBase,
   type BillingCycleValue,
   type CalcSubscription,
   type CurrencyCode,
@@ -38,7 +38,21 @@ export type PriceHistoryEntry = {
   oldPriceMinor: number;
   newPriceMinor: number;
   changedAt: Date;
+  /** Eski kayıtlarda yok; o zaman güncel döngü kullanılır. */
+  oldBillingCycle?: BillingCycleValue | null;
+  newBillingCycle?: BillingCycleValue | null;
 };
+
+export function shouldRecordPriceHistory(input: {
+  currencyChanged: boolean;
+  priceChanged: boolean;
+  cycleChanged: boolean;
+}): boolean {
+  if (input.cycleChanged) {
+    return true;
+  }
+  return !input.currencyChanged && input.priceChanged;
+}
 
 export type MonthSpend = {
   key: string;
@@ -147,6 +161,28 @@ export function priceAtDate(
   return price;
 }
 
+export function cycleAtDate(
+  subscription: HistorySubscription,
+  priceHistory: PriceHistoryEntry[],
+  date: Date,
+): BillingCycleValue {
+  const rows = priceHistory
+    .filter((entry) => entry.subscriptionId === subscription.id)
+    .sort(
+      (left, right) => left.changedAt.getTime() - right.changedAt.getTime(),
+    );
+
+  let cycle = rows[0]?.oldBillingCycle ?? subscription.billingCycle;
+  for (const row of rows) {
+    if (row.changedAt.getTime() <= date.getTime()) {
+      cycle = row.newBillingCycle ?? cycle;
+    } else {
+      break;
+    }
+  }
+  return cycle;
+}
+
 function isActiveOn(subscription: HistorySubscription, date: Date): boolean {
   if (utcDay(date) < utcDay(subscription.startDate)) {
     return false;
@@ -165,6 +201,7 @@ function isActiveOn(subscription: HistorySubscription, date: Date): boolean {
 
 function billingDatesInMonth(
   subscription: HistorySubscription,
+  priceHistory: PriceHistoryEntry[],
   year: number,
   monthIndex: number,
 ): Date[] {
@@ -180,7 +217,7 @@ function billingDatesInMonth(
     }
     cursor = addBillingCycle(
       cursor,
-      subscription.billingCycle,
+      cycleAtDate(subscription, priceHistory, cursor),
       subscription.startDate.getUTCDate(),
     );
     steps += 1;
@@ -194,7 +231,7 @@ function convertSpend(
   currency: CurrencyCode,
   rates: FxRates,
 ): number | null {
-  return toTRY(amountMinor, currency, rates);
+  return toBase(amountMinor, currency, rates);
 }
 
 function spendForMonth(
@@ -209,7 +246,12 @@ function spendForMonth(
   let missingRate = false;
 
   for (const subscription of subs) {
-    const dates = billingDatesInMonth(subscription, year, monthIndex);
+    const dates = billingDatesInMonth(
+      subscription,
+      priceHistory,
+      year,
+      monthIndex,
+    );
     for (const date of dates) {
       if (
         priceMode === "current" &&
@@ -293,6 +335,30 @@ export function monthlySpendProjection(
   return buildMonthSeries(subs, [], months, rates, now, "future");
 }
 
+export function monthSpendChange(history: MonthSpend[]): {
+  thisMonthMinor: number;
+  lastMonthMinor: number;
+  deltaMinor: number;
+  missingRate: boolean;
+} | null {
+  if (history.length < 2) {
+    return null;
+  }
+
+  const thisMonth = history[history.length - 1];
+  const lastMonth = history[history.length - 2];
+  if (!thisMonth || !lastMonth) {
+    return null;
+  }
+
+  return {
+    thisMonthMinor: thisMonth.totalMinor,
+    lastMonthMinor: lastMonth.totalMinor,
+    deltaMinor: thisMonth.totalMinor - lastMonth.totalMinor,
+    missingRate: thisMonth.missingRate || lastMonth.missingRate,
+  };
+}
+
 export function hasPastSpendHistory(
   subs: HistorySubscription[],
   now: Date = new Date(),
@@ -355,7 +421,12 @@ function billedCategoryTotals(
 
     for (const subscription of subs) {
       const slug = categorySlugOf(subscription.categorySlug);
-      const dates = billingDatesInMonth(subscription, year, monthIndex);
+      const dates = billingDatesInMonth(
+        subscription,
+        priceHistory,
+        year,
+        monthIndex,
+      );
       for (const date of dates) {
         if (utcDay(date) < utcDay(from) || utcDay(date) > utcDay(to)) {
           continue;

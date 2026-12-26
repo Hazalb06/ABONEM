@@ -10,7 +10,7 @@ import { PageHeader } from "@/components/features/page-header";
 import { SubscriptionBrowser } from "@/components/features/subscriptions/subscription-browser";
 import { buttonVariants } from "@/components/ui/button";
 import { getCatalog } from "@/server/queries/catalog";
-import { getLatestFxRates } from "@/server/queries/fx";
+import { getUserFxRates } from "@/server/queries/fx";
 import { listOwnedSubscriptions } from "@/server/queries/subscription";
 import { getUsageSnapshots } from "@/server/queries/usage";
 import { requireUser } from "@/server/session";
@@ -27,7 +27,7 @@ async function SubscriptionsContent() {
   const [items, catalog, rates, snapshots] = await Promise.all([
     listOwnedSubscriptions(user.id),
     getCatalog(),
-    getLatestFxRates(),
+    getUserFxRates(user.id),
     getUsageSnapshots(user.id),
   ]);
   return (

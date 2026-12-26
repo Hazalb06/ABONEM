@@ -27,3 +27,30 @@ export function consumeRateLimit(
   current.count += 1;
   return true;
 }
+
+type DailyBucket = {
+  day: string;
+  count: number;
+};
+
+const dailyBuckets = new Map<string, DailyBucket>();
+
+export function consumeDailyQuota(
+  key: string,
+  max: number,
+  dayIso: string,
+): boolean {
+  const current = dailyBuckets.get(key);
+
+  if (!current || current.day !== dayIso) {
+    dailyBuckets.set(key, { day: dayIso, count: 1 });
+    return true;
+  }
+
+  if (current.count >= max) {
+    return false;
+  }
+
+  current.count += 1;
+  return true;
+}

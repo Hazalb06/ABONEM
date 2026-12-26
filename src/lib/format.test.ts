@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   formatDate,
+  formatDayMonth,
   formatFxMoney,
   formatMoney,
   formatRelative,
@@ -30,6 +31,14 @@ describe("formatFxMoney", () => {
 
   it("kur yoksa yalnızca orijinal tutarı yazar", () => {
     expect(formatFxMoney(2000, "USD", null)).toBe("$20,00");
+  });
+});
+
+describe("formatDayMonth", () => {
+  it("günü ve ay adını yazar", () => {
+    expect(formatDayMonth(new Date("2026-12-15T00:00:00.000Z"))).toBe(
+      "15 Aralık",
+    );
   });
 });
 
@@ -66,5 +75,23 @@ describe("formatRelative", () => {
     expect(
       formatRelative(new Date("2026-06-15T12:00:00.000Z"), lateEvening),
     ).toBe("dün");
+  });
+});
+
+describe("ana para birimi frank iken", () => {
+  it("lira tutarın frank karşılığını yazar", () => {
+    const text = formatFxMoney(60000, "TRY", 1000, "tr", "CHF");
+    expect(text).toContain("600,00 ₺ ≈ ");
+    expect(text).toContain("CHF");
+    expect(text).toContain("10,00");
+  });
+
+  it("frank tutarı tek başına yazar", () => {
+    expect(formatFxMoney(1590, "CHF", 1590, "tr", "CHF")).not.toContain("≈");
+  });
+
+  it("yen ve wonda kuruş göstermez", () => {
+    expect(formatMoney(128000, "JPY", "ja")).not.toContain(".00");
+    expect(formatMoney(1490000, "KRW", "ko")).toContain("14,900");
   });
 });

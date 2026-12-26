@@ -15,9 +15,7 @@ export function FxRateNote({ missing, stale, dateIso }: FxRateNoteProps) {
   if (missing) {
     return (
       <p role="status" className="text-warning text-sm">
-        {t(
-          "Kur bilgisi yok. Dövizli tutarların TL karşılığı şu an hesaplanamıyor.",
-        )}
+        {t("Kur bilgisi yok. Bazı tutarlar senin para birimine çevrilemiyor.")}
       </p>
     );
   }

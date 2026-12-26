@@ -6,19 +6,23 @@ import { ThemePreference } from "@/components/features/auth/theme-preference";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import type { CurrencyCode } from "@/lib/calc";
 import { updateProfile, type ProfileState } from "@/server/actions/profile";
 import { LanguageSelect } from "@/components/features/language-select";
+import { CURRENCIES, CURRENCY_LABELS } from "@/lib/subscription";
 import { useT } from "@/components/i18n-provider";
 
 type ProfileFormProps = {
   name: string;
   email: string;
-  defaultCurrency: "TRY" | "USD" | "EUR";
+  defaultCurrency: CurrencyCode;
   monthlyBudget: string;
   notifyRenewals: boolean;
   notifyPriceChanges: boolean;
   notifyEmail: boolean;
   reminderDaysBefore: number;
+  isStudent: boolean;
+  countOwnShareOnly: boolean;
 };
 
 const initialState: ProfileState = {};
@@ -32,6 +36,8 @@ export function ProfileForm({
   notifyPriceChanges,
   notifyEmail,
   reminderDaysBefore,
+  isStudent,
+  countOwnShareOnly,
 }: ProfileFormProps) {
   const t = useT();
   const [state, action, pending] = useActionState(updateProfile, initialState);
@@ -59,10 +65,15 @@ export function ProfileForm({
           defaultValue={defaultCurrency}
           className="border-input focus-visible:border-ring focus-visible:ring-ring/50 h-11 w-full rounded-lg border bg-transparent px-3 text-base outline-none focus-visible:ring-3"
         >
-          <option value="TRY">{t("Türk lirası (₺)")}</option>
-          <option value="USD">{t("ABD doları ($)")}</option>
-          <option value="EUR">{t("Euro (€)")}</option>
+          {CURRENCIES.map((currency) => (
+            <option key={currency} value={currency}>
+              {t(CURRENCY_LABELS[currency])}
+            </option>
+          ))}
         </select>
+        <p className="text-muted-foreground text-sm">
+          {t("Toplamlar ve bütçen bu para biriminde gösterilir.")}
+        </p>
       </div>
       <div className="flex flex-col gap-2">
         <Label htmlFor="profil-butce">{t("Aylık bütçe")}</Label>
@@ -72,7 +83,28 @@ export function ProfileForm({
           defaultValue={monthlyBudget}
           inputMode="decimal"
         />
+        <p className="text-muted-foreground text-sm">
+          {t("Boş veya 0 yazarsan bütçe uyarısı kapanır.")}
+        </p>
       </div>
+      <label className="flex min-h-11 items-center gap-3 text-sm">
+        <input
+          type="checkbox"
+          name="isStudent"
+          defaultChecked={isStudent}
+          className="accent-primary size-5"
+        />
+        {t("Öğrenciyim, öğrenci fiyatlarını göster")}
+      </label>
+      <label className="flex min-h-11 items-center gap-3 text-sm">
+        <input
+          type="checkbox"
+          name="countOwnShareOnly"
+          defaultChecked={countOwnShareOnly}
+          className="accent-primary size-5"
+        />
+        {t("Toplamlarda yalnızca kendi payımı say")}
+      </label>
       <fieldset className="flex flex-col gap-3">
         <legend className="text-sm font-medium">
           {t("Bildirim tercihleri")}

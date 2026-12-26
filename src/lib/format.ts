@@ -5,6 +5,9 @@ const currencyFraction = {
   maximumFractionDigits: 2,
 } as const;
 
+/** Yen ve wonun kuruşu yoktur. */
+const NO_FRACTION = ["JPY", "KRW"];
+
 const numberFormat = new Intl.NumberFormat("tr-TR", currencyFraction);
 
 function assertMinorAmount(amountMinor: number): void {
@@ -30,21 +33,25 @@ export function formatMoney(
     currency,
     currencyDisplay: "narrowSymbol",
     ...currencyFraction,
+    ...(NO_FRACTION.includes(currency)
+      ? { minimumFractionDigits: 0, maximumFractionDigits: 0 }
+      : {}),
   }).format(amount);
 }
 
 export function formatFxMoney(
   amountMinor: number,
   currency: string,
-  tryMinor: number | null,
+  baseMinor: number | null,
   locale: Locale = "tr",
+  base: string = "TRY",
 ): string {
   const original = formatMoney(amountMinor, currency, locale);
-  if (currency === "TRY" || tryMinor === null) {
+  if (currency === base || baseMinor === null) {
     return original;
   }
 
-  return `${original} ≈ ${formatMoney(tryMinor, "TRY", locale)}`;
+  return `${original} ≈ ${formatMoney(baseMinor, base, locale)}`;
 }
 
 function datePart(date: Date, type: Intl.DateTimeFormatPartTypes): string {
@@ -62,6 +69,14 @@ function datePart(date: Date, type: Intl.DateTimeFormatPartTypes): string {
   }
 
   return part;
+}
+
+export function formatDayMonth(date: Date, locale: Locale = "tr"): string {
+  return new Intl.DateTimeFormat(LOCALE_TAGS[locale], {
+    timeZone: "Europe/Istanbul",
+    day: "numeric",
+    month: "long",
+  }).format(date);
 }
 
 export function formatDate(date: Date, locale: Locale = "tr"): string {

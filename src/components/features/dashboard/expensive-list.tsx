@@ -25,7 +25,7 @@ export function ExpensiveList({ items, ratesMissing }: ExpensiveListProps) {
         {t("En pahalı 5 abonelik")}
       </h2>
       <p className="text-muted-foreground mt-1 text-sm">
-        {t("Aylık TL karşılığına göre")}
+        {t("Aylık tutarına göre")}
       </p>
       {items.length === 0 ? (
         <p className="text-muted-foreground mt-4 text-sm">
@@ -52,11 +52,11 @@ export function ExpensiveList({ items, ratesMissing }: ExpensiveListProps) {
                     {planLabel(t, item.planName)}
                   </p>
                 </div>
-                {item.monthlyTryMinor === null ? (
+                {item.monthlyBaseMinor === null ? (
                   <span className="text-warning text-sm">{t("Kur yok")}</span>
                 ) : (
                   <MoneyText
-                    amountMinor={item.monthlyTryMinor}
+                    amountMinor={item.monthlyBaseMinor}
                     className="shrink-0 font-medium"
                   />
                 )}

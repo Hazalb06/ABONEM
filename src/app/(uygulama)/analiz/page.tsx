@@ -96,6 +96,22 @@ async function AnalysisContent({
         description={t(
           "Kategori dağılımı, son 12 ay ve gelecek 12 ay projeksiyonu.",
         )}
+        action={
+          <div className="flex flex-wrap gap-2">
+            <Link
+              href="/analiz/oneriler"
+              className={buttonVariants({ variant: "outline" })}
+            >
+              {t("Önerileri gör")}
+            </Link>
+            <Link
+              href="/kar-zarar"
+              className={buttonVariants({ variant: "outline" })}
+            >
+              {t("Kâr/zararı gör")}
+            </Link>
+          </div>
+        }
       />
       <FxRateNote
         missing={data.rates.missing}

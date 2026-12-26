@@ -13,8 +13,11 @@ import { SubscriptionStatusBadge } from "@/components/features/subscriptions/sub
 import { SubscriptionUsagePanel } from "@/components/features/usage/subscription-usage-panel";
 import { UsageEstimateForm } from "@/components/features/usage/usage-estimate-form";
 import { CatalogPriceNotice } from "@/components/features/subscriptions/catalog-price-notice";
+import { PlanCompareCard } from "@/components/features/subscriptions/plan-compare-card";
+import { SharedSubscriptionPanel } from "@/components/features/subscriptions/shared-subscription-panel";
+import { PriceHistoryChartLoader } from "@/components/features/subscriptions/price-history-chart-loader";
 import { UsageStrip } from "@/components/features/usage/usage-strip";
-import { istanbulTodayUtc, toIsoDateUtc, toTRY } from "@/lib/calc";
+import { istanbulTodayUtc, toIsoDateUtc, toBase } from "@/lib/calc";
 import { formatDate, formatRelative } from "@/lib/format";
 import {
   CATEGORY_TONE_CLASS,
@@ -23,7 +26,7 @@ import {
 } from "@/lib/subscription";
 import {
   addUtcDays,
-  monthlyCostTryMinor,
+  monthlyCostBaseMinor,
   STRIP_DAYS,
   usageStripDays,
   type UsageFrequencyValue,
@@ -31,13 +34,14 @@ import {
 } from "@/lib/usage";
 import { cn } from "@/lib/utils";
 import { getCatalog, findPriceDifference } from "@/server/queries/catalog";
-import { getLatestFxRates } from "@/server/queries/fx";
+import { getUserFxRates } from "@/server/queries/fx";
 import { getOwnedSubscriptionDetail } from "@/server/queries/subscription";
 import {
   getOwnedUsageLogs,
   getUsageSnapshots,
   snapshotFor,
 } from "@/server/queries/usage";
+import { hasFeature } from "@/server/entitlements";
 import { requireUser } from "@/server/session";
 import { planLabel } from "@/lib/i18n/translate";
 import { getT } from "@/server/i18n";
@@ -56,13 +60,14 @@ async function SubscriptionDetailContent({
   const user = await requireUser();
   const { id } = await params;
   const stripStart = addUtcDays(istanbulTodayUtc(), -(STRIP_DAYS - 1));
-  const [subscription, catalog, rates, snapshots, usageLogs] =
+  const [subscription, catalog, rates, snapshots, usageLogs, canShare] =
     await Promise.all([
       getOwnedSubscriptionDetail(user.id, id),
       getCatalog(),
-      getLatestFxRates(),
+      getUserFxRates(user.id),
       getUsageSnapshots(user.id),
       getOwnedUsageLogs(user.id, id, stripStart),
+      hasFeature(user, "shared"),
     ]);
 
   if (!subscription) {
@@ -76,8 +81,12 @@ async function SubscriptionDetailContent({
     subscription.service?.name ??
     subscription.planName;
   const category = subscriptionCategory(subscription);
-  const tryMinor = toTRY(subscription.priceMinor, subscription.currency, rates);
-  const monthlyMinor = monthlyCostTryMinor(
+  const baseMinor = toBase(
+    subscription.priceMinor,
+    subscription.currency,
+    rates,
+  );
+  const monthlyMinor = monthlyCostBaseMinor(
     {
       priceMinor: subscription.priceMinor,
       currency: subscription.currency,
@@ -88,6 +97,21 @@ async function SubscriptionDetailContent({
   );
   const strip = usageStripDays(usageLogs);
   const catalogPlan = findPriceDifference(subscription, catalog.services);
+  const catalogService = catalog.services.find(
+    (service) => service.id === subscription.serviceId,
+  );
+  const currentPlan = catalogService?.plans.find(
+    (plan) => plan.name === subscription.planName,
+  );
+  const planHints = (catalogService?.plans ?? []).map((plan) => ({
+    name: plan.name,
+    priceMinor: plan.priceMinor,
+    currency: plan.currency,
+    billingCycle: plan.billingCycle,
+    maxMembers: plan.maxMembers,
+    isStudent: plan.isStudent,
+    checkedAt: plan.checkedAt,
+  }));
 
   return (
     <div className="flex flex-col gap-6">
@@ -139,7 +163,7 @@ async function SubscriptionDetailContent({
           <MoneyText
             amountMinor={subscription.priceMinor}
             currency={subscription.currency}
-            tryMinor={subscription.currency === "TRY" ? undefined : tryMinor}
+            baseMinor={baseMinor}
             className="text-lg font-semibold sm:justify-end"
           />
         </div>
@@ -174,6 +198,14 @@ async function SubscriptionDetailContent({
             </dt>
             <dd>{subscription.autoRenew ? t("Açık") : t("Kapalı")}</dd>
           </div>
+          {subscription.notes ? (
+            <div className="sm:col-span-2">
+              <dt className="text-muted-foreground text-sm">{t("Not")}</dt>
+              <dd className="break-words whitespace-pre-line">
+                {subscription.notes}
+              </dd>
+            </div>
+          ) : null}
         </dl>
         <SubscriptionUsagePanel
           subscriptionId={subscription.id}
@@ -218,6 +250,40 @@ async function SubscriptionDetailContent({
         />
       </section>
 
+      {catalogService ? (
+        <PlanCompareCard plans={planHints} rates={rates} />
+      ) : null}
+
+      <div id="ortak-abonelik" className="scroll-mt-20">
+        <SharedSubscriptionPanel
+          key={`${subscription.id}-${subscription.isShared}-${subscription.shareMode}-${subscription.sharedMembers.map((member) => `${member.id}:${member.shareMinor}`).join(",")}`}
+          subscriptionId={subscription.id}
+          priceMinor={subscription.priceMinor}
+          currency={subscription.currency}
+          rates={rates}
+          isShared={subscription.isShared}
+          shareMode={subscription.shareMode}
+          members={subscription.sharedMembers.map((member) => ({
+            id: member.id,
+            name: member.name,
+            shareMinor: member.shareMinor,
+            sharePercent: member.sharePercent,
+            paid: member.payments.some(
+              (payment) =>
+                payment.isPaid &&
+                toIsoDateUtc(payment.periodDate) ===
+                  toIsoDateUtc(subscription.nextRenewalDate),
+            ),
+          }))}
+          maxMembers={currentPlan?.maxMembers ?? 0}
+          periodIso={toIsoDateUtc(subscription.nextRenewalDate)}
+          serviceName={subscription.service?.name ?? name}
+          planName={subscription.planName}
+          nextRenewalDate={toIsoDateUtc(subscription.nextRenewalDate)}
+          locked={!canShare}
+        />
+      </div>
+
       <UsageEstimateForm
         subscriptionId={subscription.id}
         frequency={snapshot.frequency as UsageFrequencyValue | null}
@@ -255,6 +321,39 @@ async function SubscriptionDetailContent({
       {subscription.priceHistory.length > 0 ? (
         <section className="bg-card ring-foreground/10 flex flex-col gap-3 rounded-xl p-4 ring-1">
           <h2 className="text-lg font-semibold">{t("Fiyat geçmişi")}</h2>
+          <PriceHistoryChartLoader
+            points={[
+              {
+                label: formatDate(
+                  subscription.priceHistory[
+                    subscription.priceHistory.length - 1
+                  ]?.changedAt ?? subscription.startDate,
+                  t.locale,
+                ),
+                amountMinor:
+                  toBase(
+                    subscription.priceHistory[
+                      subscription.priceHistory.length - 1
+                    ]?.oldPriceMinor ?? subscription.priceMinor,
+                    subscription.currency,
+                    rates,
+                  ) ??
+                  subscription.priceHistory[
+                    subscription.priceHistory.length - 1
+                  ]?.oldPriceMinor ??
+                  subscription.priceMinor,
+              },
+              ...subscription.priceHistory
+                .slice()
+                .reverse()
+                .map((entry) => ({
+                  label: formatDate(entry.changedAt, t.locale),
+                  amountMinor:
+                    toBase(entry.newPriceMinor, subscription.currency, rates) ??
+                    entry.newPriceMinor,
+                })),
+            ]}
+          />
           <ul className="flex flex-col gap-2 text-sm">
             {subscription.priceHistory.map((entry) => (
               <li key={entry.id}>
@@ -262,12 +361,27 @@ async function SubscriptionDetailContent({
                 <MoneyText
                   amountMinor={entry.oldPriceMinor}
                   currency={subscription.currency}
+                  baseMinor={toBase(
+                    entry.oldPriceMinor,
+                    subscription.currency,
+                    rates,
+                  )}
                 />{" "}
                 →{" "}
                 <MoneyText
                   amountMinor={entry.newPriceMinor}
                   currency={subscription.currency}
+                  baseMinor={toBase(
+                    entry.newPriceMinor,
+                    subscription.currency,
+                    rates,
+                  )}
                 />
+                {entry.newPriceMinor < entry.oldPriceMinor
+                  ? ` · ${t("İndirim")}`
+                  : entry.newPriceMinor > entry.oldPriceMinor
+                    ? ` · ${t("Zam")}`
+                    : null}
               </li>
             ))}
           </ul>
@@ -294,6 +408,7 @@ async function SubscriptionDetailContent({
           nextRenewalDate={toIsoDateUtc(subscription.nextRenewalDate)}
           autoRenew={subscription.autoRenew}
           paymentLabel={subscription.paymentLabel ?? ""}
+          notes={subscription.notes ?? ""}
           isTrial={subscription.status === "TRIAL"}
           trialEndsAt={
             subscription.trialEndsAt

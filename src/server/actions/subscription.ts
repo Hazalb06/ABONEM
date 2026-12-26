@@ -3,6 +3,8 @@
 import { revalidatePath } from "next/cache";
 
 import { computeNextRenewalDate, parseIsoDateUtc } from "@/lib/calc";
+import { shouldRecordPriceHistory } from "@/lib/history";
+import { canAddCountedSubscription, isPremiumActive } from "@/lib/premium";
 import {
   firstZodError,
   statusSchema,
@@ -14,8 +16,12 @@ import {
 import { Prisma } from "@/generated/prisma/client";
 import { prisma } from "@/server/db";
 import { findPriceDifference, getCatalog } from "@/server/queries/catalog";
+import { getUserPlan } from "@/server/entitlements";
 import { requireUser } from "@/server/session";
 import { getT } from "@/server/i18n";
+import { syncBudgetNotification } from "@/server/budget-alerts";
+import { notifyPriceUpdated } from "@/server/price-alerts";
+import { refreshSharedShares } from "@/server/share-sync";
 
 export type SubscriptionActionState = {
   error?: string;
@@ -27,6 +33,8 @@ function refreshSubscriptionPages(id?: string) {
   revalidatePath("/abonelikler");
   revalidatePath("/panel");
   revalidatePath("/analiz");
+  revalidatePath("/analiz/oneriler");
+  revalidatePath("/kar-zarar");
   revalidatePath("/takvim");
   if (id) {
     revalidatePath(`/abonelikler/${id}`);
@@ -126,6 +134,30 @@ async function duplicateMessage(name: string): Promise<string> {
   );
 }
 
+async function countedSubscriptionCount(
+  tx: Prisma.TransactionClient,
+  userId: string,
+): Promise<number> {
+  return tx.subscription.count({
+    where: { userId, status: { not: "CANCELLED" } },
+  });
+}
+
+async function freeLimitBlocksAdd(
+  tx: Prisma.TransactionClient,
+  userId: string,
+): Promise<boolean> {
+  const plan = await getUserPlan(userId);
+  const countedCount = await countedSubscriptionCount(tx, userId);
+  return !canAddCountedSubscription({
+    premiumActive: isPremiumActive(plan),
+    countedCount,
+  });
+}
+
+const FREE_LIMIT_ERROR =
+  "Ücretsiz planda en fazla 5 abonelik olabilir. Premium ile aç.";
+
 function toStoredDates(data: SubscriptionWriteInput) {
   const startDate = parseIsoDateUtc(data.startDate);
   if (!startDate) {
@@ -177,6 +209,9 @@ export async function createSubscription(
 
   const created = await prisma.$transaction(async (tx) => {
     await lockUserSubscriptions(tx, user.id);
+    if (await freeLimitBlocksAdd(tx, user.id)) {
+      return { limit: true as const };
+    }
     const duplicate = await findDuplicate(tx, {
       userId: user.id,
       name: catalog.name,
@@ -201,16 +236,22 @@ export async function createSubscription(
         trialEndsAt: dates.trialEndsAt,
         autoRenew: parsed.data.autoRenew,
         paymentLabel: parsed.data.paymentLabel || null,
+        notes: parsed.data.notes || null,
       },
       select: { id: true },
     });
   });
+
+  if ("limit" in created) {
+    return { error: FREE_LIMIT_ERROR };
+  }
 
   if ("duplicate" in created) {
     return { error: await duplicateMessage(created.duplicate) };
   }
 
   refreshSubscriptionPages(created.id);
+  await syncBudgetNotification(user.id);
   return { success: "Abonelik eklendi.", id: created.id };
 }
 
@@ -234,6 +275,8 @@ export async function updateSubscription(
     select: {
       id: true,
       priceMinor: true,
+      currency: true,
+      billingCycle: true,
       status: true,
       customName: true,
       service: { select: { name: true } },
@@ -263,31 +306,49 @@ export async function updateSubscription(
     : existing.status === "TRIAL"
       ? "ACTIVE"
       : existing.status;
+  const reopening =
+    existing.status === "CANCELLED" && nextStatus !== "CANCELLED";
 
   // Ad değişmediyse bakılmaz; eskiden kalan çift kayıtlar düzenlenebilsin.
   const previousName = existing.service?.name ?? existing.customName ?? "";
   const nameChanged =
     subscriptionNameKey(previousName) !== subscriptionNameKey(catalog.name);
 
-  const duplicate = await prisma.$transaction(async (tx) => {
-    if (nameChanged && existing.status !== "CANCELLED") {
+  const blocked = await prisma.$transaction(async (tx) => {
+    if (reopening || (nameChanged && existing.status !== "CANCELLED")) {
       await lockUserSubscriptions(tx, user.id);
+    }
+
+    if (reopening && (await freeLimitBlocksAdd(tx, user.id))) {
+      return { limit: true as const };
+    }
+
+    if (nameChanged && existing.status !== "CANCELLED") {
       const found = await findDuplicate(tx, {
         userId: user.id,
         name: catalog.name,
         exceptId: existing.id,
       });
       if (found) {
-        return found;
+        return { duplicate: found };
       }
     }
 
-    if (existing.priceMinor !== parsed.data.priceMinor) {
+    // Para birimi değişince eski ve yeni tutar kıyaslanamaz; döngü yine yazılır.
+    if (
+      shouldRecordPriceHistory({
+        currencyChanged: existing.currency !== parsed.data.currency,
+        priceChanged: existing.priceMinor !== parsed.data.priceMinor,
+        cycleChanged: existing.billingCycle !== parsed.data.billingCycle,
+      })
+    ) {
       await tx.priceHistory.create({
         data: {
           subscriptionId: existing.id,
           oldPriceMinor: existing.priceMinor,
           newPriceMinor: parsed.data.priceMinor,
+          oldBillingCycle: existing.billingCycle,
+          newBillingCycle: parsed.data.billingCycle,
         },
       });
     }
@@ -308,16 +369,39 @@ export async function updateSubscription(
         trialEndsAt: dates.trialEndsAt,
         autoRenew: parsed.data.autoRenew,
         paymentLabel: parsed.data.paymentLabel || null,
+        notes: parsed.data.notes || null,
       },
     });
     return null;
   });
 
-  if (duplicate) {
-    return { error: await duplicateMessage(duplicate) };
+  if (blocked && "limit" in blocked) {
+    return { error: FREE_LIMIT_ERROR };
   }
 
+  if (blocked && "duplicate" in blocked) {
+    return { error: await duplicateMessage(blocked.duplicate) };
+  }
+
+  if (
+    existing.currency === parsed.data.currency &&
+    existing.priceMinor !== parsed.data.priceMinor
+  ) {
+    await notifyPriceUpdated({
+      userId: user.id,
+      subscriptionId: existing.id,
+      serviceName:
+        existing.service?.name ?? existing.customName ?? parsed.data.planName,
+      oldPriceMinor: existing.priceMinor,
+      newPriceMinor: parsed.data.priceMinor,
+      currency: parsed.data.currency,
+      billingCycle: parsed.data.billingCycle,
+    });
+  }
+
+  await refreshSharedShares(existing.id, user.id);
   refreshSubscriptionPages(existing.id);
+  await syncBudgetNotification(user.id);
   return { success: "Abonelik güncellendi.", id: existing.id };
 }
 
@@ -339,6 +423,7 @@ export async function deleteSubscription(
   }
 
   refreshSubscriptionPages();
+  await syncBudgetNotification(user.id);
   return { success: "Abonelik silindi." };
 }
 
@@ -383,6 +468,9 @@ export async function setStatus(
   const result = await prisma.$transaction(async (tx) => {
     if (reopening) {
       await lockUserSubscriptions(tx, user.id);
+      if (await freeLimitBlocksAdd(tx, user.id)) {
+        return { limit: true as const };
+      }
       const duplicate = await findDuplicate(tx, {
         userId: user.id,
         name,
@@ -399,6 +487,10 @@ export async function setStatus(
     });
   });
 
+  if ("limit" in result) {
+    return { error: FREE_LIMIT_ERROR };
+  }
+
   if ("duplicate" in result) {
     return { error: await duplicateMessage(result.duplicate) };
   }
@@ -408,6 +500,7 @@ export async function setStatus(
   }
 
   refreshSubscriptionPages(existing.id);
+  await syncBudgetNotification(user.id);
   return { success: "Durum güncellendi." };
 }
 
@@ -431,6 +524,8 @@ export async function applyCatalogPrice(
         currency: true,
         billingCycle: true,
         status: true,
+        customName: true,
+        service: { select: { name: true } },
       },
     }),
     getCatalog(),
@@ -451,6 +546,8 @@ export async function applyCatalogPrice(
         subscriptionId: existing.id,
         oldPriceMinor: existing.priceMinor,
         newPriceMinor: plan.priceMinor,
+        oldBillingCycle: existing.billingCycle,
+        newBillingCycle: existing.billingCycle,
       },
     }),
     prisma.subscription.updateMany({
@@ -459,6 +556,18 @@ export async function applyCatalogPrice(
     }),
   ]);
 
+  await notifyPriceUpdated({
+    userId: user.id,
+    subscriptionId: existing.id,
+    serviceName: existing.service?.name ?? existing.customName ?? existing.planName,
+    oldPriceMinor: existing.priceMinor,
+    newPriceMinor: plan.priceMinor,
+    currency: existing.currency,
+    billingCycle: existing.billingCycle,
+  });
+
+  await refreshSharedShares(existing.id, user.id);
   refreshSubscriptionPages(existing.id);
+  await syncBudgetNotification(user.id);
   return { success: "Fiyat güncellendi.", id: existing.id };
 }

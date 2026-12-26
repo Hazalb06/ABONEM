@@ -1,8 +1,11 @@
 "use client";
 
+import { AlertTriangleIcon, CircleAlertIcon } from "lucide-react";
+
 import { MoneyText } from "@/components/features/money-text";
-import { budgetProgress } from "@/lib/dashboard";
+import { budgetLevel, budgetProgress } from "@/lib/dashboard";
 import { useT } from "@/components/i18n-provider";
+import { cn } from "@/lib/utils";
 
 type BudgetProgressProps = {
   spentMinor: number;
@@ -15,6 +18,19 @@ export function BudgetProgress({
 }: BudgetProgressProps) {
   const t = useT();
   const progress = budgetProgress(spentMinor, budgetMinor);
+  const level = budgetLevel(spentMinor, budgetMinor);
+  const barClass =
+    level === "danger"
+      ? "bg-danger"
+      : level === "warning"
+        ? "bg-warning"
+        : "bg-primary";
+  const textClass =
+    level === "danger"
+      ? "text-danger"
+      : level === "warning"
+        ? "text-warning"
+        : "text-muted-foreground";
 
   return (
     <section
@@ -41,14 +57,29 @@ export function BudgetProgress({
         })}
       >
         <div
-          className="bg-primary h-full rounded-full"
+          className={cn("h-full rounded-full", barClass)}
           style={{ width: `${progress.barPercent}%` }}
         />
       </div>
-      <p className="text-muted-foreground mt-2 text-sm">
-        {t("Bütçenin %{yuzde} kadarı kullanıldı.", {
-          yuzde: progress.percent,
-        })}
+      <p className={cn("mt-2 flex items-start gap-2 text-sm", textClass)}>
+        {level === "danger" ? (
+          <CircleAlertIcon className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+        ) : null}
+        {level === "warning" ? (
+          <AlertTriangleIcon
+            className="mt-0.5 size-4 shrink-0"
+            aria-hidden="true"
+          />
+        ) : null}
+        <span>
+          {t("Bütçenin %{yuzde} kadarı kullanıldı.", {
+            yuzde: progress.percent,
+          })}
+          {level === "warning"
+            ? ` ${t("Bütçenin yüzde 80'ine yaklaştın.")}`
+            : null}
+          {level === "danger" ? ` ${t("Aylık bütçeni aştın.")}` : null}
+        </span>
       </p>
     </section>
   );

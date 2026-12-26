@@ -42,8 +42,10 @@
 | Teknoloji | Sürüm | Nerede kullanılır | Neden seçildi |
 |---|---|---|---|
 | AI SDK (Vercel, `ai` paketi) | **7.x** | LLM çağrıları | Sağlayıcıdan bağımsız; yapılandırılmış (Zod şemalı) çıktı |
-| Vercel AI Gateway | Ücretsiz aylık kredi | Model erişimi | Tek anahtarla birçok model, maliyet takibi |
-| Model | `.env` → `AI_MODEL` (öntanım: hızlı/ucuz bir Gemini Flash modeli) | Öneri ve analiz | Hızlı ve düşük maliyetli; model kod değişmeden değiştirilebilir |
+| `@ai-sdk/google` | **4.x** | Doğrudan Gemini erişimi | AI SDK 7 ile uyumlu; `GOOGLE_GENERATIVE_AI_API_KEY` varsa Gateway yerine kullanılır |
+| Google Gemini | Ücretsiz katman | Model erişimi | Kart istemeden Gemini API anahtarı alınabilir |
+| Vercel AI Gateway | Ücretsiz aylık kredi | Yedek model erişimi | Google anahtarı yoksa tek anahtarla model çağrısı |
+| Model | `.env` → `GEMINI_MODEL` (öntanım: `gemini-3.5-flash-lite`); Gateway için `AI_MODEL` | Öneri ve analiz | Hızlı ve düşük maliyetli; model kod değişmeden değiştirilebilir |
 
 ## Servisler
 

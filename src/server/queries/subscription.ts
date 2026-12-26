@@ -68,6 +68,21 @@ export async function getOwnedSubscriptionDetail(userId: string, id: string) {
       trialEndsAt: true,
       autoRenew: true,
       paymentLabel: true,
+      notes: true,
+      isShared: true,
+      shareMode: true,
+      sharedMembers: {
+        orderBy: { name: "asc" },
+        select: {
+          id: true,
+          name: true,
+          shareMinor: true,
+          sharePercent: true,
+          payments: {
+            select: { periodDate: true, isPaid: true },
+          },
+        },
+      },
       service: {
         select: {
           name: true,
@@ -80,7 +95,7 @@ export async function getOwnedSubscriptionDetail(userId: string, id: string) {
       category: { select: { slug: true, name: true } },
       priceHistory: {
         orderBy: { changedAt: "desc" },
-        take: 8,
+        take: 24,
         select: {
           id: true,
           oldPriceMinor: true,
@@ -99,6 +114,15 @@ export type SubscriptionListItem = Awaited<
 export type SubscriptionDetail = NonNullable<
   Awaited<ReturnType<typeof getOwnedSubscriptionDetail>>
 >;
+
+/** İptal edilenler hariç; ücretsiz plan sınırı bu sayıya bakar. */
+export async function countCountedSubscriptions(
+  userId: string,
+): Promise<number> {
+  return prisma.subscription.count({
+    where: { userId, status: { not: "CANCELLED" } },
+  });
+}
 
 /** Bir kez kaydedilen servis tekrar eklenmesin diye: servis → abonelik. */
 export async function getOwnedServices(

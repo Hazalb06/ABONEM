@@ -1,55 +1,74 @@
 import "server-only";
 
+import { cache } from "react";
 import { cacheLife, cacheTag } from "next/cache";
 
-import { istanbulTodayUtc, toIsoDateUtc, type FxRates } from "@/lib/calc";
+import {
+  istanbulTodayUtc,
+  toIsoDateUtc,
+  type CurrencyCode,
+  type ForeignCurrency,
+  type FxRates,
+} from "@/lib/calc";
 import { prisma } from "@/server/db";
+import { getUserSettings } from "@/server/queries/settings";
 
 export const FX_CACHE_TAG = "fx-rates";
 
-export type LatestFxSnapshot = FxRates & {
+type StoredRates = Partial<
+  Record<CurrencyCode, { rate: string; dateIso: string }>
+>;
+
+export type UserFxSnapshot = FxRates & {
+  base: CurrencyCode;
   dateIso: string | null;
   missing: boolean;
   stale: boolean;
 };
 
-function rateToString(rate: { toString: () => string }): string {
-  return rate.toString();
-}
-
-export async function getLatestFxRates(): Promise<LatestFxSnapshot> {
+async function getLatestFxRates(): Promise<StoredRates> {
   "use cache";
   cacheLife("hours");
   cacheTag(FX_CACHE_TAG);
 
-  const [usd, eur] = await Promise.all([
-    prisma.exchangeRate.findFirst({
-      where: { currency: "USD" },
-      orderBy: { date: "desc" },
-      select: { rate: true, date: true },
-    }),
-    prisma.exchangeRate.findFirst({
-      where: { currency: "EUR" },
-      orderBy: { date: "desc" },
-      select: { rate: true, date: true },
-    }),
-  ]);
+  const rows = await prisma.exchangeRate.findMany({
+    distinct: ["currency"],
+    orderBy: [{ currency: "asc" }, { date: "desc" }],
+    select: { currency: true, rate: true, date: true },
+  });
 
-  const usdDate = usd ? toIsoDateUtc(usd.date) : null;
-  const eurDate = eur ? toIsoDateUtc(eur.date) : null;
-  const dateIso =
-    usdDate && eurDate
-      ? usdDate < eurDate
-        ? usdDate
-        : eurDate
-      : (usdDate ?? eurDate);
-  const todayIso = toIsoDateUtc(istanbulTodayUtc());
-
-  return {
-    USD: usd ? rateToString(usd.rate) : null,
-    EUR: eur ? rateToString(eur.rate) : null,
-    dateIso,
-    missing: !usd || !eur,
-    stale: Boolean(dateIso && dateIso !== todayIso),
-  };
+  return Object.fromEntries(
+    rows.map((row) => [
+      row.currency,
+      { rate: row.rate.toString(), dateIso: toIsoDateUtc(row.date) },
+    ]),
+  );
 }
+
+/** Güncel kurlar ve kullanıcının profilde seçtiği para birimi. */
+export const getUserFxRates = cache(
+  async (userId: string): Promise<UserFxSnapshot> => {
+    const [stored, settings] = await Promise.all([
+      getLatestFxRates(),
+      getUserSettings(userId),
+    ]);
+    const base = settings?.defaultCurrency ?? "TRY";
+    const needed: ForeignCurrency[] = ["USD", "EUR"];
+    if (base !== "TRY" && !needed.includes(base)) {
+      needed.push(base);
+    }
+
+    const dates = needed.flatMap((code) => stored[code]?.dateIso ?? []).sort();
+    const dateIso = dates[0] ?? null;
+
+    return {
+      ...Object.fromEntries(
+        Object.entries(stored).map(([code, item]) => [code, item.rate]),
+      ),
+      base,
+      dateIso,
+      missing: dates.length < needed.length,
+      stale: Boolean(dateIso && dateIso !== toIsoDateUtc(istanbulTodayUtc())),
+    };
+  },
+);

@@ -1,5 +1,6 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
 
 import { isLocale, LOCALE_COOKIE } from "@/lib/i18n/config";
@@ -25,4 +26,6 @@ export async function setLocale(value: unknown): Promise<void> {
   if (session) {
     await saveUserLocale(session.user.id, value);
   }
+
+  revalidatePath("/analiz/oneriler");
 }

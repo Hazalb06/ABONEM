@@ -5,11 +5,16 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
+import { accountDeleteGate } from "@/lib/account-delete";
 import { normalizeEmail, parseBudgetToMinor } from "@/lib/auth-rules";
+import { CURRENCY_CODES, toBase, type CurrencyCode } from "@/lib/calc";
 import { PRICE_MINOR_MAX } from "@/lib/money";
 import { auth } from "@/server/auth";
 import { prisma } from "@/server/db";
-import { requireUser } from "@/server/session";
+import { getUserFxRates } from "@/server/queries/fx";
+import { getUserSettings } from "@/server/queries/settings";
+import { getSession, requireUser } from "@/server/session";
+import { syncBudgetNotification } from "@/server/budget-alerts";
 
 const profileSchema = z.object({
   name: z
@@ -17,7 +22,7 @@ const profileSchema = z.object({
     .trim()
     .min(2, "Ad en az 2 karakter olmalı.")
     .max(80, "Ad en fazla 80 karakter olabilir."),
-  defaultCurrency: z.enum(["TRY", "USD", "EUR"]),
+  defaultCurrency: z.enum(CURRENCY_CODES),
   monthlyBudget: z.string().max(20),
   notifyRenewals: z.boolean(),
   notifyPriceChanges: z.boolean(),
@@ -28,12 +33,40 @@ const profileSchema = z.object({
     .refine((value) => value === 1 || value === 3 || value === 7, {
       message: "Hatırlatma 1, 3 veya 7 gün önce olmalı.",
     }),
+  isStudent: z.boolean(),
+  countOwnShareOnly: z.boolean(),
 });
 
 export type ProfileState = {
   error?: string;
   success?: string;
 };
+
+/** Para birimi değişip bütçeye dokunulmadıysa bütçe de yeni birime çevrilir. */
+async function budgetInCurrency(
+  userId: string,
+  budgetMinor: number | null,
+  currency: CurrencyCode,
+): Promise<number | null> {
+  const settings = await getUserSettings(userId);
+  if (
+    budgetMinor === null ||
+    !settings ||
+    settings.defaultCurrency === currency ||
+    settings.monthlyBudgetMinor !== budgetMinor
+  ) {
+    return budgetMinor;
+  }
+
+  const rates = await getUserFxRates(userId);
+  const converted = toBase(budgetMinor, settings.defaultCurrency, {
+    ...rates,
+    base: currency,
+  });
+  return converted !== null && converted <= PRICE_MINOR_MAX
+    ? converted
+    : budgetMinor;
+}
 
 export async function updateProfile(
   _prev: ProfileState,
@@ -48,22 +81,32 @@ export async function updateProfile(
     notifyPriceChanges: formData.get("notifyPriceChanges") === "on",
     notifyEmail: formData.get("notifyEmail") === "on",
     reminderDaysBefore: formData.get("reminderDaysBefore"),
+    isStudent: formData.get("isStudent") === "on",
+    countOwnShareOnly: formData.get("countOwnShareOnly") === "on",
   });
 
   if (!parsed.success) {
-    return { error: parsed.error.issues[0]?.message ?? "Bilgileri kontrol et." };
+    return {
+      error: parsed.error.issues[0]?.message ?? "Bilgileri kontrol et.",
+    };
   }
 
-  const monthlyBudgetMinor = parseBudgetToMinor(parsed.data.monthlyBudget);
-  if (parsed.data.monthlyBudget.trim() && monthlyBudgetMinor === null) {
+  const typedBudgetMinor = parseBudgetToMinor(parsed.data.monthlyBudget);
+  if (parsed.data.monthlyBudget.trim() && typedBudgetMinor === null) {
     return { error: "Aylık bütçeyi 1.500,00 gibi yaz." };
   }
   if (
-    monthlyBudgetMinor !== null &&
-    (monthlyBudgetMinor < 0 || monthlyBudgetMinor > PRICE_MINOR_MAX)
+    typedBudgetMinor !== null &&
+    (typedBudgetMinor < 0 || typedBudgetMinor > PRICE_MINOR_MAX)
   ) {
     return { error: "Aylık bütçe izin verilen aralığın dışında." };
   }
+
+  const monthlyBudgetMinor = await budgetInCurrency(
+    user.id,
+    typedBudgetMinor,
+    parsed.data.defaultCurrency,
+  );
 
   await auth.api.updateUser({
     body: { name: parsed.data.name },
@@ -80,6 +123,8 @@ export async function updateProfile(
       notifyPriceChanges: parsed.data.notifyPriceChanges,
       notifyEmail: parsed.data.notifyEmail,
       reminderDaysBefore: parsed.data.reminderDaysBefore,
+      isStudent: parsed.data.isStudent,
+      countOwnShareOnly: parsed.data.countOwnShareOnly,
     },
     update: {
       defaultCurrency: parsed.data.defaultCurrency,
@@ -88,11 +133,16 @@ export async function updateProfile(
       notifyPriceChanges: parsed.data.notifyPriceChanges,
       notifyEmail: parsed.data.notifyEmail,
       reminderDaysBefore: parsed.data.reminderDaysBefore,
+      isStudent: parsed.data.isStudent,
+      countOwnShareOnly: parsed.data.countOwnShareOnly,
     },
   });
 
-  revalidatePath("/profil");
-  revalidatePath("/panel");
+  await syncBudgetNotification(user.id);
+
+  // Para birimi değişince bütün sayfalardaki toplamlar değişir.
+  revalidatePath("/", "layout");
+  revalidatePath("/abonelikler/ekle");
   return { success: "Profilin kaydedildi." };
 }
 
@@ -100,24 +150,62 @@ export async function deleteAccount(
   _prev: ProfileState,
   formData: FormData,
 ): Promise<ProfileState> {
-  const user = await requireUser();
+  const session = await getSession();
+  if (!session) {
+    redirect("/giris");
+  }
+
+  const user = session.user;
   const typedEmail = normalizeEmail(String(formData.get("confirmEmail") ?? ""));
+  const password = String(formData.get("password") ?? "");
 
   if (typedEmail !== normalizeEmail(user.email)) {
     return { error: "Hesabı silmek için e-posta adresini aynı şekilde yaz." };
   }
 
-  await prisma.$transaction([
-    prisma.subscription.deleteMany({ where: { userId: user.id } }),
-    prisma.notification.deleteMany({ where: { userId: user.id } }),
-    prisma.aiInsight.deleteMany({ where: { userId: user.id } }),
-    prisma.userSettings.deleteMany({ where: { userId: user.id } }),
-  ]);
-
-  await auth.api.deleteUser({
-    body: {},
-    headers: await headers(),
+  const credential = await prisma.account.findFirst({
+    where: {
+      userId: user.id,
+      providerId: "credential",
+      password: { not: null },
+    },
+    select: { id: true },
   });
+  const hasPassword = Boolean(credential);
+  const gate = accountDeleteGate({
+    hasPassword,
+    password,
+    sessionCreatedAt: new Date(session.session.createdAt),
+  });
+
+  if (!gate.ok) {
+    return {
+      error:
+        gate.reason === "password"
+          ? "Hesabı silmek için şifreni yaz."
+          : "Hesabı silmek için Google ile yeniden giriş yap.",
+    };
+  }
+
+  if (hasPassword) {
+    try {
+      await auth.api.verifyPassword({
+        body: { password },
+        headers: await headers(),
+      });
+    } catch {
+      return { error: "Şifre hatalı." };
+    }
+  }
+
+  try {
+    await auth.api.deleteUser({
+      body: hasPassword ? { password } : {},
+      headers: await headers(),
+    });
+  } catch {
+    return { error: "Hesap silinemedi. Verilerin duruyor." };
+  }
 
   redirect("/");
 }

@@ -8,9 +8,12 @@ const protectedPrefixes = [
   "/panel",
   "/abonelikler",
   "/analiz",
+  "/kar-zarar",
   "/takvim",
   "/profil",
+  "/premium",
   "/karsilama",
+  "/yonetim",
 ];
 
 function isProtectedPath(pathname: string): boolean {
@@ -29,7 +32,11 @@ function subscriptionDetailId(pathname: string): string | null {
   return id;
 }
 
-function redirectToLogin(request: NextRequest, pathname: string, search: string) {
+function redirectToLogin(
+  request: NextRequest,
+  pathname: string,
+  search: string,
+) {
   const loginUrl = new URL("/giris", request.url);
   loginUrl.searchParams.set("next", `${pathname}${search}`);
   return NextResponse.redirect(loginUrl);
@@ -75,8 +82,14 @@ export const config = {
     "/panel/:path*",
     "/abonelikler/:path*",
     "/analiz/:path*",
+    "/kar-zarar",
+    "/kar-zarar/:path*",
     "/takvim/:path*",
     "/profil/:path*",
+    "/premium",
+    "/premium/:path*",
     "/karsilama",
+    "/yonetim",
+    "/yonetim/:path*",
   ],
 };

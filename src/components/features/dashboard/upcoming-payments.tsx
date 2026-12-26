@@ -5,7 +5,7 @@ import Link from "next/link";
 import { MoneyText } from "@/components/features/money-text";
 import { ServiceAvatar } from "@/components/features/service-avatar";
 import { StatusCue } from "@/components/features/status-cue";
-import { toTRY, type FxRates } from "@/lib/calc";
+import { toBase, type FxRates } from "@/lib/calc";
 import type { UpcomingPayment } from "@/lib/dashboard";
 import { formatDate, formatRelative } from "@/lib/format";
 import type { DashboardSubscription } from "@/server/queries/dashboard";
@@ -36,7 +36,7 @@ export function UpcomingPayments({ items, rates }: UpcomingPaymentsProps) {
       ) : (
         <ul className="mt-4 flex flex-col gap-3">
           {items.map((item) => {
-            const tryMinor = toTRY(item.priceMinor, item.currency, rates);
+            const baseMinor = toBase(item.priceMinor, item.currency, rates);
             const soon = item.daysUntil <= 3;
             return (
               <li key={item.id}>
@@ -67,7 +67,7 @@ export function UpcomingPayments({ items, rates }: UpcomingPaymentsProps) {
                   <MoneyText
                     amountMinor={item.priceMinor}
                     currency={item.currency}
-                    tryMinor={item.currency === "TRY" ? undefined : tryMinor}
+                    baseMinor={baseMinor}
                     className="shrink-0 justify-end font-medium"
                   />
                 </Link>

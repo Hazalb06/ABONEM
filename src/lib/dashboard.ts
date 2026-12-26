@@ -5,7 +5,7 @@ import {
   monthlyTotal,
   renewalAnchorDay,
   toMonthly,
-  toTRY,
+  toBase,
   yearlyTotal,
   type CalcSubscription,
   type FxRates,
@@ -136,7 +136,10 @@ export function remainingThisMonth(
       next.getTime() <= monthEnd.getTime() &&
       steps < MAX_REMAINING_STEPS
     ) {
-      total = addConverted(total, toTRY(item.priceMinor, item.currency, rates));
+      total = addConverted(
+        total,
+        toBase(item.priceMinor, item.currency, rates),
+      );
       next = addBillingCycle(next, item.billingCycle, anchorDayOf(item));
       steps += 1;
     }
@@ -213,7 +216,7 @@ export function unusedSubscriptions<T extends DashboardCalcItem>(
 }
 
 export type RankedExpense<T extends DashboardCalcItem> = T & {
-  monthlyTryMinor: number | null;
+  monthlyBaseMinor: number | null;
 };
 
 export function topExpensive<T extends DashboardCalcItem>(
@@ -224,21 +227,33 @@ export function topExpensive<T extends DashboardCalcItem>(
   return paidItems(items)
     .map((item) => ({
       ...item,
-      monthlyTryMinor: toTRY(
+      monthlyBaseMinor: toBase(
         toMonthly(item.priceMinor, item.billingCycle),
         item.currency,
         rates,
       ),
     }))
     .sort((left, right) => {
-      const leftValue = left.monthlyTryMinor ?? -1;
-      const rightValue = right.monthlyTryMinor ?? -1;
+      const leftValue = left.monthlyBaseMinor ?? -1;
+      const rightValue = right.monthlyBaseMinor ?? -1;
       if (rightValue !== leftValue) {
         return rightValue - leftValue;
       }
       return left.id.localeCompare(right.id);
     })
     .slice(0, limit);
+}
+
+export type BudgetLevel = "off" | "ok" | "warning" | "danger";
+
+export function isBudgetActive(
+  budgetMinor: number | null | undefined,
+): budgetMinor is number {
+  return (
+    typeof budgetMinor === "number" &&
+    Number.isInteger(budgetMinor) &&
+    budgetMinor > 0
+  );
 }
 
 export function budgetProgress(
@@ -257,4 +272,33 @@ export function budgetProgress(
   const percent = Math.round(ratio * 100);
   const barPercent = Math.min(100, Math.max(0, Math.round(ratio * 100)));
   return { ratio, percent, barPercent };
+}
+
+/** %80 warning, %100 danger. Bütçe yoksa veya 0 ise kapalı. */
+export function budgetLevel(
+  spentMinor: number,
+  budgetMinor: number | null | undefined,
+): BudgetLevel {
+  if (!isBudgetActive(budgetMinor)) {
+    return "off";
+  }
+
+  const { ratio } = budgetProgress(spentMinor, budgetMinor);
+  if (ratio >= 1) {
+    return "danger";
+  }
+  if (ratio >= 0.8) {
+    return "warning";
+  }
+  return "ok";
+}
+
+export function budgetOverageMinor(
+  spentMinor: number,
+  budgetMinor: number | null | undefined,
+): number {
+  if (!isBudgetActive(budgetMinor)) {
+    return 0;
+  }
+  return Math.max(0, spentMinor - budgetMinor);
 }

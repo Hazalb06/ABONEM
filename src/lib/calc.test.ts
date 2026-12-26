@@ -10,7 +10,7 @@ import {
   renewalAnchorDay,
   toIsoDateUtc,
   toMonthly,
-  toTRY,
+  toBase,
   yearlyTotal,
   type FxRates,
 } from "@/lib/calc";
@@ -152,26 +152,26 @@ describe("toMonthly", () => {
   });
 });
 
-describe("toTRY", () => {
+describe("toBase", () => {
   it("TL tutarı değiştirmez", () => {
-    expect(toTRY(2000, "TRY", rates)).toBe(2000);
+    expect(toBase(2000, "TRY", rates)).toBe(2000);
   });
 
   it("USD tutarı kura göre TL kuruşuna çevirir", () => {
-    expect(toTRY(2000, "USD", rates)).toBe(69040);
+    expect(toBase(2000, "USD", rates)).toBe(69040);
   });
 
   it("EUR tutarı kura göre TL kuruşuna çevirir", () => {
-    expect(toTRY(1000, "EUR", rates)).toBe(37100);
+    expect(toBase(1000, "EUR", rates)).toBe(37100);
   });
 
   it("kur yoksa null döner", () => {
-    expect(toTRY(2000, "USD", emptyRates)).toBeNull();
-    expect(toTRY(2000, "EUR", emptyRates)).toBeNull();
+    expect(toBase(2000, "USD", emptyRates)).toBeNull();
+    expect(toBase(2000, "EUR", emptyRates)).toBeNull();
   });
 
   it("çok büyük tutarda taşma yapmaz", () => {
-    expect(toTRY(PRICE_MINOR_MAX, "USD", { USD: "51.4670", EUR: null })).toBe(
+    expect(toBase(PRICE_MINOR_MAX, "USD", { USD: "51.4670", EUR: null })).toBe(
       5_146_700_000,
     );
   });
@@ -254,5 +254,24 @@ describe("byCategory", () => {
     expect(result.missingRate).toBe(false);
     expect(result.totals.video).toBe(22999 + 10000);
     expect(result.totals["yapay-zeka"]).toBe(69040);
+  });
+});
+
+describe("toBase: başka ana para birimi", () => {
+  const rates = { USD: "50", EUR: "55", CHF: "60", base: "CHF" } as const;
+
+  it("lirayı ve doları franga çevirir", () => {
+    expect(toBase(60000, "TRY", rates)).toBe(1000);
+    expect(toBase(1200, "USD", rates)).toBe(1000);
+  });
+
+  it("frangı değiştirmez, kur olmasa da", () => {
+    expect(toBase(1590, "CHF", rates)).toBe(1590);
+    expect(toBase(1590, "CHF", { base: "CHF" })).toBe(1590);
+  });
+
+  it("ana para biriminin kuru yoksa null döner", () => {
+    expect(toBase(1000, "USD", { USD: "50", base: "CHF" })).toBeNull();
+    expect(toBase(1000, "TRY", { base: "CHF" })).toBeNull();
   });
 });

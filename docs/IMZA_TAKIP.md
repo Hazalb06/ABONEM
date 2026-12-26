@@ -15,11 +15,11 @@
 | 08 | Grafikler ve Harcama Geçmişi | 22.12.2026 | Faz 08 ayrı sohbet | `797ebca` | lint, typecheck, test, build ve kabul testleri geçti | ☐ |
 | 09 | Yenileme Takvimi ve Hatırlatmalar | 22.12.2026 | Faz 09 ayrı sohbet | `adb54e7` | lint, typecheck, test, build geçti; cron kopya/tarih/kapatma doğrulandı; RESEND_API_KEY ve Google Takvim denemesi bekliyor | ☐ |
 | 10 | Kullanım Takibi | 22.12.2026 | Faz 10 ayrı sohbet | `fc8d22a` | lint, typecheck, test, build ve kabul testleri geçti; check-in hız sınırı yük testi bekliyor | ☐ |
-| 11 | Kâr/Zarar Şeması ve Karar Matrisi | | | | ☐ | ☐ |
-| 12 | Bütçe ve Uyarılar | | | | ☐ | ☐ |
-| 13 | Ortak Abonelik Bölüşümü | | | | ☐ | ☐ |
-| 14 | Premium Üyelik Altyapısı | | | | ☐ | ☐ |
-| 15 | Yapay Zekâ: Alternatif Abonelik Önerisi | | | | ☐ | ☐ |
+| 11 | Kâr/Zarar Şeması ve Karar Matrisi | 23.12.2026 | Faz 11 ayrı sohbet | `a565078` | lint, typecheck, test, build ve kabul testleri geçti | ☐ |
+| 12 | Bütçe ve Uyarılar | 23.12.2026 | Faz 12 ayrı sohbet | `79d08a4` | lint, typecheck, test, build ve kabul testleri geçti; yönetici sayfası geçici ADMIN rolüyle denendi, rol sonra USER'a alındı | ☐ |
+| 13 | Ortak Abonelik Bölüşümü | 23.12.2026 | Faz 13 ayrı sohbet | `a0670e8` | lint, typecheck, test, build ve kabul testleri geçti | ☐ |
+| 14 | Premium Üyelik Altyapısı | 24.12.2026 | Faz 14 ayrı sohbet | `61274de` | lint, typecheck, test, build ve kabul testleri geçti; iyzico sandbox anahtarı bekliyor | ☐ |
+| 15 | Yapay Zekâ: Alternatif Abonelik Önerisi | 25.12.2026 | Faz 15 ayrı sohbet | `a8387f5` · [PR #6](https://github.com/Hazalb06/ABONEM/pull/6) | lint, typecheck, 252 test ve build geçti; canlı Gemini ile "YZ önerisi", önbellek, tek abonelik, kota, anahtar yok/hata ve "Zaten iyi durumdasın" doğrulandı | ☐ |
 | 16 | Yapay Zekâ: Detaylı Tasarruf Raporu ve Dışa Aktarma | | | | ☐ | ☐ |
 | 17 | PWA, Mobil Uyum ve Erişilebilirlik | | | | ☐ | ☐ |
 | 18 | Güvenlik ve Performans Sertleştirme | | | | ☐ | ☐ |

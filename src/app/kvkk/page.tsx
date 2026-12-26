@@ -45,6 +45,12 @@ export default async function KvkkPage() {
             "Hesabını açmak, aboneliklerini göstermek, hatırlatma ve tercihlerini saklamak, güvenliği sağlamak.",
           )}
         </p>
+        <h2 className="text-xl font-semibold">{t("Yapay zekâ önerileri")}</h2>
+        <p className="text-sm text-pretty">
+          {t(
+            "Premium öneri için servis, plan, tutar ve kullanım sıklığı Google Gemini'ye gider. Adın ve e-postan gitmez. Ücretsiz katmanda Google bu veriyi ürün geliştirmede kullanabilir.",
+          )}
+        </p>
         <h2 className="text-xl font-semibold">{t("Hakların")}</h2>
         <p className="text-sm text-pretty">
           {t(

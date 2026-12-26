@@ -7,8 +7,13 @@ import {
   checkedAtDate,
   isSuspiciousChange,
   isVerifiedPriceDate,
+  adminCatalogSaveKind,
+  catalogCheckCopy,
   parsePriceCatalog,
   priceChangeCopy,
+  pricePercentChange,
+  priceUpdateCopy,
+  shouldApplyCatalogPrice,
 } from "@/lib/price-catalog";
 
 const base = {
@@ -78,5 +83,88 @@ describe("fiyat değişimi", () => {
     });
     expect(copy.title).toBe("Spotify Öğrenci fiyatı 60,00 ₺ oldu");
     expect(copy.body).toContain("32,99 ₺");
+  });
+
+  it("zam ve indirim metnini yıllık etkiyle yazar", () => {
+    expect(pricePercentChange(5999, 7999)).toBe(33);
+    const increase = priceUpdateCopy({
+      serviceName: "Spotify",
+      currency: "TRY",
+      oldPriceMinor: 5999,
+      newPriceMinor: 7999,
+      yearlyImpactMinor: 24000,
+    });
+    expect(increase.title).toBe("Spotify fiyatı 59,99 ₺ → 79,99 ₺ (%33)");
+    expect(increase.body).toBe("Yıllık etkisi: +240,00 ₺");
+
+    const drop = priceUpdateCopy({
+      serviceName: "Spotify",
+      currency: "TRY",
+      oldPriceMinor: 7999,
+      newPriceMinor: 5999,
+      yearlyImpactMinor: -24000,
+    });
+    expect(drop.title).toContain("indi");
+    expect(drop.body).toBe("Yıllık etkisi: −240,00 ₺");
+  });
+
+  it("katalog kontrol bildirimini yazar", () => {
+    const copy = catalogCheckCopy({
+      serviceName: "Spotify",
+      planName: "Bireysel",
+    });
+    expect(copy.title).toContain("kontrol et");
+  });
+
+  it("yönetici fiyatını yalnızca daha yeni kontrol tarihinde ezer", () => {
+    const adminDate = new Date("2026-12-23T00:00:00.000Z");
+    expect(
+      shouldApplyCatalogPrice({
+        catalogCheckedAt: "2026-12-24",
+        currentPriceUpdatedAt: adminDate,
+      }),
+    ).toBe(true);
+    expect(
+      shouldApplyCatalogPrice({
+        catalogCheckedAt: "2026-12-23",
+        currentPriceUpdatedAt: adminDate,
+      }),
+    ).toBe(false);
+    expect(
+      shouldApplyCatalogPrice({
+        catalogCheckedAt: "2026-12-22",
+        currentPriceUpdatedAt: adminDate,
+      }),
+    ).toBe(false);
+    expect(
+      shouldApplyCatalogPrice({
+        catalogCheckedAt: null,
+        currentPriceUpdatedAt: adminDate,
+      }),
+    ).toBe(false);
+  });
+
+  it("doğrulanmamış planda aynı fiyatı doğrular", () => {
+    expect(
+      adminCatalogSaveKind({
+        currentPriceMinor: 0,
+        nextPriceMinor: 0,
+        verified: false,
+      }),
+    ).toBe("verify");
+    expect(
+      adminCatalogSaveKind({
+        currentPriceMinor: 5999,
+        nextPriceMinor: 5999,
+        verified: true,
+      }),
+    ).toBe("unchanged");
+    expect(
+      adminCatalogSaveKind({
+        currentPriceMinor: 5999,
+        nextPriceMinor: 7999,
+        verified: true,
+      }),
+    ).toBe("update");
   });
 });

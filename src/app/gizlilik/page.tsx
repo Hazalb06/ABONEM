@@ -44,6 +44,12 @@ export default async function PrivacyPage() {
             "Google ile giriş seçersen Google kimlik doğrulaması kullanılır. Şifre sıfırlama e-postası için e-posta sağlayıcısı kullanılabilir.",
           )}
         </p>
+        <h2 className="text-xl font-semibold">{t("Yapay zekâ önerileri")}</h2>
+        <p className="text-sm text-pretty">
+          {t(
+            "Premium öneri için servis, plan, tutar ve kullanım sıklığı Google Gemini'ye gider. Adın ve e-postan gitmez. Ücretsiz katmanda Google bu veriyi ürün geliştirmede kullanabilir.",
+          )}
+        </p>
         <h2 className="text-xl font-semibold">{t("Saklama ve silme")}</h2>
         <p className="text-sm text-pretty">
           {t(

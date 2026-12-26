@@ -15,33 +15,35 @@ Hazal'ın istekleri ve fikirleri (23.12.2026). Her madde, yanında yazan fazda y
 - [x] Abonelikte "Düzenle" düğmesi
 - [x] Silme düğmesi onaydan sonra hemen siliyor; kategori ve durum düğmeleri anında çalışıyor
 - [x] 10 dil: Türkçe, İngilizce, Almanca, Fransızca, Rusça, İtalyanca, İspanyolca, Japonca, Korece, Portekizce
+- [x] 18 para birimi (İsviçre frangı, sterlin ve diğerleri); kurlar TCMB'den
+- [x] Yurt dışındaki kullanıcı toplamları ve bütçeyi kendi para biriminde görüyor; hazır lira fiyatlarında "Türkiye fiyatı" yazıyor
+- [x] Her aboneliğe not yazma alanı
 
 ## Faz 11'den önce
 
-- [ ] Daha çok para birimi (İsviçre frangı, sterlin ve diğerleri); kurlar TCMB'den
-- [ ] Yurt dışında yaşayan kullanıcı (ör. İsviçre) kendi para birimiyle kullanabilsin; hazır Türkiye fiyatları ona "Türkiye fiyatı" diye gösterilsin
-- [ ] Her aboneliğe not yazma alanı
-- [ ] Anahtarlar: Resend e-posta; Google gizli anahtarını yenileme
-- [ ] `.ics` takvim dosyasını Google Takvim'de deneme
-- [ ] GitHub'da Dependabot ve Secret scanning'i açma
+- [x] `VERITABANINI_GUNCELLE.bat` dosyasını bir kez çalıştırma (yeni para birimleri ve kurlar için)
+- [x] Resend e-posta anahtarı (şifre sıfırlama e-postası geldi)
+- [x] Google gizli anahtarını yenileme (eskisi kapatıldı)
+- [x] `.ics` takvim dosyasını Google Takvim'de deneme; bir gün önce hatırlatma eklendi
+- [x] GitHub'da Dependabot ve Secret scanning'i açma
 
 ## Faz 11: Kâr/zarar
 
-- [ ] "Aynı şeye iki kere ödüyorsun" uyarısı (ör. YouTube Premium ve Spotify birlikteyse)
+- [x] "Aynı şeye iki kere ödüyorsun" uyarısı (ör. YouTube Premium ve Spotify birlikteyse)
 
 ## Faz 12: Bütçe ve uyarılar
 
-- [ ] Ücretsiz aylık özet: "Bu ay şu kadar harcadın, geçen aydan şu kadar fazla"
-- [ ] Öğrenci fiyatı olan servisleri öğrenciye gösterme (ör. Spotify Öğrenci)
+- [x] Ücretsiz aylık özet: "Bu ay şu kadar harcadın, geçen aydan şu kadar fazla"
+- [x] Öğrenci fiyatı olan servisleri öğrenciye gösterme (ör. Spotify Öğrenci)
 
 ## Faz 14: Premium
 
-- [ ] Ücretsiz sürümde abonelik sayısı sınırı (öneri: 5), fazlası Premium. Karar Hazal'ın
-- [ ] `.edu.tr` e-postasıyla doğrulanan öğrenciye indirimli Premium
+- [x] Ücretsiz sürümde en fazla 5 abonelik; fazlası Premium. İptal edilenler sayılmaz
+- [x] `.edu.tr` e-postasıyla doğrulanan öğrenciye indirimli Premium
 
 ## Faz 15: Yapay zekâ önerisi
 
-- [ ] "Şu aboneliği bırakırsan ayda şu kadar kazanırsın" önerisi
+- [x] "Şu aboneliği bırakırsan ayda şu kadar kazanırsın" önerisi
 
 ## Faz 16: Rapor
 

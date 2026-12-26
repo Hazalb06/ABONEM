@@ -18,7 +18,12 @@ import {
 import { addUtcDays } from "@/lib/reminders";
 import { subscriptionCategory } from "@/lib/subscription";
 import { prisma } from "@/server/db";
-import { getLatestFxRates } from "@/server/queries/fx";
+import { getUserFxRates } from "@/server/queries/fx";
+import {
+  countedHistoryPrice,
+  countedSubscriptionPrice,
+  getCountOwnShareOnly,
+} from "@/server/queries/own-share";
 
 const analysisSelect = {
   id: true,
@@ -31,6 +36,8 @@ const analysisSelect = {
   trialEndsAt: true,
   status: true,
   updatedAt: true,
+  isShared: true,
+  sharedMembers: { select: { shareMinor: true } },
   service: {
     select: {
       category: { select: { slug: true, name: true } },
@@ -42,6 +49,8 @@ const analysisSelect = {
     select: {
       oldPriceMinor: true,
       newPriceMinor: true,
+      oldBillingCycle: true,
+      newBillingCycle: true,
       changedAt: true,
     },
   },
@@ -71,20 +80,29 @@ function endedAt(row: {
 
 export const getAnalysisData = cache(
   async (userId: string, period: AnalysisPeriod) => {
-    const [rows, rates] = await Promise.all([
+    const [rows, rates, countOwnShareOnly] = await Promise.all([
       prisma.subscription.findMany({
         where: { userId },
         select: analysisSelect,
         orderBy: { startDate: "asc" },
       }),
-      getLatestFxRates(),
+      getUserFxRates(userId),
+      getCountOwnShareOnly(userId),
     ]);
 
+    const countedById = new Map<string, { full: number; counted: number }>();
     const subscriptions: HistorySubscription[] = rows.map((row) => {
       const category = subscriptionCategory(row);
+      const counted = countedSubscriptionPrice({
+        priceMinor: row.priceMinor,
+        isShared: row.isShared,
+        memberShareMinors: row.sharedMembers.map((member) => member.shareMinor),
+        countOwnShareOnly,
+      });
+      countedById.set(row.id, { full: row.priceMinor, counted });
       return {
         id: row.id,
-        priceMinor: row.priceMinor,
+        priceMinor: counted,
         currency: row.currency,
         billingCycle: row.billingCycle,
         startDate: row.startDate,
@@ -97,14 +115,28 @@ export const getAnalysisData = cache(
       };
     });
 
-    const priceHistory: PriceHistoryEntry[] = rows.flatMap((row) =>
-      row.priceHistory.map((entry) => ({
+    const priceHistory: PriceHistoryEntry[] = rows.flatMap((row) => {
+      const share = countedById.get(row.id) ?? {
+        full: row.priceMinor,
+        counted: row.priceMinor,
+      };
+      return row.priceHistory.map((entry) => ({
         subscriptionId: row.id,
-        oldPriceMinor: entry.oldPriceMinor,
-        newPriceMinor: entry.newPriceMinor,
+        oldPriceMinor: countedHistoryPrice(
+          entry.oldPriceMinor,
+          share.full,
+          share.counted,
+        ),
+        newPriceMinor: countedHistoryPrice(
+          entry.newPriceMinor,
+          share.full,
+          share.counted,
+        ),
+        oldBillingCycle: entry.oldBillingCycle,
+        newBillingCycle: entry.newBillingCycle,
         changedAt: entry.changedAt,
-      })),
-    );
+      }));
+    });
 
     const category = periodCategorySpend(
       subscriptions,

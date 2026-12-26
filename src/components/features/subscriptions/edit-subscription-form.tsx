@@ -11,6 +11,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import type { CurrencyCode } from "@/lib/calc";
 import {
   NAME_MAX_LENGTH,
   formatPriceInput,
@@ -28,12 +29,13 @@ type EditSubscriptionFormProps = {
   customName: string | null;
   planName: string;
   priceMinor: number;
-  currency: "TRY" | "USD" | "EUR";
+  currency: CurrencyCode;
   billingCycle: "WEEKLY" | "MONTHLY" | "QUARTERLY" | "YEARLY";
   startDate: string;
   nextRenewalDate: string;
   autoRenew: boolean;
   paymentLabel: string;
+  notes: string;
   isTrial: boolean;
   trialEndsAt: string;
 };
@@ -62,6 +64,7 @@ export function EditSubscriptionForm(props: EditSubscriptionFormProps) {
     billingCycle: props.billingCycle,
     currency: props.currency,
     paymentLabel: props.paymentLabel || t("Kredi kartı"),
+    notes: props.notes,
     autoRenew: props.autoRenew,
     isTrial: props.isTrial,
     trialEndsAt: props.trialEndsAt,
@@ -98,6 +101,7 @@ export function EditSubscriptionForm(props: EditSubscriptionFormProps) {
       nextRenewalDate: details.nextRenewalDate,
       autoRenew: details.autoRenew,
       paymentLabel: details.paymentLabel,
+      notes: details.notes,
       isTrial: details.isTrial,
       trialEndsAt: details.trialEndsAt,
     });

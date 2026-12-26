@@ -13,6 +13,21 @@ enum Currency {
   TRY
   USD
   EUR
+  GBP
+  CHF
+  CAD
+  AUD
+  SEK
+  NOK
+  DKK
+  JPY
+  KRW
+  CNY
+  RUB
+  SAR
+  AED
+  QAR
+  AZN
 }
 
 enum BillingCycle {
@@ -35,6 +50,40 @@ enum UsageFrequency {
   MONTHLY_FEW
   RARELY
   NEVER
+}
+
+enum UserRole {
+  USER
+  ADMIN
+}
+
+enum ShareMode {
+  EQUAL
+  AMOUNT
+  PERCENT
+}
+
+enum PlanKind {
+  FREE
+  PREMIUM
+}
+
+enum PlanStatus {
+  ACTIVE
+  TRIALING
+  CANCELED
+  EXPIRED
+}
+
+enum BillingInterval {
+  MONTHLY
+  YEARLY
+}
+
+enum CheckoutStatus {
+  PENDING
+  SUCCESS
+  FAILED
 }
 
 model Category {
@@ -98,6 +147,8 @@ model Subscription {
   autoRenew       Boolean            @default(true)
   paymentLabel    String?
   notes           String?
+  isShared        Boolean            @default(false)
+  shareMode       ShareMode          @default(EQUAL)
   createdAt       DateTime           @default(now())
   updatedAt       DateTime           @updatedAt
   usageLogs       UsageLog[]
@@ -130,12 +181,14 @@ model UsageEstimate {
 }
 
 model PriceHistory {
-  id             String       @id @default(cuid())
-  subscriptionId String
-  subscription   Subscription @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
-  oldPriceMinor  Int
-  newPriceMinor  Int
-  changedAt      DateTime     @default(now())
+  id               String        @id @default(cuid())
+  subscriptionId   String
+  subscription     Subscription  @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+  oldPriceMinor    Int
+  newPriceMinor    Int
+  oldBillingCycle  BillingCycle?
+  newBillingCycle  BillingCycle?
+  changedAt        DateTime      @default(now())
 
   @@index([subscriptionId, changedAt])
 }
@@ -150,14 +203,27 @@ model ExchangeRate {
 }
 
 model SharedMember {
-  id             String       @id @default(cuid())
+  id             String                @id @default(cuid())
   subscriptionId String
-  subscription   Subscription @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+  subscription   Subscription          @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
   name           String
   shareMinor     Int
-  isPaid         Boolean      @default(false)
+  sharePercent   Int?
+  payments       SharedMemberPayment[]
 
   @@index([subscriptionId])
+}
+
+model SharedMemberPayment {
+  id         String       @id @default(cuid())
+  memberId   String
+  member     SharedMember @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  periodDate DateTime
+  isPaid     Boolean      @default(false)
+  updatedAt  DateTime     @updatedAt
+
+  @@unique([memberId, periodDate])
+  @@index([memberId, periodDate])
 }
 
 model Notification {
@@ -181,6 +247,8 @@ model UserSettings {
   userId             String   @unique
   user               User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   monthlyBudgetMinor Int?
+  isStudent          Boolean  @default(false)
+  countOwnShareOnly  Boolean  @default(true)
   defaultCurrency    Currency @default(TRY)
   notifyRenewals     Boolean  @default(true)
   notifyPriceChanges Boolean  @default(true)
@@ -203,6 +271,39 @@ model AiInsight {
   @@index([userId])
 }
 
+model UserPlan {
+  id                String           @id @default(cuid())
+  userId            String           @unique
+  user              User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  plan              PlanKind         @default(FREE)
+  status            PlanStatus       @default(ACTIVE)
+  currentPeriodEnd  DateTime?
+  provider          String?
+  providerRef       String?          @unique
+  interval          BillingInterval?
+  cancelAtPeriodEnd Boolean          @default(false)
+  trialUsed         Boolean          @default(false)
+  createdAt         DateTime         @default(now())
+  updatedAt         DateTime         @updatedAt
+}
+
+model PaymentCheckout {
+  id              String          @id @default(cuid())
+  userId          String
+  user            User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  token           String?         @unique
+  conversationId  String          @unique
+  interval        BillingInterval
+  amountMinor     Int
+  studentDiscount Boolean         @default(false)
+  status          CheckoutStatus  @default(PENDING)
+  paymentId       String?         @unique
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+
+  @@index([userId, createdAt])
+}
+
 // Prisma 7 şemada CHECK kısıtı tanımlamaz.
 // priceMinor / shareMinor / monthlyBudgetMinor için CHECK'ler init migration SQL'indedir.
 
@@ -212,14 +313,17 @@ model User {
   email         String
   emailVerified Boolean   @default(false)
   image         String?
+  role          UserRole  @default(USER)
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
   sessions      Session[]
   accounts      Account[]
-  subscriptions Subscription[]
-  settings      UserSettings?
-  notifications Notification[]
-  aiInsights    AiInsight[]
+  subscriptions    Subscription[]
+  settings         UserSettings?
+  notifications    Notification[]
+  aiInsights       AiInsight[]
+  plan             UserPlan?
+  paymentCheckouts PaymentCheckout[]
 
   @@unique([email])
   @@map("user")

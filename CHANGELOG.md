@@ -2,6 +2,84 @@
 
 Her faz bitince buraya bir kayıt eklenir. En yeni kayıt en üstte.
 
+## [Faz 15] Yapay zekâ: alternatif abonelik önerisi (25.12.2026)
+
+- Google Gemini anahtarı varsa öneri doğrudan Gemini'den gelir; yoksa mevcut AI Gateway yolu çalışır
+- Premium kullanıcı `/analiz/oneriler` sayfasında daha ucuz plan, öğrenci/aile/yıllık plan, muadil servis, paylaşım ve rotasyon önerisi görür
+- Modele yalnızca servis, plan, tutar ve kullanım sıklığı gider; ad, e-posta, not ve özel servis adı gitmez
+- Dönen her öneri katalogdaki doğrulanmış fiyatla sunucuda yeniden hesaplanır; eşleşmeyen atılır
+- Öğrenci planı yalnızca öğrenciye önerilir; fiyatı doğrulanmamış plan önerilmez
+- Sonuç `AiInsight` tablosunda saklanır; abonelik, fiyat, kur, kullanım veya dil değişince yenilenir
+- Anahtar yoksa veya model hata verirse sayfa bozulmaz, Faz 11 kural önerileri görünür
+- Hata olursa sunucu loguna yalnızca hata türü ve HTTP kodu yazılır
+- Gizlilik ve KVKK sayfalarında öneri için Gemini'ye giden alanlar ve ücretsiz katman kullanımı yazar
+- Günlük kota ve dakikalık hız sınırı sunucuda; ücretsiz kullanıcı uç noktayı çağırınca 403
+- "Uygula" önce onay ister ve yalnızca Abonem kaydının değişeceğini yazar
+- Paylaş önerisi kaydı değiştirmez; "Paylaşımı ayarla" abonelikteki ortak bölüme gider
+- Ücretsiz kullanıcı bulanık önizleme ve "Premium ile aç" görür
+- Hesap silme şifre veya taze Google oturumu ister; silme olmazsa veri durur
+- Harcama geçmişi o tarihteki ödeme döngüsünü kullanır
+- Kâr/zarar Paylaş önerisi de kaydı değiştirmez
+- Doğrulanmamış e-postaya doğrulama iletisi gider; giriş yine açıktır
+
+## [Faz 14] Premium üyelik altyapısı (24.12.2026)
+
+- Aylık 49,99 ₺ ve yıllık 499,99 ₺ fiyat kartları; doğrulanmış `.edu.tr` e-postasına %50 indirim
+- 7 günlük kartsız deneme bir kez; süre bitince plan ücretsize döner
+- Paylaşım ve bütçe uyarıları arayüzde kilit rozetiyle, sunucuda `hasFeature` ile korunur
+- iyzico Checkout Form kartı uygulamaya almaz; sonuç sunucuda doğrulanır, aynı ödeme ikinci kez yazılmaz
+- Profilde bitiş tarihi ve dönem sonunda iptal; demo düğmesi yalnızca `DEMO_MODE=true` iken
+- Ücretsiz planda en fazla 5 abonelik; iptal edilenler sayılmaz, yeniden açmak da sınıra takılır
+- Sınırdaki kullanıcı mevcut kayıtlarını görür, düzenler ve siler; yenisini eklemek için Premium gerekir
+- Deneme sürerken Premium satın alınabilir; kalan deneme günleri ücretli süreye eklenir
+- Ücretli Premium sürerken ikinci ödeme sunucuda da kesilir
+- `IYZICO_BASE_URL` yalnızca `https://sandbox-api.iyzipay.com` olabilir; başka adres ödemeyi kapatır
+
+## [Faz 13] Ortak abonelik bölüşümü (23.12.2026)
+
+- Abonelik ayrıntısında paylaşım anahtarı; üyeler yalnızca ad ile eklenir
+- Pay eşit, özel tutar veya yüzde olabilir; eşit bölüşümde kuruş farkı sahibine eklenir
+- 100 ₺ / 3 kişi → 33,34 + 33,33 + 33,33; paylar %100 değilse kayıt yapılmaz
+- Özel tutar paylaşımında fiyat düşünce paylar yeni tutarı aşarsa ayrıntıda uyarı çıkar
+- Her dönem için ödedi / ödemedi ayrı tutulur; toplam alacak özeti gösterilir
+- WhatsApp hatırlatması istemcide oluşur; e-posta veya telefon istenmez
+- Profilde "yalnızca kendi payımı say" ayarı ana sayfa, bütçe, analiz, takvim ve kâr/zararda aynı toplamı kullanır
+- Katalogdaki bireysel ve aile planı kişi başı karşılaştırılır; karar matrisindeki Paylaş önerisi bu hesaba bağlıdır
+
+## [Faz 12] Bütçe ve uyarılar (23.12.2026)
+
+- Ana sayfada aylık özet: bu ay ne harcandığı ve geçen aya göre fark
+- Profilde aylık bütçe ve isteğe bağlı öğrenci işareti; öğrenci fiyatları yalnızca öğrenciye görünür
+- Bütçe çubuğu %80'de uyarı, %100'de aşım; ikon, yüzde ve metin birlikte
+- Yeni abonelik eklerken bütçe aşılacaksa ön uyarı; kayıt yine yapılabilir
+- Bütçe aşılınca bildirim; bütçe boş veya 0 ise uyarılar kapalı
+- Fiyat değişince geçmiş kaydı, zam/indirim bildirimi ve ayrıntıda mini grafik
+- `/yonetim/katalog` yalnızca ADMIN rolüne açık; katalog fiyatı güncellenince kullanıcılara kontrol bildirimi
+- Yönetici fiyatı, listedeki kontrol tarihi daha yeni olmadıkça günlük fiyat göreviyle ezilmez
+- Doğrulanmamış planda aynı fiyat kaydedilince plan bugünün tarihiyle doğrulanır
+- Katalog yönetiminde servis ve plan adına göre arama ve sayfalama
+- Kullanıcı rolü varsayılan normal kullanıcıdır; rol yalnızca sunucuda değişir
+
+## [Faz 11] Kâr/zarar şeması ve karar matrisi (23.12.2026)
+
+- `/kar-zarar` sayfasında her abonelik için 0–100 değer skoru; formül `src/lib/value.ts` içinde tek yerde
+- Kural tabanlı karar: Sürekli tut, İhtiyaç olunca al, Paylaş, İptal et; her birinin yanında "Neden?"
+- Kullanım bilgisi girilmemiş aboneliğe iptal önerilmez; ücretsiz abonelik her zaman tutulur; denemede "Deneme bitmeden karar ver"
+- Kâr/zarar matrisi, önem derecesine göre kâr/zarar çubuğu ve iptal önerilerinin aylık/yıllık tasarruf özeti
+- Katalogda yıllık plan varsa aylıktan yıllığa geçiş tasarrufu; aile planı kişi başı daha ucuzsa paylaş önerisi
+- "Aynı şeye iki kere ödüyorsun" uyarısı (ör. YouTube Premium ve Spotify)
+- Tutarlar kullanıcının para biriminde; Uygula / Yoksay ile son karar kullanıcıda
+
+## [Faz 01-10] Para birimleri, yurt dışı kullanımı ve not (23.12.2026)
+
+- 18 para birimi: TRY, USD, EUR, GBP, CHF, CAD, AUD, SEK, NOK, DKK, JPY, KRW, CNY, RUB, SAR, AED, QAR, AZN; kurlar TCMB'den
+- Toplamlar, grafikler, takvim ve bütçe profilde seçilen para biriminde gösterilir (`toBase`); para birimi değişince bütçe de çevrilir
+- Para birimi lira değilse hazır lira fiyatlarında "Türkiye fiyatı" yazar ve tutar forma kendiliğinden dolmaz
+- "15.90" gibi noktayla yazılan tutar doğru okunur; önceden 1.590 sayılıyordu
+- Her aboneliğe en fazla 500 karakter not; nota kart numarası yazılamaz
+- `.ics` takvim dosyasında her ödeme için bir gün önce saat 09.00 hatırlatması
+- Yeni veritabanı geçişi `more_currencies`; kurları elle çekmek için `scripts/kurlari-guncelle.ts`
+
 ## [Faz 01-10] 10 dil (23.12.2026)
 
 - Türkçe, İngilizce, Almanca, Fransızca, Rusça, İtalyanca, İspanyolca, Japonca, Korece ve Portekizce; sayfa başlığındaki veya profildeki dil kutusundan değişir
