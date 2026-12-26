@@ -20,7 +20,7 @@
 | 13 | Ortak Abonelik Bölüşümü | 23.12.2026 | Faz 13 ayrı sohbet | `a0670e8` | lint, typecheck, test, build ve kabul testleri geçti | ☐ |
 | 14 | Premium Üyelik Altyapısı | 24.12.2026 | Faz 14 ayrı sohbet | `61274de` | lint, typecheck, test, build ve kabul testleri geçti; iyzico sandbox anahtarı bekliyor | ☐ |
 | 15 | Yapay Zekâ: Alternatif Abonelik Önerisi | 25.12.2026 | Faz 15 ayrı sohbet | `a8387f5` · [PR #6](https://github.com/Hazalb06/ABONEM/pull/6) | lint, typecheck, 252 test ve build geçti; canlı Gemini ile "YZ önerisi", önbellek, tek abonelik, kota, anahtar yok/hata ve "Zaten iyi durumdasın" doğrulandı | ☐ |
-| 16 | Yapay Zekâ: Detaylı Tasarruf Raporu ve Dışa Aktarma | 26.12.2026 | Faz 16 ayrı sohbet | faz-16-yz-rapor | lint, typecheck, 270 test ve build geçti; simülatör, CSV BOM, boş ay, konu dışı asistan ve yıl özeti doğrulandı | ☐ |
+| 16 | Yapay Zekâ: Detaylı Tasarruf Raporu ve Dışa Aktarma | 26.12.2026 | Faz 16 ayrı sohbet | `16df9bf` · [PR #9](https://github.com/Hazalb06/ABONEM/pull/9) | lint, typecheck, 270 test ve build geçti; simülatör, CSV BOM, boş ay, konu dışı asistan ve yıl özeti doğrulandı | ☐ |
 | 17 | PWA, Mobil Uyum ve Erişilebilirlik | | | | ☐ | ☐ |
 | 18 | Güvenlik ve Performans Sertleştirme | | | | ☐ | ☐ |
 | 19 | Test ve Production Hazırlığı | | | | ☐ | ☐ |
