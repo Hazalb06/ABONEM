@@ -5,6 +5,8 @@ import {
   pushSubscribeSchema,
   pushUnsubscribeSchema,
 } from "@/lib/push";
+import { jsonBodyTooLarge } from "@/lib/request-body";
+import { PUSH_LIMIT, RATE_LIMIT_MESSAGE } from "@/lib/rate-limit";
 import { consumeRateLimit } from "@/server/rate-limit";
 import { canSendPush } from "@/server/push";
 import { prisma } from "@/server/db";
@@ -16,18 +18,18 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Giriş gerekli" }, { status: 401 });
   }
 
-  if (!canSendPush()) {
-    return NextResponse.json(
-      { error: "Telefon bildirimleri şu an kapalı." },
-      { status: 503 },
-    );
+  if (jsonBodyTooLarge(request)) {
+    return NextResponse.json({ error: "Kayıt geçersiz." }, { status: 400 });
   }
 
-  if (!consumeRateLimit(`push:${session.user.id}`, 10, 60_000)) {
-    return NextResponse.json(
-      { error: "Çok sık denedin. Biraz sonra tekrar dene." },
-      { status: 429 },
-    );
+  if (
+    !(await consumeRateLimit(
+      `push:${session.user.id}`,
+      PUSH_LIMIT.max,
+      PUSH_LIMIT.windowMs,
+    ))
+  ) {
+    return NextResponse.json({ error: RATE_LIMIT_MESSAGE }, { status: 429 });
   }
 
   let body: unknown;
@@ -40,6 +42,13 @@ export async function POST(request: Request) {
   const parsed = pushSubscribeSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json({ error: "Kayıt geçersiz." }, { status: 400 });
+  }
+
+  if (!canSendPush()) {
+    return NextResponse.json(
+      { error: "Telefon bildirimleri şu an kapalı." },
+      { status: 503 },
+    );
   }
 
   await prisma.pushSubscription.upsert({
@@ -69,13 +78,30 @@ export async function POST(request: Request) {
     });
   }
 
-  return NextResponse.json({ ok: true });
+  return NextResponse.json(
+    { ok: true },
+    { headers: { "Cache-Control": "private, no-store" } },
+  );
 }
 
 export async function DELETE(request: Request) {
   const session = await getSession();
   if (!session) {
     return NextResponse.json({ error: "Giriş gerekli" }, { status: 401 });
+  }
+
+  if (
+    !(await consumeRateLimit(
+      `push:${session.user.id}`,
+      PUSH_LIMIT.max,
+      PUSH_LIMIT.windowMs,
+    ))
+  ) {
+    return NextResponse.json({ error: RATE_LIMIT_MESSAGE }, { status: 429 });
+  }
+
+  if (jsonBodyTooLarge(request)) {
+    return NextResponse.json({ error: "Kayıt geçersiz." }, { status: 400 });
   }
 
   let body: unknown;
@@ -97,5 +123,8 @@ export async function DELETE(request: Request) {
     },
   });
 
-  return NextResponse.json({ ok: true });
+  return NextResponse.json(
+    { ok: true },
+    { headers: { "Cache-Control": "private, no-store" } },
+  );
 }

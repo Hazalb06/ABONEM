@@ -58,6 +58,12 @@ export default async function KvkkPage() {
             "Telefon bildirimini açarsan cihazının bildirim adresi saklanır. Hatırlatma, tarayıcının bildirim servisi (Google, Apple, Mozilla veya Microsoft) üzerinden şifreli gider. Bildirimi kapatınca ya da çıkış yapınca bu adres silinir.",
           )}
         </p>
+        <h2 className="text-xl font-semibold">{t("Çerezler")}</h2>
+        <p className="text-sm text-pretty">
+          {t(
+            "Yalnızca zorunlu çerezler kullanılır: oturum ve dil tercihi. Reklam veya izleme çerezi yoktur. Oturum çerezi httpOnly olur; tarayıcı betikleri bu çerezi okuyamaz. Tema tercihi tarayıcıda saklanır.",
+          )}
+        </p>
         <h2 className="text-xl font-semibold">{t("Hakların")}</h2>
         <p className="text-sm text-pretty">
           {t(

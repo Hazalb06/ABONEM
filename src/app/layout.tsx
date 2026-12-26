@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
+import { headers } from "next/headers";
 import Script from "next/script";
 import { Suspense } from "react";
 
@@ -48,6 +49,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 async function Document({ children }: { children: React.ReactNode }) {
   const locale = await getLocale();
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
   const [t, messages] = await Promise.all([getT(), loadMessages(locale)]);
 
   return (
@@ -57,15 +59,15 @@ async function Document({ children }: { children: React.ReactNode }) {
       suppressHydrationWarning
     >
       <body className="flex min-h-full flex-col font-sans">
-        <Script id="abonem-colorblind" strategy="beforeInteractive">
-          {`try{if(localStorage.getItem("abonem-colorblind")==="1")document.documentElement.classList.add("colorblind")}catch(e){}`}
+        <Script id="abonem-colorblind" strategy="beforeInteractive" nonce={nonce}>
+          {`try{if(localStorage.getItem("abonem-colorblind")==="1")document.documentElement.classList.add("colorblind")}catch(e){}try{var n=document.currentScript&&document.currentScript.nonce;if(n){var c=Document.prototype.createElement;Document.prototype.createElement=function(t,o){var el=c.call(this,t,o);if(String(t).toLowerCase()==="style")el.nonce=n;return el}}}catch(e){}`}
         </Script>
         {/* Tarayıcı kurulum isteğini sayfa hazır olmadan gönderir; kaçmasın. */}
-        <Script id="abonem-install" strategy="beforeInteractive">
+        <Script id="abonem-install" strategy="beforeInteractive" nonce={nonce}>
           {`addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.abonemInstall=e;dispatchEvent(new Event("abonem-install"))});addEventListener("appinstalled",function(){window.abonemInstall=null;dispatchEvent(new Event("abonem-install"))})`}
         </Script>
         <I18nProvider locale={locale} messages={messages}>
-          <ThemeProvider>
+          <ThemeProvider nonce={nonce}>
             <TooltipProvider>
               <a
                 href="#icerik"

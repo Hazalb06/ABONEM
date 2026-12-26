@@ -110,6 +110,10 @@ export function PushToggle({
           keys: json.keys,
         }),
       });
+      if (response.status === 429) {
+        toast.error(t("Çok fazla deneme, 1 dakika sonra tekrar dene"));
+        return;
+      }
       if (!response.ok) {
         toast.error(t("Telefon bildirimi açılamadı. Lütfen tekrar dene."));
         return;
@@ -134,6 +138,10 @@ export function PushToggle({
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ endpoint: subscription.endpoint }),
         });
+        if (response.status === 429) {
+          toast.error(t("Çok fazla deneme, 1 dakika sonra tekrar dene"));
+          return;
+        }
         if (!response.ok) {
           toast.error(t("Telefon bildirimi kapatılamadı. Lütfen tekrar dene."));
           return;

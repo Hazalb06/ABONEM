@@ -109,7 +109,7 @@ async function AlternativesContent() {
       ) : null}
       {data.rateLimited ? (
         <p className="text-warning text-sm text-pretty">
-          {t("Çok sık denedin. Bir dakika sonra yeniden dene.")}
+          {t("Çok fazla deneme, 1 dakika sonra tekrar dene")}
         </p>
       ) : null}
       {data.suggestions.length === 0 ? (

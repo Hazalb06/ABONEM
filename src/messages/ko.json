@@ -909,5 +909,7 @@
   "Açınca yenileme hatırlatmaları telefona da gelir. İzin yalnızca bu düğmeye basınca istenir.": "켜면 갱신 알림이 휴대폰으로도 옵니다. 권한은 이 버튼을 누른 뒤에만 묻습니다.",
   "Telefon bildirimlerini kapat": "휴대폰 알림 끄기",
   "Telefon bildirimlerini aç": "휴대폰 알림 켜기",
-  "Telefon bildirimini açarsan cihazının bildirim adresi saklanır. Hatırlatma, tarayıcının bildirim servisi (Google, Apple, Mozilla veya Microsoft) üzerinden şifreli gider. Bildirimi kapatınca ya da çıkış yapınca bu adres silinir.": "휴대폰 알림을 켜면 기기의 알림 주소가 저장됩니다. 알림은 브라우저의 알림 서비스(Google, Apple, Mozilla 또는 Microsoft)를 통해 암호화되어 전송됩니다. 알림을 끄거나 로그아웃하면 이 주소는 삭제됩니다."
+  "Telefon bildirimini açarsan cihazının bildirim adresi saklanır. Hatırlatma, tarayıcının bildirim servisi (Google, Apple, Mozilla veya Microsoft) üzerinden şifreli gider. Bildirimi kapatınca ya da çıkış yapınca bu adres silinir.": "휴대폰 알림을 켜면 기기의 알림 주소가 저장됩니다. 알림은 브라우저의 알림 서비스(Google, Apple, Mozilla 또는 Microsoft)를 통해 암호화되어 전송됩니다. 알림을 끄거나 로그아웃하면 이 주소는 삭제됩니다.",
+  "Çok fazla deneme, 1 dakika sonra tekrar dene": "시도가 너무 많습니다. 1분 후에 다시 시도하세요",
+  "Yalnızca zorunlu çerezler kullanılır: oturum ve dil tercihi. Reklam veya izleme çerezi yoktur. Oturum çerezi httpOnly olur; tarayıcı betikleri bu çerezi okuyamaz. Tema tercihi tarayıcıda saklanır.": "필수 쿠키만 사용합니다. 세션과 언어 설정입니다. 광고나 추적 쿠키는 없습니다. 세션 쿠키는 httpOnly라서 브라우저 스크립트가 읽을 수 없습니다. 테마는 브라우저에 저장됩니다."
 }

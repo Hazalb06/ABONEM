@@ -57,7 +57,7 @@ export function SignInForm({ nextPath }: SignInFormProps) {
         if (error) {
           if (error.status === 429) {
             setFormError(
-              t("Çok fazla deneme yaptın. Bir dakika sonra tekrar dene."),
+              t("Çok fazla deneme, 1 dakika sonra tekrar dene"),
             );
             return;
           }

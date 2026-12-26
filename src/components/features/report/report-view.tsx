@@ -158,6 +158,11 @@ export async function ReportView({
         </p>
       ) : null}
 
+      {data.rateLimited ? (
+        <p className="text-warning text-sm text-pretty print:hidden">
+          {t("Çok fazla deneme, 1 dakika sonra tekrar dene")}
+        </p>
+      ) : null}
       {data.fallback ? (
         <p className="text-sm text-pretty print:hidden">
           {t(

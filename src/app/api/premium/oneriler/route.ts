@@ -27,16 +27,19 @@ export async function GET() {
   }
 
   const data = await getAlternativesPageData(session.user.id);
-  return NextResponse.json({
-    source: data.source,
-    fromCache: data.fromCache,
-    suggestions: data.suggestions.map((item) => ({
-      id: item.id,
-      kind: item.kind,
-      title: item.title,
-      reason: item.reason,
-      monthlySaveMinor: item.monthlySaveMinor,
-      confidence: item.confidence,
-    })),
-  });
+  return NextResponse.json(
+    {
+      source: data.source,
+      fromCache: data.fromCache,
+      suggestions: data.suggestions.map((item) => ({
+        id: item.id,
+        kind: item.kind,
+        title: item.title,
+        reason: item.reason,
+        monthlySaveMinor: item.monthlySaveMinor,
+        confidence: item.confidence,
+      })),
+    },
+    { headers: { "Cache-Control": "private, no-store" } },
+  );
 }
