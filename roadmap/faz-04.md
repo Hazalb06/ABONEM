@@ -21,9 +21,9 @@ Better Auth 1.x ile e-posta/şifre ve Google ile giriş; korumalı sayfalar, şi
 
 ### Sayfalar
 - [x] `/giris`, `/kayit`, `/sifremi-unuttum`, `/sifre-sifirla` sayfaları (React Hook Form + Zod)
-- [ ] Şifre sıfırlama e-postası — anahtar bekliyor
+- [x] Şifre sıfırlama e-postası
 - [x] Şifre kuralları: en az 8 karakter, büyük/küçük harf + rakam; canlı güç göstergesi
-- [ ] Google ile giriş düğmesi — anahtar bekliyor
+- [x] Google ile giriş düğmesi (anahtar eklendi)
 - [x] Kayıttan sonra kısa karşılama: varsayılan para birimi ve aylık bütçe (isteğe bağlı) sor → `UserSettings`
 
 ### Koruma
