@@ -16,6 +16,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { authClient } from "@/lib/auth-client";
+import { clearPanelCache, clearPushSubscription } from "@/lib/pwa-client";
 import { deleteAccount, type ProfileState } from "@/server/actions/profile";
 import { useT } from "@/components/i18n-provider";
 
@@ -67,6 +68,8 @@ export function DeleteAccountDialog({
                     return;
                   }
                   setReauthPending(true);
+                  await clearPushSubscription();
+                  await clearPanelCache();
                   await authClient.signOut();
                   const { error } = await authClient.signIn.social({
                     provider: "google",
@@ -87,7 +90,14 @@ export function DeleteAccountDialog({
             </DialogFooter>
           </div>
         ) : (
-          <form action={action} className="flex flex-col gap-4">
+          <form
+            action={async (formData) => {
+              await clearPushSubscription();
+              await clearPanelCache();
+              return action(formData);
+            }}
+            className="flex flex-col gap-4"
+          >
             <div className="flex flex-col gap-2">
               <Label htmlFor="sil-eposta">{t("E-posta adresin")}</Label>
               <Input

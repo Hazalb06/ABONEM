@@ -29,9 +29,9 @@ export function SummaryCards({
   const t = useT();
   return (
     <section aria-labelledby="aylik-toplam-baslik">
-      <h1 id="aylik-toplam-baslik" className="sr-only">
+      <h2 id="aylik-toplam-baslik" className="sr-only">
         {t("Aylık toplam")}
-      </h1>
+      </h2>
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         <Card>
           <CardHeader>

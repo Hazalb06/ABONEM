@@ -18,6 +18,7 @@ import { prisma } from "@/server/db";
 import { canSendEmail, sendAppEmail } from "@/server/email";
 import { DEFAULT_LOCALE } from "@/lib/i18n/config";
 import { getTranslator, getUserLocales } from "@/server/i18n";
+import { canSendPush, sendPushToUser } from "@/server/push";
 
 type QueuedEmail = {
   to: string;
@@ -52,6 +53,7 @@ function signingSecret(): string | null {
 export async function runReminderJob(now: Date = new Date()): Promise<{
   created: number;
   emailed: number;
+  pushed: number;
   advanced: number;
   expired: number;
   skippedDuplicates: number;
@@ -144,8 +146,10 @@ export async function runReminderJob(now: Date = new Date()): Promise<{
   const locales = await getUserLocales();
   let created = 0;
   let skippedDuplicates = 0;
+  let pushed = 0;
   const queued: QueuedEmail[] = [];
   const secret = signingSecret();
+  const pushReady = canSendPush();
 
   for (const [userId, group] of byUser) {
     const t = await getTranslator(locales.get(userId) ?? DEFAULT_LOCALE);
@@ -213,6 +217,18 @@ export async function runReminderJob(now: Date = new Date()): Promise<{
         continue;
       }
 
+      if (group.notifyRenewals && pushReady) {
+        try {
+          pushed += await sendPushToUser(userId, {
+            title: reminder.title,
+            body: reminder.body,
+            url: "/takvim",
+          });
+        } catch {
+          // Push gitmese de e-posta kuyruğu durur.
+        }
+      }
+
       if (
         group.notifyRenewals &&
         group.notifyEmail &&
@@ -278,5 +294,5 @@ export async function runReminderJob(now: Date = new Date()): Promise<{
     advanced += 1;
   }
 
-  return { created, emailed, advanced, expired, skippedDuplicates };
+  return { created, emailed, pushed, advanced, expired, skippedDuplicates };
 }

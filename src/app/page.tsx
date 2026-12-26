@@ -12,6 +12,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { LanguageSelect } from "@/components/features/language-select";
+import { InstallPrompt } from "@/components/features/pwa/install-prompt";
 import { getT } from "@/server/i18n";
 
 const features = [
@@ -95,6 +96,8 @@ export default async function Home() {
             </Link>
           </div>
         </section>
+
+        <InstallPrompt />
 
         <section
           aria-labelledby="ozellikler-baslik"

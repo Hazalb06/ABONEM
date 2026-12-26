@@ -52,6 +52,7 @@ async function getOtherRecords(userId: string) {
     plan,
     payments,
     insights,
+    pushSubscriptions,
   ] = await Promise.all([
     prisma.usageEstimate.findMany({
       where: { subscription: { userId } },
@@ -106,6 +107,11 @@ async function getOtherRecords(userId: string) {
       select: { payload: true, createdAt: true },
       orderBy: { createdAt: "asc" },
     }),
+    prisma.pushSubscription.findMany({
+      where: { userId },
+      select: { createdAt: true },
+      orderBy: { createdAt: "asc" },
+    }),
   ]);
   return {
     usageEstimates,
@@ -114,6 +120,7 @@ async function getOtherRecords(userId: string) {
     plan,
     payments,
     insights,
+    pushSubscriptions,
   };
 }
 

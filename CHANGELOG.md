@@ -2,6 +2,19 @@
 
 Her faz bitince buraya bir kayıt eklenir. En yeni kayıt en üstte.
 
+## [Faz 17] PWA, mobil uyum ve erişilebilirlik (26.12.2026)
+
+- Abonem telefona uygulama gibi eklenebilir; ikon bordo zemin üzerinde krem "A" harfidir
+- Çevrimdışıyken son görülen ana sayfa açılır ve "Çevrimdışısın" şeridi görünür
+- `/api`, giriş ve ödeme sayfaları önbelleğe alınmaz; çıkış ve hesap silmede panel önbelleği silinir
+- Yeni sürümde eski önbellek kalkar; kullanıcı eski sayfada kalmaz
+- Profilde telefon bildirimi yalnızca VAPID anahtarı varken görünür; izin düğmeye basınca istenir
+- Yenileme hatırlatması e-postaya ek olarak push ile de gider; aynı hatırlatma iki kez gitmez
+- Geçersiz cihaz kaydı silinir; push gitmese de e-posta kuyruğu durmaz
+- Bildirim metni kullanıcının dilindedir; JSON indirmede push anahtarları yoktur
+- 360 / 768 / 1280 px taşma, klavye, Dialog odağı ve azaltılmış hareket kontrol edildi
+- Cümle içindeki bağlantılar altı çizili; giriş sayfası Lighthouse erişilebilirlik 100
+
 ## [Faz 16] Kontrol sonrası düzeltmeler (26.12.2026)
 
 - CSV'de tutar kuruş yerine lira yazar (389,99); Türkçe Excel'de sütunlara ayrılır, başlık ve durumlar seçilen dildedir

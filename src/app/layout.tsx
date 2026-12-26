@@ -1,8 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import Script from "next/script";
 import { Suspense } from "react";
 
+import { PwaRuntime } from "@/components/features/pwa/pwa-runtime";
 import { I18nProvider } from "@/components/i18n-provider";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
@@ -17,6 +18,16 @@ const sans = Plus_Jakarta_Sans({
   variable: "--font-sans",
 });
 
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#6e1a2e" },
+    { media: "(prefers-color-scheme: dark)", color: "#1a0f12" },
+  ],
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
+
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
   return {
@@ -24,6 +35,14 @@ export async function generateMetadata(): Promise<Metadata> {
     description: t(
       "Aboneliklerini tek yerde topla, ayda ne kadar ödediğini gör.",
     ),
+    appleWebApp: {
+      capable: true,
+      title: "Abonem",
+      statusBarStyle: "default",
+    },
+    icons: {
+      apple: "/icons/apple-touch-icon.png",
+    },
   };
 }
 
@@ -50,6 +69,7 @@ async function Document({ children }: { children: React.ReactNode }) {
               >
                 {t("İçeriğe geç")}
               </a>
+              <PwaRuntime />
               {children}
               <Toaster />
             </TooltipProvider>

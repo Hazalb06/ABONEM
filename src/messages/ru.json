@@ -893,5 +893,20 @@
   "Giriş gerekli": "Требуется вход",
   "Bugünkü yapay zekâ hakkın doldu. Yarın yeniden deneyebilirsin.": "Запросы к ИИ на сегодня закончились. Попробуй снова завтра.",
   "Sorunu biraz daha açık yaz.": "Напиши вопрос немного понятнее.",
-  "Soru en fazla 280 karakter olabilir.": "Вопрос может содержать не более 280 символов."
+  "Soru en fazla 280 karakter olabilir.": "Вопрос может содержать не более 280 символов.",
+  "Çevrimdışısın. Son gördüğün ana sayfa gösteriliyor.": "Нет сети. Показана последняя открытая главная страница.",
+  "Ana ekrana ekle": "На экран «Домой»",
+  "Abonem'i telefonuna uygulama gibi ekleyebilirsin.": "Можно добавить Abonem на телефон как приложение.",
+  "iPhone'da Paylaş düğmesine bas, sonra Ana Ekrana Ekle'yi seç.": "На iPhone нажми «Поделиться», затем «На экран Домой».",
+  "Uygulamayı yükle": "Установить приложение",
+  "Şimdi değil": "Не сейчас",
+  "Bildirim izni verilmedi. Hatırlatmalar e-posta ile gelir.": "Разрешение на уведомления не дано. Напоминания всё равно придут по почте.",
+  "Telefon bildirimi açılamadı. Lütfen tekrar dene.": "Не удалось включить уведомления на телефоне. Попробуй ещё раз.",
+  "Telefon bildirimleri açıldı.": "Уведомления на телефоне включены.",
+  "Telefon bildirimi kapatılamadı. Lütfen tekrar dene.": "Не удалось выключить уведомления на телефоне. Попробуй ещё раз.",
+  "Telefon bildirimleri kapatıldı.": "Уведомления на телефоне выключены.",
+  "Telefon bildirimleri": "Уведомления на телефоне",
+  "Açınca yenileme hatırlatmaları telefona da gelir. İzin yalnızca bu düğmeye basınca istenir.": "Если включить, напоминания о продлении придут и на телефон. Разрешение спрашивается только после нажатия этой кнопки.",
+  "Telefon bildirimlerini kapat": "Выключить уведомления на телефоне",
+  "Telefon bildirimlerini aç": "Включить уведомления на телефоне"
 }

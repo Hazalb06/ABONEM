@@ -893,5 +893,20 @@
   "Giriş gerekli": "Anmeldung erforderlich",
   "Bugünkü yapay zekâ hakkın doldu. Yarın yeniden deneyebilirsin.": "Deine KI-Anfragen für heute sind aufgebraucht. Morgen kannst du es wieder versuchen.",
   "Sorunu biraz daha açık yaz.": "Schreibe deine Frage bitte etwas genauer.",
-  "Soru en fazla 280 karakter olabilir.": "Eine Frage darf höchstens 280 Zeichen lang sein."
+  "Soru en fazla 280 karakter olabilir.": "Eine Frage darf höchstens 280 Zeichen lang sein.",
+  "Çevrimdışısın. Son gördüğün ana sayfa gösteriliyor.": "Du bist offline. Die zuletzt gesehene Startseite wird angezeigt.",
+  "Ana ekrana ekle": "Zum Home-Bildschirm hinzufügen",
+  "Abonem'i telefonuna uygulama gibi ekleyebilirsin.": "Du kannst Abonem wie eine App auf dein Telefon legen.",
+  "iPhone'da Paylaş düğmesine bas, sonra Ana Ekrana Ekle'yi seç.": "Tippe auf dem iPhone auf Teilen und dann auf Zum Home-Bildschirm.",
+  "Uygulamayı yükle": "App installieren",
+  "Şimdi değil": "Nicht jetzt",
+  "Bildirim izni verilmedi. Hatırlatmalar e-posta ile gelir.": "Die Benachrichtigung wurde nicht erlaubt. Erinnerungen kommen weiter per E-Mail.",
+  "Telefon bildirimi açılamadı. Lütfen tekrar dene.": "Telefonbenachrichtigungen konnten nicht eingeschaltet werden. Bitte versuche es erneut.",
+  "Telefon bildirimleri açıldı.": "Telefonbenachrichtigungen sind an.",
+  "Telefon bildirimi kapatılamadı. Lütfen tekrar dene.": "Telefonbenachrichtigungen konnten nicht ausgeschaltet werden. Bitte versuche es erneut.",
+  "Telefon bildirimleri kapatıldı.": "Telefonbenachrichtigungen sind aus.",
+  "Telefon bildirimleri": "Telefonbenachrichtigungen",
+  "Açınca yenileme hatırlatmaları telefona da gelir. İzin yalnızca bu düğmeye basınca istenir.": "Wenn das an ist, kommen Verlängerungserinnerungen auch aufs Telefon. Die Erlaubnis wird erst nach Tippen auf diesen Knopf gefragt.",
+  "Telefon bildirimlerini kapat": "Telefonbenachrichtigungen ausschalten",
+  "Telefon bildirimlerini aç": "Telefonbenachrichtigungen einschalten"
 }

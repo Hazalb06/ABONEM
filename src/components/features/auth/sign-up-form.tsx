@@ -151,7 +151,7 @@ export function SignUpForm() {
                 kvkk: (chunk) => (
                   <Link
                     href="/kvkk"
-                    className="text-primary underline-offset-4 hover:underline"
+                    className="text-primary underline underline-offset-4"
                   >
                     {chunk}
                   </Link>
@@ -159,7 +159,7 @@ export function SignUpForm() {
                 gizlilik: (chunk) => (
                   <Link
                     href="/gizlilik"
-                    className="text-primary underline-offset-4 hover:underline"
+                    className="text-primary underline underline-offset-4"
                   >
                     {chunk}
                   </Link>

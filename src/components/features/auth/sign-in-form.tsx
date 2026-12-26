@@ -114,7 +114,7 @@ export function SignInForm({ nextPath }: SignInFormProps) {
       <p className="text-center text-sm">
         <Link
           href="/sifremi-unuttum"
-          className="text-primary underline-offset-4 hover:underline"
+          className="text-primary underline underline-offset-4"
         >
           {t("Şifremi unuttum")}
         </Link>

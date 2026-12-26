@@ -40,7 +40,7 @@ async function ResetPasswordContent({
               a: (chunk) => (
                 <Link
                   href="/sifremi-unuttum"
-                  className="text-primary underline-offset-4 hover:underline"
+                  className="text-primary underline underline-offset-4"
                 >
                   {chunk}
                 </Link>

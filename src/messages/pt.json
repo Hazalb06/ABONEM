@@ -893,5 +893,20 @@
   "Giriş gerekli": "É necessário iniciar sessão",
   "Bugünkü yapay zekâ hakkın doldu. Yarın yeniden deneyebilirsin.": "Já usaste os pedidos de IA de hoje. Tenta novamente amanhã.",
   "Sorunu biraz daha açık yaz.": "Escreve a tua pergunta com um pouco mais de clareza.",
-  "Soru en fazla 280 karakter olabilir.": "Uma pergunta pode ter no máximo 280 caracteres."
+  "Soru en fazla 280 karakter olabilir.": "Uma pergunta pode ter no máximo 280 caracteres.",
+  "Çevrimdışısın. Son gördüğün ana sayfa gösteriliyor.": "Estás offline. É mostrada a última página inicial que viste.",
+  "Ana ekrana ekle": "Adicionar ao ecrã principal",
+  "Abonem'i telefonuna uygulama gibi ekleyebilirsin.": "Podes adicionar o Abonem ao telemóvel como uma aplicação.",
+  "iPhone'da Paylaş düğmesine bas, sonra Ana Ekrana Ekle'yi seç.": "No iPhone, toca em Partilhar e depois em Adicionar ao ecrã principal.",
+  "Uygulamayı yükle": "Instalar aplicação",
+  "Şimdi değil": "Agora não",
+  "Bildirim izni verilmedi. Hatırlatmalar e-posta ile gelir.": "A permissão de notificação não foi dada. Os lembretes continuam a chegar por e-mail.",
+  "Telefon bildirimi açılamadı. Lütfen tekrar dene.": "Não foi possível ativar as notificações do telemóvel. Tenta de novo.",
+  "Telefon bildirimleri açıldı.": "As notificações do telemóvel estão ativas.",
+  "Telefon bildirimi kapatılamadı. Lütfen tekrar dene.": "Não foi possível desativar as notificações do telemóvel. Tenta de novo.",
+  "Telefon bildirimleri kapatıldı.": "As notificações do telemóvel estão desativadas.",
+  "Telefon bildirimleri": "Notificações do telemóvel",
+  "Açınca yenileme hatırlatmaları telefona da gelir. İzin yalnızca bu düğmeye basınca istenir.": "Se estiver ativo, os lembretes de renovação também chegam ao telemóvel. A permissão só é pedida depois de carregares neste botão.",
+  "Telefon bildirimlerini kapat": "Desativar notificações do telemóvel",
+  "Telefon bildirimlerini aç": "Ativar notificações do telemóvel"
 }

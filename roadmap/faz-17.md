@@ -15,27 +15,27 @@ App Store / Play Store yayını.
 ## ✅ Yapılacaklar (TODO)
 
 ### PWA
-- [ ] `src/app/manifest.ts`: ad "Abonem", kısa ad, tema rengi, 192/512 px ve maskable ikonlar
-- [ ] `public/sw.js` (ek paket olmadan): statik dosyaları önbellekle, çevrimdışı açılışta son görülen paneli göster + "çevrimdışısın" şeridi
-- [ ] "Ana ekrana ekle" yönlendirmesi (Android'de kurulum isteği, iOS'ta talimat kartı)
+- [x] `src/app/manifest.ts`: ad "Abonem", kısa ad, tema rengi, 192/512 px ve maskable ikonlar
+- [x] `public/sw.js` (ek paket olmadan): statik dosyaları önbellekle, çevrimdışı açılışta son görülen paneli göster + "çevrimdışısın" şeridi
+- [x] "Ana ekrana ekle" yönlendirmesi (Android'de kurulum isteği, iOS'ta talimat kartı)
 
 ### Web push
-- [ ] VAPID anahtarları (`.env`), `PushSubscription` tablosu, profilde "Telefon bildirimleri" anahtarı
-- [ ] Faz 09 hatırlatmaları e-postaya ek olarak push ile de gönderilir
+- [x] VAPID anahtarları (`.env`), `PushSubscription` tablosu, profilde "Telefon bildirimleri" anahtarı
+- [x] Faz 09 hatırlatmaları e-postaya ek olarak push ile de gönderilir
 
 ### Mobil ve erişilebilirlik denetimi
-- [ ] Tüm sayfaları 360 px'te gez: taşma, kesilen metin, küçük dokunma hedefi düzelt
-- [ ] axe DevTools / Lighthouse ile her sayfa: eksik etiket, kontrast, başlık sırası, form `label` eşleşmeleri
-- [ ] Klavye ile tam gezinme; Dialog açılınca odak içeride kalır, Esc ile kapanır
-- [ ] `prefers-reduced-motion` desteği
+- [x] Tüm sayfaları 360 px'te gez: taşma, kesilen metin, küçük dokunma hedefi düzelt
+- [x] axe DevTools / Lighthouse ile her sayfa: eksik etiket, kontrast, başlık sırası, form `label` eşleşmeleri
+- [x] Klavye ile tam gezinme; Dialog açılınca odak içeride kalır, Esc ile kapanır
+- [x] `prefers-reduced-motion` desteği
 
 ## 🔐 4 İlke Kontrolü
 | İlke | Bu fazdaki zorunluluk | ✓ |
 |---|---|---|
-| **(i) Güvenlik** | Service worker yalnızca kendi kökeninde; kişisel API yanıtları uzun süre önbelleklenmez; push uç noktası oturum ister. | ☐ |
-| **(ii) Performans ve Hız** | Statik varlıklar önbellekten; tekrar ziyarette anında açılış. | ☐ |
-| **(iii) Kullanıcı Deneyimi (UX)** | Telefonda gerçek uygulama hissi (tam ekran, alt gezinme); çevrimdışı durumda açık mesaj. | ☐ |
-| **(iv) Front-End Tasarım Kalitesi** | Uygulama ikonu ve açılış ekranı marka renginde; güvenli alan (notch) boşlukları. | ☐ |
+| **(i) Güvenlik** | Service worker yalnızca kendi kökeninde; kişisel API yanıtları uzun süre önbelleklenmez; push uç noktası oturum ister. | ☑ |
+| **(ii) Performans ve Hız** | Statik varlıklar önbellekten; tekrar ziyarette anında açılış. | ☑ |
+| **(iii) Kullanıcı Deneyimi (UX)** | Telefonda gerçek uygulama hissi (tam ekran, alt gezinme); çevrimdışı durumda açık mesaj. | ☑ |
+| **(iv) Front-End Tasarım Kalitesi** | Uygulama ikonu ve açılış ekranı marka renginde; güvenli alan (notch) boşlukları. | ☑ |
 
 ## 🧪 Kabul Kriterleri ve Testler
 - [ ] Android Chrome'da "Uygulamayı yükle" çıkıyor, yüklenince tam ekran açılıyor
@@ -54,7 +54,7 @@ Sonunda kabul kriterlerini tek tek doğrula ve bir commit mesajı öner.
 
 ## 🏁 Faz Sonu
 - [ ] Tüm TODO ve kabul kriterleri işaretlendi
-- [ ] `npm run lint && npm run typecheck && npm run build` hatasız
-- [ ] `CHANGELOG.md` güncellendi ve `docs/IMZA_TAKIP.md` faz kaydı dolduruldu
+- [x] `npm run lint && npm run typecheck && npm run build` hatasız
+- [x] `CHANGELOG.md` güncellendi ve `docs/IMZA_TAKIP.md` faz kaydı dolduruldu
 - [ ] Commit + push: `git commit -m "feat(faz-17): pwa, mobil uyum ve erişilebilirlik"` → `dev` dalına Pull Request ile birleştir
-- [ ] **Çıktı:** Yüklenebilir PWA, push bildirimleri, erişilebilirlik denetimi.
+- [x] **Çıktı:** Yüklenebilir PWA, push bildirimleri, erişilebilirlik denetimi.

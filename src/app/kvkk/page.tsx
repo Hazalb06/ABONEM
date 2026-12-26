@@ -65,7 +65,7 @@ export default async function KvkkPage() {
               a: (chunk) => (
                 <Link
                   href="/gizlilik"
-                  className="text-primary underline-offset-4 hover:underline"
+                  className="text-primary underline underline-offset-4"
                 >
                   {chunk}
                 </Link>

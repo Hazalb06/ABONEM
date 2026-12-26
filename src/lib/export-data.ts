@@ -8,6 +8,9 @@ export const EXPORT_FORBIDDEN_KEYS = [
   "sessions",
   "accounts",
   "secret",
+  "p256dh",
+  "auth",
+  "endpoint",
 ] as const;
 
 export type ExportSubscription = {
@@ -33,6 +36,7 @@ type OtherRecords = {
   plan?: unknown;
   payments?: unknown[];
   insights?: unknown[];
+  pushSubscriptions?: unknown[];
 };
 
 export type UserDataExport = {
@@ -125,5 +129,6 @@ export function buildUserDataExport(
     plan: input.plan ?? null,
     payments: input.payments ?? [],
     insights: input.insights ?? [],
+    pushSubscriptions: input.pushSubscriptions ?? [],
   };
 }

@@ -147,7 +147,7 @@ export function AppShell({
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="border-border bg-background/95 sticky top-0 z-30 flex h-14 items-center justify-between border-b px-4 backdrop-blur">
+        <header className="border-border bg-background/95 sticky top-0 z-30 flex h-14 items-center justify-between border-b px-4 pt-[env(safe-area-inset-top)] backdrop-blur">
           <p className="text-lg font-semibold lg:sr-only">Abonem</p>
           <div className="ml-auto flex items-center gap-1">
             <NotificationBell unreadCount={unreadCount} items={notifications} />

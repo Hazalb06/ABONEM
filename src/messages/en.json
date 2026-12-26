@@ -893,5 +893,20 @@
   "Giriş gerekli": "Sign-in required",
   "Bugünkü yapay zekâ hakkın doldu. Yarın yeniden deneyebilirsin.": "You have used up today's AI requests. You can try again tomorrow.",
   "Sorunu biraz daha açık yaz.": "Please write your question a little more clearly.",
-  "Soru en fazla 280 karakter olabilir.": "A question can be at most 280 characters."
+  "Soru en fazla 280 karakter olabilir.": "A question can be at most 280 characters.",
+  "Çevrimdışısın. Son gördüğün ana sayfa gösteriliyor.": "You are offline. Showing the last home page you saw.",
+  "Ana ekrana ekle": "Add to home screen",
+  "Abonem'i telefonuna uygulama gibi ekleyebilirsin.": "You can add Abonem to your phone like an app.",
+  "iPhone'da Paylaş düğmesine bas, sonra Ana Ekrana Ekle'yi seç.": "On iPhone, tap Share, then choose Add to Home Screen.",
+  "Uygulamayı yükle": "Install app",
+  "Şimdi değil": "Not now",
+  "Bildirim izni verilmedi. Hatırlatmalar e-posta ile gelir.": "Notification permission was not granted. Reminders will still come by email.",
+  "Telefon bildirimi açılamadı. Lütfen tekrar dene.": "Phone notifications could not be turned on. Please try again.",
+  "Telefon bildirimleri açıldı.": "Phone notifications are on.",
+  "Telefon bildirimi kapatılamadı. Lütfen tekrar dene.": "Phone notifications could not be turned off. Please try again.",
+  "Telefon bildirimleri kapatıldı.": "Phone notifications are off.",
+  "Telefon bildirimleri": "Phone notifications",
+  "Açınca yenileme hatırlatmaları telefona da gelir. İzin yalnızca bu düğmeye basınca istenir.": "When this is on, renewal reminders also come to your phone. Permission is asked only after you tap this button.",
+  "Telefon bildirimlerini kapat": "Turn off phone notifications",
+  "Telefon bildirimlerini aç": "Turn on phone notifications"
 }
