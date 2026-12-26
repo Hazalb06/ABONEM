@@ -58,7 +58,7 @@ Node.js 24 LTS · Next.js 16 · React 19 · TypeScript 5.9 · Tailwind CSS 4 · 
 | M6: Canlı | 20 | Alan adı + SSL ile canlı sistem (Aşama F) |
 
 ## İlerleme
-- [x] Faz 01 · [x] Faz 02 · [x] Faz 03 · [x] Faz 04 anahtar bekliyor · [x] Faz 05
-- [x] Faz 06 anahtar bekliyor · [x] Faz 07 · [x] Faz 08 · [x] Faz 09 anahtar bekliyor · [x] Faz 10
-- [x] Faz 11 · [x] Faz 12 · [x] Faz 13 · [x] Faz 14 anahtar bekliyor · [x] Faz 15
-- [ ] Faz 16 · [ ] Faz 17 · [ ] Faz 18 · [ ] Faz 19 · [ ] Faz 20
+- [x] Faz 01 · [x] Faz 02 · [x] Faz 03 · [x] Faz 04 · [x] Faz 05
+- [x] Faz 06 · [x] Faz 07 · [x] Faz 08 · [x] Faz 09 · [x] Faz 10
+- [x] Faz 11 · [x] Faz 12 · [x] Faz 13 · [x] Faz 14 (iyzico sandbox anahtarı bekliyor) · [x] Faz 15
+- [x] Faz 16 · [ ] Faz 17 · [ ] Faz 18 · [ ] Faz 19 · [ ] Faz 20

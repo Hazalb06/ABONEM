@@ -16,6 +16,7 @@ export const getUserSettings = cache(async (userId: string) => {
       notifyPriceChanges: true,
       notifyEmail: true,
       reminderDaysBefore: true,
+      locale: true,
     },
   });
 });

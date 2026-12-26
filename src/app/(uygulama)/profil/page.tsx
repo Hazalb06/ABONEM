@@ -106,6 +106,32 @@ async function ProfileContent() {
           {t("Katalog yönetimi")}
         </Link>
       ) : null}
+      <section className="bg-card ring-foreground/10 flex flex-col gap-3 rounded-xl p-4 ring-1">
+        <h2 className="text-lg font-semibold">{t("Verilerimi indir")}</h2>
+        <p className="text-muted-foreground text-sm text-pretty">
+          {t(
+            "KVKK kapsamında tüm verini JSON olarak indirebilirsin. Şifre ve oturum bilgisi dosyaya girmez.",
+          )}
+        </p>
+        <a
+          href="/api/disa-aktar/json"
+          className={buttonVariants({ variant: "outline" })}
+        >
+          {t("Tüm verimi indir (JSON)")}
+        </a>
+        {premiumActive ? (
+          <a
+            href="/api/disa-aktar/csv"
+            className={buttonVariants({ variant: "outline" })}
+          >
+            {t("Abonelikleri CSV indir")}
+          </a>
+        ) : (
+          <p className="text-muted-foreground text-sm">
+            {t("CSV dışa aktarma Premium ile açılır.")}
+          </p>
+        )}
+      </section>
       <ColorblindToggle />
       <section className="bg-card ring-foreground/10 flex flex-col gap-3 rounded-xl p-4 ring-1">
         <h2 className="text-lg font-semibold">{t("Hesabı sil")}</h2>

@@ -21,7 +21,7 @@ Web push bildirimleri (Faz 17).
 
 ### Hatırlatmalar
 - [x] Kurallar: yenilemeden X gün önce (kullanıcı seçer: 1/3/7), deneme bitişinden 3 gün ve 1 gün önce
-- [ ] Günlük cron `/api/cron/reminders`: bildirilecekleri bul → `Notification` kaydı oluştur → e-posta tercihi açıksa Resend ile gönder — RESEND_API_KEY anahtar bekliyor (bildirim kaydı doğrulandı)
+- [ ] Günlük cron `/api/cron/reminders`: bildirilecekleri bul → `Notification` kaydı oluştur → e-posta tercihi açıksa Resend ile gönder — RESEND_API_KEY eklendi, bildirim kaydı doğrulandı; hatırlatma e-postası denenecek
 - [x] Aynı bildirim iki kez gönderilmez (benzersiz anahtar: subscriptionId + tür + tarih)
 - [x] Yenileme tarihi geçen otomatik yenilemeli aboneliklerin `nextRenewalDate` değeri ileri alınır
 - [x] Uygulama içi bildirim merkezi (zil ikonu + okunmamış sayısı)
@@ -38,9 +38,9 @@ Web push bildirimleri (Faz 17).
 | **(iv) Front-End Tasarım Kalitesi** | Takvimde bugün vurgulu; yoğun günler daha koyu (tutar ısı haritası). | ☑ |
 
 ## 🧪 Kabul Kriterleri ve Testler
-- [ ] Yarın yenilenecek abonelik için bildirim oluşuyor ve e-posta gidiyor (Resend test modu) — bildirim oluştu; RESEND_API_KEY anahtar bekliyor
+- [ ] Yarın yenilenecek abonelik için bildirim oluşuyor ve e-posta gidiyor (Resend test modu) — bildirim oluştu; RESEND_API_KEY eklendi, hatırlatma e-postası denenecek
 - [x] Cron iki kez çalıştırılınca kopya bildirim yok
-- [ ] `.ics` dosyası Google Takvim'e sorunsuz içe aktarılıyor — bekliyor
+- [x] `.ics` dosyası Google Takvim'e sorunsuz içe aktarılıyor
 - [x] Uç durumlar: 29 Şubat yıllık abonelik → 28 Şubat'ta hatırlatma; saat dilimi Europe/Istanbul; bildirimleri kapatan kullanıcıya e-posta gitmiyor
 
 ## 🤖 Sohbet Başlangıç Promptu
@@ -53,7 +53,7 @@ Sonunda kabul kriterlerini tek tek doğrula ve bir commit mesajı öner.
 ```
 
 ## 🏁 Faz Sonu
-- [ ] Tüm TODO ve kabul kriterleri işaretlendi — RESEND_API_KEY ve Google Takvim denemesi bekliyor
+- [ ] Tüm TODO ve kabul kriterleri işaretlendi — hatırlatma e-postası denemesi kaldı
 - [x] `npm run lint && npm run typecheck && npm run build` hatasız
 - [x] `CHANGELOG.md` güncellendi ve `docs/IMZA_TAKIP.md` faz kaydı dolduruldu
 - [x] Commit + push: `git commit -m "feat(faz-09): yenileme takvimi ve hatırlatmalar"` → `dev` dalına birleştirildi

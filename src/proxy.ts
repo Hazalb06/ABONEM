@@ -12,6 +12,7 @@ const protectedPrefixes = [
   "/takvim",
   "/profil",
   "/premium",
+  "/rapor",
   "/karsilama",
   "/yonetim",
 ];
@@ -88,6 +89,8 @@ export const config = {
     "/profil/:path*",
     "/premium",
     "/premium/:path*",
+    "/rapor",
+    "/rapor/:path*",
     "/karsilama",
     "/yonetim",
     "/yonetim/:path*",

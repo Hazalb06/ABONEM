@@ -1,13 +1,27 @@
 import "server-only";
 
 import { google } from "@ai-sdk/google";
-import { generateText, Output } from "ai";
+import { generateText, Output, streamText } from "ai";
 
 import { llmOutputSchema, type LlmSuggestion } from "@/lib/alternatives";
+import type { AssistantModelPayload } from "@/lib/assistant";
+import {
+  reportCommentSchema,
+  type ReportComments,
+  type ReportModelPayload,
+} from "@/lib/report";
 import {
   ALTERNATIVES_INSTRUCTIONS,
   buildAlternativesPrompt,
 } from "@/server/ai/prompts/alternatives.v1";
+import {
+  ASSISTANT_INSTRUCTIONS,
+  buildAssistantPrompt,
+} from "@/server/ai/prompts/assistant.v1";
+import {
+  REPORT_INSTRUCTIONS,
+  buildReportPrompt,
+} from "@/server/ai/prompts/report.v1";
 import type { ModelPayload } from "@/lib/alternatives";
 
 export const AI_TIMEOUT_MS = 20_000;
@@ -125,5 +139,56 @@ export async function generateAlternativeSuggestions(
   } catch (error) {
     logAiFailure(error);
     return null;
+  }
+}
+
+export async function generateReportComments(
+  payload: ReportModelPayload,
+): Promise<ReportComments | null> {
+  if (!isAiConfigured()) {
+    return null;
+  }
+
+  try {
+    const result = await generateText({
+      model: languageModel(),
+      instructions: REPORT_INSTRUCTIONS,
+      prompt: buildReportPrompt(payload),
+      output: Output.object({
+        name: "MonthlyReportComments",
+        description: "Aylık tasarruf raporu için kısa yorumlar",
+        schema: reportCommentSchema,
+      }),
+      timeout: AI_TIMEOUT_MS,
+      maxRetries: 0,
+    });
+
+    return result.output;
+  } catch (error) {
+    logAiFailure(error);
+    return null;
+  }
+}
+
+/** Yanıtı parça parça verir. Hata olursa sessizce biter; çağıran boşluğu doldurur. */
+export async function* streamAssistantAnswer(
+  payload: AssistantModelPayload,
+  question: string,
+): AsyncGenerator<string> {
+  try {
+    const result = streamText({
+      model: languageModel(),
+      instructions: ASSISTANT_INSTRUCTIONS,
+      prompt: buildAssistantPrompt(payload, question),
+      timeout: AI_TIMEOUT_MS,
+      maxOutputTokens: 1000,
+      maxRetries: 0,
+      onError: ({ error }) => {
+        logAiFailure(error);
+      },
+    });
+    yield* result.textStream;
+  } catch (error) {
+    logAiFailure(error);
   }
 }

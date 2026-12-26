@@ -16,7 +16,7 @@ Grafikler ve panel (Faz 07–08).
 
 ### Kur servisi
 - [x] `src/server/fx.ts`: TCMB `https://www.tcmb.gov.tr/kurlar/today.xml` adresinden USD ve EUR **ForexSelling** değerini çek, `ExchangeRate` tablosuna yaz
-- [ ] Günde bir kez güncelle: Vercel Cron (`vercel.json`, hafta içi 15:45 sonrası) + `/api/cron/fx` (CRON_SECRET ile korunur) — anahtar bekliyor (anahtarsız çağrı 401 doğrulandı)
+- [x] Günde bir kez güncelle: Vercel Cron (`vercel.json`, hafta içi 15:45 sonrası) + `/api/cron/fx` (CRON_SECRET ile korunur) — CRON_SECRET eklendi, anahtarsız çağrı 401 doğrulandı; zamanlanmış çalışma Faz 20 yayınıyla başlar
 - [x] Kur alınamazsa (hafta sonu/tatil/hata) en son kayıtlı kur kullanılır ve arayüzde "Kur: GG.AA.YYYY" notu gösterilir
 
 ### Hesaplama motoru (`src/lib/calc.ts`, saf fonksiyonlar)
@@ -52,7 +52,7 @@ Sonunda kabul kriterlerini tek tek doğrula ve bir commit mesajı öner.
 ```
 
 ## 🏁 Faz Sonu
-- [ ] Tüm TODO ve kabul kriterleri işaretlendi — CRON_SECRET anahtar bekliyor
+- [x] Tüm TODO ve kabul kriterleri işaretlendi
 - [x] `npm run lint && npm run typecheck && npm run build` hatasız
 - [x] `CHANGELOG.md` güncellendi ve `docs/IMZA_TAKIP.md` faz kaydı dolduruldu
 - [x] Commit + push: `git commit -m "feat(faz-06): kategori ve döviz desteği"` → `dev` dalına Pull Request ile birleştir

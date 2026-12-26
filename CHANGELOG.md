@@ -2,6 +2,32 @@
 
 Her faz bitince buraya bir kayıt eklenir. En yeni kayıt en üstte.
 
+## [Faz 16] Kontrol sonrası düzeltmeler (26.12.2026)
+
+- CSV'de tutar kuruş yerine lira yazar (389,99); Türkçe Excel'de sütunlara ayrılır, başlık ve durumlar seçilen dildedir
+- Asistan "En pahalı aboneliğim hangisi?" gibi soruları ve diğer dilleri reddetmez; yapay zekâ hata verirse hazır özet görünür
+- Yapay zekâ yorumu kur veya kullanım değişince değil, ayda bir üretilir; içinde sayı olan yorum atılır
+- Ay bitince o ayın son raporu saklanır; gelecek ay ve yıl açılmaz
+- Son 6 ayın karşılaştırma tablosu eklendi; önerilerde abonelik adı yazar
+- "Yılın aboneliği" son 30 güne değil, o yılın kullanım işaretlerine bakar
+- Kullanım bilgisi olmayan abonelik en az değer veren seçilmez
+- JSON dosyasına fiyat geçmişi, paylaşım, plan ve ödeme kayıtları eklendi; kullanıcının yazdığı plan adı modele gitmez
+- Rapor yorumları 10 dilde; yazdırma koyu temada da beyaz
+
+## [Faz 16] Yapay zekâ: detaylı tasarruf raporu ve dışa aktarma (26.12.2026)
+
+- Premium kullanıcı `/rapor` sayfasında aylık tasarruf raporu, sağlık skoru yorumu ve 3 uygulanabilir öneri görür
+- Aylar arası karşılaştırma yıllık ödemeleri aylık karşılığıyla sayar; tutarlar koddan gelir, yapay zekâ yalnızca yorum yazar
+- Aylık rapor `AiInsight` içinde `report:` önekiyle ayda bir saklanır; Faz 15 öneri kayıtlarıyla karışmaz
+- Yapay zekâ çalışmazsa rapor rakamlar ve kural tabanlı önerilerle açılır
+- Kullanım bilgisi olmayan aboneliğe bırak önerisi gösterilmez
+- `/rapor/senaryo` aboneliği kapatınca veya plan değişince toplamı tarayıcıda hesaplar
+- `/rapor/asistan` yalnızca abonelik verisi hakkında soru kabul eder; konu dışı soruya kibar ret verir
+- `/rapor/yil` yılın toplam harcamasını ve en çok kullanılan aboneliği gösterir
+- CSV UTF-8 BOM ile iner; `=`, `+`, `-`, `@` ile başlayan hücreler kaçışlanır
+- Profilde "Tüm verimi indir (JSON)" KVKK hakkı olarak ücretsiz kullanıcıya da açıktır; şifre, oturum ve token dosyaya girmez
+- "Yalnızca kendi payımı say" ve kullanıcının para birimi rapor, simülatör ve yıl özetinde geçerlidir
+
 ## [Faz 15] Yapay zekâ: alternatif abonelik önerisi (25.12.2026)
 
 - Google Gemini anahtarı varsa öneri doğrudan Gemini'den gelir; yoksa mevcut AI Gateway yolu çalışır

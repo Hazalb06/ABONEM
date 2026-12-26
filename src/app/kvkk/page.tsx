@@ -48,13 +48,13 @@ export default async function KvkkPage() {
         <h2 className="text-xl font-semibold">{t("Yapay zekâ önerileri")}</h2>
         <p className="text-sm text-pretty">
           {t(
-            "Premium öneri için servis, plan, tutar ve kullanım sıklığı Google Gemini'ye gider. Adın ve e-postan gitmez. Ücretsiz katmanda Google bu veriyi ürün geliştirmede kullanabilir.",
+            "Premium öneri, rapor ve asistan için servis, plan, tutar ve kullanım sıklığı Google Gemini'ye gider. Adın, e-postan, notların ve özel abonelik adın gitmez. Ücretsiz katmanda Google bu veriyi ürün geliştirmede kullanabilir.",
           )}
         </p>
         <h2 className="text-xl font-semibold">{t("Hakların")}</h2>
         <p className="text-sm text-pretty">
           {t(
-            "Verilerine erişebilir, düzeltebilir, silebilir ve hesabını profilden kapatabilirsin. Hesap silinince sana ait kayıtlar da silinir.",
+            "Verilerine erişebilir, düzeltebilir, silebilir, JSON olarak indirebilir ve hesabını profilden kapatabilirsin. Hesap silinince sana ait kayıtlar da silinir.",
           )}
         </p>
         <p className="text-sm">
