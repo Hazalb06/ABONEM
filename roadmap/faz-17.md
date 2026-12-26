@@ -56,5 +56,5 @@ Sonunda kabul kriterlerini tek tek doğrula ve bir commit mesajı öner.
 - [ ] Tüm TODO ve kabul kriterleri işaretlendi
 - [x] `npm run lint && npm run typecheck && npm run build` hatasız
 - [x] `CHANGELOG.md` güncellendi ve `docs/IMZA_TAKIP.md` faz kaydı dolduruldu
-- [ ] Commit + push: `git commit -m "feat(faz-17): pwa, mobil uyum ve erişilebilirlik"` → `dev` dalına Pull Request ile birleştir
+- [x] Commit + push: `git commit -m "feat(faz-17): pwa, mobil uyum ve erişilebilirlik"` → `dev` dalına Pull Request açıldı; birleştirme onay bekliyor
 - [x] **Çıktı:** Yüklenebilir PWA, push bildirimleri, erişilebilirlik denetimi.
