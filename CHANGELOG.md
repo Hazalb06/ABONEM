@@ -2,6 +2,32 @@
 
 Her faz bitince buraya bir kayıt eklenir. En yeni kayıt en üstte.
 
+## [Faz 17] Kontrol sonrası düzeltmeler (26.12.2026)
+
+- Yeni logo: kartını patileriyle tutan "Bekçi kedi". Telefon ikonu, tarayıcı sekmesi ve sayfa üstü yenilendi; küçük boylarda yalnızca yüzü görünür
+- Service worker olmayan tarayıcıda "Çıkış yap" düğmesi takılmaz
+- Ana sayfaya ilk girişten sonra da çevrimdışı kopya hazırdır; kayıt, sayfanın açılışını bekletmez
+- Çevrimdışıyken başka sayfa açılırsa ana sayfaya yönlenir; çevrimdışı mesajı 10 dildedir
+- "Uygulamayı yükle" isteği sayfa hazır olmadan gelirse kaçmaz; yeni iPad'ler de tanınır
+- Bildirim adresi yalnızca bilinen servislerden (Google, Apple, Mozilla, Microsoft) kabul edilir; hesap başına en çok 10 cihaz
+- Bildirim düğmesi bu hesabın kaydına bakar; başka hesaptan kalan kayıt "açık" görünmez
+- Yanlış şifreyle hesap silme denemesi telefon bildirimini kapatmaz
+- Bozuk VAPID anahtarı veya yanıt vermeyen cihaz e-posta hatırlatmalarını durdurmaz
+- KVKK ve gizlilik metnine telefon bildirimi maddesi eklendi
+
+## [Faz 17] PWA, mobil uyum ve erişilebilirlik (26.12.2026)
+
+- Abonem telefona uygulama gibi eklenebilir; ikon bordo zemin üzerinde krem "A" harfidir
+- Çevrimdışıyken son görülen ana sayfa açılır ve "Çevrimdışısın" şeridi görünür
+- `/api`, giriş ve ödeme sayfaları önbelleğe alınmaz; çıkış ve hesap silmede panel önbelleği silinir
+- Yeni sürümde eski önbellek kalkar; kullanıcı eski sayfada kalmaz
+- Profilde telefon bildirimi yalnızca VAPID anahtarı varken görünür; izin düğmeye basınca istenir
+- Yenileme hatırlatması e-postaya ek olarak push ile de gider; aynı hatırlatma iki kez gitmez
+- Geçersiz cihaz kaydı silinir; push gitmese de e-posta kuyruğu durmaz
+- Bildirim metni kullanıcının dilindedir; JSON indirmede push anahtarları yoktur
+- 360 / 768 / 1280 px taşma, klavye, Dialog odağı ve azaltılmış hareket kontrol edildi
+- Cümle içindeki bağlantılar altı çizili; giriş sayfası Lighthouse erişilebilirlik 100
+
 ## [Faz 16] Kontrol sonrası düzeltmeler (26.12.2026)
 
 - CSV'de tutar kuruş yerine lira yazar (389,99); Türkçe Excel'de sütunlara ayrılır, başlık ve durumlar seçilen dildedir

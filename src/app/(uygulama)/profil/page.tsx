@@ -6,6 +6,9 @@ import { ProfileForm } from "@/components/features/auth/profile-form";
 import { SignOutButton } from "@/components/features/auth/sign-out-button";
 import { VerifyEmailButton } from "@/components/features/auth/verify-email-button";
 import { ColorblindToggle } from "@/components/features/colorblind-toggle";
+import { PushToggle } from "@/components/features/pwa/push-toggle";
+import { vapidPublicKey } from "@/lib/push";
+import { canSendPush } from "@/server/push";
 import { PageFallback } from "@/components/features/page-fallback";
 import { PageHeader } from "@/components/features/page-header";
 import { formatDate, formatMoney } from "@/lib/format";
@@ -62,6 +65,13 @@ async function ProfileContent() {
     }),
   ]);
   const premiumActive = isPremiumActive(plan);
+  const pushKey = canSendPush() ? vapidPublicKey() : null;
+  const pushRecords = pushKey
+    ? await prisma.pushSubscription.findMany({
+        where: { userId: user.id },
+        select: { endpoint: true },
+      })
+    : [];
 
   return (
     <div className="flex flex-col gap-6">
@@ -82,6 +92,12 @@ async function ProfileContent() {
         isStudent={settings?.isStudent ?? false}
         countOwnShareOnly={settings?.countOwnShareOnly ?? true}
       />
+      {pushKey ? (
+        <PushToggle
+          vapidPublicKey={pushKey}
+          registeredEndpoints={pushRecords.map((record) => record.endpoint)}
+        />
+      ) : null}
       {shouldShowVerifyEmailButton(user.emailVerified) ? (
         <section className="bg-card ring-foreground/10 flex flex-col gap-3 rounded-xl p-4 ring-1">
           <h2 className="text-lg font-semibold">{t("E-posta doğrulama")}</h2>
@@ -97,12 +113,17 @@ async function ProfileContent() {
         premiumActive={premiumActive}
         trial={plan.status === "TRIALING"}
         periodEndLabel={
-          plan.currentPeriodEnd ? formatDate(plan.currentPeriodEnd, t.locale) : null
+          plan.currentPeriodEnd
+            ? formatDate(plan.currentPeriodEnd, t.locale)
+            : null
         }
         cancelAtPeriodEnd={plan.cancelAtPeriodEnd}
       />
       {role === "ADMIN" ? (
-        <Link href="/yonetim/katalog" className={buttonVariants({ variant: "outline" })}>
+        <Link
+          href="/yonetim/katalog"
+          className={buttonVariants({ variant: "outline" })}
+        >
           {t("Katalog yönetimi")}
         </Link>
       ) : null}

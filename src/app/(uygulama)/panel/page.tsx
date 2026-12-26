@@ -9,6 +9,7 @@ import { ExpensiveList } from "@/components/features/dashboard/expensive-list";
 import { SummaryCards } from "@/components/features/dashboard/summary-cards";
 import { UpcomingPayments } from "@/components/features/dashboard/upcoming-payments";
 import { WelcomePanel } from "@/components/features/dashboard/welcome-panel";
+import { InstallPrompt } from "@/components/features/pwa/install-prompt";
 import { PageHeader } from "@/components/features/page-header";
 import { WeeklySurvey } from "@/components/features/usage/weekly-survey";
 import { FxRateNote } from "@/components/features/fx-rate-note";
@@ -54,7 +55,12 @@ async function PanelContent() {
     ]);
 
   if (data.subscriptions.length === 0) {
-    return <WelcomePanel services={data.popularServices} />;
+    return (
+      <div className="flex flex-col gap-6">
+        <InstallPrompt />
+        <WelcomePanel services={data.popularServices} />
+      </div>
+    );
   }
 
   const subscriptions = data.subscriptions.map((item) => {
@@ -83,6 +89,7 @@ async function PanelContent() {
             : t("Aboneliklerinin özeti burada.")
         }
       />
+      <InstallPrompt />
       <FxRateNote
         missing={data.rates.missing}
         stale={data.rates.stale}

@@ -893,5 +893,21 @@
   "Giriş gerekli": "Es necesario iniciar sesión",
   "Bugünkü yapay zekâ hakkın doldu. Yarın yeniden deneyebilirsin.": "Has agotado las consultas de IA de hoy. Inténtalo de nuevo mañana.",
   "Sorunu biraz daha açık yaz.": "Escribe tu pregunta con un poco más de claridad.",
-  "Soru en fazla 280 karakter olabilir.": "Una pregunta puede tener como máximo 280 caracteres."
+  "Soru en fazla 280 karakter olabilir.": "Una pregunta puede tener como máximo 280 caracteres.",
+  "Çevrimdışısın. Son gördüğün bilgiler gösteriliyor.": "Estás sin conexión. Se muestra la última información que viste.",
+  "Ana ekrana ekle": "Añadir a la pantalla de inicio",
+  "Abonem'i telefonuna uygulama gibi ekleyebilirsin.": "Puedes añadir Abonem al teléfono como una aplicación.",
+  "iPhone'da Paylaş düğmesine bas, sonra Ana Ekrana Ekle'yi seç.": "En iPhone, pulsa Compartir y luego Añadir a pantalla de inicio.",
+  "Uygulamayı yükle": "Instalar aplicación",
+  "Şimdi değil": "Ahora no",
+  "Bildirim izni verilmedi. Hatırlatmalar e-posta ile gelir.": "No se dio permiso de notificación. Los recordatorios seguirán llegando por correo.",
+  "Telefon bildirimi açılamadı. Lütfen tekrar dene.": "No se pudieron activar las notificaciones del teléfono. Inténtalo de nuevo.",
+  "Telefon bildirimleri açıldı.": "Las notificaciones del teléfono están activadas.",
+  "Telefon bildirimi kapatılamadı. Lütfen tekrar dene.": "No se pudieron desactivar las notificaciones del teléfono. Inténtalo de nuevo.",
+  "Telefon bildirimleri kapatıldı.": "Las notificaciones del teléfono están desactivadas.",
+  "Telefon bildirimleri": "Notificaciones del teléfono",
+  "Açınca yenileme hatırlatmaları telefona da gelir. İzin yalnızca bu düğmeye basınca istenir.": "Si está activo, los recordatorios de renovación también llegan al teléfono. El permiso solo se pide al pulsar este botón.",
+  "Telefon bildirimlerini kapat": "Desactivar notificaciones del teléfono",
+  "Telefon bildirimlerini aç": "Activar notificaciones del teléfono",
+  "Telefon bildirimini açarsan cihazının bildirim adresi saklanır. Hatırlatma, tarayıcının bildirim servisi (Google, Apple, Mozilla veya Microsoft) üzerinden şifreli gider. Bildirimi kapatınca ya da çıkış yapınca bu adres silinir.": "Si activas las notificaciones del teléfono, se guarda la dirección de notificación de tu dispositivo. Los recordatorios se envían cifrados a través del servicio de notificaciones del navegador (Google, Apple, Mozilla o Microsoft). La dirección se elimina cuando desactivas las notificaciones o cierras sesión."
 }

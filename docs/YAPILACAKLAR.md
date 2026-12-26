@@ -50,6 +50,11 @@ Hazal'ın istekleri ve fikirleri (23.12.2026). Her madde, yanında yazan fazda y
 - [x] Premium: aylar arası karşılaştırma; yıllık ödemeler aylık karşılığıyla
 - [x] "Yılın aboneliği" yıl sonu özeti (toplam harcama, en çok kullanılan)
 
+## Faz 17: PWA ve telefon bildirimi
+
+- [ ] VAPID anahtarlarını `.env` dosyasına ekleme (telefon bildirimi düğmesi o zaman görünür)
+- [ ] Telefonda ana ekrana ekleme, uçak modu ve bildirim denemesi
+
 ## Faz 19: Yayın hazırlığı
 
 - [ ] Her hazır servis için ayrı iptal adımları ve doğrudan iptal sayfası (şu an ilk 29 serviste var)

@@ -1,8 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import Script from "next/script";
 import { Suspense } from "react";
 
+import { PwaRuntime } from "@/components/features/pwa/pwa-runtime";
 import { I18nProvider } from "@/components/i18n-provider";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
@@ -17,6 +18,16 @@ const sans = Plus_Jakarta_Sans({
   variable: "--font-sans",
 });
 
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#6e1a2e" },
+    { media: "(prefers-color-scheme: dark)", color: "#1a0f12" },
+  ],
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
+
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
   return {
@@ -24,6 +35,14 @@ export async function generateMetadata(): Promise<Metadata> {
     description: t(
       "Aboneliklerini tek yerde topla, ayda ne kadar ödediğini gör.",
     ),
+    appleWebApp: {
+      capable: true,
+      title: "Abonem",
+      statusBarStyle: "default",
+    },
+    icons: {
+      apple: "/icons/apple-touch-icon.png",
+    },
   };
 }
 
@@ -41,6 +60,10 @@ async function Document({ children }: { children: React.ReactNode }) {
         <Script id="abonem-colorblind" strategy="beforeInteractive">
           {`try{if(localStorage.getItem("abonem-colorblind")==="1")document.documentElement.classList.add("colorblind")}catch(e){}`}
         </Script>
+        {/* Tarayıcı kurulum isteğini sayfa hazır olmadan gönderir; kaçmasın. */}
+        <Script id="abonem-install" strategy="beforeInteractive">
+          {`addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.abonemInstall=e;dispatchEvent(new Event("abonem-install"))});addEventListener("appinstalled",function(){window.abonemInstall=null;dispatchEvent(new Event("abonem-install"))})`}
+        </Script>
         <I18nProvider locale={locale} messages={messages}>
           <ThemeProvider>
             <TooltipProvider>
@@ -50,6 +73,7 @@ async function Document({ children }: { children: React.ReactNode }) {
               >
                 {t("İçeriğe geç")}
               </a>
+              <PwaRuntime />
               {children}
               <Toaster />
             </TooltipProvider>

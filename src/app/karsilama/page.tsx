@@ -1,3 +1,4 @@
+import { BrandMark } from "@/components/features/brand-mark";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
@@ -28,7 +29,9 @@ async function WelcomeContent() {
   return (
     <div className="bg-background flex min-h-svh flex-col">
       <header className="flex h-14 items-center justify-between px-4">
-        <p className="text-lg font-semibold">Abonem</p>
+        <p className="text-lg font-semibold">
+          <BrandMark />
+        </p>
         <div className="flex items-center gap-2">
           <LanguageSelect />
           <ThemeToggle />

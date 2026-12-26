@@ -11,7 +11,9 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { BrandMark } from "@/components/features/brand-mark";
 import { LanguageSelect } from "@/components/features/language-select";
+import { InstallPrompt } from "@/components/features/pwa/install-prompt";
 import { getT } from "@/server/i18n";
 
 const features = [
@@ -56,7 +58,7 @@ export default async function Home() {
             href="/"
             className="focus-visible:ring-ring text-lg font-semibold focus-visible:ring-3 focus-visible:outline-none"
           >
-            Abonem
+            <BrandMark />
           </Link>
           <div className="flex items-center gap-2">
             <Link
@@ -65,7 +67,7 @@ export default async function Home() {
             >
               {t("Giriş")}
             </Link>
-            <LanguageSelect />
+            <LanguageSelect className="max-sm:w-11 max-sm:overflow-hidden max-sm:px-3" />
             <ThemeToggle />
           </div>
         </div>
@@ -95,6 +97,8 @@ export default async function Home() {
             </Link>
           </div>
         </section>
+
+        <InstallPrompt />
 
         <section
           aria-labelledby="ozellikler-baslik"

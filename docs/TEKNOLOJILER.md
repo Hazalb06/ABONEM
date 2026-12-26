@@ -56,6 +56,7 @@
 | Upstash Redis + `@upstash/ratelimit` | Ücretsiz plan | Hız sınırlama (rate limit) | Serverless uyumlu, giriş ve AI uç noktalarını korur |
 | iyzico | **Sandbox (test modu)** | Premium ödeme demosu | Türkiye'de çalışan ödeme altyapısı; gerçek para çekilmez |
 | Vercel | Hobby (ücretsiz) | Yayın + Cron + otomatik SSL | GitHub'a push → otomatik yayın |
+| web-push | **4.x** | Tarayıcı push bildirimi (Faz 17) | VAPID ve bildirim şifrelemesi; kullanıcı onayıyla eklendi |
 
 ## Test ve kalite
 

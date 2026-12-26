@@ -893,5 +893,21 @@
   "Giriş gerekli": "Connexion requise",
   "Bugünkü yapay zekâ hakkın doldu. Yarın yeniden deneyebilirsin.": "Tu as utilisé toutes tes demandes IA du jour. Réessaie demain.",
   "Sorunu biraz daha açık yaz.": "Écris ta question un peu plus clairement.",
-  "Soru en fazla 280 karakter olabilir.": "Une question peut contenir au plus 280 caractères."
+  "Soru en fazla 280 karakter olabilir.": "Une question peut contenir au plus 280 caractères.",
+  "Çevrimdışısın. Son gördüğün bilgiler gösteriliyor.": "Tu es hors ligne. Les dernières informations vues sont affichées.",
+  "Ana ekrana ekle": "Ajouter à l'écran d'accueil",
+  "Abonem'i telefonuna uygulama gibi ekleyebilirsin.": "Tu peux ajouter Abonem à ton téléphone comme une application.",
+  "iPhone'da Paylaş düğmesine bas, sonra Ana Ekrana Ekle'yi seç.": "Sur iPhone, appuie sur Partager, puis sur Sur l'écran d'accueil.",
+  "Uygulamayı yükle": "Installer l'application",
+  "Şimdi değil": "Pas maintenant",
+  "Bildirim izni verilmedi. Hatırlatmalar e-posta ile gelir.": "L'autorisation de notification n'a pas été donnée. Les rappels arriveront encore par e-mail.",
+  "Telefon bildirimi açılamadı. Lütfen tekrar dene.": "Les notifications du téléphone n'ont pas pu être activées. Réessaie.",
+  "Telefon bildirimleri açıldı.": "Les notifications du téléphone sont activées.",
+  "Telefon bildirimi kapatılamadı. Lütfen tekrar dene.": "Les notifications du téléphone n'ont pas pu être désactivées. Réessaie.",
+  "Telefon bildirimleri kapatıldı.": "Les notifications du téléphone sont désactivées.",
+  "Telefon bildirimleri": "Notifications du téléphone",
+  "Açınca yenileme hatırlatmaları telefona da gelir. İzin yalnızca bu düğmeye basınca istenir.": "Si c'est activé, les rappels de renouvellement arrivent aussi sur le téléphone. L'autorisation n'est demandée qu'après un appui sur ce bouton.",
+  "Telefon bildirimlerini kapat": "Désactiver les notifications du téléphone",
+  "Telefon bildirimlerini aç": "Activer les notifications du téléphone",
+  "Telefon bildirimini açarsan cihazının bildirim adresi saklanır. Hatırlatma, tarayıcının bildirim servisi (Google, Apple, Mozilla veya Microsoft) üzerinden şifreli gider. Bildirimi kapatınca ya da çıkış yapınca bu adres silinir.": "Si tu actives les notifications sur le téléphone, l'adresse de notification de ton appareil est enregistrée. Les rappels sont envoyés chiffrés via le service de notification de ton navigateur (Google, Apple, Mozilla ou Microsoft). L'adresse est supprimée quand tu désactives les notifications ou te déconnectes."
 }
