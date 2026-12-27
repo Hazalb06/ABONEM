@@ -41,7 +41,7 @@
       "slug": "amazon-prime",
       "plans": [
         {"name": "Aylık", "price": 99.9, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": "2026-12-27"},
-        {"name": "Yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+        {"name": "Yıllık", "price": 699, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": "2026-12-27"}
       ]
     },
     {
@@ -97,7 +97,7 @@
       "plans": [
         {"name": "Google AI Pro", "price": 869.99, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": "2026-12-27"},
         {"name": "Google AI Plus", "price": 199.99, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": "2026-12-27"},
-        {"name": "Google AI Ultra", "price": 4749.99, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": "2026-12-27"}
+        {"name": "Google AI Ultra", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null}
       ]
     },
     {
@@ -136,8 +136,8 @@
         {"name": "Reklamlı Temel", "price": 199.9, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": "2026-12-27"},
         {"name": "Standart", "price": 259.9, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": "2026-12-27"},
         {"name": "Özel", "price": 349.9, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": "2026-12-27"},
-        {"name": "Standart yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null},
-        {"name": "Özel yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+        {"name": "Standart yıllık", "price": 2590.80, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": "2026-12-27"},
+        {"name": "Özel yıllık", "price": 3502.80, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": "2026-12-27"}
       ]
     },
     {
