@@ -507,7 +507,8 @@
     "categorySlug": "alisveris",
     "website": "https://tr.aliexpress.com",
     "brandColor": "#E43225",
-    "cancelSteps": "AliExpress hesap kaydı ücretsizdir. Türkiye sitesinde ücretli VIP üyelik resmi olarak görünmüyor. Hesabı kapatmak istersen AliExpress hesap ayarlarından veya müşteri hizmetlerinden başvur."
+    "cancelSteps": "AliExpress hesap kaydı ücretsizdir. VIP üyeliğin varsa VIP kuralları sayfasında VIP üyeliğimi iptal et veya Otomatik ödemeleri iptal et. Hesabı silmeden önce VIP üyeliğini iptal et.",
+    "cancelUrl": "https://m.aliexpress.com/p/prime-h5/memberrule.html"
   },
   {
     "slug": "temu",
@@ -618,7 +619,7 @@
     "categorySlug": "guzellik",
     "website": "https://www.yvesrocher.com.tr",
     "brandColor": "#00693C",
-    "cancelSteps": "Yves Rocher üyeliğini iptal etmek için her gün 09:00-19:00 arasında 0850 755 19 59 numaralı WhatsApp hattına veya aynı numaralı telefona başvur.",
+    "cancelSteps": "Yves Rocher üyeliği için resmi sayfada ücretli abonelik ücreti görünmüyor. Üyeliği iptal etmek için her gün 09:00-19:00 arasında 0850 755 19 59 numaralı WhatsApp hattına veya aynı numaralı telefona başvur.",
     "cancelUrl": "https://www.yvesrocher.com.tr/sss"
   },
   {

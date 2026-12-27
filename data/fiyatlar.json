@@ -486,7 +486,7 @@
       "slug": "aliexpress",
       "plans": [
         {"name": "Aylık", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
-        {"name": "Yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+        {"name": "Yıllık", "price": 19.9, "currency": "USD", "billingCycle": "YEARLY", "checkedAt": "2026-12-27"}
       ]
     },
     {
