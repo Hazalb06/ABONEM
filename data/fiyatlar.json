@@ -1141,8 +1141,8 @@
     {
       "slug": "lifebox",
       "plans": [
-        {"name": "Standart", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
-        {"name": "Premium", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null}
+        {"name": "Standart", "price": 11.98, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": "2026-12-27"},
+        {"name": "Premium", "price": 24.07, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": "2026-12-27"}
       ]
     },
     {

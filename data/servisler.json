@@ -1237,7 +1237,7 @@
     "categorySlug": "bulut",
     "website": "https://mylifebox.com",
     "brandColor": "#0A7FAF",
-    "cancelSteps": "Turkcell'den aldıysan paket adına göre IPTAL LIFEBOX ... yazıp 2200'e gönder. App Store veya Google Play'den aldıysan iptali oradan yap.",
+    "cancelSteps": "Turkcell.com.tr veya SMS ile aldıysan paket adına göre IPTAL LIFEBOX ... yazıp 2200'e gönder. Çağrı merkezinden aldıysan 532'yi ara. App Store veya Google Play'den aldıysan iptali oradan yap.",
     "cancelUrl": "https://www.turkcell.com.tr/servisler/lifebox"
   },
   {
@@ -1316,7 +1316,7 @@
     "categorySlug": "oyun",
     "website": "https://www.roblox.com",
     "brandColor": "#335FFF",
-    "cancelSteps": "Web veya masaüstünden aldıysan Roblox'ta dişli > Settings > Subscriptions > Cancel Renewal. Apple veya Google Play'den aldıysan iptali oradan yap.",
+    "cancelSteps": "Roblox Premium yeni satışa kapalı. Mevcut üyeliğin varsa web veya masaüstünden dişli > Settings > Subscriptions > Cancel Renewal. Apple veya Google Play'den aldıysan iptali oradan yap.",
     "cancelUrl": "https://en.help.roblox.com/hc/en-us/articles/360024256251-Roblox-Premium-Membership"
   },
   {
@@ -1522,7 +1522,7 @@
     "categorySlug": "egitim",
     "website": "https://www.busuu.com",
     "brandColor": "#116EEE",
-    "cancelSteps": "Siteden aldıysan Busuu'da profil > Settings > Subscription > Cancel Premium > Cancel anyway. Apple, Google Play veya operatörden aldıysan iptali oradan yap.",
+    "cancelSteps": "Siteden aldıysan Busuu'da profil > Settings > Subscription > Cancel Premium > Cancel anyway. Apple veya Google Play'den aldıysan iptali oradan yap. Türkiye'de operatörden aldıysan customer-tr@busuupromotions.com adresine yaz.",
     "cancelUrl": "https://help.busuu.com/hc/en-us/articles/16466204976785-How-do-I-cancel-my-subscription"
   },
   {
@@ -1549,8 +1549,8 @@
     "categorySlug": "egitim",
     "website": "https://www.masterclass.com",
     "brandColor": "#D91C44",
-    "cancelSteps": "Siteden aldıysan MasterClass'ta profil > Settings ve otomatik yenilemeyi kapat. Apple veya Google Play'den aldıysan iptali oradan yap.",
-    "cancelUrl": "https://www.masterclass.com/help-center/masterclass/answers/master-class-subscription-charge--id--q3jd0bW7TXSVZP7pTXYV6Q"
+    "cancelSteps": "Siteden aldıysan tarayıcıda masterclass.com'a gir, Settings > Membership > Cancel Membership > Cancel Now. Uygulamadan iptal edilemez. Apple veya Google Play'den aldıysan iptali oradan yap.",
+    "cancelUrl": "https://www.masterclass.com/help-center/masterclass/answers/canceling-your-subscription-renewal--id--M2McWBvNTh-WNRR6llmkAw"
   },
   {
     "slug": "photomath",

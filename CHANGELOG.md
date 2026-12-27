@@ -11,6 +11,7 @@ Her faz bitince buraya bir kayıt eklenir. En yeni kayıt en üstte.
 - Freepik iptal adresi eklendi; Togg, Kaspersky, Amazon Music ve Kindle Unlimited kayıtları resmi sayfaya göre düzeltildi
 - Resmî sayfada görülen güncel fiyatlar yazıldı; 400 planın fiyatı boş kaldı
 - fizy, OneDrive 100 GB ve YouTube Music yıllık fiyatları resmi sayfadan eklendi
+- lifebox, Roblox Premium, Busuu ve MasterClass iptal adımları resmi sayfaya göre düzeltildi; lifebox Standart ve Premium fiyatları yazıldı
 - Her serviste iptal adımı ve varsa https iptal adresi birim testle kontrol edilir; 312 test geçti
 - Birim test kapsamı `calc`, `usage`, `value`, `split`, `history`, `format` için %80 üstünde; 310 test geçti
 - Playwright ile kayıt, abonelik, toplam, check-in, kâr/zarar, çıkış, Premium kilidi, hesap silme, 360 px, çevrimdışı ana sayfa ve giriş güvenliği denendi
