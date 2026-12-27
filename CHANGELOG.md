@@ -9,9 +9,10 @@ Her faz bitince buraya bir kayıt eklenir. En yeni kayıt en üstte.
 - Trendyol Plus iptal adresi eklendi; AliExpress, Getir ve Trendyol Go için doğrulanamayan ücretli iptal adımları kaldırıldı
 - Grok iptal adresi ve Cursor iptal adımları resmi sayfaya göre düzeltildi
 - Freepik iptal adresi eklendi; Togg, Kaspersky, Amazon Music ve Kindle Unlimited kayıtları resmi sayfaya göre düzeltildi
-- Resmî sayfada görülen güncel fiyatlar yazıldı; 400 planın fiyatı boş kaldı
+- Resmî sayfada görülen güncel fiyatlar yazıldı; 381 planın fiyatı boş kaldı
 - fizy, OneDrive 100 GB ve YouTube Music yıllık fiyatları resmi sayfadan eklendi
 - lifebox, Roblox Premium, Busuu ve MasterClass iptal adımları resmi sayfaya göre düzeltildi; lifebox Standart ve Premium fiyatları yazıldı
+- Deezer, MUBI, MyFitnessPal, Strava aylık, pCloud aylık, Todoist, GitHub Team ve Vercel Pro fiyatları resmi sayfadan eklendi
 - Her serviste iptal adımı ve varsa https iptal adresi birim testle kontrol edilir; 312 test geçti
 - Birim test kapsamı `calc`, `usage`, `value`, `split`, `history`, `format` için %80 üstünde; 310 test geçti
 - Playwright ile kayıt, abonelik, toplam, check-in, kâr/zarar, çıkış, Premium kilidi, hesap silme, 360 px, çevrimdışı ana sayfa ve giriş güvenliği denendi
