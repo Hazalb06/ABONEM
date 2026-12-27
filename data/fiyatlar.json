@@ -228,8 +228,8 @@
     {
       "slug": "notion",
       "plans": [
-        {"name": "Plus", "price": 10, "currency": "USD", "billingCycle": "MONTHLY", "checkedAt": "2026-12-27"},
-        {"name": "Business", "price": 20, "currency": "USD", "billingCycle": "MONTHLY", "checkedAt": "2026-12-27"},
+        {"name": "Plus", "price": 12, "currency": "USD", "billingCycle": "MONTHLY", "checkedAt": "2026-12-27"},
+        {"name": "Business", "price": 24, "currency": "USD", "billingCycle": "MONTHLY", "checkedAt": "2026-12-27"},
         {"name": "Plus yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null},
         {"name": "Business yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
       ]

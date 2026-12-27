@@ -14,6 +14,7 @@ Her faz bitince buraya bir kayıt eklenir. En yeni kayıt en üstte.
 - lifebox, Roblox Premium, Busuu ve MasterClass iptal adımları resmi sayfaya göre düzeltildi; lifebox Standart ve Premium fiyatları yazıldı
 - Deezer, MUBI, MyFitnessPal, Strava aylık, pCloud aylık, Todoist, GitHub Team ve Vercel Pro fiyatları resmi sayfadan eklendi
 - AliExpress VIP iptal adresi ve yıllık fiyatı resmi sayfadan eklendi; Yves Rocher için ücretli abonelik görünmediği yazıldı
+- Notion Plus ve Business aylık fiyatları resmi sayfadaki aylık ödeme tutarına göre 12 ve 24 USD olarak düzeltildi
 - Her serviste iptal adımı ve varsa https iptal adresi birim testle kontrol edilir; 312 test geçti
 - Birim test kapsamı `calc`, `usage`, `value`, `split`, `history`, `format` için %80 üstünde; 310 test geçti
 - Playwright ile kayıt, abonelik, toplam, check-in, kâr/zarar, çıkış, Premium kilidi, hesap silme, 360 px, çevrimdışı ana sayfa ve giriş güvenliği denendi
