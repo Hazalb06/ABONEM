@@ -2,6 +2,15 @@
 
 Her faz bitince buraya bir kayıt eklenir. En yeni kayıt en üstte.
 
+## [Faz 18] Kontrol sonrası düzeltmeler (27.12.2026)
+
+- Giriş, kayıt ve şifre sıfırlama sınırı artık hesap başına; aynı Wi-Fi'ı kullanan kişiler (yurt, okul) birbirini engellemez. Ağ başına ayrıca toplu saldırı sınırı var
+- Şifre sıfırlamada sınır saatlik olduğu için "1 dakika" yerine "Biraz sonra tekrar dene" yazar
+- Ana sayfadaki "Ana ekrana ekle" kartı en alta alındı; sayfa artık kaymaz (yerel ölçüm: CLS 0,126 → 0)
+- Telefonda ana sayfadaki "Yaklaşan ödemeler" kartı ve uzun abonelik adı ekrandan taşmaz
+- Tarayıcının tanımadığı `notifications` izni başlıktan çıkarıldı
+- Bellek içi sınırda süresi geçen kayıtlar temizlenir
+
 ## [Faz 18] Güvenlik ve performans sertleştirme (26.12.2026)
 
 - Sayfalara nonce’lu CSP, HSTS ve diğer güvenlik başlıkları eklendi; tema, dil, Google girişi ve bildirim stilleri çalışmaya devam eder

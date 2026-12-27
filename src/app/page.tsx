@@ -98,8 +98,6 @@ export default async function Home() {
           </div>
         </section>
 
-        <InstallPrompt />
-
         <section
           aria-labelledby="ozellikler-baslik"
           className="flex flex-col gap-4"
@@ -166,6 +164,9 @@ export default async function Home() {
             </Card>
           </div>
         </section>
+
+        {/* Sonradan beliren kart en altta durur; sayfa kaymaz. */}
+        <InstallPrompt />
       </main>
     </>
   );

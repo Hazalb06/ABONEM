@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 
 import {
+  accountKeyFromBody,
   AUTH_SIGN_IN_LIMIT,
   CHECKIN_LIMIT,
   consumeMemoryRateLimit,
@@ -68,9 +69,21 @@ describe("bellek içi hız sınırı", () => {
     );
   });
 
+  it("aynı ağdaki farklı hesaplara dar sınır uygulanmaz", () => {
+    const rule = authRateLimitRule("/api/auth/sign-in/email");
+    expect(rule?.ip.max).toBeGreaterThan((rule?.account.max ?? 0) * 5);
+    expect(accountKeyFromBody({ email: " Ada@Ornek.com " })).toBe(
+      "ada@ornek.com",
+    );
+    expect(accountKeyFromBody({ email: 5 })).toBeNull();
+    expect(accountKeyFromBody(null)).toBeNull();
+  });
+
   it("kimlik yollarını tanır", () => {
-    expect(authRateLimitRule("/api/auth/sign-in/email")?.max).toBe(5);
-    expect(authRateLimitRule("/api/auth/request-password-reset")?.max).toBe(3);
+    expect(authRateLimitRule("/api/auth/sign-in/email")?.account.max).toBe(5);
+    expect(
+      authRateLimitRule("/api/auth/request-password-reset")?.account.max,
+    ).toBe(3);
     expect(authRateLimitRule("/api/auth/get-session")).toBeNull();
   });
 });

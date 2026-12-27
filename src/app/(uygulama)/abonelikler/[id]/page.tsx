@@ -141,7 +141,9 @@ async function SubscriptionDetailContent({
             />
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-lg font-semibold text-pretty">{name}</h2>
+                <h2 className="text-lg font-semibold text-pretty wrap-anywhere">
+                  {name}
+                </h2>
                 <SubscriptionStatusBadge status={subscription.status} />
                 <span
                   className={cn(

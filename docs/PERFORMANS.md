@@ -25,6 +25,8 @@ Hedefler: Performance ≥ 90, LCP < 2,5 sn, CLS < 0,1, INP < 200 ms.
 - `/` CLS 0,126 kaldı. Kayma, “Ne işe yarar?” bölümünün “Ana ekrana ekle” kartı geldikten sonra aşağı inmesinden. Bu kart Faz 17 davranışıdır; tasarım ve kedi logosu değiştirilmedi.
 - INP laboratuvarda ölçülemedi.
 
+**Kontrol sonrası (27.12.2026):** Kart sayfanın en altına alındı. Chromium ile 412 px genişlikte, kart görünürken `/` CLS **0** ölçüldü. Lighthouse yeniden çalıştırılmadı.
+
 Kabul kriterindeki Lighthouse satırı (Performance ≥ 90, Accessibility ≥ 95, Best Practices ≥ 95, SEO ≥ 90) her iki sayfada da geçti.
 
 ## Paket analizi

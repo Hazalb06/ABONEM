@@ -48,7 +48,7 @@ export function ForgotPasswordForm() {
         });
 
         if (error?.status === 429) {
-          setFormError(t("Çok fazla deneme, 1 dakika sonra tekrar dene"));
+          setFormError(t("Çok fazla deneme yaptın. Biraz sonra tekrar dene."));
           return;
         }
 
