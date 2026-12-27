@@ -455,7 +455,8 @@
     "categorySlug": "alisveris",
     "website": "https://www.trendyol.com",
     "brandColor": "#F27A1A",
-    "cancelSteps": "Trendyol Plus üyeliğini Trendyol hesabından veya uygulamadan iptal et. Adımları göremezsen trendyol.com/yardim sayfasından veya müşteri hizmetlerinden iptal talebi ilet."
+    "cancelSteps": "Trendyol Plus ana sayfasını aç. Profil yönetimi kısmından Trendyol Plus'ı iptal et. İptal talebi yoksa üyelik her ay otomatik yenilenir.",
+    "cancelUrl": "https://ty-plus.trendyol.com"
   },
   {
     "slug": "hepsiburada-premium",
@@ -506,8 +507,7 @@
     "categorySlug": "alisveris",
     "website": "https://tr.aliexpress.com",
     "brandColor": "#E43225",
-    "cancelSteps": "AliExpress VIP üyeliğin varsa hesap veya VIP sayfasındaki Cancel my VIP seçeneğini kullan. Ücretsiz deneme varsa deneme bitmeden iptal et.",
-    "cancelUrl": "https://m.aliexpress.com/p/prime-h5/memberrule.html"
+    "cancelSteps": "AliExpress hesap kaydı ücretsizdir. Türkiye sitesinde ücretli VIP üyelik resmi olarak görünmüyor. Hesabı kapatmak istersen AliExpress hesap ayarlarından veya müşteri hizmetlerinden başvur."
   },
   {
     "slug": "temu",
@@ -760,7 +760,7 @@
     "categorySlug": "yemek",
     "website": "https://getir.com",
     "brandColor": "#5D3EBC",
-    "cancelSteps": "Getir'de ücretli abonelik varsa uygulamadaki abonelik bölümünden iptal et. Göremezsen 0850 532 50 50'yi ara veya info@getir.com adresine yaz.",
+    "cancelSteps": "Getir üyeliği ücretsizdir; resmi SSS'de ücretli abonelik görünmüyor. Hesabı silmek için kisiselveriler@getir.com adresine yaz. Sorun olursa 0850 532 50 50'yi ara.",
     "cancelUrl": "https://getir.com/yardim/sss/"
   },
   {
@@ -769,8 +769,8 @@
     "categorySlug": "yemek",
     "website": "https://www.yemeksepeti.com",
     "brandColor": "#EA004B",
-    "cancelSteps": "Yemeksepeti'nin ücretli programı Ypro'dur. İptal için uygulamadaki Yardım Merkezi'ne bağlan, 0212 359 18 00'ü ara veya info@yemeksepeti.com adresine yaz.",
-    "cancelUrl": "https://kurumsal.yemeksepeti.com/hizmetlerimiz/"
+    "cancelSteps": "Yemeksepeti'nin abonelik programı Ypro'dur. Resmi sayfada Ypro iptal adımı görünmüyor. İptal için uygulamadaki Yardım Merkezi'ne bağlan, 0212 359 18 00'ü ara veya info@yemeksepeti.com adresine yaz.",
+    "cancelUrl": "https://kurumsal.yemeksepeti.com/iletisim/"
   },
   {
     "slug": "trendyol-go",
@@ -778,8 +778,7 @@
     "categorySlug": "yemek",
     "website": "https://tgoyemek.com",
     "brandColor": "#F27A1A",
-    "cancelSteps": "Trendyol Go hesabına gir, üyelik veya Plus bölümünden aboneliği yönet ve iptal et. Adımları göremezsen uygulama içi yardımdan iptal talebi ilet.",
-    "cancelUrl": "https://tgoyemek.com/uyelik"
+    "cancelSteps": "Trendyol Go resmi sayfasında ücretli Plus üyeliği ve iptal adımı görünmüyor. Hesabı kapatmak veya bir üyeliği durdurmak istersen uygulama içi yardımdan veya iletişim sayfasından başvur."
   },
   {
     "slug": "migros",

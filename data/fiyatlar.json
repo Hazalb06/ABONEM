@@ -444,7 +444,7 @@
     {
       "slug": "trendyol-plus",
       "plans": [
-        {"name": "Aylık", "price": 75, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"}
+        {"name": "Aylık", "price": 75, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": "2026-12-27"}
       ]
     },
     {
