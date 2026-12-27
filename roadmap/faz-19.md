@@ -40,7 +40,7 @@ Sunucuya yükleme (Faz 20).
 
 ## 🧪 Kabul Kriterleri ve Testler
 - [x] `npm test` ve E2E testleri yeşil
-- [ ] CI yeşil (PR açılınca bakılacak)
+- [x] CI yeşil (PR açılınca bakılacak)
 - [x] Boş bir veritabanında `migrate deploy` + seed hatasız
 - [x] `npm run build && npm run start` → tüm akışlar hatasız
 - [x] `docs/TEST_RAPORU.md` uç durum tablosu dolu

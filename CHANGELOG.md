@@ -4,6 +4,18 @@ Her faz bitince buraya bir kayıt eklenir. En yeni kayıt en üstte.
 
 ## [Faz 19] Test ve production hazırlığı (27.12.2026)
 
+- 160 hazır servise servise özel iptal adımı eklendi; doğrulanamayan iptal adresleri boş bırakıldı
+- Meditopia iptal e-postası ve X ile Kick iptal adresleri resmî sayfaya göre düzeltildi
+- Trendyol Plus iptal adresi eklendi; AliExpress, Getir ve Trendyol Go için doğrulanamayan ücretli iptal adımları kaldırıldı
+- Grok iptal adresi ve Cursor iptal adımları resmi sayfaya göre düzeltildi
+- Freepik iptal adresi eklendi; Togg, Kaspersky, Amazon Music ve Kindle Unlimited kayıtları resmi sayfaya göre düzeltildi
+- Resmî sayfada görülen güncel fiyatlar yazıldı; 380 planın fiyatı boş kaldı
+- fizy, OneDrive 100 GB ve YouTube Music yıllık fiyatları resmi sayfadan eklendi
+- lifebox, Roblox Premium, Busuu ve MasterClass iptal adımları resmi sayfaya göre düzeltildi; lifebox Standart ve Premium fiyatları yazıldı
+- Deezer, MUBI, MyFitnessPal, Strava aylık, pCloud aylık, Todoist, GitHub Team ve Vercel Pro fiyatları resmi sayfadan eklendi
+- AliExpress VIP iptal adresi ve yıllık fiyatı resmi sayfadan eklendi; Yves Rocher için ücretli abonelik görünmediği yazıldı
+- Notion Plus ve Business aylık fiyatları resmi sayfadaki aylık ödeme tutarına göre 12 ve 24 USD olarak düzeltildi
+- Her serviste iptal adımı ve varsa https iptal adresi birim testle kontrol edilir; 312 test geçti
 - Birim test kapsamı `calc`, `usage`, `value`, `split`, `history`, `format` için %80 üstünde; 310 test geçti
 - Playwright ile kayıt, abonelik, toplam, check-in, kâr/zarar, çıkış, Premium kilidi, hesap silme, 360 px, çevrimdışı ana sayfa ve giriş güvenliği denendi
 - CI geçici PostgreSQL kullanır; gerçek veritabanı adresi CI’a konmaz
