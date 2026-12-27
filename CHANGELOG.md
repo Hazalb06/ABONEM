@@ -5,6 +5,7 @@ Her faz bitince buraya bir kayıt eklenir. En yeni kayıt en üstte.
 ## [Faz 19] Test ve production hazırlığı (27.12.2026)
 
 - 160 hazır servise servise özel iptal adımı eklendi; doğrulanamayan iptal adresleri boş bırakıldı
+- Meditopia iptal e-postası ve X ile Kick iptal adresleri resmî sayfaya göre düzeltildi
 - Resmî sayfada görülen güncel fiyatlar yazıldı; 406 planın fiyatı boş kaldı
 - Her serviste iptal adımı ve varsa https iptal adresi birim testle kontrol edilir; 312 test geçti
 - Birim test kapsamı `calc`, `usage`, `value`, `split`, `history`, `format` için %80 üstünde; 310 test geçti

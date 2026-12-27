@@ -734,8 +734,8 @@
     "categorySlug": "spor",
     "website": "https://meditopia.com",
     "brandColor": "#5B4B8A",
-    "cancelSteps": "iPhone'da Ayarlar > Apple ID > Subscriptions > Meditopia > Cancel. Android'de Google Play > Subscriptions üzerinden iptal et. Web'den aldıysan hello@meditopia.com adresine yaz.",
-    "cancelUrl": "https://help.meditopia.com/en/cancellation/"
+    "cancelSteps": "iPhone'da Ayarlar > Apple ID > Abonelikler > Meditopia yolundan iptal et. Android'de Google Play > Abonelikler üzerinden iptal et. Web'den aldıysan merhaba@meditopia.com adresine yaz.",
+    "cancelUrl": "https://help.meditopia.com/tr/cancellation/"
   },
   {
     "slug": "flo",
@@ -943,7 +943,7 @@
     "website": "https://x.com",
     "brandColor": "#14171A",
     "cancelSteps": "X Premium'u aldığın yerden iptal et. Web'den aldıysan x.com'da X Premium ayarlarından iptal et. iPhone'da Apple aboneliklerinden, Android'de Google Play aboneliklerinden iptal et. Yenilemeden en az 24 saat önce iptal et.",
-    "cancelUrl": "https://cdn.cms-twdigitalassets.com/content/dam/legal-twitter/twitter-purchaser-terms-of-service/x-purchaser-terms-2025-03-15/en/x-purchaser-terms-2025-03-15.pdf"
+    "cancelUrl": "https://help.x.com/en/using-x/x-premium-faq"
   },
   {
     "slug": "discord-nitro",
@@ -1015,7 +1015,7 @@
     "website": "https://kick.com",
     "brandColor": "#2E8B0E",
     "cancelSteps": "Kick hesabına gir, hesap ayarlarındaki Subscriptions bölümünü aç. Kanalı bul, Unsubscribe seç ve onayla. Apple veya Google üzerinden aldıysan iptali orada da kontrol et.",
-    "cancelUrl": "https://kick.com/transactions/subscriptions"
+    "cancelUrl": "https://help.kick.com/en/articles/7127836-how-to-subscribe-to-a-channel-on-kick"
   },
   {
     "slug": "patreon",
