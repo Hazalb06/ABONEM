@@ -1166,8 +1166,7 @@
     "categorySlug": "muzik",
     "website": "https://music.amazon.com",
     "brandColor": "#1595A3",
-    "cancelSteps": "Amazon Music ayarlarına gir, Amazon Music Unlimited bölümünde abonelik yenileme ayrıntılarından Cancel seç ve onayla. Apple veya Google Play'den aldıysan iptali oradan yap.",
-    "cancelUrl": "https://www.amazon.com/gp/help/customer/display.html?nodeId=GCRZL3F2UZMNP3T3"
+    "cancelSteps": "Amazon.com.tr'de Amazon Music Unlimited resmi olarak görünmüyor. Ücretli müzik aboneliği doğrulanamadı. Amazon Prime üyeliğin varsa onu Prime üyeliğini yönet sayfasından iptal et."
   },
   {
     "slug": "moises",
@@ -1379,7 +1378,8 @@
     "categorySlug": "yazilim",
     "website": "https://www.freepik.com",
     "brandColor": "#1273EB",
-    "cancelSteps": "Freepik hesabına gir, abonelik bölümünden otomatik yenilemeyi kapat. Apple veya Google Play'den aldıysan iptali oradan yap. Göremezsen Freepik destek sayfasından iptal talebi ilet."
+    "cancelSteps": "Freepik hesabına gir, profilinden Plan ve faturalama bölümünü aç. Aboneliği iptal et ve onayla. Apple veya Google Play'den aldıysan iptali oradan yap.",
+    "cancelUrl": "https://www.freepik.com/ai/docs/automatic-renewal-cancellation"
   },
   {
     "slug": "envato",
@@ -1433,7 +1433,7 @@
     "website": "https://www.kaspersky.com.tr",
     "brandColor": "#00806A",
     "cancelSteps": "My Kaspersky hesabına gir, Subscriptions > aboneliğin > Manage subscription > Cancel subscription. Apple veya Google Play'den aldıysan iptali oradan yap.",
-    "cancelUrl": "https://support.kaspersky.com/kaspersky-for-windows/21.28/faq/15852"
+    "cancelUrl": "https://www.kaspersky.com.tr/cancellation"
   },
   {
     "slug": "eset",
@@ -1576,8 +1576,7 @@
     "categorySlug": "egitim",
     "website": "https://www.amazon.com.tr",
     "brandColor": "#B36B00",
-    "cancelSteps": "Amazon hesabına gir, Kindle Unlimited veya Kindle üyelik sayfasını aç. Üyeliği iptal et ve onayla. Üyelik dönem sonuna kadar sürebilir.",
-    "cancelUrl": "https://www.amazon.com.tr/kindle-dbs/hz/subscribe/ku"
+    "cancelSteps": "Amazon.com.tr'de Kindle Unlimited üyelik sayfası içerik göstermedi. Ücretli Kindle üyeliği doğrulanamadı. Üyeliğin varsa Amazon hesabındaki üyelik sayfasından veya müşteri hizmetlerinden iptal talebi ilet."
   },
   {
     "slug": "scribd",
@@ -1585,7 +1584,7 @@
     "categorySlug": "egitim",
     "website": "https://www.everand.com",
     "brandColor": "#1E7B85",
-    "cancelSteps": "Scribd sitesine gir, Your account > Manage Subscription > Cancel subscription. Apple veya Google Play'den aldıysan iptali oradan yap.",
+    "cancelSteps": "Scribd aboneliğin varsa Scribd'de Your account > Manage Subscription > Cancel subscription. Everand aboneliğin varsa Everand'de Your account > Cancel subscription. Apple veya Google Play'den aldıysan iptali oradan yap.",
     "cancelUrl": "https://support.scribd.com/hc/en-us/articles/210134046-How-to-cancel-your-Scribd-subscription"
   },
   {
@@ -1639,7 +1638,7 @@
     "categorySlug": "ulasim",
     "website": "https://www.marti.tech",
     "brandColor": "#00853E",
-    "cancelSteps": "Martı uygulamasındaki abonelik veya paket bölümünden paketi iptal et. Göremezsen destek@marti.tech adresine kullanıcı bilgilerinle iptal talebi yaz.",
+    "cancelSteps": "Martı resmi sitesinde ücretli abonelik iptal adımı görünmüyor. Paket veya üyelik varsa Martı uygulamasından veya 0850 335 16 12 ya da destek@marti.tech üzerinden iptal talebi ilet.",
     "cancelUrl": "https://www.marti.tech"
   },
   {
@@ -1648,8 +1647,8 @@
     "categorySlug": "ulasim",
     "website": "https://www.trugo.com.tr",
     "brandColor": "#007C89",
-    "cancelSteps": "Trugo'da ücretli paket varsa uygulamadaki paket bölümünden iptal et. Göremezsen Trugo Care 0850 808 78 46'yı ara veya iletişim formundan iptal talebi ilet.",
-    "cancelUrl": "https://trugo.com.tr/individual/contact"
+    "cancelSteps": "Togg Dijital Premium aboneliğini Trumore uygulamasındaki Dijital Aboneliklerim ekranından iptal et. Hakların dönem sonuna kadar sürer. Trugo şarj ücreti ayrıdır; şarj sorunu için Trugo Care'e başvur.",
+    "cancelUrl": "https://www.togg.com.tr/digital-premium-package"
   },
   {
     "slug": "sehir-karti",

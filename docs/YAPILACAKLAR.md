@@ -57,7 +57,7 @@ Hazal'ın istekleri ve fikirleri (23.12.2026). Her madde, yanında yazan fazda y
 
 ## Faz 19: Yayın hazırlığı
 
-- [x] Her hazır servis için ayrı iptal adımları ve doğrudan iptal sayfası (24 serviste doğrulanmış iptal adresi yok)
+- [x] Her hazır servis için ayrı iptal adımları ve doğrudan iptal sayfası (25 serviste doğrulanmış iptal adresi yok)
 - [ ] Fiyatı doğrulanamayan planların fiyatlarını tamamlama (406 planın fiyatı hâlâ boş)
 
 ## Faz 20: Yayın

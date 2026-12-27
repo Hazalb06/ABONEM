@@ -8,6 +8,7 @@ Her faz bitince buraya bir kayıt eklenir. En yeni kayıt en üstte.
 - Meditopia iptal e-postası ve X ile Kick iptal adresleri resmî sayfaya göre düzeltildi
 - Trendyol Plus iptal adresi eklendi; AliExpress, Getir ve Trendyol Go için doğrulanamayan ücretli iptal adımları kaldırıldı
 - Grok iptal adresi ve Cursor iptal adımları resmi sayfaya göre düzeltildi
+- Freepik iptal adresi eklendi; Togg, Kaspersky, Amazon Music ve Kindle Unlimited kayıtları resmi sayfaya göre düzeltildi
 - Resmî sayfada görülen güncel fiyatlar yazıldı; 406 planın fiyatı boş kaldı
 - Her serviste iptal adımı ve varsa https iptal adresi birim testle kontrol edilir; 312 test geçti
 - Birim test kapsamı `calc`, `usage`, `value`, `split`, `history`, `format` için %80 üstünde; 310 test geçti
