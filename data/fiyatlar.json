@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23",
+  "updatedAt": "2026-12-27",
   "services": [
     {
       "slug": "netflix",
@@ -25,7 +25,7 @@
         {"name": "Öğrenci", "price": 79.99, "currency": "TRY", "billingCycle": "MONTHLY", "isStudent": true, "checkedAt": "2026-12-23"},
         {"name": "Bireysel", "price": 119.99, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
         {"name": "Aile", "price": 239.99, "currency": "TRY", "billingCycle": "MONTHLY", "maxMembers": 6, "checkedAt": "2026-12-23"},
-        {"name": "Bireysel yıllık", "price": null, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": null}
+        {"name": "Bireysel yıllık", "price": 1199.99, "currency": "TRY", "billingCycle": "YEARLY", "checkedAt": "2026-12-27"}
       ]
     },
     {
@@ -75,7 +75,7 @@
       "slug": "chatgpt-plus",
       "plans": [
         {"name": "Plus", "price": 20, "currency": "USD", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
-        {"name": "Go", "price": null, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": null},
+        {"name": "Go", "price": 8, "currency": "USD", "billingCycle": "MONTHLY", "checkedAt": "2026-12-27"},
         {"name": "Go (App Store)", "price": 249.99, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
         {"name": "Plus (App Store)", "price": 999.99, "currency": "TRY", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},
         {"name": "Pro", "price": 100, "currency": "USD", "billingCycle": "MONTHLY", "checkedAt": "2026-12-23"},

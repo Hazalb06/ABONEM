@@ -183,6 +183,40 @@ describe("karşılaştırma ve hatırlatma", () => {
     });
   });
 
+  it("geçersiz üye payını ve yüzdeyi reddeder", () => {
+    expect(
+      splitShares({
+        totalMinor: 10_000,
+        mode: "AMOUNT",
+        members: [{ name: "Ayşe", amountMinor: -1 }],
+      }),
+    ).toEqual({ ok: false, error: "Üye payını 45,00 gibi yaz." });
+    expect(
+      splitShares({
+        totalMinor: 10_000,
+        mode: "AMOUNT",
+        members: [
+          { name: "Ayşe", amountMinor: 6000 },
+          { name: "Can", amountMinor: 5000 },
+        ],
+      }),
+    ).toEqual({ ok: false, error: "Paylar toplamı abonelik tutarını aşamaz." });
+    expect(
+      splitShares({
+        totalMinor: 10_000,
+        mode: "PERCENT",
+        ownerPercent: 40,
+        members: [{ name: "Ayşe", percent: 140 }],
+      }),
+    ).toEqual({ ok: false, error: "Yüzdeyi 0–100 arasında tam sayı yaz." });
+    expect(() => comparePlanCosts({
+      individualMonthlyMinor: 1000,
+      familyMonthlyMinor: 2000,
+      familyMembers: 1,
+    })).toThrow("Aile planı kişi sayısı geçersiz.");
+    expect(scaleMinorByShare(1000, 0, 0)).toBe(1000);
+  });
+
   it("hatırlatma metninde kişisel veri kullanmaz", () => {
     const text = shareReminderText({
       serviceName: "Spotify",

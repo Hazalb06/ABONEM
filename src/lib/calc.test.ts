@@ -11,6 +11,7 @@ import {
   toIsoDateUtc,
   toMonthly,
   toBase,
+  toYearly,
   yearlyTotal,
   type FxRates,
 } from "@/lib/calc";
@@ -126,6 +127,24 @@ describe("computeNextRenewalDate", () => {
 describe("parseIsoDateUtc", () => {
   it("geçersiz takvim gününü reddeder", () => {
     expect(parseIsoDateUtc("2026-02-31")).toBeNull();
+  });
+});
+
+describe("toYearly", () => {
+  it("aylık tutarı 12 ile çarpar", () => {
+    expect(toYearly(10000, "MONTHLY")).toBe(120000);
+  });
+
+  it("haftalık tutarı 52 ile çarpar", () => {
+    expect(toYearly(1000, "WEEKLY")).toBe(52000);
+  });
+
+  it("üç aylık tutarı 4 ile çarpar", () => {
+    expect(toYearly(30000, "QUARTERLY")).toBe(120000);
+  });
+
+  it("yıllık tutarı olduğu gibi bırakır", () => {
+    expect(toYearly(120000, "YEARLY")).toBe(120000);
   });
 });
 

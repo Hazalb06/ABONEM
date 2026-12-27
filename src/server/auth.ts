@@ -12,6 +12,7 @@ import {
 } from "@/lib/rate-limit";
 import { normalizeEmail, passwordIssues } from "@/lib/auth-rules";
 import { REQUIRE_EMAIL_VERIFICATION_TO_SIGN_IN } from "@/lib/email-verification";
+import { appUsesHttps } from "@/lib/security-headers";
 import { getPrismaClient } from "@/server/db";
 import { sendAppEmail } from "@/server/email";
 import { getT } from "@/server/i18n";
@@ -117,7 +118,7 @@ export const auth = betterAuth({
     defaultCookieAttributes: {
       httpOnly: true,
       sameSite: "lax",
-      secure: process.env.NODE_ENV === "production",
+      secure: appUsesHttps(),
     },
   },
   hooks: {

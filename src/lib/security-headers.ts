@@ -1,7 +1,17 @@
 /** İstek başına CSP. Nonce, satır içi Next.js ve layout betiklerini açar. */
+/** Canlı yayın HTTPS kullanır; yerelde `next start` HTTP kalır. */
+
+export function appUsesHttps(
+  appUrl: string | undefined = process.env.NEXT_PUBLIC_APP_URL ??
+    process.env.BETTER_AUTH_URL,
+): boolean {
+  return Boolean(appUrl?.startsWith("https://"));
+}
+
 export function buildContentSecurityPolicy(
   nonce: string,
   isDev: boolean,
+  upgradeInsecure = !isDev && appUsesHttps(),
 ): string {
   const scriptSrc = [
     "'self'",
@@ -32,7 +42,7 @@ export function buildContentSecurityPolicy(
     "form-action 'self'",
     "frame-src 'none'",
     "frame-ancestors 'none'",
-    isDev ? "" : "upgrade-insecure-requests",
+    upgradeInsecure ? "upgrade-insecure-requests" : "",
   ]
     .filter(Boolean)
     .join("; ");
@@ -53,7 +63,7 @@ export function hstsHeader(isProduction: boolean): {
   key: string;
   value: string;
 } | null {
-  if (!isProduction) {
+  if (!isProduction || !appUsesHttps()) {
     return null;
   }
 

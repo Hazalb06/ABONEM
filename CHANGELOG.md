@@ -2,6 +2,16 @@
 
 Her faz bitince buraya bir kayıt eklenir. En yeni kayıt en üstte.
 
+## [Faz 19] Test ve production hazırlığı (27.12.2026)
+
+- Birim test kapsamı `calc`, `usage`, `value`, `split`, `history`, `format` için %80 üstünde; 310 test geçti
+- Playwright ile kayıt, abonelik, toplam, check-in, kâr/zarar, çıkış, Premium kilidi, hesap silme, 360 px, çevrimdışı ana sayfa ve giriş güvenliği denendi
+- CI geçici PostgreSQL kullanır; gerçek veritabanı adresi CI’a konmaz
+- Production’da `DEMO_MODE` kapalıdır; seed test kullanıcısı oluşturmaz
+- Yerel `next start` HTTP’de çalışır; HTTPS yayında güvenlik başlıkları durur
+- YouTube Premium yıllık ve ChatGPT Go fiyatı resmî sayfadan güncellendi; doğrulanamayan fiyatlar boş kaldı
+- Yayın için ayrı veritabanı adımları `docs/YAYIN_HAZIRLIGI.md` içinde
+
 ## [Faz 18] Kontrol sonrası düzeltmeler (27.12.2026)
 
 - Giriş, kayıt ve şifre sıfırlama sınırı artık hesap başına; aynı Wi-Fi'ı kullanan kişiler (yurt, okul) birbirini engellemez. Ağ başına ayrıca toplu saldırı sınırı var
