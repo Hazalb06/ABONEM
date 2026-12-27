@@ -266,8 +266,8 @@
     "categorySlug": "yapay-zeka",
     "website": "https://grok.com",
     "brandColor": "#111111",
-    "cancelSteps": "grok.com hesabına gir, Billing & invoices sayfasını aç. Mevcut planın seçeneklerinden iptali seç ve onayla. Apple veya Google Play üzerinden aldıysan iptali oradan yap.",
-    "cancelUrl": "https://grok.com/dashboard/billing"
+    "cancelSteps": "Web'den aldıysan grok.com hesabına gir ve fatura sayfasını aç. Planı değiştir, ödemeyi güncelle veya iptal et. Apple'dan aldıysan Apple aboneliklerinden, Android'den aldıysan Google Play'den iptal et.",
+    "cancelUrl": "https://grok.com/?_s=billing"
   },
   {
     "slug": "cursor",
@@ -275,7 +275,7 @@
     "categorySlug": "yapay-zeka",
     "website": "https://cursor.com",
     "brandColor": "#1F1F1F",
-    "cancelSteps": "Eski Cursor planındaysan cursor.com/dashboard/billing adresine gir, Manage in Stripe ile aboneliği iptal et. The X Subscription kullanıyorsan grok.com/dashboard/billing üzerinden iptal et. iOS veya Android uygulamasından aldıysan Apple ya da Google Play aboneliklerinden iptal et.",
+    "cancelSteps": "Cursor kullanım şartlarına göre aboneliği hesap içindeki fatura menüsünden veya hi@cursor.com adresine yazarak iptal et. Bir sonraki dönem ücretinin kesilmemesi için yenilemeden en az 24 saat önce iptal et.",
     "cancelUrl": "https://cursor.com/dashboard/billing"
   },
   {
@@ -1193,7 +1193,7 @@
     "categorySlug": "bulut",
     "website": "https://www.dropbox.com",
     "brandColor": "#0061FF",
-    "cancelSteps": "Dropbox hesabına gir, Manage account bölümünden planı iptal et. Ücretli plan dönem sonuna kadar açık kalır, sonra ücretsiz plana düşer.",
+    "cancelSteps": "dropbox.com hesabına gir, hesap menüsünden Manage account seç. Sayfanın altındaki Cancel plan ile iptal et. Ücretli plan dönem sonuna kadar açık kalır, sonra ücretsiz Basic plana düşer.",
     "cancelUrl": "https://help.dropbox.com/plans/downgrade-dropbox-individual-plans"
   },
   {
