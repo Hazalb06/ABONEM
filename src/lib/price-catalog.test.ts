@@ -55,6 +55,21 @@ describe("data/fiyatlar.json", () => {
   });
 });
 
+describe("data/servisler.json iptal bilgisi", () => {
+  it("her serviste iptal adımı vardır", () => {
+    for (const service of serviceFile) {
+      expect(service.cancelSteps?.trim().length).toBeGreaterThan(0);
+    }
+  });
+
+  it("iptal adresi varsa https olur", () => {
+    for (const service of serviceFile) {
+      if (!service.cancelUrl) continue;
+      expect(service.cancelUrl.startsWith("https://")).toBe(true);
+    }
+  });
+});
+
 describe("fiyat değişimi", () => {
   it("olağan zammı kabul eder", () => {
     expect(isSuspiciousChange(base, { ...base, priceMinor: 6000 })).toBe(false);

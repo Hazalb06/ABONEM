@@ -4,6 +4,9 @@ Her faz bitince buraya bir kayıt eklenir. En yeni kayıt en üstte.
 
 ## [Faz 19] Test ve production hazırlığı (27.12.2026)
 
+- 160 hazır servise servise özel iptal adımı eklendi; doğrulanamayan iptal adresleri boş bırakıldı
+- Resmî sayfada görülen güncel fiyatlar yazıldı; 408 planın fiyatı boş kaldı
+- Her serviste iptal adımı ve varsa https iptal adresi birim testle kontrol edilir; 312 test geçti
 - Birim test kapsamı `calc`, `usage`, `value`, `split`, `history`, `format` için %80 üstünde; 310 test geçti
 - Playwright ile kayıt, abonelik, toplam, check-in, kâr/zarar, çıkış, Premium kilidi, hesap silme, 360 px, çevrimdışı ana sayfa ve giriş güvenliği denendi
 - CI geçici PostgreSQL kullanır; gerçek veritabanı adresi CI’a konmaz

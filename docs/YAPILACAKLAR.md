@@ -52,13 +52,13 @@ Hazal'ın istekleri ve fikirleri (23.12.2026). Her madde, yanında yazan fazda y
 
 ## Faz 17: PWA ve telefon bildirimi
 
-- [ ] VAPID anahtarlarını `.env` dosyasına ekleme (telefon bildirimi düğmesi o zaman görünür)
+- [x] VAPID anahtarlarını `.env` dosyasına ekleme (telefon bildirimi düğmesi o zaman görünür)
 - [ ] Telefonda ana ekrana ekleme, uçak modu ve bildirim denemesi
 
 ## Faz 19: Yayın hazırlığı
 
-- [ ] Her hazır servis için ayrı iptal adımları ve doğrudan iptal sayfası (şu an ilk 29 serviste var)
-- [x] Fiyatı doğrulanamayan planların fiyatlarını tamamlama
+- [x] Her hazır servis için ayrı iptal adımları ve doğrudan iptal sayfası (23 serviste doğrulanmış iptal adresi yok)
+- [ ] Fiyatı doğrulanamayan planların fiyatlarını tamamlama (408 planın fiyatı hâlâ boş)
 
 ## Faz 20: Yayın
 

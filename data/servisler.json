@@ -265,1108 +265,1405 @@
     "name": "Grok",
     "categorySlug": "yapay-zeka",
     "website": "https://grok.com",
-    "brandColor": "#111111"
+    "brandColor": "#111111",
+    "cancelSteps": "grok.com hesabına gir, Billing & invoices sayfasını aç. Mevcut planın seçeneklerinden iptali seç ve onayla. Apple veya Google Play üzerinden aldıysan iptali oradan yap.",
+    "cancelUrl": "https://grok.com/dashboard/billing"
   },
   {
     "slug": "cursor",
     "name": "Cursor",
     "categorySlug": "yapay-zeka",
     "website": "https://cursor.com",
-    "brandColor": "#1F1F1F"
+    "brandColor": "#1F1F1F",
+    "cancelSteps": "Eski Cursor planındaysan cursor.com/dashboard/billing adresine gir, Manage in Stripe ile aboneliği iptal et. The X Subscription kullanıyorsan grok.com/dashboard/billing üzerinden iptal et. iOS veya Android uygulamasından aldıysan Apple ya da Google Play aboneliklerinden iptal et.",
+    "cancelUrl": "https://cursor.com/dashboard/billing"
   },
   {
     "slug": "github-copilot",
     "name": "GitHub Copilot",
     "categorySlug": "yapay-zeka",
     "website": "https://github.com/features/copilot",
-    "brandColor": "#24292F"
+    "brandColor": "#24292F",
+    "cancelSteps": "GitHub'da profil fotoğrafına tıkla, Settings > Billing & licensing > Licensing yolunu izle. GitHub Copilot bölümünde Manage subscription > Cancel subscription seç ve dönem sonunda iptali onayla.",
+    "cancelUrl": "https://docs.github.com/en/copilot/how-tos/manage-your-account/view-and-change-your-copilot-plan"
   },
   {
     "slug": "perplexity",
     "name": "Perplexity",
     "categorySlug": "yapay-zeka",
     "website": "https://www.perplexity.ai",
-    "brandColor": "#20808D"
+    "brandColor": "#20808D",
+    "cancelSteps": "Bilgisayarda All settings > Account > Your subscription > Manage > Cancel subscription. Apple, Google Play veya Samsung Galaxy Store'dan aldıysan iptali o mağazadan yap.",
+    "cancelUrl": "https://www.perplexity.ai/help-center/en/articles/10354283-canceling-a-subscription"
   },
   {
     "slug": "mistral",
     "name": "Mistral Le Chat",
     "categorySlug": "yapay-zeka",
     "website": "https://mistral.ai",
-    "brandColor": "#FA520F"
+    "brandColor": "#FA520F",
+    "cancelSteps": "Mistral hesabına gir, Admin > Subscriptions bölümünü aç. Ücretli planın yanında Unsubscribe seçeneğini kullan ve onayla.",
+    "cancelUrl": "https://admin.mistral.ai/subscriptions"
   },
   {
     "slug": "midjourney",
     "name": "Midjourney",
     "categorySlug": "yapay-zeka",
     "website": "https://www.midjourney.com",
-    "brandColor": "#25304A"
+    "brandColor": "#25304A",
+    "cancelSteps": "Midjourney hesabına gir, Manage Subscription bölümünü aç. Cancel Plan seçeneğini kullan ve onayla.",
+    "cancelUrl": "https://www.midjourney.com/account"
   },
   {
     "slug": "leonardo-ai",
     "name": "Leonardo.Ai",
     "categorySlug": "yapay-zeka",
     "website": "https://leonardo.ai",
-    "brandColor": "#7C3AED"
+    "brandColor": "#7C3AED",
+    "cancelSteps": "Leonardo.Ai hesabına gir, Settings > Subscription and Billing bölümünü aç. Cancel Plan seçeneğini kullan ve onayla.",
+    "cancelUrl": "https://app.leonardo.ai/settings"
   },
   {
     "slug": "runway",
     "name": "Runway",
     "categorySlug": "yapay-zeka",
     "website": "https://runwayml.com",
-    "brandColor": "#222222"
+    "brandColor": "#222222",
+    "cancelSteps": "Runway hesabına gir, Settings > Billing sayfasını aç. Cancel plan seçeneğini kullan ve onayla.",
+    "cancelUrl": "https://app.runwayml.com/settings/billing"
   },
   {
     "slug": "kling-ai",
     "name": "Kling AI",
     "categorySlug": "yapay-zeka",
     "website": "https://klingai.com",
-    "brandColor": "#2F6BFF"
+    "brandColor": "#2F6BFF",
+    "cancelSteps": "Stripe ile aldıysan Kling hesabında Manage my subscription > Cancel subscription. iPhone'da Ayarlar > Abonelikler, Android'de Google Play aboneliklerinden iptal et. Yenileme döneminden önce iptal et.",
+    "cancelUrl": "https://kling.ai/docs/payment-policy"
   },
   {
     "slug": "elevenlabs",
     "name": "ElevenLabs",
     "categorySlug": "yapay-zeka",
     "website": "https://elevenlabs.io",
-    "brandColor": "#2B2B2B"
+    "brandColor": "#2B2B2B",
+    "cancelSteps": "ElevenLabs hesabına gir, profilinden Subscription > Billing bölümünü aç. Cancel Plan seçeneğini kullan ve onayla.",
+    "cancelUrl": "https://elevenlabs.io/app/subscription"
   },
   {
     "slug": "suno",
     "name": "Suno",
     "categorySlug": "yapay-zeka",
     "website": "https://suno.com",
-    "brandColor": "#E8590C"
+    "brandColor": "#E8590C",
+    "cancelSteps": "suno.com/account adresine gir, My subscription > Manage yolunu izle. Cancel plan seçeneğini kullan ve onayla.",
+    "cancelUrl": "https://suno.com/account"
   },
   {
     "slug": "gamma",
     "name": "Gamma",
     "categorySlug": "yapay-zeka",
     "website": "https://gamma.app",
-    "brandColor": "#7B3FE4"
+    "brandColor": "#7B3FE4",
+    "cancelSteps": "Gamma hesabına gir, Settings > Billing bölümünü aç. Cancel subscription seçeneğini kullan ve onayla.",
+    "cancelUrl": "https://gamma.app/settings/billing"
   },
   {
     "slug": "higgsfield",
     "name": "Higgsfield",
     "categorySlug": "yapay-zeka",
     "website": "https://higgsfield.ai",
-    "brandColor": "#4D7C0F"
+    "brandColor": "#4D7C0F",
+    "cancelSteps": "Sağ üstteki avatarına gel, Manage Account seç. Subscription > Plan Settings > Manage Subscription > Show > Cancel Subscription yolunu izle.",
+    "cancelUrl": "https://higgsfield.ai/creator-hub/help-center/refunds/how-do-i-cancel-my-subscription"
   },
   {
     "slug": "quillbot",
     "name": "QuillBot",
     "categorySlug": "yapay-zeka",
     "website": "https://quillbot.com",
-    "brandColor": "#499557"
+    "brandColor": "#499557",
+    "cancelSteps": "QuillBot hesabına gir, Account Details > Your Plan bölümünü aç. Cancel subscription seçeneğini kullan ve onayla.",
+    "cancelUrl": "https://quillbot.com/settings"
   },
   {
     "slug": "grammarly",
     "name": "Grammarly",
     "categorySlug": "yapay-zeka",
     "website": "https://www.grammarly.com",
-    "brandColor": "#11A683"
+    "brandColor": "#11A683",
+    "cancelSteps": "Grammarly hesabına gir, Account > Subscription bölümünü aç. Cancel Subscription seçeneğini kullan ve onayla.",
+    "cancelUrl": "https://account.grammarly.com/subscription"
   },
   {
     "slug": "otter-ai",
     "name": "Otter.ai",
     "categorySlug": "yapay-zeka",
     "website": "https://otter.ai",
-    "brandColor": "#1D6BF3"
+    "brandColor": "#1D6BF3",
+    "cancelSteps": "Otter.ai hesabına gir, Account Settings > Billing bölümünü aç. Cancel plan seçeneğini kullan ve onayla.",
+    "cancelUrl": "https://otter.ai/settings"
   },
   {
     "slug": "poe",
     "name": "Poe",
     "categorySlug": "yapay-zeka",
     "website": "https://poe.com",
-    "brandColor": "#5D5CDE"
+    "brandColor": "#5D5CDE",
+    "cancelSteps": "Poe hesabına gir, Settings bölümünü aç. Manage your subscription seçeneğinden planı iptal et.",
+    "cancelUrl": "https://poe.com/settings"
   },
   {
     "slug": "replit",
     "name": "Replit",
     "categorySlug": "yapay-zeka",
     "website": "https://replit.com",
-    "brandColor": "#F26207"
+    "brandColor": "#F26207",
+    "cancelSteps": "Replit hesabına gir, Settings > Billing bölümünü aç. Ücretli planı iptal et ve onayla.",
+    "cancelUrl": "https://replit.com/account"
   },
   {
     "slug": "lovable",
     "name": "Lovable",
     "categorySlug": "yapay-zeka",
     "website": "https://lovable.dev",
-    "brandColor": "#E11D72"
+    "brandColor": "#E11D72",
+    "cancelSteps": "Lovable hesabına gir, Workspace settings > Plans & credit usage bölümünü aç. Manage seçeneğinden Downgrade to free ile ücretsiz plana geç.",
+    "cancelUrl": "https://lovable.dev/settings"
   },
   {
     "slug": "deepl",
     "name": "DeepL",
     "categorySlug": "yapay-zeka",
     "website": "https://www.deepl.com",
-    "brandColor": "#0F2B46"
+    "brandColor": "#0F2B46",
+    "cancelSteps": "DeepL hesabına gir, Subscriptions bölümünü aç. Cancel subscription seçeneğini kullan ve onayla.",
+    "cancelUrl": "https://www.deepl.com/account/subscription"
   },
   {
     "slug": "photoroom",
     "name": "Photoroom",
     "categorySlug": "yapay-zeka",
     "website": "https://www.photoroom.com",
-    "brandColor": "#6D3BEB"
+    "brandColor": "#6D3BEB",
+    "cancelSteps": "Aboneliği aldığın yerden iptal et. Web'den aldıysan app.photoroom.com'da Space menüsü > Profile > Billing > Manage your subscription > Cancel subscription. Apple veya Google Play'den aldıysan iptali oradan yap.",
+    "cancelUrl": "https://help.photoroom.com/en/articles/3518262-cancel-your-subscription"
   },
   {
     "slug": "trendyol-plus",
     "name": "Trendyol Plus",
     "categorySlug": "alisveris",
     "website": "https://www.trendyol.com",
-    "brandColor": "#F27A1A"
+    "brandColor": "#F27A1A",
+    "cancelSteps": "Trendyol Plus üyeliğini Trendyol hesabından veya uygulamadan iptal et. Adımları göremezsen trendyol.com/yardim sayfasından veya müşteri hizmetlerinden iptal talebi ilet."
   },
   {
     "slug": "hepsiburada-premium",
     "name": "Hepsiburada Premium",
     "categorySlug": "alisveris",
     "website": "https://www.hepsiburada.com",
-    "brandColor": "#FF6000"
+    "brandColor": "#FF6000",
+    "cancelSteps": "Hepsiburada uygulamasında veya sitede Premium'u Yönet alanından üyeliği iptal et. Göremezsen müşteri hizmetlerinden ücretsiz iptal edebilirsin.",
+    "cancelUrl": "https://www.hepsiburada.com/premium"
   },
   {
     "slug": "n11",
     "name": "n11",
     "categorySlug": "alisveris",
     "website": "https://www.n11.com",
-    "brandColor": "#E6007E"
+    "brandColor": "#E6007E",
+    "cancelSteps": "n11 üyeliği ücretsizdir; iptal edilecek ücretli abonelik yok. Hesabı kapatmak istersen n11 hesap ayarlarından veya müşteri hizmetlerinden üyelikten ayrıl."
   },
   {
     "slug": "ciceksepeti",
     "name": "ÇiçekSepeti",
     "categorySlug": "alisveris",
     "website": "https://www.ciceksepeti.com",
-    "brandColor": "#1E9E4A"
+    "brandColor": "#1E9E4A",
+    "cancelSteps": "ÇiçekSepeti üyeliği için resmi sayfada ücretli abonelik ücreti görünmüyor. Üyeliği kapatmak istersen uygulamada Hesabım > Üyelik Bilgilerim > Bilgilerim > Hesabımı Kapat yolunu izle.",
+    "cancelUrl": "https://www.ciceksepeti.com/s/destek-uyelik"
   },
   {
     "slug": "pazarama",
     "name": "Pazarama",
     "categorySlug": "alisveris",
     "website": "https://www.pazarama.com",
-    "brandColor": "#D6004D"
+    "brandColor": "#D6004D",
+    "cancelSteps": "Pazarama hesabına gir, Pazarama Plus sayfasını aç. Plus üyeliğini istediğin zaman sonlandırabilirsin; Plus'ı Yönet bölümünden iptal et.",
+    "cancelUrl": "https://www.pazarama.com/pazarama-plus"
   },
   {
     "slug": "pttavm",
     "name": "PttAVM",
     "categorySlug": "alisveris",
     "website": "https://www.pttavm.com",
-    "brandColor": "#0095A8"
+    "brandColor": "#0095A8",
+    "cancelSteps": "PttAVM üyeliği ücretsizdir; iptal edilecek ücretli abonelik yok. Hesabı kapatmak istersen PttAVM hesap ayarlarından veya müşteri hizmetlerinden üyelikten ayrıl."
   },
   {
     "slug": "aliexpress",
     "name": "AliExpress",
     "categorySlug": "alisveris",
     "website": "https://tr.aliexpress.com",
-    "brandColor": "#E43225"
+    "brandColor": "#E43225",
+    "cancelSteps": "AliExpress VIP üyeliğin varsa hesap veya VIP sayfasındaki Cancel my VIP seçeneğini kullan. Ücretsiz deneme varsa deneme bitmeden iptal et.",
+    "cancelUrl": "https://m.aliexpress.com/p/prime-h5/memberrule.html"
   },
   {
     "slug": "temu",
     "name": "Temu",
     "categorySlug": "alisveris",
     "website": "https://www.temu.com",
-    "brandColor": "#F26A1B"
+    "brandColor": "#F26A1B",
+    "cancelSteps": "Temu üyeliği için resmi sayfada ücretli abonelik doğrulanamadı. Hesabı kapatmak istersen Temu hesap ayarlarından veya müşteri hizmetlerinden başvur."
   },
   {
     "slug": "teknosa",
     "name": "Teknosa",
     "categorySlug": "alisveris",
     "website": "https://www.teknosa.com",
-    "brandColor": "#F47B20"
+    "brandColor": "#F47B20",
+    "cancelSteps": "TeknoClub üyeliği ücretsizdir; iptal edilecek ücretli kulüp aboneliği yok. Satın aldığın hizmet paketinin iptali için Teknosa müşteri hizmetlerine veya sözleşmene bak."
   },
   {
     "slug": "mediamarkt",
     "name": "MediaMarkt",
     "categorySlug": "alisveris",
     "website": "https://www.mediamarkt.com.tr",
-    "brandColor": "#DF0000"
+    "brandColor": "#DF0000",
+    "cancelSteps": "MediaMarkt CLUB üyeliği ücretsizdir; iptal edilecek ücretli kulüp aboneliği yok. Hesabı kapatmak istersen MediaMarkt hesap ayarlarından veya müşteri hizmetlerinden üyelikten ayrıl."
   },
   {
     "slug": "boyner",
     "name": "Boyner",
     "categorySlug": "alisveris",
     "website": "https://www.boyner.com.tr",
-    "brandColor": "#1A1A1A"
+    "brandColor": "#1A1A1A",
+    "cancelSteps": "Boyner üyelik sözleşmesine göre üyeliği dilediğin zaman sonlandırabilirsin. Hesabım bölümünden veya 0850 222 30 90 müşteri hizmetlerinden üyelikten ayrıl.",
+    "cancelUrl": "https://www.boyner.com.tr/content/uyelik-sozlesmesi"
   },
   {
     "slug": "dolap",
     "name": "Dolap",
     "categorySlug": "alisveris",
     "website": "https://dolap.com",
-    "brandColor": "#17A398"
+    "brandColor": "#17A398",
+    "cancelSteps": "Dolap'ta ilan vermek ücretsizdir; iptal edilecek ücretli abonelik yok. Hesabı kapatmak istersen Dolap uygulamasındaki müşteri hizmetlerinden başvur.",
+    "cancelUrl": "https://dolap.com/satici-ol"
   },
   {
     "slug": "ikea",
     "name": "IKEA",
     "categorySlug": "alisveris",
     "website": "https://www.ikea.com.tr",
-    "brandColor": "#0058A3"
+    "brandColor": "#0058A3",
+    "cancelSteps": "IKEA Aile üyeliği ücretsizdir; iptal edilecek ücretli abonelik yok. Üyeliği sonlandırmak istersen IKEA hesap ayarlarından veya müşteri hizmetlerinden başvur."
   },
   {
     "slug": "gratis",
     "name": "Gratis",
     "categorySlug": "guzellik",
     "website": "https://www.gratis.com",
-    "brandColor": "#7B2D8B"
+    "brandColor": "#7B2D8B",
+    "cancelSteps": "Gratis.com üyeliği ücretsizdir; iptal edilecek ücretli abonelik yok. Üyelikten ayrılmak için Profil > Hesabım ve Ayarlarım > Üyelik Bilgilerim > Üyelikten Ayrıl yolunu izle veya müşteri hizmetlerini ara.",
+    "cancelUrl": "https://www.gratis.com/yardim-ve-destek/uyelik"
   },
   {
     "slug": "watsons",
     "name": "Watsons",
     "categorySlug": "guzellik",
     "website": "https://www.watsons.com.tr",
-    "brandColor": "#00A19B"
+    "brandColor": "#00A19B",
+    "cancelSteps": "Watsons Club üyeliğini sonlandırmak için Watsons müşteri hizmetlerine veya mağazaya başvur. Üyelik koşullarındaki kart ücreti maddesine bak.",
+    "cancelUrl": "https://www.watsons.com.tr/internet-sitesi-uyelik-sozlesmesi-watsons-card-kullanim-kosullari"
   },
   {
     "slug": "rossmann",
     "name": "Rossmann",
     "categorySlug": "guzellik",
     "website": "https://www.rossmann.com.tr",
-    "brandColor": "#C3002D"
+    "brandColor": "#C3002D",
+    "cancelSteps": "Rossmann Card üyeliği ücretsizdir; iptal edilecek ücretli abonelik yok. Üyeliği sonlandırmak için 0850 259 77 66'yı ara veya info@rossmann.com.tr adresine yaz.",
+    "cancelUrl": "https://www.rossmann.com.tr/rossmann-card-hakkinda-merak-edilenler"
   },
   {
     "slug": "sephora",
     "name": "Sephora",
     "categorySlug": "guzellik",
     "website": "https://www.sephora.com.tr",
-    "brandColor": "#111111"
+    "brandColor": "#111111",
+    "cancelSteps": "Sephora Kart üyeliği ücretsizdir; iptal edilecek ücretli abonelik yok. Üyeliği sonlandırmak istersen Sephora hesap ayarlarından veya müşteri hizmetlerinden başvur."
   },
   {
     "slug": "eve-shop",
     "name": "Eve",
     "categorySlug": "guzellik",
     "website": "https://www.eveshop.com.tr",
-    "brandColor": "#D81B7A"
+    "brandColor": "#D81B7A",
+    "cancelSteps": "Eve Classic üyeliği ücretsizdir. Gold için tek seferlik katılım ücreti alınabilir; düzenli abonelik değildir. Hesabı kapatmak için Hesabım > Hesap Bilgilerim > Hesabımı Sil yolunu izle.",
+    "cancelUrl": "https://www.eveshop.com.tr/pages/eve-loyalty"
   },
   {
     "slug": "flormar",
     "name": "Flormar",
     "categorySlug": "guzellik",
     "website": "https://www.flormar.com.tr",
-    "brandColor": "#C2185B"
+    "brandColor": "#C2185B",
+    "cancelSteps": "Flormar Extra üyeliği ücretsizdir; iptal edilecek ücretli abonelik yok. Üyeliği sonlandırmak istersen Flormar hesap ayarlarından veya müşteri hizmetlerinden başvur.",
+    "cancelUrl": "https://www.flormar.com.tr/uyelik-sozlesmesi/"
   },
   {
     "slug": "yves-rocher",
     "name": "Yves Rocher",
     "categorySlug": "guzellik",
     "website": "https://www.yvesrocher.com.tr",
-    "brandColor": "#00693C"
+    "brandColor": "#00693C",
+    "cancelSteps": "Yves Rocher üyeliğini iptal etmek için her gün 09:00-19:00 arasında 0850 755 19 59 numaralı WhatsApp hattına veya aynı numaralı telefona başvur.",
+    "cancelUrl": "https://www.yvesrocher.com.tr/sss"
   },
   {
     "slug": "guzellik-salonu",
     "name": "Güzellik salonu",
     "categorySlug": "guzellik",
-    "brandColor": "#B0567E"
+    "brandColor": "#B0567E",
+    "cancelSteps": "Güzellik salonuna başvur, sözleşmendeki iptal şartına bak. Paket veya üyelik varsa yazılı iptal talebi ilet ve onayını sakla."
   },
   {
     "slug": "kuafor",
     "name": "Kuaför ve berber",
     "categorySlug": "guzellik",
-    "brandColor": "#8C5A3C"
+    "brandColor": "#8C5A3C",
+    "cancelSteps": "Kuaför veya berbere başvur, sözleşmendeki iptal şartına bak. Paket veya üyelik varsa yazılı iptal talebi ilet ve onayını sakla."
   },
   {
     "slug": "macfit",
     "name": "MACFit",
     "categorySlug": "spor",
     "website": "https://www.macfit.com",
-    "brandColor": "#E4002B"
+    "brandColor": "#E4002B",
+    "cancelSteps": "MAC+ uygulamasında Üyelik Bilgilerim menüsünden üye portalına gir. Üyeliğini dondurabilir veya iptal talebi iletebilirsin. Taahhütlü üyelikte erken iptalde cayma bedeli çıkabilir.",
+    "cancelUrl": "https://www.macfit.com/sikca-sorulan-sorular"
   },
   {
     "slug": "marsathletic",
     "name": "MAC",
     "categorySlug": "spor",
     "website": "https://www.marsathletic.com",
-    "brandColor": "#333333"
+    "brandColor": "#333333",
+    "cancelSteps": "MAC üyeliğini MAC+ uygulamasındaki Üyelik Bilgilerim menüsünden veya portal.macfit.com üzerinden yönet. İptal talebini ilet; taahhütlü üyelikte sözleşmedeki cayma şartına bak.",
+    "cancelUrl": "https://www.macfit.com/sikca-sorulan-sorular"
   },
   {
     "slug": "spor-salonu",
     "name": "Spor salonu",
     "categorySlug": "spor",
-    "brandColor": "#2E7D32"
+    "brandColor": "#2E7D32",
+    "cancelSteps": "Spor salonuna başvur, sözleşmendeki iptal şartına bak. Taahhüt varsa cayma bedelini sor; yazılı iptal talebi ilet ve onayını sakla."
   },
   {
     "slug": "pilates",
     "name": "Pilates ve yoga stüdyosu",
     "categorySlug": "spor",
-    "brandColor": "#7E57C2"
+    "brandColor": "#7E57C2",
+    "cancelSteps": "Pilates veya yoga stüdyosuna başvur, sözleşmendeki iptal şartına bak. Paket veya üyelik varsa yazılı iptal talebi ilet ve onayını sakla."
   },
   {
     "slug": "yuzme-havuzu",
     "name": "Yüzme havuzu",
     "categorySlug": "spor",
-    "brandColor": "#0277BD"
+    "brandColor": "#0277BD",
+    "cancelSteps": "Yüzme havuzu işletmesine başvur, sözleşmendeki iptal şartına bak. Üyelik veya paket varsa yazılı iptal talebi ilet ve onayını sakla."
   },
   {
     "slug": "strava",
     "name": "Strava",
     "categorySlug": "spor",
     "website": "https://www.strava.com",
-    "brandColor": "#FC4C02"
+    "brandColor": "#FC4C02",
+    "cancelSteps": "Strava hesabına gir, Settings > My Account bölümünü aç. Cancel Subscription seçeneğini kullan ve onayla. Apple veya Google Play üzerinden aldıysan iptali oradan yap.",
+    "cancelUrl": "https://support.strava.com/en-us/articles/15401936-how-do-i-cancel-my-subscription"
   },
   {
     "slug": "fitbit-premium",
     "name": "Fitbit Premium",
     "categorySlug": "spor",
     "website": "https://www.fitbit.com",
-    "brandColor": "#00858C"
+    "brandColor": "#00858C",
+    "cancelSteps": "Google Health uygulamasında profiline dokun, Google Health Settings > Google Health Premium yolunu izle. Cancel membership seç. Google Store'dan aldıysan store.google.com aboneliklerinden iptal et.",
+    "cancelUrl": "https://support.google.com/googlehealth/answer/18072871"
   },
   {
     "slug": "apple-fitness",
     "name": "Apple Fitness+",
     "categorySlug": "spor",
     "website": "https://www.apple.com/apple-fitness-plus/",
-    "brandColor": "#3F8F1F"
+    "brandColor": "#3F8F1F",
+    "cancelSteps": "iPhone'da Ayarlar > adına dokun > Abonelikler > Apple Fitness+ > Aboneliği İptal Et. Fitness uygulamasından da profil > hesap adı > Apple Fitness+ yolunu izleyebilirsin.",
+    "cancelUrl": "https://apps.apple.com/account/subscriptions"
   },
   {
     "slug": "myfitnesspal",
     "name": "MyFitnessPal",
     "categorySlug": "spor",
     "website": "https://www.myfitnesspal.com",
-    "brandColor": "#0066EE"
+    "brandColor": "#0066EE",
+    "cancelSteps": "Siteden aldıysan MyFitnessPal'e gir, Settings > Subscription Settings bölümünde Auto-Renewal'ı kapat. iPhone'da Ayarlar > Abonelikler, Android'de Google Play Abonelikler üzerinden iptal et.",
+    "cancelUrl": "https://support.myfitnesspal.com/hc/en-us/articles/360032625371-How-to-cancel-your-Premium-subscription-renewal"
   },
   {
     "slug": "calm",
     "name": "Calm",
     "categorySlug": "spor",
     "website": "https://www.calm.com",
-    "brandColor": "#3A6EA5"
+    "brandColor": "#3A6EA5",
+    "cancelSteps": "Calm hesabına gir, Settings > Manage Subscription bölümünü aç. Cancel seçeneğini kullan ve onayla. Uygulama mağazasından aldıysan iptali oradan yap.",
+    "cancelUrl": "https://www.calm.com/settings"
   },
   {
     "slug": "headspace",
     "name": "Headspace",
     "categorySlug": "spor",
     "website": "https://www.headspace.com",
-    "brandColor": "#E8650A"
+    "brandColor": "#E8650A",
+    "cancelSteps": "Headspace hesabına gir, abonelik yönetim sayfasını aç. CANCEL MEMBERSHIP seçeneğini kullan ve onayla. Uygulama mağazasından aldıysan iptali oradan yap.",
+    "cancelUrl": "https://www.headspace.com/subscription/manage"
   },
   {
     "slug": "meditopia",
     "name": "Meditopia",
     "categorySlug": "spor",
     "website": "https://meditopia.com",
-    "brandColor": "#5B4B8A"
+    "brandColor": "#5B4B8A",
+    "cancelSteps": "iPhone'da Ayarlar > Apple ID > Subscriptions > Meditopia > Cancel. Android'de Google Play > Subscriptions üzerinden iptal et. Web'den aldıysan hello@meditopia.com adresine yaz.",
+    "cancelUrl": "https://help.meditopia.com/en/cancellation/"
   },
   {
     "slug": "flo",
     "name": "Flo",
     "categorySlug": "spor",
     "website": "https://flo.health",
-    "brandColor": "#E8537A"
+    "brandColor": "#E8537A",
+    "cancelSteps": "Web'den aldıysan app.flo.health hesabına gir, Profile > Subscriptions yolundan iptal et. Apple'dan aldıysan Ayarlar > Abonelikler, Google Play'den aldıysan Play aboneliklerinden iptal et.",
+    "cancelUrl": "https://help.flo.health/hc/en-us/articles/360057837892-How-do-I-cancel-a-web-subscription"
   },
   {
     "slug": "adidas-running",
     "name": "adidas Running",
     "categorySlug": "spor",
     "website": "https://www.runtastic.com",
-    "brandColor": "#1C1C1C"
+    "brandColor": "#1C1C1C",
+    "cancelSteps": "adidas Running Premium'u App Store veya Google Play'den aldıysan aboneliği oradan iptal et. Hesabı silmek mağaza aboneliğini iptal etmez."
   },
   {
     "slug": "getir",
     "name": "Getir",
     "categorySlug": "yemek",
     "website": "https://getir.com",
-    "brandColor": "#5D3EBC"
+    "brandColor": "#5D3EBC",
+    "cancelSteps": "Getir'de ücretli abonelik varsa uygulamadaki abonelik bölümünden iptal et. Göremezsen 0850 532 50 50'yi ara veya info@getir.com adresine yaz.",
+    "cancelUrl": "https://getir.com/yardim/sss/"
   },
   {
     "slug": "yemeksepeti",
     "name": "Yemeksepeti",
     "categorySlug": "yemek",
     "website": "https://www.yemeksepeti.com",
-    "brandColor": "#EA004B"
+    "brandColor": "#EA004B",
+    "cancelSteps": "Yemeksepeti'nin ücretli programı Ypro'dur. İptal için uygulamadaki Yardım Merkezi'ne bağlan, 0212 359 18 00'ü ara veya info@yemeksepeti.com adresine yaz.",
+    "cancelUrl": "https://kurumsal.yemeksepeti.com/hizmetlerimiz/"
   },
   {
     "slug": "trendyol-go",
     "name": "Trendyol Go",
     "categorySlug": "yemek",
     "website": "https://tgoyemek.com",
-    "brandColor": "#F27A1A"
+    "brandColor": "#F27A1A",
+    "cancelSteps": "Trendyol Go hesabına gir, üyelik veya Plus bölümünden aboneliği yönet ve iptal et. Adımları göremezsen uygulama içi yardımdan iptal talebi ilet.",
+    "cancelUrl": "https://tgoyemek.com/uyelik"
   },
   {
     "slug": "migros",
     "name": "Migros",
     "categorySlug": "yemek",
     "website": "https://www.migros.com.tr",
-    "brandColor": "#F58220"
+    "brandColor": "#F58220",
+    "cancelSteps": "Money Gold üyeliğini 0530 300 13 00 numaralı WhatsApp hattına iptal talebi göndererek sonlandır. Ödeme alındıysa üyelik dönem sonuna kadar sürer, sonraki dönem yenilenmez.",
+    "cancelUrl": "https://www.money.com.tr/gold"
   },
   {
     "slug": "carrefoursa",
     "name": "CarrefourSA",
     "categorySlug": "yemek",
     "website": "https://www.carrefoursa.com",
-    "brandColor": "#1E5BAA"
+    "brandColor": "#1E5BAA",
+    "cancelSteps": "CarrefourSA Kart üyeliği ücretsizdir; iptal edilecek ücretli abonelik yok. Kart üyeliğini sonlandırmak istersen CarrefourSA müşteri hizmetlerine başvur."
   },
   {
     "slug": "kahve-aboneligi",
     "name": "Kahve aboneliği",
     "categorySlug": "yemek",
-    "brandColor": "#6F4E37"
+    "brandColor": "#6F4E37",
+    "cancelSteps": "Kahve aboneliğini aldığın işletmeye başvur, sözleşmendeki iptal şartına bak. Yazılı iptal talebi ilet ve onayını sakla."
   },
   {
     "slug": "yemek-paketi",
     "name": "Yemek ve diyet paketi",
     "categorySlug": "yemek",
-    "brandColor": "#558B2F"
+    "brandColor": "#558B2F",
+    "cancelSteps": "Yemek veya diyet paketini aldığın işletmeye başvur, sözleşmendeki iptal şartına bak. Yazılı iptal talebi ilet ve onayını sakla."
   },
   {
     "slug": "su-aboneligi",
     "name": "Damacana su",
     "categorySlug": "yemek",
-    "brandColor": "#0288D1"
+    "brandColor": "#0288D1",
+    "cancelSteps": "Damacana su işletmesine başvur, sözleşmendeki iptal şartına bak. Düzenli teslimatı durdurmak için yazılı talep ilet ve onayını sakla."
   },
   {
     "slug": "turkcell",
     "name": "Turkcell",
     "categorySlug": "iletisim",
     "website": "https://www.turkcell.com.tr",
-    "brandColor": "#B38600"
+    "brandColor": "#B38600",
+    "cancelSteps": "Turkcell hattını 532'yi arayarak, Turkcell uygulamasında Yardım > Evraklı Talepler > Hat İptali yolundan, e-Devlet'ten veya Turkcell mağazasından iptal edebilirsin. Taahhüt varsa cayma bedeline bak.",
+    "cancelUrl": "https://www.turkcell.com.tr"
   },
   {
     "slug": "vodafone",
     "name": "Vodafone",
     "categorySlug": "iletisim",
     "website": "https://www.vodafone.com.tr",
-    "brandColor": "#E60000"
+    "brandColor": "#E60000",
+    "cancelSteps": "Vodafone hattını müşteri hizmetlerinden, Vodafone mağazasından, e-Devlet'ten, siteden veya TOBi üzerinden iptal edebilirsin. Taahhüt varsa cayma bedeline bak.",
+    "cancelUrl": "https://www.vodafone.com.tr"
   },
   {
     "slug": "turk-telekom",
     "name": "Türk Telekom",
     "categorySlug": "iletisim",
     "website": "https://www.turktelekom.com.tr",
-    "brandColor": "#003D7D"
+    "brandColor": "#003D7D",
+    "cancelSteps": "Türk Telekom internet aboneliğini Online İşlem Merkezi'nden, ofisten, e-Devlet'ten veya 444 1 444'ü arayarak feshedebilirsin. Taahhüt varsa cayma bedeline bak.",
+    "cancelUrl": "https://www.turktelekom.com.tr"
   },
   {
     "slug": "superonline",
     "name": "Turkcell Superonline",
     "categorySlug": "iletisim",
     "website": "https://www.superonline.net",
-    "brandColor": "#0072CE"
+    "brandColor": "#0072CE",
+    "cancelSteps": "Superonline internet aboneliğini iletişim noktasından, çağrı merkezinden, Superonline sitesinden, e-Devlet'ten, e-posta veya faks ile iptal edebilirsin. Taahhüt varsa cayma bedeline bak.",
+    "cancelUrl": "https://www.superonline.net/yardim/musteri-islemleri/musterinin-el-kitabi/internet-aboneligimi-nasil-iptal-edebilirim"
   },
   {
     "slug": "turknet",
     "name": "TurkNet",
     "categorySlug": "iletisim",
     "website": "https://turk.net",
-    "brandColor": "#D81E5B"
+    "brandColor": "#D81E5B",
+    "cancelSteps": "TurkNet iptal sayfasından veya müşteri hizmetlerinden abonelik iptal talebi oluştur. Taahhüt varsa sözleşmedeki cayma şartına bak.",
+    "cancelUrl": "https://www.turk.net/iptal"
   },
   {
     "slug": "millenicom",
     "name": "Millenicom",
     "categorySlug": "iletisim",
     "website": "https://www.milleni.com.tr",
-    "brandColor": "#E2571E"
+    "brandColor": "#E2571E",
+    "cancelSteps": "Millenicom hattını 0850 333 0 333'ü arayarak, Online İşlem Merkezi'nden, e-Devlet'ten veya info@milleni.com.tr adresine yazarak iptal edebilirsin. Taahhütsüz pakette cayma bedeli yoktur.",
+    "cancelUrl": "https://www.milleni.com.tr/eviniz-icin/destek"
   },
   {
     "slug": "kablonet",
     "name": "Kablonet",
     "categorySlug": "iletisim",
     "website": "https://www.turksatkablo.com.tr",
-    "brandColor": "#00578A"
+    "brandColor": "#00578A",
+    "cancelSteps": "Kablonet aboneliğini Türksat il müdürlüğüne veya iş ortağı noktasına giderek ya da dilekçe ve kimlik fotokopisini faks ile göndererek feshedebilirsin. Çağrı merkezi 0850 804 4444. Taahhüt varsa cayma bedeline bak.",
+    "cancelUrl": "https://www.turksatkablo.com.tr/Fesih-islemleri"
   },
   {
     "slug": "pttcell",
     "name": "Pttcell",
     "categorySlug": "iletisim",
     "website": "https://www.pttcell.com.tr",
-    "brandColor": "#00838F"
+    "brandColor": "#00838F",
+    "cancelSteps": "Pttcell hat iptali için 444 6 788 müşteri hizmetlerini ara. Kimliğinle yazılı fesih talebi de iletebilirsin. Taahhüt varsa cayma bedeline bak.",
+    "cancelUrl": "https://pttcell.com.tr/sikca-sorulan-sorular"
   },
   {
     "slug": "bimcell",
     "name": "Bimcell",
     "categorySlug": "iletisim",
     "website": "https://www.bimcell.com.tr",
-    "brandColor": "#C62828"
+    "brandColor": "#C62828",
+    "cancelSteps": "BİMcell hat iptalini BİM mağazaları aracılığıyla yaptırabilirsin. Hat sahibinin kimliğiyle mağazaya git ve fesih formunu doldur.",
+    "cancelUrl": "https://www.bimcell.com.tr/Content/230/sikca-sorulan-sorular.aspx"
   },
   {
     "slug": "digiturk",
     "name": "Digiturk",
     "categorySlug": "iletisim",
     "website": "https://www.digiturk.com.tr",
-    "brandColor": "#5C2D91"
+    "brandColor": "#5C2D91",
+    "cancelSteps": "Digiturk aboneliğini online işlemlerden, e-Devlet'ten, 0212 473 73 73'ü arayarak veya abonelikiptal@digiturk.com.tr adresine yazarak iptal edebilirsin. Taahhüt varsa cayma bedeline bak.",
+    "cancelUrl": "https://www.digiturk.com.tr"
   },
   {
     "slug": "dsmart",
     "name": "D-Smart",
     "categorySlug": "iletisim",
     "website": "https://www.dsmart.com.tr",
-    "brandColor": "#1B75BC"
+    "brandColor": "#1B75BC",
+    "cancelSteps": "D-Smart aboneliğini iptal etmek için müşteri hizmetlerini ara: 0850 266 0 266. e-Devlet üzerinden de fesih başvurusu yapabilirsin. Taahhüt varsa cayma bedeline bak.",
+    "cancelUrl": "https://www.dsmart.com.tr/bizi-arama-nedenleri"
   },
   {
     "slug": "tivibu",
     "name": "Tivibu",
     "categorySlug": "iletisim",
     "website": "https://www.tivibu.com.tr",
-    "brandColor": "#0A8CCF"
+    "brandColor": "#0A8CCF",
+    "cancelSteps": "Tivibu aboneliğini Online İşlem Merkezi'nden, ofisten, e-Devlet'ten veya 444 5 375'i arayarak iptal edebilirsin. Taahhüt varsa cayma bedeline bak.",
+    "cancelUrl": "https://www.tivibu.com.tr"
   },
   {
     "slug": "turkcell-tv-plus",
     "name": "TV+",
     "categorySlug": "iletisim",
     "website": "https://tvplus.com.tr",
-    "brandColor": "#1565A7"
+    "brandColor": "#1565A7",
+    "cancelSteps": "TV+ paketini aldığın kanaldan iptal et. Kredi kartıyla aldıysan tvplus.com.tr'de Abonelik > Sahip Olduğum Paketler yolunu izle. Turkcell faturasına yansıyan paket için 532'yi ara veya mağazaya git. App Store veya Google Play'den aldıysan iptali oradan yap.",
+    "cancelUrl": "https://tvplus.com.tr/tv-plus-nedir"
   },
   {
     "slug": "x-premium",
     "name": "X Premium",
     "categorySlug": "sosyal",
     "website": "https://x.com",
-    "brandColor": "#14171A"
+    "brandColor": "#14171A",
+    "cancelSteps": "X Premium'u aldığın yerden iptal et. Web'den aldıysan x.com'da X Premium ayarlarından iptal et. iPhone'da Apple aboneliklerinden, Android'de Google Play aboneliklerinden iptal et. Yenilemeden en az 24 saat önce iptal et.",
+    "cancelUrl": "https://cdn.cms-twdigitalassets.com/content/dam/legal-twitter/twitter-purchaser-terms-of-service/x-purchaser-terms-2025-03-15/en/x-purchaser-terms-2025-03-15.pdf"
   },
   {
     "slug": "discord-nitro",
     "name": "Discord Nitro",
     "categorySlug": "sosyal",
     "website": "https://discord.com/nitro",
-    "brandColor": "#5865F2"
+    "brandColor": "#5865F2",
+    "cancelSteps": "Discord'da Kullanıcı Ayarları > Abonelikler bölümünü aç. Nitro aboneliğini iptal et ve onayla. Apple veya Google Play üzerinden aldıysan iptali oradan yap.",
+    "cancelUrl": "https://discord.com/settings/subscriptions"
   },
   {
     "slug": "telegram-premium",
     "name": "Telegram Premium",
     "categorySlug": "sosyal",
     "website": "https://telegram.org",
-    "brandColor": "#229ED9"
+    "brandColor": "#229ED9",
+    "cancelSteps": "Telegram Premium'u aldığın yerden iptal et. Telegram içinden aldıysan @PremiumBot sohbetinde /stop yaz. App Store veya Google Play üzerinden aldıysan iptali oradan yap.",
+    "cancelUrl": "https://telegram.org/faq_premium"
   },
   {
     "slug": "snapchat-plus",
     "name": "Snapchat+",
     "categorySlug": "sosyal",
     "website": "https://www.snapchat.com",
-    "brandColor": "#8A7F00"
+    "brandColor": "#8A7F00",
+    "cancelSteps": "Snapchat+ için iPhone'da App Store aboneliklerinden, Android'de Google Play aboneliklerinden iptal et. Web'den aldıysan accounts.snapchat.com adresinde My Subscription bölümünden iptal et.",
+    "cancelUrl": "https://accounts.snapchat.com"
   },
   {
     "slug": "instagram",
     "name": "Instagram",
     "categorySlug": "sosyal",
     "website": "https://www.instagram.com",
-    "brandColor": "#C13584"
+    "brandColor": "#C13584",
+    "cancelSteps": "Meta Verified aboneliğini Instagram ayarlarından veya Accounts Center üzerinden iptal et. Apple'dan aldıysan iPhone ayarlarından, Google Play'den aldıysan Play aboneliklerinden iptal et. Sonraki dönem ücretinin kesilmemesi için yenilemeden en az 24 saat önce iptal et.",
+    "cancelUrl": "https://help.instagram.com/2493708854110841/"
   },
   {
     "slug": "whatsapp",
     "name": "WhatsApp",
     "categorySlug": "sosyal",
     "website": "https://www.whatsapp.com",
-    "brandColor": "#1DA851"
+    "brandColor": "#1DA851",
+    "cancelSteps": "WhatsApp Plus varsa WhatsApp Ayarlar > Subscriptions > WhatsApp Plus yolundan yönet ve iptal et. Aboneliği aldığın cihaz ve hesapla iptal etmen gerekir.",
+    "cancelUrl": "https://faq.whatsapp.com/1442805697640853/"
   },
   {
     "slug": "reddit-premium",
     "name": "Reddit Premium",
     "categorySlug": "sosyal",
     "website": "https://www.reddit.com/premium",
-    "brandColor": "#FF4500"
+    "brandColor": "#FF4500",
+    "cancelSteps": "Kredi kartıyla aldıysan reddit.com hesap ayarlarındaki Reddit Premium bölümünden iptal et. Apple veya Google Play üzerinden aldıysan iptali oradan yap. Yenilemeden en az 24 saat önce iptal et.",
+    "cancelUrl": "https://support.reddithelp.com/hc/en-us/articles/360050099112-How-do-I-cancel-my-Reddit-subscription"
   },
   {
     "slug": "twitch",
     "name": "Twitch",
     "categorySlug": "sosyal",
     "website": "https://www.twitch.tv",
-    "brandColor": "#9146FF"
+    "brandColor": "#9146FF",
+    "cancelSteps": "twitch.tv/subscriptions sayfasını aç. İptal etmek istediğin aboneliğin ayar dişlisinden Cancel Subscription seç. Mobil uygulamadan aldıysan Twitch uygulamasındaki Abonelikler bölümünden iptal et.",
+    "cancelUrl": "https://www.twitch.tv/subscriptions"
   },
   {
     "slug": "kick",
     "name": "Kick",
     "categorySlug": "sosyal",
     "website": "https://kick.com",
-    "brandColor": "#2E8B0E"
+    "brandColor": "#2E8B0E",
+    "cancelSteps": "Kick hesabına gir, hesap ayarlarındaki Subscriptions bölümünü aç. Kanalı bul, Unsubscribe seç ve onayla. Apple veya Google üzerinden aldıysan iptali orada da kontrol et.",
+    "cancelUrl": "https://kick.com/transactions/subscriptions"
   },
   {
     "slug": "patreon",
     "name": "Patreon",
     "categorySlug": "sosyal",
     "website": "https://www.patreon.com",
-    "brandColor": "#E0503A"
+    "brandColor": "#E0503A",
+    "cancelSteps": "Patreon'da Settings > Memberships bölümünü aç. Üyeliğin View Details > Cancel membership yolunu izle ve onayla. Ücretli içerik dönem sonuna kadar açık kalır.",
+    "cancelUrl": "https://support.patreon.com/hc/en-us/articles/360005502572-Canceling-a-paid-membership"
   },
   {
     "slug": "tinder",
     "name": "Tinder",
     "categorySlug": "sosyal",
     "website": "https://tinder.com",
-    "brandColor": "#E8425A"
+    "brandColor": "#E8425A",
+    "cancelSteps": "Tinder.com'dan aldıysan tinder.com'a gir, profil > Manage Payment Account > Cancel Subscription. iPhone'da Ayarlar > Abonelikler, Android'de Google Play Abonelikler üzerinden iptal et. Uygulamayı silmek aboneliği iptal etmez.",
+    "cancelUrl": "https://www.help.tinder.com/hc/en-us/articles/115003554466-Cancel-your-subscription"
   },
   {
     "slug": "bumble",
     "name": "Bumble",
     "categorySlug": "sosyal",
     "website": "https://bumble.com",
-    "brandColor": "#B8860B"
+    "brandColor": "#B8860B",
+    "cancelSteps": "Apple'dan aldıysan Ayarlar > Abonelikler > Bumble > Aboneliği İptal Et. Google Play'den aldıysan Play aboneliklerinden iptal et. Kart veya PayPal ile aldıysan Bumble uygulamasında profil > Subscription details > Manage your subscription yolundan iptal et.",
+    "cancelUrl": "https://support.bumble.com/hc/en-us/articles/28534541366045-Canceling-subscriptions"
   },
   {
     "slug": "zoom",
     "name": "Zoom",
     "categorySlug": "sosyal",
     "website": "https://zoom.us",
-    "brandColor": "#0B5CFF"
+    "brandColor": "#0B5CFF",
+    "cancelSteps": "Zoom hesabına gir, Plans and billing > Manage bölümünü aç. Cancel plan seçeneğini kullan ve onayla.",
+    "cancelUrl": "https://zoom.us/billing"
   },
   {
     "slug": "slack",
     "name": "Slack",
     "categorySlug": "sosyal",
     "website": "https://slack.com",
-    "brandColor": "#4A154B"
+    "brandColor": "#4A154B",
+    "cancelSteps": "Slack masaüstünde Admin > Manage billing yolunu izle. Overview sekmesinde Change plan details > Downgrade to Free seç, ardından Downgrade Slack ile onayla.",
+    "cancelUrl": "https://slack.com/help/articles/48764458651795-Change-or-cancel-your-paid-Slack-plan"
   },
   {
     "slug": "mubi",
     "name": "MUBI",
     "categorySlug": "video",
     "website": "https://mubi.com/tr",
-    "brandColor": "#001489"
+    "brandColor": "#001489",
+    "cancelSteps": "Web'den aldıysan MUBI hesap ayarlarındaki abonelik bölümünden iptal et. Apple, Google Play veya Roku üzerinden aldıysan iptali o platformdan yap.",
+    "cancelUrl": "https://help.mubi.com/article/68-how-do-i-cancel-my-subscription-if-i-purchased-it-online-through-the-web"
   },
   {
     "slug": "crunchyroll",
     "name": "Crunchyroll",
     "categorySlug": "video",
     "website": "https://www.crunchyroll.com",
-    "brandColor": "#E8650A"
+    "brandColor": "#E8650A",
+    "cancelSteps": "Crunchyroll hesabına gir, Settings > Membership Info bölümünü aç. Cancel Subscription seçeneğini kullan ve onayla. Uygulama mağazasından aldıysan iptali oradan yap.",
+    "cancelUrl": "https://www.crunchyroll.com/account/membership"
   },
   {
     "slug": "s-sport-plus",
     "name": "S Sport Plus",
     "categorySlug": "video",
     "website": "https://www.ssportplus.com",
-    "brandColor": "#C8102E"
+    "brandColor": "#C8102E",
+    "cancelSteps": "ssportplus.com'dan aldıysan giriş yap, sağ üst menüden Üyelik Bilgileri'ne gir ve iptal talebi oluştur. Uygulama mağazasından aldıysan iptali oradan yap.",
+    "cancelUrl": "https://app.ssportplus.com/membership#package"
   },
   {
     "slug": "f1-tv",
     "name": "F1 TV",
     "categorySlug": "video",
     "website": "https://f1tv.formula1.com",
-    "brandColor": "#E10600"
+    "brandColor": "#E10600",
+    "cancelSteps": "F1 TV sitesine gir, Manage Account > My Subscriptions > Cancel Subscription. Apple, Google Play, Roku veya Amazon'dan aldıysan iptali o platformdan yap.",
+    "cancelUrl": "https://f1help.formula1.com/article/cancel-your-subscription"
   },
   {
     "slug": "nba-league-pass",
     "name": "NBA League Pass",
     "categorySlug": "video",
     "website": "https://www.nba.com",
-    "brandColor": "#1D428A"
+    "brandColor": "#1D428A",
+    "cancelSteps": "NBA.com'dan aldıysan My Account > Manage Plan > Cancel Subscription. Apple veya Google Play'den aldıysan iptali oradan yap.",
+    "cancelUrl": "https://support.watch.nba.com/hc/en-us/articles/115000590674-Cancelling-your-NBA-League-Pass"
   },
   {
     "slug": "curiositystream",
     "name": "Curiosity Stream",
     "categorySlug": "video",
     "website": "https://curiositystream.com",
-    "brandColor": "#B8700A"
+    "brandColor": "#B8700A",
+    "cancelSteps": "Siteden aldıysan Curiosity Stream hesap sayfasında Plan and Payment > Manage Plan > Cancel Plan. Apple, Google Play, Roku veya Amazon'dan aldıysan iptali o platformdan yap.",
+    "cancelUrl": "https://help.curiositystream.com/en/article/8b4f94-how-do-i-cancel-my-subscription"
   },
   {
     "slug": "letterboxd",
     "name": "Letterboxd",
     "categorySlug": "video",
     "website": "https://letterboxd.com",
-    "brandColor": "#00A03E"
+    "brandColor": "#00A03E",
+    "cancelSteps": "Web'den aldıysan Letterboxd hesap ayarlarındaki abonelik ekranından Cancel seç. iOS'ta Apple aboneliklerinden, Android'de Google Play aboneliklerinden iptal et.",
+    "cancelUrl": "https://letterboxd.com/legal/terms-of-use/"
   },
   {
     "slug": "youtube-music",
     "name": "YouTube Music",
     "categorySlug": "muzik",
     "website": "https://music.youtube.com",
-    "brandColor": "#FF0000"
+    "brandColor": "#FF0000",
+    "cancelSteps": "youtube.com/paid_memberships adresine gir, Üyeliği yönet > Devre dışı bırak > İptal etmek için Devam yolunu izle. Apple veya Google Play üzerinden aldıysan iptali oradan yap.",
+    "cancelUrl": "https://www.youtube.com/paid_memberships"
   },
   {
     "slug": "deezer",
     "name": "Deezer",
     "categorySlug": "muzik",
     "website": "https://www.deezer.com",
-    "brandColor": "#A238FF"
+    "brandColor": "#A238FF",
+    "cancelSteps": "Deezer'da profil > Account Settings > Manage my subscription > Cancel my subscription yolunu izle ve onayla. Apple üzerinden aldıysan iptali Apple hesabından yap.",
+    "cancelUrl": "https://support.deezer.com/hc/en-gb/articles/214349245-Cancel-Your-Deezer-Subscription"
   },
   {
     "slug": "fizy",
     "name": "fizy",
     "categorySlug": "muzik",
     "website": "https://fizy.com",
-    "brandColor": "#C99700"
+    "brandColor": "#C99700",
+    "cancelSteps": "Kartla ödediysen fizy hesap sayfasında Üyelik > Planını yönet > Aboneliği iptal et. Apple veya Google'dan aldıysan mağaza aboneliklerinden, operatörden aldıysan operatöründen iptal et.",
+    "cancelUrl": "https://fizy.com/yardim/abonelik-ve-planlar/premium-planini-iptal-etme/"
   },
   {
     "slug": "soundcloud",
     "name": "SoundCloud",
     "categorySlug": "muzik",
     "website": "https://soundcloud.com",
-    "brandColor": "#FF5500"
+    "brandColor": "#FF5500",
+    "cancelSteps": "Tarayıcıdan soundcloud.com/you/subscriptions sayfasını aç. Mevcut aboneliğin yanındaki Edit'e tıkla, Opt-out of your current plan seç ve onayla. Uygulamadan iptal edilemez. Apple veya Google Play'den aldıysan iptali oradan yap.",
+    "cancelUrl": "https://soundcloud.com/you/subscriptions"
   },
   {
     "slug": "amazon-music",
     "name": "Amazon Music",
     "categorySlug": "muzik",
     "website": "https://music.amazon.com",
-    "brandColor": "#1595A3"
+    "brandColor": "#1595A3",
+    "cancelSteps": "Amazon Music ayarlarına gir, Amazon Music Unlimited bölümünde abonelik yenileme ayrıntılarından Cancel seç ve onayla. Apple veya Google Play'den aldıysan iptali oradan yap.",
+    "cancelUrl": "https://www.amazon.com/gp/help/customer/display.html?nodeId=GCRZL3F2UZMNP3T3"
   },
   {
     "slug": "moises",
     "name": "Moises",
     "categorySlug": "muzik",
     "website": "https://moises.ai",
-    "brandColor": "#2563EB"
+    "brandColor": "#2563EB",
+    "cancelSteps": "Web'den aldıysan Moises hesabında Account Settings > Manage Subscription yolunu izle. Apple veya Google Play'den aldıysan iptali oradan yap.",
+    "cancelUrl": "https://help.moises.ai/hc/en-us/articles/360013645080-How-to-cancel-my-subscription"
   },
   {
     "slug": "yousician",
     "name": "Yousician",
     "categorySlug": "muzik",
     "website": "https://yousician.com",
-    "brandColor": "#26883F"
+    "brandColor": "#26883F",
+    "cancelSteps": "Siteden aldıysan Yousician hesabına gir, Membership > Cancel subscription. Apple veya Google Play'den aldıysan iptali oradan yap. Uygulamayı silmek aboneliği iptal etmez.",
+    "cancelUrl": "https://support.yousician.com/hc/en-us/articles/201713311-How-to-cancel-your-Yousician-subscription"
   },
   {
     "slug": "dropbox",
     "name": "Dropbox",
     "categorySlug": "bulut",
     "website": "https://www.dropbox.com",
-    "brandColor": "#0061FF"
+    "brandColor": "#0061FF",
+    "cancelSteps": "Dropbox hesabına gir, Manage account bölümünden planı iptal et. Ücretli plan dönem sonuna kadar açık kalır, sonra ücretsiz plana düşer.",
+    "cancelUrl": "https://help.dropbox.com/plans/downgrade-dropbox-individual-plans"
   },
   {
     "slug": "onedrive",
     "name": "OneDrive",
     "categorySlug": "bulut",
     "website": "https://www.microsoft.com/microsoft-365/onedrive",
-    "brandColor": "#0078D4"
+    "brandColor": "#0078D4",
+    "cancelSteps": "account.microsoft.com/services adresine gir, OneDrive veya Microsoft 365 aboneliğinde Manage > Cancel seç. Apple veya Google Play'den aldıysan iptali oradan yap.",
+    "cancelUrl": "https://account.microsoft.com/services"
   },
   {
     "slug": "mega",
     "name": "MEGA",
     "categorySlug": "bulut",
     "website": "https://mega.io",
-    "brandColor": "#D9272E"
+    "brandColor": "#D9272E",
+    "cancelSteps": "MEGA'da profil > Settings > Plan > Cancel subscription > Continue cancellation. Apple veya Google Play'den aldıysan iptali oradan yap.",
+    "cancelUrl": "https://help.mega.io/plans-storage/payments-billing/cancel-subscription"
   },
   {
     "slug": "pcloud",
     "name": "pCloud",
     "categorySlug": "bulut",
     "website": "https://www.pcloud.com",
-    "brandColor": "#17A9C6"
+    "brandColor": "#17A9C6",
+    "cancelSteps": "pCloud'a gir, sol alttaki profil > Manage Subscription. Aktif abonelikte Cancel seç. PayPal, Apple veya Google Play'den aldıysan iptali o platformdan yap.",
+    "cancelUrl": "https://help.pcloud.com/article/upgrading-downgrading-canceling"
   },
   {
     "slug": "proton",
     "name": "Proton",
     "categorySlug": "bulut",
     "website": "https://proton.me",
-    "brandColor": "#6D4AFF"
+    "brandColor": "#6D4AFF",
+    "cancelSteps": "account.proton.me adresine gir, Settings > All settings > Subscription bölümünü aç. Cancel subscription > Continue yolunu izle ve tekrar onayla.",
+    "cancelUrl": "https://proton.me/support/manage-subscription"
   },
   {
     "slug": "lifebox",
     "name": "lifebox",
     "categorySlug": "bulut",
     "website": "https://mylifebox.com",
-    "brandColor": "#0A7FAF"
+    "brandColor": "#0A7FAF",
+    "cancelSteps": "Turkcell'den aldıysan paket adına göre IPTAL LIFEBOX ... yazıp 2200'e gönder. App Store veya Google Play'den aldıysan iptali oradan yap.",
+    "cancelUrl": "https://www.turkcell.com.tr/servisler/lifebox"
   },
   {
     "slug": "alan-adi-hosting",
     "name": "Alan adı ve hosting",
     "categorySlug": "bulut",
-    "brandColor": "#455A64"
+    "brandColor": "#455A64",
+    "cancelSteps": "Alan adı veya hosting sağlayıcına başvur, sözleşmendeki iptal ve yenileme şartına bak. Otomatik yenilemeyi kapat ve yazılı iptal talebi ilet."
   },
   {
     "slug": "nintendo-switch-online",
     "name": "Nintendo Switch Online",
     "categorySlug": "oyun",
     "website": "https://www.nintendo.com",
-    "brandColor": "#E60012"
+    "brandColor": "#E60012",
+    "cancelSteps": "accounts.nintendo.com/portal adresine gir, Nintendo Switch Online üyeliğinde otomatik yenilemeyi kapat. Konsoldan da eShop hesap bilgilerinden yenilemeyi durdurabilirsin.",
+    "cancelUrl": "https://accounts.nintendo.com/portal"
   },
   {
     "slug": "ea-play",
     "name": "EA Play",
     "categorySlug": "oyun",
     "website": "https://www.ea.com/ea-play",
-    "brandColor": "#FF4747"
+    "brandColor": "#FF4747",
+    "cancelSteps": "EA hesabına gir, Subscriptions and Memberships sekmesini aç. Cancel membership seç ve onayla. PlayStation, Xbox, Steam veya Epic üzerinden aldıysan iptali o platformdan yap.",
+    "cancelUrl": "https://www.ea.com/manage-membership"
   },
   {
     "slug": "ubisoft-plus",
     "name": "Ubisoft+",
     "categorySlug": "oyun",
     "website": "https://www.ubisoft.com",
-    "brandColor": "#0070FF"
+    "brandColor": "#0070FF",
+    "cancelSteps": "Ubisoft Store'dan aldıysan My Subscription sayfasını aç, Cancel Membership seç ve Yes ile onayla. PlayStation, Xbox veya başka mağazadan aldıysan iptali o platformdan yap.",
+    "cancelUrl": "https://www.ubisoft.com/en-us/help/purchases-and-rewards/article/cancelling-your-ubisoft-subscription/000065286"
   },
   {
     "slug": "geforce-now",
     "name": "GeForce NOW",
     "categorySlug": "oyun",
     "website": "https://www.nvidia.com/geforce-now/",
-    "brandColor": "#5C8F00"
+    "brandColor": "#5C8F00",
+    "cancelSteps": "account.nvidia.com adresine gir, GeForce NOW üyeliğini Free plana düşür veya iptal et. Uygulama mağazasından aldıysan iptali oradan yap.",
+    "cancelUrl": "https://account.nvidia.com"
   },
   {
     "slug": "apple-arcade",
     "name": "Apple Arcade",
     "categorySlug": "oyun",
     "website": "https://www.apple.com/apple-arcade/",
-    "brandColor": "#D6336C"
+    "brandColor": "#D6336C",
+    "cancelSteps": "iPhone'da Ayarlar > adına dokun > Abonelikler > Apple Arcade veya Apple One > Aboneliği İptal Et. Mac'te App Store hesap ayarlarından da iptal edebilirsin.",
+    "cancelUrl": "https://support.apple.com/en-us/118428"
   },
   {
     "slug": "google-play-pass",
     "name": "Google Play Pass",
     "categorySlug": "oyun",
     "website": "https://play.google.com",
-    "brandColor": "#01875F"
+    "brandColor": "#01875F",
+    "cancelSteps": "Google Play Store'da profil > Ödemeler ve abonelikler > Abonelikler > Play Pass yolunu izle. Aboneliği iptal et. Aile yöneticisiysen iptal tüm aileyi etkiler.",
+    "cancelUrl": "https://play.google.com/store/account/subscriptions"
   },
   {
     "slug": "fortnite-crew",
     "name": "Fortnite Crew",
     "categorySlug": "oyun",
     "website": "https://www.fortnite.com",
-    "brandColor": "#7A3FF2"
+    "brandColor": "#7A3FF2",
+    "cancelSteps": "Epic'ten aldıysan epicgames.com/account > Subscriptions > dişli > Cancel Subscription. Konsol veya mağazadan aldıysan iptali o platformdan yap.",
+    "cancelUrl": "https://www.epicgames.com/account/subscriptions"
   },
   {
     "slug": "roblox-premium",
     "name": "Roblox Premium",
     "categorySlug": "oyun",
     "website": "https://www.roblox.com",
-    "brandColor": "#335FFF"
+    "brandColor": "#335FFF",
+    "cancelSteps": "Web veya masaüstünden aldıysan Roblox'ta dişli > Settings > Subscriptions > Cancel Renewal. Apple veya Google Play'den aldıysan iptali oradan yap.",
+    "cancelUrl": "https://en.help.roblox.com/hc/en-us/articles/360024256251-Roblox-Premium-Membership"
   },
   {
     "slug": "minecraft-realms",
     "name": "Minecraft Realms",
     "categorySlug": "oyun",
     "website": "https://www.minecraft.net",
-    "brandColor": "#4A7A2C"
+    "brandColor": "#4A7A2C",
+    "cancelSteps": "Bilgisayardan başladıysan Microsoft hesabında Subscriptions > Realm > Manage > Cancel subscription. Konsol veya mobilden başladıysan iptali o platformdan yap.",
+    "cancelUrl": "https://help.minecraft.net/hc/en-us/articles/35758234749581-Cancel-a-Minecraft-Realms-subscription-started-on-a-personal-computer"
   },
   {
     "slug": "world-of-warcraft",
     "name": "World of Warcraft",
     "categorySlug": "oyun",
     "website": "https://worldofwarcraft.blizzard.com",
-    "brandColor": "#B07A00"
+    "brandColor": "#B07A00",
+    "cancelSteps": "Blizzard hesabına gir, World of Warcraft aboneliğini iptal et veya duraklat. İptal sonrası ödediğin süre bitene kadar oynayabilirsin."
   },
   {
     "slug": "chess-com",
     "name": "Chess.com",
     "categorySlug": "oyun",
     "website": "https://www.chess.com",
-    "brandColor": "#5D8A3A"
+    "brandColor": "#5D8A3A",
+    "cancelSteps": "Chess.com'dan aldıysan Settings > All Settings > Membership > Cancel Premium Membership. Apple veya Google Play'den aldıysan iptali oradan yap. PayPal ile aldıysan PayPal otomatik ödemelerinden de iptal et.",
+    "cancelUrl": "https://support.chess.com/en/articles/9831222-how-can-i-cancel-my-membership"
   },
   {
     "slug": "figma",
     "name": "Figma",
     "categorySlug": "yazilim",
     "website": "https://www.figma.com",
-    "brandColor": "#A259FF"
+    "brandColor": "#A259FF",
+    "cancelSteps": "Figma'da Admin > Settings bölümünü aç. Cancel plan seçeneğini kullan ve onayla. Plan dönem sonuna kadar açık kalır.",
+    "cancelUrl": "https://help.figma.com/hc/en-us/articles/360046216313-Upgrade-or-downgrade-your-plan"
   },
   {
     "slug": "capcut",
     "name": "CapCut",
     "categorySlug": "yazilim",
     "website": "https://www.capcut.com",
-    "brandColor": "#1A1A1A"
+    "brandColor": "#1A1A1A",
+    "cancelSteps": "Siteden aldıysan CapCut'a gir, sağ üst profil > Memberships > Manage Subscription > Cancel Subscription. Apple veya Google Play'den aldıysan iptali oradan yap.",
+    "cancelUrl": "https://www.capcut.com/help/cancel-auto-renewal"
   },
   {
     "slug": "picsart",
     "name": "Picsart",
     "categorySlug": "yazilim",
     "website": "https://picsart.com",
-    "brandColor": "#C209C1"
+    "brandColor": "#C209C1",
+    "cancelSteps": "Siteden aldıysan picsart.com'da profil > Settings > Billing & Subscriptions > Cancel subscription > Downgrade to free plan. Apple veya Google Play'den aldıysan iptali oradan yap.",
+    "cancelUrl": "https://support.picsart.com/hc/en-us/articles/360002231957-How-to-cancel-your-Picsart-subscription"
   },
   {
     "slug": "freepik",
     "name": "Freepik",
     "categorySlug": "yazilim",
     "website": "https://www.freepik.com",
-    "brandColor": "#1273EB"
+    "brandColor": "#1273EB",
+    "cancelSteps": "Freepik hesabına gir, abonelik bölümünden otomatik yenilemeyi kapat. Apple veya Google Play'den aldıysan iptali oradan yap. Göremezsen Freepik destek sayfasından iptal talebi ilet."
   },
   {
     "slug": "envato",
     "name": "Envato",
     "categorySlug": "yazilim",
     "website": "https://elements.envato.com",
-    "brandColor": "#5E8E22"
+    "brandColor": "#5E8E22",
+    "cancelSteps": "Envato'ya gir, sol alttaki adın > My Account. Manage subscription > Cancel subscription > Cancel My Subscription.",
+    "cancelUrl": "https://help.elements.envato.com/hc/en-us/articles/360000621563-How-to-Cancel-Your-Envato-Subscription"
   },
   {
     "slug": "nordvpn",
     "name": "NordVPN",
     "categorySlug": "yazilim",
     "website": "https://nordvpn.com",
-    "brandColor": "#4687FF"
+    "brandColor": "#4687FF",
+    "cancelSteps": "Nord Account'a gir, Billing bölümünü aç. Otomatik yenilemeyi iptal et. Apple veya Google Play üzerinden aldıysan iptali oradan yap.",
+    "cancelUrl": "https://my.nordaccount.com/dashboard/nordvpn/"
   },
   {
     "slug": "surfshark",
     "name": "Surfshark",
     "categorySlug": "yazilim",
     "website": "https://surfshark.com",
-    "brandColor": "#178BA5"
+    "brandColor": "#178BA5",
+    "cancelSteps": "Surfshark hesabına gir, sağ üstteki e-posta > Subscription > Payments > Cancel auto-renewal. Apple, Google Play veya Amazon'dan aldıysan iptali oradan yap.",
+    "cancelUrl": "https://support.surfshark.com/hc/en-us/articles/360003069694-How-to-cancel-auto-renewal-for-your-Surfshark-subscription"
   },
   {
     "slug": "expressvpn",
     "name": "ExpressVPN",
     "categorySlug": "yazilim",
     "website": "https://www.expressvpn.com",
-    "brandColor": "#DA3940"
+    "brandColor": "#DA3940",
+    "cancelSteps": "Siteden aldıysan ExpressVPN hesabında My Subscription > Cancel subscription. Apple veya Google Play'den aldıysan iptali oradan yap. Uygulama içinden iptal edilemez.",
+    "cancelUrl": "https://www.expressvpn.com/support/manage-account/cancel-expressvpn-subscription/"
   },
   {
     "slug": "1password",
     "name": "1Password",
     "categorySlug": "yazilim",
     "website": "https://1password.com",
-    "brandColor": "#0572EC"
+    "brandColor": "#0572EC",
+    "cancelSteps": "1Password.com'a gir, Billing > Cancel subscription. Apple veya Google Play'den aldıysan iptali oradan yap.",
+    "cancelUrl": "https://support.1password.com/manage-subscription/"
   },
   {
     "slug": "kaspersky",
     "name": "Kaspersky",
     "categorySlug": "yazilim",
     "website": "https://www.kaspersky.com.tr",
-    "brandColor": "#00806A"
+    "brandColor": "#00806A",
+    "cancelSteps": "My Kaspersky hesabına gir, Subscriptions > aboneliğin > Manage subscription > Cancel subscription. Apple veya Google Play'den aldıysan iptali oradan yap.",
+    "cancelUrl": "https://support.kaspersky.com/kaspersky-for-windows/21.28/faq/15852"
   },
   {
     "slug": "eset",
     "name": "ESET",
     "categorySlug": "yazilim",
     "website": "https://www.eset.com/tr",
-    "brandColor": "#0096A1"
+    "brandColor": "#0096A1",
+    "cancelSteps": "ESET eStore'a Activation Key veya Public ID ile gir, Subscription Management'ı aç, e-postanı doğrula ve Auto-renewal'ı kapat. Bayiden aldıysan iptali bayiden yap.",
+    "cancelUrl": "https://support.eset.com/en/kb6205-manage-auto-renew-settings-for-your-eset-licenses"
   },
   {
     "slug": "todoist",
     "name": "Todoist",
     "categorySlug": "yazilim",
     "website": "https://www.todoist.com",
-    "brandColor": "#E44332"
+    "brandColor": "#E44332",
+    "cancelSteps": "todoist.com'a gir, avatar > Settings > Subscription > Cancel plan. Apple veya Google Play'den aldıysan iptali oradan yap.",
+    "cancelUrl": "https://www.todoist.com/help/account-and-billing/billing/cancel-a-todoist-subscription-08AmJLVkC"
   },
   {
     "slug": "evernote",
     "name": "Evernote",
     "categorySlug": "yazilim",
     "website": "https://evernote.com",
-    "brandColor": "#00A82D"
+    "brandColor": "#00A82D",
+    "cancelSteps": "Evernote Web'de Account Settings > Billing. Your plan yanında Manage > Cancel plan veya sayfa altındaki Cancel subscription. Apple veya Google Play'den aldıysan iptali oradan yap.",
+    "cancelUrl": "https://help.evernote.com/hc/en-us/articles/115005949208-How-to-cancel-your-Evernote-subscription"
   },
   {
     "slug": "goodnotes",
     "name": "Goodnotes",
     "categorySlug": "yazilim",
     "website": "https://www.goodnotes.com",
-    "brandColor": "#2F80A8"
+    "brandColor": "#2F80A8",
+    "cancelSteps": "Goodnotes menüsü > hesap adı > Subscription > Manage Subscription > Cancel. Apple'dan aldıysan Ayarlar > Abonelikler, Google Play'den aldıysan Play aboneliklerinden iptal et.",
+    "cancelUrl": "https://support.goodnotes.com/hc/en-us/articles/7942745861775-Cancel-Trial-or-Subscription-on-Android-Windows-or-Web"
   },
   {
     "slug": "setapp",
     "name": "Setapp",
     "categorySlug": "yazilim",
     "website": "https://setapp.com",
-    "brandColor": "#5C6470"
+    "brandColor": "#5C6470",
+    "cancelSteps": "Setapp hesabında Subscription sayfasını aç, Manage subscription > Cancel subscription. Anketi doldur ve onayla.",
+    "cancelUrl": "https://support.setapp.com/hc/en-us/articles/214288385-Cancel-subscription"
   },
   {
     "slug": "github",
     "name": "GitHub",
     "categorySlug": "yazilim",
     "website": "https://github.com",
-    "brandColor": "#24292F"
+    "brandColor": "#24292F",
+    "cancelSteps": "GitHub'da profil > Settings > Billing and licensing > Additional billing details yolunu izle. Current plan altında Edit > Downgrade to Free seç ve onayla.",
+    "cancelUrl": "https://docs.github.com/en/billing/how-tos/manage-plan-and-licenses/downgrade-plan"
   },
   {
     "slug": "vercel",
     "name": "Vercel",
     "categorySlug": "yazilim",
     "website": "https://vercel.com",
-    "brandColor": "#000000"
+    "brandColor": "#000000",
+    "cancelSteps": "Vercel panosunda takımı seç, Settings > Billing > Cancel Pro. Nedeni seç, Submit ve Cancel Pro Now ile onayla.",
+    "cancelUrl": "https://vercel.com/docs/plans/pro-plan"
   },
   {
     "slug": "quizlet",
     "name": "Quizlet",
     "categorySlug": "egitim",
     "website": "https://quizlet.com",
-    "brandColor": "#4255FF"
+    "brandColor": "#4255FF",
+    "cancelSteps": "Siteden aldıysan Quizlet'te profil > Your Settings > Manage subscription > Cancel auto-renewal. Apple veya Google Play'den aldıysan iptali oradan yap.",
+    "cancelUrl": "https://help.quizlet.com/hc/en-us/articles/360029963211-Canceling-auto-renewal-if-you-paid-on-the-website"
   },
   {
     "slug": "cambly",
     "name": "Cambly",
     "categorySlug": "egitim",
     "website": "https://www.cambly.com",
-    "brandColor": "#B58900"
+    "brandColor": "#B58900",
+    "cancelSteps": "Cambly Account Settings > Subscription bölümünde yenilemeyi kapat. Planı tamamen iptal etmek için Help Center'dan Submit a Request > Managing Account yolunu kullan.",
+    "cancelUrl": "https://studentsupport.cambly.com/hc/en-us/articles/360000300606-Turn-renewal-on-or-off"
   },
   {
     "slug": "busuu",
     "name": "Busuu",
     "categorySlug": "egitim",
     "website": "https://www.busuu.com",
-    "brandColor": "#116EEE"
+    "brandColor": "#116EEE",
+    "cancelSteps": "Siteden aldıysan Busuu'da profil > Settings > Subscription > Cancel Premium > Cancel anyway. Apple, Google Play veya operatörden aldıysan iptali oradan yap.",
+    "cancelUrl": "https://help.busuu.com/hc/en-us/articles/16466204976785-How-do-I-cancel-my-subscription"
   },
   {
     "slug": "babbel",
     "name": "Babbel",
     "categorySlug": "egitim",
     "website": "https://www.babbel.com",
-    "brandColor": "#E0600A"
+    "brandColor": "#E0600A",
+    "cancelSteps": "babbel.com'a gir, profil > Profile and settings > Account Information. Aboneliği seç, Cancel auto-renewal. Apple veya Google Play'den aldıysan iptali oradan yap.",
+    "cancelUrl": "https://support.babbel.com/hc/en-us/articles/205600298-Canceling-a-subscription"
   },
   {
     "slug": "skillshare",
     "name": "Skillshare",
     "categorySlug": "egitim",
     "website": "https://www.skillshare.com",
-    "brandColor": "#008F58"
+    "brandColor": "#008F58",
+    "cancelSteps": "skillshare.com'da Account settings > Membership & Payments > Cancel membership. Apple veya Google Play'den aldıysan iptali oradan yap.",
+    "cancelUrl": "https://help.skillshare.com/hc/en-us/articles/115001701651-How-do-I-cancel-my-Skillshare-subscription"
   },
   {
     "slug": "masterclass",
     "name": "MasterClass",
     "categorySlug": "egitim",
     "website": "https://www.masterclass.com",
-    "brandColor": "#D91C44"
+    "brandColor": "#D91C44",
+    "cancelSteps": "Siteden aldıysan MasterClass'ta profil > Settings ve otomatik yenilemeyi kapat. Apple veya Google Play'den aldıysan iptali oradan yap.",
+    "cancelUrl": "https://www.masterclass.com/help-center/masterclass/answers/master-class-subscription-charge--id--q3jd0bW7TXSVZP7pTXYV6Q"
   },
   {
     "slug": "photomath",
     "name": "Photomath",
     "categorySlug": "egitim",
     "website": "https://photomath.com",
-    "brandColor": "#D32F2F"
+    "brandColor": "#D32F2F",
+    "cancelSteps": "Photomath Plus'ı iPhone'da Ayarlar > Apple ID > Subscriptions, Android'de Google Play > Subscriptions üzerinden iptal et. Uygulamayı silmek aboneliği iptal etmez.",
+    "cancelUrl": "https://support.google.com/photomath/answer/14336662?hl=en"
   },
   {
     "slug": "wattpad",
     "name": "Wattpad",
     "categorySlug": "egitim",
     "website": "https://www.wattpad.com",
-    "brandColor": "#FF500A"
+    "brandColor": "#FF500A",
+    "cancelSteps": "iPhone'da Ayarlar > adına dokun > Abonelikler > Wattpad > Aboneliği İptal Et. Android'de Google Play aboneliklerinden iptal et.",
+    "cancelUrl": "https://support.wattpad.com/hc/en-us/articles/115004778163-Managing-your-Premium-subscription-on-the-App-Store"
   },
   {
     "slug": "kindle-unlimited",
     "name": "Kindle Unlimited",
     "categorySlug": "egitim",
     "website": "https://www.amazon.com.tr",
-    "brandColor": "#B36B00"
+    "brandColor": "#B36B00",
+    "cancelSteps": "Amazon hesabına gir, Kindle Unlimited veya Kindle üyelik sayfasını aç. Üyeliği iptal et ve onayla. Üyelik dönem sonuna kadar sürebilir.",
+    "cancelUrl": "https://www.amazon.com.tr/kindle-dbs/hz/subscribe/ku"
   },
   {
     "slug": "scribd",
     "name": "Scribd ve Everand",
     "categorySlug": "egitim",
     "website": "https://www.everand.com",
-    "brandColor": "#1E7B85"
+    "brandColor": "#1E7B85",
+    "cancelSteps": "Scribd sitesine gir, Your account > Manage Subscription > Cancel subscription. Apple veya Google Play'den aldıysan iptali oradan yap.",
+    "cancelUrl": "https://support.scribd.com/hc/en-us/articles/210134046-How-to-cancel-your-Scribd-subscription"
   },
   {
     "slug": "medium",
     "name": "Medium",
     "categorySlug": "haber",
     "website": "https://medium.com",
-    "brandColor": "#1A1A1A"
+    "brandColor": "#1A1A1A",
+    "cancelSteps": "medium.com'da profil > Settings > Subscription and payment > Cancel subscription. Apple veya Google Play'den aldıysan iptali oradan yap.",
+    "cancelUrl": "https://help.medium.com/hc/en-us/articles/360033418214-Cancel-your-subscription"
   },
   {
     "slug": "new-york-times",
     "name": "The New York Times",
     "categorySlug": "haber",
     "website": "https://www.nytimes.com",
-    "brandColor": "#111111"
+    "brandColor": "#111111",
+    "cancelSteps": "nytimes.com/account adresine gir, abonelik bölümünden Cancel your Subscription. Apple veya Google Play'den aldıysan iptali oradan yap.",
+    "cancelUrl": "https://help.nytimes.com/360003499613-Cancel-Your-Subscription"
   },
   {
     "slug": "economist",
     "name": "The Economist",
     "categorySlug": "haber",
     "website": "https://www.economist.com",
-    "brandColor": "#E3120B"
+    "brandColor": "#E3120B",
+    "cancelSteps": "economist.com'dan aldıysan My Account > My subscription > Manage subscription. Apple veya Google Play'den aldıysan iptali oradan yap.",
+    "cancelUrl": "https://myaccount.economist.com/s/article/How-do-I-cancel-my-subscription"
   },
   {
     "slug": "substack",
     "name": "Substack",
     "categorySlug": "haber",
     "website": "https://substack.com",
-    "brandColor": "#E05A00"
+    "brandColor": "#E05A00",
+    "cancelSteps": "substack.com/settings adresine gir, Subscriptions altından yayını seç. Account actions > To cancel your paid subscription > Cancel subscription. iOS uygulamasından aldıysan Apple aboneliklerinden iptal et.",
+    "cancelUrl": "https://support.substack.com/hc/en-us/articles/360037489252-How-do-I-cancel-my-paid-subscription-on-Substack"
   },
   {
     "slug": "aposto",
     "name": "Aposto",
     "categorySlug": "haber",
     "website": "https://aposto.com",
-    "brandColor": "#2457D6"
+    "brandColor": "#2457D6",
+    "cancelSteps": "aposto.com'da veya uygulamada Ayarlar bölümünden Premium üyeliğini iptal et. Erişim ödediğin dönemin sonuna kadar sürer.",
+    "cancelUrl": "https://about.aposto.com/tr/yardim"
   },
   {
     "slug": "marti",
     "name": "Martı",
     "categorySlug": "ulasim",
     "website": "https://www.marti.tech",
-    "brandColor": "#00853E"
+    "brandColor": "#00853E",
+    "cancelSteps": "Martı uygulamasındaki abonelik veya paket bölümünden paketi iptal et. Göremezsen destek@marti.tech adresine kullanıcı bilgilerinle iptal talebi yaz.",
+    "cancelUrl": "https://www.marti.tech"
   },
   {
     "slug": "togg",
     "name": "Trugo ve Togg",
     "categorySlug": "ulasim",
     "website": "https://www.trugo.com.tr",
-    "brandColor": "#007C89"
+    "brandColor": "#007C89",
+    "cancelSteps": "Trugo'da ücretli paket varsa uygulamadaki paket bölümünden iptal et. Göremezsen Trugo Care 0850 808 78 46'yı ara veya iletişim formundan iptal talebi ilet.",
+    "cancelUrl": "https://trugo.com.tr/individual/contact"
   },
   {
     "slug": "sehir-karti",
     "name": "Öğrenci ulaşım kartı",
     "categorySlug": "ulasim",
-    "brandColor": "#37698C"
+    "brandColor": "#37698C",
+    "cancelSteps": "Öğrenci ulaşım kartını aldığın belediye veya işletmeciye başvur, sözleşmedeki iptal şartına bak. Kartı iade etmen gerekebilir."
   },
   {
     "slug": "otopark",
     "name": "Otopark",
     "categorySlug": "ulasim",
-    "brandColor": "#546E7A"
+    "brandColor": "#546E7A",
+    "cancelSteps": "Otopark işletmesine başvur, sözleşmendeki iptal şartına bak. Aylık abonelik varsa yazılı iptal talebi ilet ve onayını sakla."
   }
 ]
