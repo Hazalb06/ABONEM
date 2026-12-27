@@ -1,6 +1,6 @@
 # Güvenlik denetimi (Faz 18)
 
-Tarih: 26.12.2026
+Tarih: 27.12.2026
 
 Her Server Action ve API rotası oturum, girdi doğrulama ve sahiplik açısından tek tek bakıldı. API rotaları `requireUser()` yerine `getSession()` kullanır; oturum yoksa giriş sayfasına yönlendirmek yerine **401** döner. Bu, JSON istemcileri için doğru davranıştır.
 

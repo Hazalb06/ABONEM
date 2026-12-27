@@ -28,6 +28,7 @@ Yeni özellik eklemek.
 - [x] Veritabanı: yavaş sorguları bul (Prisma log), eksik index ekle
 - [x] Önbellek stratejisi: katalog ve kurlar önbellekli, kişisel veri önbelleksiz
 - [ ] Hedefler: mobil Lighthouse Performance ≥ 90, LCP < 2,5 sn, CLS < 0,1, INP < 200 ms
+  - 27.12.2026 ölçümü: Performance ve LCP tuttu (`/` 96 / 0,9 sn, `/giris` 100 / 0,8 sn). `/` CLS 0,126 kaldı (yükleme kartı). INP ölçülemedi. Bu yüzden madde açık bırakıldı.
 
 ## 🔐 4 İlke Kontrolü
 | İlke | Bu fazdaki zorunluluk | ✓ |

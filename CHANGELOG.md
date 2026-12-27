@@ -11,7 +11,7 @@ Her faz bitince buraya bir kayıt eklenir. En yeni kayıt en üstte.
 - `npm audit` temiz; Prisma duruyor, `effect` ve `mysql2` güvenli sürüme çekildi
 - Hata sayfaları yığın izi göstermez; KVKK ve gizlilikte zorunlu çerez bilgisi vardır
 - Katalog ve kurlar saatlik önbellekte; kişisel API yanıtları saklanmaz
-- Lighthouse mobil: ana sayfa 96, giriş 100; ana sayfa CLS 0,126 kaldı (yükleme kartı); INP ölçülemedi
+- Lighthouse mobil (27.12.2026, önce Faz 17 / sonra Faz 18): ana sayfa 96, giriş 100; ana sayfa CLS 0,126 kaldı (yükleme kartı); INP ölçülemedi
 
 ## [Faz 17] Kontrol sonrası düzeltmeler (26.12.2026)
 

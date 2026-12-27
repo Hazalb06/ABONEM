@@ -1,14 +1,15 @@
 # Performans ölçümü (Faz 18)
 
-Tarih: 26.12.2026
+Tarih: 27.12.2026
 
-Ölçüm ortamı: yerel production (`npx next start -p 3001`), Lighthouse mobil, simüle yavaş 4G. Port 3000 geliştirme sunucusunda doluydu.
+Ölçüm ortamı: yerel production, Lighthouse mobil, simüle yavaş 4G.
+
+- Önce: Faz 17 birleşmesi (`44b3def`), `next start -p 3002`. Güvenlik başlıkları yoktu.
+- Sonra: Faz 18 dalı, `next start -p 3001`. Nonce’lu CSP ve HSTS vardı.
 
 Uydurma sayı yoktur. Laboratuvar Lighthouse INP üretmedi; INP **ölçülemedi**.
 
 ## Lighthouse mobil: önce / sonra
-
-Aynı makine, aynı sayfalar. “Önce” Faz 18 başlıkları eklenmeden, “sonra” sertleştirmeden sonra alındı.
 
 | Sayfa | Ölçüm | Performance | Accessibility | Best Practices | SEO | LCP | CLS | INP | TBT |
 |---|---|---|---|---|---|---|---|---|---|
@@ -21,18 +22,16 @@ Hedefler: Performance ≥ 90, LCP < 2,5 sn, CLS < 0,1, INP < 200 ms.
 
 - Performance ve LCP tuttu.
 - `/giris` CLS tuttu.
-- `/` CLS 0,126 kaldı. Lighthouse film şeridinde “Ana ekrana ekle” kartı ilk boyadan sonra geliyor ve “Ne işe yarar?” bölümünü aşağı itiyor. Bu kart Faz 17 davranışıdır; tasarım değiştirilmedi.
+- `/` CLS 0,126 kaldı. Kayma, “Ne işe yarar?” bölümünün “Ana ekrana ekle” kartı geldikten sonra aşağı inmesinden. Bu kart Faz 17 davranışıdır; tasarım ve kedi logosu değiştirilmedi.
 - INP laboratuvarda ölçülemedi.
 
 Kabul kriterindeki Lighthouse satırı (Performance ≥ 90, Accessibility ≥ 95, Best Practices ≥ 95, SEO ≥ 90) her iki sayfada da geçti.
 
-Ara ölçümde CSP satır içi stil hataları Best Practices’i 92’ye düşürmüştü. Sonner stil etiketine nonce verildikten ve `style-src-attr` açıldıktan sonra Best Practices yeniden 100 oldu.
-
 ## Paket analizi
 
-`@next/bundle-analyzer` Turbopack ile rapor üretmedi. Rapor `ANALYZE=true next build --webpack` ile alındı.
+`@next/bundle-analyzer` bu doğrulamada yeniden çalıştırılmadı. Önceki webpack raporu duruyor; aşağıdaki boyutlar bu oturumda yeniden ölçülmedi.
 
-İstemci tarafında 100 KB üzeri parçalar:
+İstemci tarafında 100 KB üzeri parçalar (önceki rapor):
 
 | Parça | Yaklaşık boyut | Ne olduğu | Karar |
 |---|---|---|---|
@@ -46,17 +45,15 @@ Gereksiz 100 KB üzeri istemci kodu bulunmadı; ek bölme yapılmadı.
 
 ## Veritabanı
 
-Prisma sorguları yerelde ölçüldü (Neon ağı dahil):
+Prisma sorguları 27.12.2026’da yerelde ölçüldü (Neon ağı dahil):
 
 | Sorgu | Süre |
 |---|---|
 | Kullanıcının aktif abonelikleri | 70 ms |
-| `nextRenewalDate` filtresi | 63 ms |
-| Son 7 gün `usedAt` | 62 ms |
+| `nextRenewalDate` filtresi | 66 ms |
+| Son 7 gün `usedAt` | 64 ms |
 
 `userId + status`, `nextRenewalDate` ve `subscriptionId + usedAt` indexleri şemada duruyor. 100 ms üzeri yavaş sorgu görülmedi; yeni index eklenmedi.
-
-Önceki sorgu süreleri bu dosyaya yazılmadı: Faz 18 başındaki ham çıktı saklanmadı.
 
 ## Önbellek
 
