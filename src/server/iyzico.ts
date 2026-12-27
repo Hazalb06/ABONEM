@@ -45,6 +45,9 @@ export function hasIyzicoKeys(): boolean {
 }
 
 export function isDemoMode(): boolean {
+  if (process.env.NODE_ENV === "production") {
+    return false;
+  }
   return process.env.DEMO_MODE === "true";
 }
 

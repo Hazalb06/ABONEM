@@ -32,6 +32,21 @@ describe("güvenlik başlıkları", () => {
     expect(keys).toContain("Referrer-Policy");
     expect(keys).toContain("Permissions-Policy");
     expect(hstsHeader(false)).toBeNull();
+  });
+
+  it("HTTPS olmayan yerelde istekleri yükseltmez", () => {
+    const csp = buildContentSecurityPolicy("n", false, false);
+    expect(csp).not.toContain("upgrade-insecure-requests");
+    const httpsCsp = buildContentSecurityPolicy("n", false, true);
+    expect(httpsCsp).toContain("upgrade-insecure-requests");
+  });
+
+  it("HSTS yalnızca HTTPS üretimde açılır", () => {
+    const previous = process.env.NEXT_PUBLIC_APP_URL;
+    process.env.NEXT_PUBLIC_APP_URL = "https://ornek.com";
     expect(hstsHeader(true)?.value).toContain("max-age=63072000");
+    process.env.NEXT_PUBLIC_APP_URL = "http://localhost:3000";
+    expect(hstsHeader(true)).toBeNull();
+    process.env.NEXT_PUBLIC_APP_URL = previous;
   });
 });

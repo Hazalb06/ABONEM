@@ -2,16 +2,27 @@ import { describe, expect, it } from "vitest";
 
 import { monthlyTotal, parseIsoDateUtc, type FxRates } from "@/lib/calc";
 import {
+  billedSpendBySubscription,
+  billedSpendInRange,
   currentMonthlyCategorySpend,
   hasPastSpendHistory,
+  historyMissingRate,
+  isAnalysisPeriod,
+  isSpendingStatus,
+  monthHasSpendData,
+  monthKeyOf,
   monthSpendChange,
+  monthlyEquivalentSeries,
   monthlyEquivalentSpend,
   monthlySpendHistory,
   monthlySpendProjection,
+  parseMonthKey,
   periodCategorySpend,
+  previousMonthKey,
   cycleAtDate,
   priceAtDate,
   shouldRecordPriceHistory,
+  yearDateRange,
   type HistorySubscription,
   type PriceHistoryEntry,
 } from "@/lib/history";
@@ -393,6 +404,71 @@ describe("monthSpendChange", () => {
     expect(change?.thisMonthMinor).toBe(6000);
     expect(change?.lastMonthMinor).toBe(6000);
     expect(change?.deltaMinor).toBe(0);
+  });
+});
+
+describe("geçmiş yardımcıları", () => {
+  it("analiz dönemini ve harcama durumunu tanır", () => {
+    expect(isAnalysisPeriod("bu-ay")).toBe(true);
+    expect(isAnalysisPeriod("yok")).toBe(false);
+    expect(isSpendingStatus("ACTIVE")).toBe(true);
+    expect(isSpendingStatus("PAUSED")).toBe(false);
+  });
+
+  it("ay anahtarını okur ve önceki ayı bulur", () => {
+    expect(parseMonthKey("2026-12")).toEqual({ year: 2026, month: 12 });
+    expect(parseMonthKey("2026-13")).toBeNull();
+    expect(monthKeyOf(2026, 3)).toBe("2026-03");
+    expect(previousMonthKey("2026-01")).toBe("2025-12");
+    expect(previousMonthKey("bozuk")).toBeNull();
+  });
+
+  it("eşdeğer seri, fatura toplamı ve yıl aralığını hesaplar", () => {
+    const items = [
+      sub({
+        id: "netflix",
+        priceMinor: 12000,
+        billingCycle: "MONTHLY",
+        startDate: parseIsoDateUtc("2026-01-10")!,
+      }),
+    ];
+    const series = monthlyEquivalentSeries(items, [], 2, rates, now);
+    expect(series).toHaveLength(2);
+    expect(series.at(-1)?.totalMinor).toBe(12000);
+    expect(historyMissingRate(series)).toBe(false);
+
+    const billed = billedSpendInRange(
+      items,
+      [],
+      parseIsoDateUtc("2026-12-01")!,
+      parseIsoDateUtc("2026-12-31")!,
+      rates,
+    );
+    expect(billed.totalMinor).toBeGreaterThanOrEqual(0);
+    expect(billedSpendBySubscription(items, [], parseIsoDateUtc("2026-12-01")!, parseIsoDateUtc("2026-12-31")!, rates)[0]?.id).toBe("netflix");
+
+    const range = yearDateRange(2026, now);
+    expect(range.from.toISOString().startsWith("2026-01-01")).toBe(true);
+    expect(monthHasSpendData(items, 2026, 12, now)).toBe(true);
+  });
+
+  it("kur yoksa eksik kur bildirir", () => {
+    const series = monthlyEquivalentSeries(
+      [
+        sub({
+          id: "usd",
+          priceMinor: 2000,
+          billingCycle: "MONTHLY",
+          startDate: parseIsoDateUtc("2026-01-10")!,
+          currency: "USD",
+        }),
+      ],
+      [],
+      1,
+      { USD: null, EUR: null },
+      now,
+    );
+    expect(historyMissingRate(series)).toBe(true);
   });
 });
 
