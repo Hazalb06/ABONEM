@@ -5,6 +5,11 @@ import { prismaAdapter } from "better-auth/adapters/prisma";
 import { nextCookies } from "better-auth/next-js";
 import { APIError, createAuthMiddleware } from "better-auth/api";
 
+import {
+  AUTH_IP_RESET_LIMIT,
+  AUTH_IP_SIGN_IN_LIMIT,
+  AUTH_IP_SIGN_UP_LIMIT,
+} from "@/lib/rate-limit";
 import { normalizeEmail, passwordIssues } from "@/lib/auth-rules";
 import { REQUIRE_EMAIL_VERIFICATION_TO_SIGN_IN } from "@/lib/email-verification";
 import { getPrismaClient } from "@/server/db";
@@ -94,10 +99,14 @@ export const auth = betterAuth({
     enabled: true,
     window: 60,
     max: 100,
+    // IP başına üst sınır; hesap başına dar sınır api/auth rotasındadır.
     customRules: {
-      "/sign-in/email": { window: 60, max: 5 },
-      "/sign-up/email": { window: 60, max: 5 },
-      "/request-password-reset": { window: 3600, max: 3 },
+      "/sign-in/email": { window: 60, max: AUTH_IP_SIGN_IN_LIMIT.max },
+      "/sign-up/email": { window: 60, max: AUTH_IP_SIGN_UP_LIMIT.max },
+      "/request-password-reset": {
+        window: 3600,
+        max: AUTH_IP_RESET_LIMIT.max,
+      },
       "/send-verification-email": { window: 3600, max: 3 },
     },
   },

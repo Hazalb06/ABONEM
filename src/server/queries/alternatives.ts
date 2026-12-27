@@ -243,7 +243,7 @@ export async function getAlternativesPageData(
   }
 
   const dayIso = toIsoDateUtc(new Date());
-  if (!consumeRateLimit(`ai:${userId}`, 10, 60_000)) {
+  if (!(await consumeRateLimit(`ai:${userId}`, 10, 60_000))) {
     return {
       ...emptyBase,
       suggestions: rules(),
@@ -254,7 +254,7 @@ export async function getAlternativesPageData(
     };
   }
 
-  if (!consumeDailyQuota(`ai:${userId}`, dailyQuotaLimit(), dayIso)) {
+  if (!(await consumeDailyQuota(`ai:${userId}`, dailyQuotaLimit(), dayIso))) {
     return {
       ...emptyBase,
       suggestions: rules(),

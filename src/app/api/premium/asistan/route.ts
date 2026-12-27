@@ -17,6 +17,8 @@ import {
   isAiConfigured,
   streamAssistantAnswer,
 } from "@/server/ai/client";
+import { RATE_LIMIT_MESSAGE } from "@/lib/rate-limit";
+import { jsonBodyTooLarge } from "@/lib/request-body";
 import { consumeDailyQuota, consumeRateLimit } from "@/server/rate-limit";
 import { getAssistantPayload } from "@/server/queries/assistant";
 import { getSession } from "@/server/session";
@@ -37,6 +39,10 @@ export async function POST(request: Request) {
       { error: "Bu özellik Premium ile açılır." },
       { status: 403 },
     );
+  }
+
+  if (jsonBodyTooLarge(request)) {
+    return NextResponse.json({ error: "Soru geçersiz." }, { status: 400 });
   }
 
   const body: unknown = await request.json().catch(() => null);
@@ -68,19 +74,19 @@ export async function POST(request: Request) {
     });
   }
 
-  if (!consumeRateLimit(`ai:${session.user.id}`, 10, 60_000)) {
+  if (!(await consumeRateLimit(`ai:${session.user.id}`, 10, 60_000))) {
     return NextResponse.json(
-      { error: "Çok sık denedin. Bir dakika sonra yeniden dene." },
+      { error: RATE_LIMIT_MESSAGE },
       { status: 429 },
     );
   }
 
   if (
-    !consumeDailyQuota(
+    !(await consumeDailyQuota(
       `ai:${session.user.id}`,
       dailyQuotaLimit(),
       toIsoDateUtc(new Date()),
-    )
+    ))
   ) {
     return NextResponse.json(
       {

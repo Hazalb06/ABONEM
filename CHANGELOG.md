@@ -2,6 +2,26 @@
 
 Her faz bitince buraya bir kayıt eklenir. En yeni kayıt en üstte.
 
+## [Faz 18] Kontrol sonrası düzeltmeler (27.12.2026)
+
+- Giriş, kayıt ve şifre sıfırlama sınırı artık hesap başına; aynı Wi-Fi'ı kullanan kişiler (yurt, okul) birbirini engellemez. Ağ başına ayrıca toplu saldırı sınırı var
+- Şifre sıfırlamada sınır saatlik olduğu için "1 dakika" yerine "Biraz sonra tekrar dene" yazar
+- Ana sayfadaki "Ana ekrana ekle" kartı en alta alındı; sayfa artık kaymaz (yerel ölçüm: CLS 0,126 → 0)
+- Telefonda ana sayfadaki "Yaklaşan ödemeler" kartı ve uzun abonelik adı ekrandan taşmaz
+- Tarayıcının tanımadığı `notifications` izni başlıktan çıkarıldı
+- Bellek içi sınırda süresi geçen kayıtlar temizlenir
+
+## [Faz 18] Güvenlik ve performans sertleştirme (26.12.2026)
+
+- Sayfalara nonce’lu CSP, HSTS ve diğer güvenlik başlıkları eklendi; tema, dil, Google girişi ve bildirim stilleri çalışmaya devam eder
+- Giriş, kayıt, şifre sıfırlama, yapay zekâ, check-in ve `/api/push` hız sınırına alındı; Upstash yoksa bellek içi sınır çalışır
+- Sınıra takılan kullanıcı kendi dilinde “Çok fazla deneme, 1 dakika sonra tekrar dene” görür
+- Tüm Server Action ve API rotaları `docs/GUVENLIK_DENETIMI.md` tablosunda tek tek işaretlendi
+- `npm audit` temiz; Prisma duruyor, `effect` ve `mysql2` güvenli sürüme çekildi
+- Hata sayfaları yığın izi göstermez; KVKK ve gizlilikte zorunlu çerez bilgisi vardır
+- Katalog ve kurlar saatlik önbellekte; kişisel API yanıtları saklanmaz
+- Lighthouse mobil (27.12.2026, önce Faz 17 / sonra Faz 18): ana sayfa 96, giriş 100; ana sayfa CLS 0,126 kaldı (yükleme kartı); INP ölçülemedi
+
 ## [Faz 17] Kontrol sonrası düzeltmeler (26.12.2026)
 
 - Yeni logo: kartını patileriyle tutan "Bekçi kedi". Telefon ikonu, tarayıcı sekmesi ve sayfa üstü yenilendi; küçük boylarda yalnızca yüzü görünür

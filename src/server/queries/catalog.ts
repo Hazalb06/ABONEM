@@ -41,7 +41,7 @@ export async function getCatalog(): Promise<{
   services: CatalogService[];
 }> {
   "use cache";
-  cacheLife("minutes");
+  cacheLife("hours");
   cacheTag(CATALOG_CACHE_TAG);
 
   const [categories, services] = await Promise.all([

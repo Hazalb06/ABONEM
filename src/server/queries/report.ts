@@ -90,11 +90,11 @@ async function requestComments(
   if (!isAiConfigured() || payload.subscriptions.length === 0) {
     return none;
   }
-  if (!consumeRateLimit(`ai:${userId}`, 10, 60_000)) {
+  if (!(await consumeRateLimit(`ai:${userId}`, 10, 60_000))) {
     return { ...none, rateLimited: true };
   }
   if (
-    !consumeDailyQuota(`ai:${userId}`, dailyQuotaLimit(), toIsoDateUtc(now))
+    !(await consumeDailyQuota(`ai:${userId}`, dailyQuotaLimit(), toIsoDateUtc(now)))
   ) {
     return { ...none, quotaExceeded: true };
   }

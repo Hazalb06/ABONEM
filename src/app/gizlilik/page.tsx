@@ -36,7 +36,7 @@ export default async function PrivacyPage() {
         <h2 className="text-xl font-semibold">{t("Çerezler")}</h2>
         <p className="text-sm text-pretty">
           {t(
-            "Oturum çerezi httpOnly olur; tarayıcı betikleri bu çerezi okuyamaz. Giriş yaptığında oturumun güvenli şekilde tutulur.",
+            "Yalnızca zorunlu çerezler kullanılır: oturum ve dil tercihi. Reklam veya izleme çerezi yoktur. Oturum çerezi httpOnly olur; tarayıcı betikleri bu çerezi okuyamaz. Tema tercihi tarayıcıda saklanır.",
           )}
         </p>
         <h2 className="text-xl font-semibold">{t("Üçüncü taraflar")}</h2>
