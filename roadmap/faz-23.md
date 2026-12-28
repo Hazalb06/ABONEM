@@ -73,5 +73,5 @@ Sonunda kabul kriterlerini tek tek doğrula ve bir commit mesajı öner.
 - [ ] Tüm TODO ve kabul kriterleri işaretlendi
 - [x] `npm run lint && npm run typecheck && npm test && npm run build` hatasız
 - [x] `CHANGELOG.md` güncellendi ve `docs/IMZA_TAKIP.md` faz kaydı dolduruldu
-- [ ] Commit + push: `git commit -m "feat(faz-23): bekçi kedi, rozetler ve davet"` → `dev` dalına Pull Request ile birleştir
+- [x] Commit + push: `git commit -m "feat(faz-23): bekçi kedi, rozetler ve davet"` → `dev` dalına Pull Request ile birleştir
 - [ ] **Çıktı:** Bekçi kedi uyarıları, rozetler, yıl sonu özeti, davetle Premium ve isteğe bağlı emek hesabı.
