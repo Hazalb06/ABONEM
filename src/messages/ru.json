@@ -601,7 +601,7 @@
   "Bu abonelikle bütçeni": "С этой подпиской ты превысишь бюджет на",
   "aşacaksın.": ".",
   "Boş veya 0 yazarsan bütçe uyarısı kapanır.": "Оставь пустым или укажи 0, чтобы отключить предупреждение о бюджете.",
-  "Öğrenciyim, öğrenci fiyatlarını göster": "Я студент, показывать студенческие цены",
+  "Öğrenciyim, öğrenci planlarını öne çıkar": "Я студент, показывать студенческие тарифы первыми",
   "Katalog yönetimi": "Управление каталогом",
   "Katalog fiyatını güncelleyince o planı kullananlara kontrol bildirimi gider.": "После обновления цены каталога пользователи этого плана получат напоминание проверить.",
   "Yeni fiyat": "Новая цена",
@@ -1096,5 +1096,11 @@
   "E-posta adresini kontrol et.": "Проверь адрес почты.",
   "Ödemeli Premium süresi uzatıldı.": "Срок платного Premium продлён.",
   "Premium verildi.": "Premium выдан.",
-  "Hediye Premium geri alındı.": "Подарочный Premium отозван."
+  "Hediye Premium geri alındı.": "Подарочный Premium отозван.",
+  "Bu plan öğrenci doğrulaması ister": "Этот тариф требует подтверждения статуса студента",
+  "Öğrenci misin?": "Ты студент?",
+  "Evet": "Да",
+  "Hayır": "Нет",
+  "Atla": "Пропустить",
+  "Öğrenciysen öğrenci planlarını en üstte görürsün. Sonra profilden değiştirebilirsin.": "Если ты студент, студенческие тарифы будут наверху. Это можно изменить позже в профиле."
 }

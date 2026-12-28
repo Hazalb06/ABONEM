@@ -14,12 +14,22 @@ export const PAYMENT_LABEL_MAX_LENGTH = 40;
 export const PLAN_NAME_MAX_LENGTH = 100;
 export const NOTES_MAX_LENGTH = 500;
 
-/** Öğrenci olmayan kullanıcı öğrenci planını görmez. */
+/** Önerilerde öğrenci planı yalnızca öğrenciye sunulur. */
 export function visibleCatalogPlans<T extends { isStudent: boolean }>(
   plans: T[],
   isStudent: boolean,
 ): T[] {
   return isStudent ? plans : plans.filter((plan) => !plan.isStudent);
+}
+
+/** Abonelik eklerken herkes öğrenci planını görür; öğrencide en üsttedir. */
+export function orderedCatalogPlans<T extends { isStudent: boolean }>(
+  plans: T[],
+  isStudent: boolean,
+): T[] {
+  const student = plans.filter((plan) => plan.isStudent);
+  const regular = plans.filter((plan) => !plan.isStudent);
+  return isStudent ? [...student, ...regular] : [...regular, ...student];
 }
 
 export const CURRENCIES = CURRENCY_CODES;

@@ -601,7 +601,7 @@
   "Bu abonelikle bütçeni": "이 구독을 추가하면 예산을",
   "aşacaksın.": "넘게 돼요.",
   "Boş veya 0 yazarsan bütçe uyarısı kapanır.": "비워 두거나 0을 입력하면 예산 알림이 꺼져요.",
-  "Öğrenciyim, öğrenci fiyatlarını göster": "학생입니다. 학생 가격 보기",
+  "Öğrenciyim, öğrenci planlarını öne çıkar": "학생입니다. 학생 요금제를 먼저 표시",
   "Katalog yönetimi": "카탈로그 관리",
   "Katalog fiyatını güncelleyince o planı kullananlara kontrol bildirimi gider.": "카탈로그 가격을 바꾸면 해당 요금제 사용자에게 확인 알림이 가요.",
   "Yeni fiyat": "새 가격",
@@ -1096,5 +1096,11 @@
   "E-posta adresini kontrol et.": "이메일 주소를 확인하세요.",
   "Ödemeli Premium süresi uzatıldı.": "유료 Premium 기간이 연장되었습니다.",
   "Premium verildi.": "Premium을 주었습니다.",
-  "Hediye Premium geri alındı.": "선물 Premium을 회수했습니다."
+  "Hediye Premium geri alındı.": "선물 Premium을 회수했습니다.",
+  "Bu plan öğrenci doğrulaması ister": "이 요금제는 학생 인증이 필요합니다",
+  "Öğrenci misin?": "학생인가요?",
+  "Evet": "예",
+  "Hayır": "아니요",
+  "Atla": "건너뛰기",
+  "Öğrenciysen öğrenci planlarını en üstte görürsün. Sonra profilden değiştirebilirsin.": "학생이라면 학생 요금제가 맨 위에 표시됩니다. 나중에 프로필에서 바꿀 수 있습니다."
 }

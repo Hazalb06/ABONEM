@@ -601,7 +601,7 @@
   "Bu abonelikle bütçeni": "この契約を追加すると予算を",
   "aşacaksın.": "超えます。",
   "Boş veya 0 yazarsan bütçe uyarısı kapanır.": "空欄または0にすると予算の警告がオフになります。",
-  "Öğrenciyim, öğrenci fiyatlarını göster": "学生です。学生価格を表示する",
+  "Öğrenciyim, öğrenci planlarını öne çıkar": "学生です。学生プランを先に表示",
   "Katalog yönetimi": "カタログ管理",
   "Katalog fiyatını güncelleyince o planı kullananlara kontrol bildirimi gider.": "カタログ価格を更新すると、そのプランの利用者に確認の通知が届きます。",
   "Yeni fiyat": "新しい価格",
@@ -1096,5 +1096,11 @@
   "E-posta adresini kontrol et.": "メールアドレスを確認してください。",
   "Ödemeli Premium süresi uzatıldı.": "有料Premiumの期間を延ばしました。",
   "Premium verildi.": "Premiumを渡しました。",
-  "Hediye Premium geri alındı.": "ギフトPremiumを取り消しました。"
+  "Hediye Premium geri alındı.": "ギフトPremiumを取り消しました。",
+  "Bu plan öğrenci doğrulaması ister": "このプランには学生認証が必要です",
+  "Öğrenci misin?": "学生ですか？",
+  "Evet": "はい",
+  "Hayır": "いいえ",
+  "Atla": "スキップ",
+  "Öğrenciysen öğrenci planlarını en üstte görürsün. Sonra profilden değiştirebilirsin.": "学生の場合、学生プランが一番上に表示されます。後からプロフィールで変更できます。"
 }
