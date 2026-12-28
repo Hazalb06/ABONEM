@@ -100,6 +100,7 @@ export function SignUpForm() {
         <Input
           id="kayit-ad"
           autoComplete="name"
+          maxLength={80}
           aria-invalid={Boolean(form.formState.errors.name)}
           {...form.register("name")}
         />

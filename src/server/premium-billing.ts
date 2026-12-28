@@ -113,10 +113,14 @@ export async function completeCheckoutByToken(
         return;
       }
 
-      await tx.paymentCheckout.update({
-        where: { id: checkout.id },
+      // Eşzamanlı iki bildirimden yalnızca biri ödemeyi işler.
+      const claimed = await tx.paymentCheckout.updateMany({
+        where: { id: checkout.id, status: { not: "SUCCESS" } },
         data: { status: "SUCCESS", paymentId },
       });
+      if (claimed.count !== 1) {
+        return;
+      }
 
       const currentPlan = await tx.userPlan.findUnique({
         where: { userId: checkout.userId },

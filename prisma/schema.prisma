@@ -545,3 +545,11 @@ model Verification {
   @@index([identifier])
   @@map("verification")
 }
+
+model RateLimitCounter {
+  keyHash   String   @id
+  count     Int
+  expiresAt DateTime
+
+  @@index([expiresAt])
+}

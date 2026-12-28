@@ -2,6 +2,12 @@
 
 Her faz bitince buraya bir kayıt eklenir. En yeni kayıt en üstte.
 
+## Son kontrol ve güvenlik (29.12.2026)
+
+- Hız sınırı ve yapay zekâ kotası Upstash yoksa PostgreSQL'de kalıcı tutulur
+- Giriş sınırı, hesap silme, yönlendirme ve ödeme bildirimindeki açıklar kapatıldı
+- Yönetici hediye Premium akışına E2E test eklendi; sonuçlar `docs/SON_KONTROL.md` dosyasında
+
 ## Öğrenci planları (28.12.2026)
 
 - Öğrenci planları herkese "Öğrenci" etiketiyle gösterilir, öğrencide en üstte yer alır
