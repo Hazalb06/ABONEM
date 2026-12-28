@@ -62,5 +62,5 @@ Sonunda kabul kriterlerini tek tek doğrula ve bir commit mesajı öner.
 - [x] Tüm TODO ve kabul kriterleri işaretlendi
 - [x] `npm run lint && npm run typecheck && npm test && npm run build` hatasız
 - [x] `CHANGELOG.md` güncellendi ve `docs/IMZA_TAKIP.md` faz kaydı dolduruldu
-- [ ] Commit + push: `git commit -m "feat(faz-20): ücretsiz sürümü genişletme"` → `dev` dalına Pull Request (birleştirilmez)
+- [x] Commit + push: `git commit -m "feat(faz-20): ücretsiz sürümü genişletme"` → `dev` dalına Pull Request (birleştirilmez)
 - [x] **Çıktı:** Sınırsız ücretsiz abonelik, açık bütçe/dışa aktarma/ortak kullanım, aylık sade rapor ve ayda bir ücretsiz YZ yorumu.
