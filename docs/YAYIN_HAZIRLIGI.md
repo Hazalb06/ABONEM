@@ -1,6 +1,6 @@
 # Yayın hazırlığı
 
-Bu yazı, Abonem’i canlıya almadan önce senin yapman gereken işleri anlatır. Production veritabanını ben açmadım. Vercel’e henüz yükleme yok; o iş Faz 20.
+Bu yazı, Abonem’i canlıya almadan önce senin yapman gereken işleri anlatır. Production veritabanını ben açmadım. Vercel’e henüz yükleme yok; o iş Faz 24.
 
 Şifre, anahtar veya bağlantı adresi buraya yazılmaz.
 
@@ -75,4 +75,4 @@ Kendi bilgisayarında, production bağlantısı yalnızca o anki komutta olsun. 
 - Premium sayfasında demo düğmesi yok mu?
 - Çıkış yapınca ana sayfa giriş istiyor mu?
 
-Canlıya alma adımları Faz 20’dedir.
+Canlıya alma adımları Faz 24’tedir.

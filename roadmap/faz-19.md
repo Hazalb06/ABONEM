@@ -10,7 +10,7 @@
 Fonksiyonel ve uç durum testlerini tamamlamak, production build hatalarını gidermek, ortam değişkenlerini ve veritabanı geçişlerini canlıya hazır hâle getirmek.
 
 ## 🚫 Kapsam dışı
-Sunucuya yükleme (Faz 20).
+Sunucuya yükleme (Faz 24).
 
 ## ✅ Yapılacaklar (TODO)
 

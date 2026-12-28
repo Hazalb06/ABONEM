@@ -163,7 +163,13 @@ export async function ReportView({
           {t("Çok fazla deneme, 1 dakika sonra tekrar dene")}
         </p>
       ) : null}
-      {data.fallback ? (
+      {data.aiCommentPremiumOnly ? (
+        <p className="text-sm text-pretty print:hidden">
+          {t(
+            "Bu ayın ücretsiz yapay zekâ yorumu kullanıldı. Yeni yorum Premium ile açılır.",
+          )}
+        </p>
+      ) : data.fallback ? (
         <p className="text-sm text-pretty print:hidden">
           {t(
             "Yapay zekâ şu an kullanılamıyor. Rakamlar ve kural tabanlı öneriler gösteriliyor.",

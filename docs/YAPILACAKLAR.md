@@ -60,40 +60,24 @@ Hazal'ın istekleri ve fikirleri (23.12.2026). Her madde, yanında yazan fazda y
 - [x] Her hazır servis için ayrı iptal adımları ve doğrudan iptal sayfası (24 serviste doğrulanmış iptal adresi yok)
 - [ ] Fiyatı doğrulanamayan planların fiyatlarını tamamlama (380 planın fiyatı hâlâ boş)
 
-## Faz 20: Yayın
+## Faz 20: Ücretsiz sürümü genişletme
 
-- [ ] Vercel'e çıkarma; böylece başkaları da (ör. yurt dışındaki aile) kullanabilir
+Hazal'ın kararı (27.12.2026): Önce insanlar uygulamayı kullansın, Premium'a sonra ağırlık verilir.
 
-## Sonraya
+- [x] 5 abonelik sınırını tamamen kaldırma (Faz 14'teki sınırın yerine geçer)
+- [x] Bütçe uyarıları herkese açık (şu an Premium)
+- [x] Excel'e aktarma herkese açık (şu an Premium)
+- [x] Ortak abonelik herkese açık (şu an Premium)
+- [x] Aylık sade rapor: yalnızca rakamlar
+- [x] Ayda bir tane yapay zekâ rapor yorumu; fazlası Premium
+- [x] Yapay zekâ önerileri Premium kalır
+- [x] Asistan ve senaryo Premium kalır
+- [x] Premium sayfası ve karşılaştırma tablosu yeni duruma göre düzelir
+- [x] Ödeme gününden önce hatırlatma (şu an ücretsiz, öyle kalacak)
 
-- [ ] Ülkeye göre farklı hazır fiyatlar
-- [ ] Maaşa göre hesap: "Bu abonelik ayda şu kadar saatlik emeğine mal oluyor" (bütçe bölümüne ek). Hazal: en son eklenecek
+## Faz 21: Her düzenli ödeme
 
-## En son: ücretsiz sürümü genişletme
-
-Hazal'ın kararı (27.12.2026): Önce insanlar uygulamayı kullansın, Premium'a sonra ağırlık verilir. Bu listedeki her şey ücretsiz olacak. Fazlar bitince yapılır.
-
-- [ ] 5 abonelik sınırını tamamen kaldırma (Faz 14'teki sınırın yerine geçer)
-- [ ] Bütçe uyarıları (şu an Premium)
-- [ ] Excel'e aktarma (şu an Premium)
-- [ ] Ayda bir sade rapor: yalnızca rakamlar, yapay zekâ yorumu yok
-- [ ] Ayda bir tane yapay zekâ yorumu; fazlası Premium
-- [ ] Ödeme gününden önce hatırlatma (şu an ücretsiz, öyle kalacak)
-- [ ] Ücretsiz deneme bitmeden bir gün önce uyarı (şu an ücretsiz; Bekçi kedi "Yarın para çekecekler" diye söylesin)
-- [ ] "Bu yıl aboneliklere ne kadar verdin": büyük sayı ve "Bu parayla bir uçak bileti alırdın" gibi karşılaştırma
-- [ ] Bekçi kedi ayda bir sorar: "Bu ay Netflix'i hiç açtın mı?" Cevap hayırsa "boşa giden para" gösterilir
-- [ ] Rozetler (ör. bir aboneliği iptal edince "Para Avcısı")
-- [ ] Arkadaşını davet edene bir ay Premium hediye
-- [ ] Ortak aboneliği bölme: kişi başı düşen tutar (paylaşım şu an Premium)
-- [ ] Yıllık mı, aylık mı hesabı: "Yıllık alsan şu kadar tasarruf edersin"
-- [ ] Zam uyarısına yıllık farkı ekleme: "Spotify zamlandı, yılda şu kadar fazla ödeyeceksin" ("fiyat değişti" bildirimi zaten var)
-- [ ] Yıl sonu özeti: aralıkta renkli kartlarla ("Yılın aboneliği" sayfası buna dönüşür)
-- [ ] Ana ekran widget'ı: telefonu açınca bu ayki toplam görünür (telefon uygulamasıyla birlikte yapılır)
-- [ ] Harcama hedefi: "Ayda 500 lirayı geçmesin"; yaklaşınca Bekçi kedi uyarır (aylık bütçe alanı zaten var, onun üstüne kurulur)
-- [ ] Aboneliği dondurma notu: "Yazın Netflix'e ara veriyorum" (duraklatma durumu zaten var; not ve geri dönüş tarihi eklenir)
-- [ ] Para birimi çevirici: dolar veya euro ile ödenenin lira karşılığı (toplamlarda çevirme zaten var; abonelikte de açıkça gösterilir)
-- [ ] Kart takibi: hangi abonelik hangi karttan çekiliyor. Kart değişince veya süresi dolunca Bekçi kedi "Şu üç abonelik bu karttan çekiliyordu" diye uyarır. Kart numarası istenmez; yalnızca karta verilen ad ve son kullanma ayı
-- [ ] Her düzenli ödeme: yalnızca uygulama abonelikleri değil, hayattaki bütün düzenli ödemeler eklenebilsin. Her ay değişen tutar ve taksit sayısı da girilebilsin. Hazır seçenekler (bir kısmı, ör. MACFit, Turkcell ve Superonline, listede zaten var):
+- [ ] Her düzenli ödeme: yalnızca uygulama abonelikleri değil, hayattaki bütün düzenli ödemeler eklenebilsin. Her ay değişen tutar ve taksit sayısı da girilebilsin. Uydurma fiyat yazılmaz. Hazır seçenekler (bir kısmı, ör. MACFit, Turkcell ve Superonline, listede zaten var):
   - Ev: kira, aidat, elektrik, su, doğal gaz, internet, ev telefonu, damacana su, temizlik, güvenlik/alarm
   - Telefon ve TV: cep telefonu faturası, ek paket, uydu/kablo TV, telefon taksiti
   - Ulaşım: aylık akbil/öğrenci kartı, HGS/OGS yüklemesi, otopark, servis, araç kiralama, scooter üyeliği
@@ -107,7 +91,35 @@ Hazal'ın kararı (27.12.2026): Önce insanlar uygulamayı kullansın, Premium'a
   - Üyelik ve bağış: dernek, kulüp, taraftar kartı, meslek odası, düzenli bağış
   - İş ve site: alan adı, sunucu, ortak çalışma alanı, muhasebeci
   - Listede yoksa: kendi adıyla ekleme
+- [ ] Son taksitten sonra ödeme beklenmesin; toplam, takvim, bütçe ve hatırlatmalar buna uysun
 
-## Fazlardan sonra: telefon uygulaması
+## Faz 22: Kart takibi ve hesaplar
 
+- [ ] Kart takibi: hangi abonelik hangi karttan çekiliyor. Kart değişince veya süresi dolunca bağlı abonelikler gösterilir. Kart numarası istenmez; yalnızca karta verilen ad ve son kullanma ayı. Kart numarasına benzeyen giriş reddedilir
+- [ ] Harcama hedefi: "Ayda 500 lirayı geçmesin"; yaklaşınca uyarı (aylık bütçe alanı zaten var, onun üstüne kurulur)
+- [ ] Aboneliği dondurma notu: "Yazın Netflix'e ara veriyorum" (duraklatma durumu zaten var; not ve geri dönüş tarihi eklenir)
+- [ ] Yıllık mı, aylık mı hesabı: "Yıllık alsan şu kadar tasarruf edersin"
+- [ ] Zam uyarısına yıllık farkı ekleme: "Spotify zamlandı, yılda şu kadar fazla ödeyeceksin" ("fiyat değişti" bildirimi zaten var)
+- [ ] Para birimi çevirici: dolar veya euro ile ödenenin lira karşılığı (toplamlarda çevirme zaten var; abonelikte de açıkça gösterilir)
+- [ ] Ortak abonelikte kişi başı düşen tutar
+
+## Faz 23: Bekçi kedi, rozetler ve davet
+
+- [ ] Ücretsiz deneme bitmeden bir gün önce uyarı (şu an ücretsiz; Bekçi kedi "Yarın para çekecekler" diye söylesin)
+- [ ] Bekçi kedi ayda bir sorar: "Bu ay Netflix'i hiç açtın mı?" Cevap hayırsa "boşa giden para" gösterilir
+- [ ] "Bu yıl aboneliklere ne kadar verdin": büyük sayı. Uydurma kesin fiyatla karşılaştırma yapılmaz
+- [ ] Rozetler (ör. bir aboneliği iptal edince "Para Avcısı")
+- [ ] Yıl sonu özeti: aralıkta renkli kartlarla ("Yılın aboneliği" sayfası buna dönüşür)
+- [ ] Arkadaşını davet edene bir ay Premium hediye; davet edilen e-postasını doğrulayınca. Aynı kişi bir kez sayılır, kendini davet edemez. Ödemeli Premium'da süre uzar; provider ve ödeme bilgileri ezilmez
+- [ ] Maaşa göre hesap: "Bu abonelik ayda şu kadar saatlik emeğine mal oluyor". Maaş isteğe bağlı ve silinebilir
+
+## Faz 24: Yayın
+
+- [ ] Vercel'e çıkarma; böylece başkaları da (ör. yurt dışındaki aile) kullanabilir
+- [ ] Eski `faz-20-canli-yayin` dalındaki yayın commit'i bu faza alınır
+
+## Kapsam dışı
+
+- [ ] Ülkeye göre farklı hazır fiyatlar
+- [ ] Ana ekran widget'ı: telefonu açınca bu ayki toplam görünür (telefon uygulamasıyla birlikte yapılır)
 - [ ] Abonem hem web sitesi hem gerçek telefon uygulaması olacak (Hazal'ın kararı, 27.12.2026). Öneri: mevcut site Capacitor ile uygulamaya çevrilir, baştan yazılmaz

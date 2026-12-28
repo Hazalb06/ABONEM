@@ -911,5 +911,10 @@
   "Telefon bildirimlerini aç": "Включить уведомления на телефоне",
   "Telefon bildirimini açarsan cihazının bildirim adresi saklanır. Hatırlatma, tarayıcının bildirim servisi (Google, Apple, Mozilla veya Microsoft) üzerinden şifreli gider. Bildirimi kapatınca ya da çıkış yapınca bu adres silinir.": "Если включить уведомления на телефоне, сохраняется адрес уведомлений вашего устройства. Напоминания отправляются в зашифрованном виде через службу уведомлений браузера (Google, Apple, Mozilla или Microsoft). Адрес удаляется, когда вы отключаете уведомления или выходите из аккаунта.",
   "Çok fazla deneme, 1 dakika sonra tekrar dene": "Слишком много попыток, попробуй через 1 минуту",
-  "Yalnızca zorunlu çerezler kullanılır: oturum ve dil tercihi. Reklam veya izleme çerezi yoktur. Oturum çerezi httpOnly olur; tarayıcı betikleri bu çerezi okuyamaz. Tema tercihi tarayıcıda saklanır.": "Используются только обязательные cookie: сессия и язык. Рекламных или следящих cookie нет. Cookie сессии httpOnly, скрипты браузера его не читают. Тема хранится в браузере."
+  "Yalnızca zorunlu çerezler kullanılır: oturum ve dil tercihi. Reklam veya izleme çerezi yoktur. Oturum çerezi httpOnly olur; tarayıcı betikleri bu çerezi okuyamaz. Tema tercihi tarayıcıda saklanır.": "Используются только обязательные cookie: сессия и язык. Рекламных или следящих cookie нет. Cookie сессии httpOnly, скрипты браузера его не читают. Тема хранится в браузере.",
+  "Aylık sade rapor": "Простой месячный отчёт",
+  "Yapay zekâ rapor yorumu": "Комментарий ИИ к отчёту",
+  "Ayda bir": "Раз в месяц",
+  "Asistan": "Помощник",
+  "Bu ayın ücretsiz yapay zekâ yorumu kullanıldı. Yeni yorum Premium ile açılır.": "Бесплатный комментарий ИИ за этот месяц уже использован. Новый комментарий открывается с Premium."
 }

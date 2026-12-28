@@ -4,9 +4,8 @@ import {
   billingStartForPurchase,
   canAddCountedSubscription,
   canStartPaidCheckout,
-  countsTowardFreeLimit,
+  canUseFreeAiReportComment,
   featureAllowed,
-  FREE_SUBSCRIPTION_LIMIT,
   iyzicoAmountToMinor,
   isAllowedPaymentPageUrl,
   isPaidPremiumActive,
@@ -68,7 +67,11 @@ describe("plan süresi", () => {
     expect(featureAllowed(active, "shared", now)).toBe(true);
     expect(isPremiumActive(expired, now)).toBe(false);
     expect(shouldExpirePlan(expired, now)).toBe(true);
-    expect(featureAllowed(expired, "budget_alerts", now)).toBe(false);
+    expect(featureAllowed(expired, "budget_alerts", now)).toBe(true);
+    expect(featureAllowed(expired, "export", now)).toBe(true);
+    expect(featureAllowed(expired, "shared", now)).toBe(true);
+    expect(featureAllowed(expired, "ai_suggestions", now)).toBe(false);
+    expect(featureAllowed(expired, "ai_report", now)).toBe(false);
   });
 
   it("deneme 7 gün sürer", () => {
@@ -96,57 +99,22 @@ describe("ödeme sayfası", () => {
   });
 });
 
-describe("ücretsiz abonelik sınırı", () => {
-  it("sınır 5'tir ve iptal edilenler sayılmaz", () => {
-    expect(FREE_SUBSCRIPTION_LIMIT).toBe(5);
-    expect(countsTowardFreeLimit("ACTIVE")).toBe(true);
-    expect(countsTowardFreeLimit("TRIAL")).toBe(true);
-    expect(countsTowardFreeLimit("PAUSED")).toBe(true);
-    expect(countsTowardFreeLimit("CANCELLED")).toBe(false);
-  });
-
-  it("5 kayıttan sonra yenisini ve yeniden açmayı keser", () => {
+describe("ücretsiz abonelik", () => {
+  it("sayı sınırı yoktur", () => {
     expect(
       canAddCountedSubscription({ premiumActive: false, countedCount: 4 }),
     ).toBe(true);
     expect(
       canAddCountedSubscription({ premiumActive: false, countedCount: 5 }),
-    ).toBe(false);
+    ).toBe(true);
     expect(
-      canAddCountedSubscription({ premiumActive: false, countedCount: 6 }),
-    ).toBe(false);
-    expect(
-      canAddCountedSubscription({ premiumActive: true, countedCount: 12 }),
+      canAddCountedSubscription({ premiumActive: false, countedCount: 12 }),
     ).toBe(true);
   });
 
-  it("kilit altında iki eşzamanlı ekleme sınırı aşamaz", async () => {
-    let counted = 4;
-    let chain = Promise.resolve();
-
-    async function tryAdd(): Promise<boolean> {
-      const run = chain.then(() => {
-        if (
-          !canAddCountedSubscription({
-            premiumActive: false,
-            countedCount: counted,
-          })
-        ) {
-          return false;
-        }
-        counted += 1;
-        return true;
-      });
-      chain = run.then(
-        () => undefined,
-        () => undefined,
-      );
-      return run;
-    }
-
-    const results = await Promise.all([tryAdd(), tryAdd()]);
-    expect(results.filter(Boolean)).toHaveLength(1);
-    expect(counted).toBe(5);
+  it("ayda bir ücretsiz rapor yorumu vardır", () => {
+    expect(canUseFreeAiReportComment(0)).toBe(true);
+    expect(canUseFreeAiReportComment(1)).toBe(false);
   });
 });
 

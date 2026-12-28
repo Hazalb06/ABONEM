@@ -44,9 +44,9 @@ Node.js 24 LTS · Next.js 16 (React 19) · TypeScript 5.9 · Tailwind CSS 4 · s
 
 Geliştirme Cursor ile, her faz ayrı bir yapay zekâ sohbetinde yürütülür. Kurallar `.cursor/rules/` içindedir.
 
-## Yol haritası (20 faz)
+## Yol haritası (24 faz)
 
-Genel bakış: [`roadmap/ROADMAP.md`](roadmap/ROADMAP.md) · Her faz ayrı dosyada: `roadmap/faz-01.md` … `roadmap/faz-20.md`
+Genel bakış: [`roadmap/ROADMAP.md`](roadmap/ROADMAP.md) · Her faz ayrı dosyada: `roadmap/faz-01.md` … `roadmap/faz-24.md`
 
 Her fazda 4 ilke önceliklidir: **(i) Güvenlik · (ii) Performans ve Hız · (iii) Kullanıcı Deneyimi (UX) · (iv) Front-End Tasarım Kalitesi.**
 
@@ -61,8 +61,8 @@ ABONEM/
 │   ├── C_ASAMASI_KONTROL.md # C aşaması kontrol listesi
 │   └── IMZA_TAKIP.md       # Faz takip ve kanıt tablosu
 ├── roadmap/
-│   ├── ROADMAP.md          # 20 fazın genel listesi
-│   └── faz-01.md … faz-20.md
+│   ├── ROADMAP.md          # 24 fazın genel listesi
+│   └── faz-01.md … faz-24.md
 ├── src/
 │   ├── app/                # Sayfalar
 │   ├── components/ui/      # Temel bileşenler

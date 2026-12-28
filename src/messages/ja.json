@@ -911,5 +911,10 @@
   "Telefon bildirimlerini aç": "スマホ通知をオンにする",
   "Telefon bildirimini açarsan cihazının bildirim adresi saklanır. Hatırlatma, tarayıcının bildirim servisi (Google, Apple, Mozilla veya Microsoft) üzerinden şifreli gider. Bildirimi kapatınca ya da çıkış yapınca bu adres silinir.": "スマホ通知をオンにすると、端末の通知先アドレスが保存されます。リマインダーはブラウザの通知サービス（Google、Apple、Mozilla、Microsoft）を通じて暗号化して送信されます。通知をオフにするかログアウトすると、このアドレスは削除されます。",
   "Çok fazla deneme, 1 dakika sonra tekrar dene": "試行回数が多すぎます。1分後にもう一度お試しください",
-  "Yalnızca zorunlu çerezler kullanılır: oturum ve dil tercihi. Reklam veya izleme çerezi yoktur. Oturum çerezi httpOnly olur; tarayıcı betikleri bu çerezi okuyamaz. Tema tercihi tarayıcıda saklanır.": "必須のCookieだけを使います。セッションと言語の設定です。広告や追跡のCookieはありません。セッションCookieはhttpOnlyなので、ブラウザのスクリプトは読めません。テーマはブラウザに保存されます。"
+  "Yalnızca zorunlu çerezler kullanılır: oturum ve dil tercihi. Reklam veya izleme çerezi yoktur. Oturum çerezi httpOnly olur; tarayıcı betikleri bu çerezi okuyamaz. Tema tercihi tarayıcıda saklanır.": "必須のCookieだけを使います。セッションと言語の設定です。広告や追跡のCookieはありません。セッションCookieはhttpOnlyなので、ブラウザのスクリプトは読めません。テーマはブラウザに保存されます。",
+  "Aylık sade rapor": "シンプルな月次レポート",
+  "Yapay zekâ rapor yorumu": "AIレポートコメント",
+  "Ayda bir": "月に1回",
+  "Asistan": "アシスタント",
+  "Bu ayın ücretsiz yapay zekâ yorumu kullanıldı. Yeni yorum Premium ile açılır.": "今月の無料AIコメントは使用済みです。新しいコメントはPremiumで開けます。"
 }

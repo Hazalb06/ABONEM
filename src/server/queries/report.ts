@@ -34,6 +34,12 @@ import { getUserFxRates, type UserFxSnapshot } from "@/server/queries/fx";
 import { loadPortfolio } from "@/server/queries/portfolio";
 import { getUserSettings } from "@/server/queries/settings";
 import { getLocale, getT } from "@/server/i18n";
+import {
+  completeFreeAiReportComment,
+  hasUsedFreeAiReportComment,
+  releaseFreeAiReportComment,
+  reserveFreeAiReportComment,
+} from "@/server/report-quota";
 
 export type MonthlyReportPageData = {
   rates: UserFxSnapshot;
@@ -49,6 +55,7 @@ export type MonthlyReportPageData = {
   rateLimited: boolean;
   countOwnShareOnly: boolean;
   hasSubscriptions: boolean;
+  aiCommentPremiumOnly: boolean;
 };
 
 export type YearReportPageData = {
@@ -114,6 +121,7 @@ export async function getMonthlyReportPageData(
   userId: string,
   monthKey: string,
   now: Date = new Date(),
+  premiumAi = false,
 ): Promise<MonthlyReportPageData> {
   const [portfolio, rates, locale, t] = await Promise.all([
     loadPortfolio(userId, now),
@@ -148,6 +156,7 @@ export async function getMonthlyReportPageData(
     hasSubscriptions: portfolio.items.length > 0,
     quotaExceeded: false,
     rateLimited: false,
+    aiCommentPremiumOnly: false,
   };
   const ruleSummary = ruleReportComments(
     numbers.health,
@@ -173,6 +182,7 @@ export async function getMonthlyReportPageData(
       health,
       source: stored?.source ?? "rules",
       fallback: false,
+      aiCommentPremiumOnly: false,
     };
   }
 
@@ -183,6 +193,7 @@ export async function getMonthlyReportPageData(
       health: numbers.health,
       source: "rules",
       fallback: false,
+      aiCommentPremiumOnly: false,
     };
   }
 
@@ -191,6 +202,8 @@ export async function getMonthlyReportPageData(
   let comments = stored?.source === "ai" ? stored.comments : null;
   let quotaExceeded = false;
   let rateLimited = false;
+  let reservedFreeComment = false;
+  let aiCommentPremiumOnly = false;
 
   if (comments && stored) {
     // Karar değiştiyse eski yorum artık geçerli değildir.
@@ -218,10 +231,37 @@ export async function getMonthlyReportPageData(
         portfolio.items.map((item) => [item.id, item.catalogPlan ?? ""]),
       ),
     });
-    const result = await requestComments(userId, payload, now);
-    comments = result.comments;
-    quotaExceeded = result.quotaExceeded;
-    rateLimited = result.rateLimited;
+
+    let allowAi = premiumAi;
+    if (!premiumAi && isAiConfigured() && payload.subscriptions.length > 0) {
+      reservedFreeComment = await reserveFreeAiReportComment(
+        userId,
+        monthKey,
+        now,
+      );
+      allowAi = reservedFreeComment;
+      if (!reservedFreeComment) {
+        aiCommentPremiumOnly = await hasUsedFreeAiReportComment(
+          userId,
+          monthKey,
+        );
+      }
+    }
+
+    if (allowAi) {
+      const result = await requestComments(userId, payload, now);
+      comments = result.comments;
+      quotaExceeded = result.quotaExceeded;
+      rateLimited = result.rateLimited;
+    }
+
+    if (reservedFreeComment) {
+      if (comments) {
+        await completeFreeAiReportComment(userId, monthKey);
+      } else {
+        await releaseFreeAiReportComment(userId, monthKey);
+      }
+    }
   }
 
   const source = comments ? "ai" : "rules";
@@ -259,6 +299,7 @@ export async function getMonthlyReportPageData(
     fallback: source !== "ai",
     quotaExceeded,
     rateLimited,
+    aiCommentPremiumOnly,
   };
 }
 

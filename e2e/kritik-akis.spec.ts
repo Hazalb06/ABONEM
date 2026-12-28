@@ -35,6 +35,8 @@ test("kayıt, abonelik, toplam, check-in, kâr/zarar ve çıkış", async ({
   await expect(page.getByRole("heading", { name: "Kâr/zarar" })).toBeVisible();
 
   await page.goto("/rapor");
+  await expect(page.getByRole("heading", { name: "Tasarruf raporu" })).toBeVisible();
+  await page.goto("/rapor/asistan");
   await expect(page.getByText("Premium ile aç", { exact: true })).toBeVisible();
 
   mkdirSync("docs/ekran-goruntuleri", { recursive: true });

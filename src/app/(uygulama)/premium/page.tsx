@@ -22,13 +22,16 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const rows = [
-  { label: "Abonelik sayısı", free: "5 abonelik", premium: "Sınırsız" },
-  { label: "Abonelik ekleme ve takip", free: true, premium: true },
-  { label: "Paylaşılan abonelik", free: false, premium: true },
-  { label: "Bütçe uyarıları", free: false, premium: true },
-  { label: "Yapay zekâ önerileri", free: false, premium: true },
-  { label: "Tasarruf raporu", free: false, premium: true },
-  { label: "Dışa aktarma", free: false, premium: true },
+  { label: "Abonelik sayısı", free: "Sınırsız", premium: "Sınırsız" },
+  { label: "Abonelik ekleme ve takip", free: "Var", premium: "Var" },
+  { label: "Paylaşılan abonelik", free: "Var", premium: "Var" },
+  { label: "Bütçe uyarıları", free: "Var", premium: "Var" },
+  { label: "Dışa aktarma", free: "Var", premium: "Var" },
+  { label: "Aylık sade rapor", free: "Var", premium: "Var" },
+  { label: "Yapay zekâ rapor yorumu", free: "Ayda bir", premium: "Sınırsız" },
+  { label: "Yapay zekâ önerileri", free: "Yok", premium: "Var" },
+  { label: "Asistan", free: "Yok", premium: "Var" },
+  { label: "Ne olurdu?", free: "Yok", premium: "Var" },
 ] as const;
 
 async function PremiumContent() {
@@ -85,25 +88,9 @@ async function PremiumContent() {
             <tbody>
               {rows.map((row) => (
                 <tr key={row.label} className="border-border border-b">
-                  <td className="py-2 pr-3">
-                    {row.label === "Abonelik sayısı"
-                      ? t("Abonelik sayısı")
-                      : t(row.label)}
-                  </td>
-                  <td className="py-2 pr-3">
-                    {row.free === "5 abonelik"
-                      ? t("5 abonelik")
-                      : row.free
-                        ? t("Var")
-                        : t("Yok")}
-                  </td>
-                  <td className="py-2">
-                    {row.premium === "Sınırsız"
-                      ? t("Sınırsız")
-                      : row.premium
-                        ? t("Var")
-                        : t("Yok")}
-                  </td>
+                  <td className="py-2 pr-3">{t(row.label)}</td>
+                  <td className="py-2 pr-3">{t(row.free)}</td>
+                  <td className="py-2">{t(row.premium)}</td>
                 </tr>
               ))}
             </tbody>

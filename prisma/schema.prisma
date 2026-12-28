@@ -80,6 +80,11 @@ enum BillingInterval {
   YEARLY
 }
 
+enum AiReportCommentStatus {
+  PENDING
+  USED
+}
+
 enum CheckoutStatus {
   PENDING
   SUCCESS
@@ -283,6 +288,19 @@ model AiInsight {
   @@index([userId])
 }
 
+model AiReportCommentCredit {
+  id        String                 @id @default(cuid())
+  userId    String
+  user      User                   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  monthKey  String
+  status    AiReportCommentStatus  @default(PENDING)
+  createdAt DateTime               @default(now())
+  updatedAt DateTime               @updatedAt
+
+  @@unique([userId, monthKey])
+  @@index([userId])
+}
+
 model UserPlan {
   id                String           @id @default(cuid())
   userId            String           @unique
@@ -334,6 +352,7 @@ model User {
   settings         UserSettings?
   notifications    Notification[]
   aiInsights       AiInsight[]
+  aiReportCommentCredits AiReportCommentCredit[]
   plan             UserPlan?
   paymentCheckouts PaymentCheckout[]
   pushSubscriptions PushSubscription[]
