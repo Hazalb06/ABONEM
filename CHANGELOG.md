@@ -2,6 +2,11 @@
 
 Her faz bitince buraya bir kayıt eklenir. En yeni kayıt en üstte.
 
+## Vercel yayın ayarları (29.12.2026)
+
+- Vercel yalnızca main dalını yayınlar
+- Yayın sırasında veritabanı uykudaysa migration birkaç kez yeniden denenir
+
 ## Son kontrol ve güvenlik (29.12.2026)
 
 - Hız sınırı ve yapay zekâ kotası Upstash yoksa PostgreSQL'de kalıcı tutulur
