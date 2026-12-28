@@ -136,6 +136,11 @@ describe("looksLikePaymentCard", () => {
   it("etiketi kart sanmaz", () => {
     expect(looksLikePaymentCard("Kredi kartı")).toBe(false);
   });
+
+  it("boşluklu ve tireli kart numarasını tanır", () => {
+    expect(looksLikePaymentCard("4111 1111 1111 1111")).toBe(true);
+    expect(looksLikePaymentCard("4111-1111-1111-1111")).toBe(true);
+  });
 });
 
 describe("subscriptionNameKey", () => {

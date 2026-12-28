@@ -68,7 +68,7 @@ export async function runReminderJob(now: Date = new Date()): Promise<{
 
   const rows = await prisma.subscription.findMany({
     where: {
-      status: { in: ["ACTIVE", "TRIAL"] },
+      status: { in: ["ACTIVE", "TRIAL", "PAUSED"] },
     },
     select: {
       id: true,
@@ -85,6 +85,8 @@ export async function runReminderJob(now: Date = new Date()): Promise<{
       autoRenew: true,
       installmentCount: true,
       installmentPaid: true,
+      resumeDate: true,
+      pauseNote: true,
       amountKind: true,
       service: { select: { name: true } },
       monthlyAmounts: { select: { monthKey: true, amountMinor: true } },
@@ -157,6 +159,8 @@ export async function runReminderJob(now: Date = new Date()): Promise<{
       autoRenew: row.autoRenew,
       installmentCount: row.installmentCount,
       installmentPaid: row.installmentPaid,
+      resumeDate: row.resumeDate,
+      pauseNote: row.pauseNote,
     });
     byUser.set(row.userId, current);
   }

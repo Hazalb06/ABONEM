@@ -52,6 +52,7 @@ type AddSubscriptionWizardProps = {
   currentMonthlyMinor: number;
   rates: FxRates;
   budgetAlertsEnabled: boolean;
+  cards: { id: string; name: string }[];
 };
 
 function todayIso(): string {
@@ -65,6 +66,7 @@ function emptyDetails(defaultCurrency: CurrencyCode): SubscriptionDetailsValue {
     billingCycle: "MONTHLY",
     currency: defaultCurrency,
     paymentLabel: "Kredi kartı",
+    paymentCardId: "",
     notes: "",
     autoRenew: true,
     isTrial: false,
@@ -108,6 +110,7 @@ function WizardForm({
   currentMonthlyMinor,
   rates,
   budgetAlertsEnabled,
+  cards,
 }: AddSubscriptionWizardProps) {
   const t = useT();
   const router = useRouter();
@@ -300,6 +303,7 @@ function WizardForm({
       nextRenewalDate: details.nextRenewalDate,
       autoRenew: details.autoRenew,
       paymentLabel: details.paymentLabel,
+      paymentCardId: details.paymentCardId || null,
       notes: details.notes,
       isTrial: details.isTrial,
       trialEndsAt: details.trialEndsAt,
@@ -604,6 +608,7 @@ function WizardForm({
             value={details}
             onChange={setDetails}
             showPlanPrice
+            cards={cards}
           />
           {budgetAlertsEnabled ? (
             <BudgetAddWarning

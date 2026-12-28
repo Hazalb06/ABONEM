@@ -88,6 +88,24 @@ describe("collectDueReminders", () => {
     expect(due[0]?.type).toBe("renewal");
   });
 
+  it("dönüş tarihi gelince duran aboneliği kendiliğinden başlatmadan hatırlatır", () => {
+    const due = collectDueReminders({
+      subscriptions: [
+        sub({
+          id: "paused",
+          status: "PAUSED",
+          resumeDate: parseIsoDateUtc("2026-12-22")!,
+        }),
+      ],
+      reminderDaysBefore: 1,
+      notifyRenewals: true,
+      now,
+    });
+    expect(due).toHaveLength(1);
+    expect(due[0]?.type).toBe("resume");
+    expect(due[0]?.title).toContain("dönüş tarihi");
+  });
+
   it("bildirimleri kapatan kullanıcıya kayıt üretmez", () => {
     const due = collectDueReminders({
       subscriptions: [sub({ id: "sub_1" })],

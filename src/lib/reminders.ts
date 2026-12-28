@@ -18,6 +18,7 @@ export const NOTIFICATION_TYPES = {
   renewal: "renewal",
   trial3: "trial_3",
   trial1: "trial_1",
+  resume: "resume",
 } as const;
 
 export type NotificationType =
@@ -39,6 +40,8 @@ export type ReminderSubscription = {
   autoRenew: boolean;
   installmentCount?: number | null;
   installmentPaid?: number;
+  resumeDate?: Date | null;
+  pauseNote?: string | null;
 };
 
 export type DueReminder = {
@@ -114,7 +117,7 @@ export function reminderCopy(options: {
   priceMinor: number;
   currency: string;
   eventDate: Date;
-  kind: "renewal" | "trial";
+  kind: "renewal" | "trial" | "resume";
   now?: Date;
   t?: Translator;
 }): { title: string; body: string } {
@@ -122,6 +125,17 @@ export function reminderCopy(options: {
   const name = t(options.name);
   const when = formatRelative(options.eventDate, options.now, t.locale);
   const amount = formatMoney(options.priceMinor, options.currency, t.locale);
+
+  if (options.kind === "resume") {
+    const title = t("{ad} için dönüş tarihi geldi", { ad: name });
+    return {
+      title,
+      body: t(
+        "{ad} hâlâ duruyor. Devam ettirmek istersen aboneliği açıp kendin başlat.",
+        { ad: name },
+      ),
+    };
+  }
 
   if (options.kind === "trial") {
     const title = t("{ad} denemesi {zaman} bitecek", { ad: name, zaman: when });
@@ -203,16 +217,44 @@ export function collectDueReminders(options: {
   now?: Date;
   t?: Translator;
 }): DueReminder[] {
-  if (!options.notifyRenewals) {
-    return [];
-  }
-
   const today = istanbulTodayUtc(options.now);
   const daysBefore = normalizeReminderDays(options.reminderDaysBefore);
   const windowEnd = addUtcDays(today, Math.max(daysBefore, 3));
   const due: DueReminder[] = [];
 
   for (const item of options.subscriptions) {
+    if (item.status === "PAUSED") {
+      if (!item.resumeDate) {
+        continue;
+      }
+      const resumeDay = utcDay(item.resumeDate);
+      if (resumeDay.getTime() > today.getTime()) {
+        continue;
+      }
+      const copy = reminderCopy({
+        name: item.name,
+        priceMinor: item.priceMinor,
+        currency: item.currency,
+        eventDate: resumeDay,
+        kind: "resume",
+        now: options.now,
+        t: options.t,
+      });
+      due.push({
+        subscriptionId: item.id,
+        type: NOTIFICATION_TYPES.resume,
+        scheduledFor: resumeDay,
+        eventDate: resumeDay,
+        title: copy.title,
+        body: copy.body,
+      });
+      continue;
+    }
+
+    if (!options.notifyRenewals) {
+      continue;
+    }
+
     if (item.status !== "ACTIVE" && item.status !== "TRIAL") {
       continue;
     }

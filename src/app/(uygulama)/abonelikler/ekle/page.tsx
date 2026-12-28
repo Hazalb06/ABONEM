@@ -10,6 +10,7 @@ import { getDashboardData } from "@/server/queries/dashboard";
 import { getUserFxRates } from "@/server/queries/fx";
 import { getUserSettings } from "@/server/queries/settings";
 import { getOwnedServices } from "@/server/queries/subscription";
+import { listOwnedCardOptions } from "@/server/queries/cards";
 import { hasFeature } from "@/server/entitlements";
 import { requireUser } from "@/server/session";
 import { getT } from "@/server/i18n";
@@ -22,7 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
 async function AddSubscriptionContent() {
   const t = await getT();
   const user = await requireUser();
-  const [catalog, settings, owned, dashboard, rates, budgetAlerts] =
+  const [catalog, settings, owned, dashboard, rates, budgetAlerts, cards] =
     await Promise.all([
       getCatalog(),
       getUserSettings(user.id),
@@ -30,6 +31,7 @@ async function AddSubscriptionContent() {
       getDashboardData(user.id),
       getUserFxRates(user.id),
       hasFeature(user, "budget_alerts"),
+      listOwnedCardOptions(user.id),
     ]);
   const monthly = dashboardMonthlyTotal(dashboard.subscriptions, rates);
 
@@ -49,6 +51,7 @@ async function AddSubscriptionContent() {
         currentMonthlyMinor={monthly.totalMinor}
         rates={rates}
         budgetAlertsEnabled={budgetAlerts}
+        cards={cards}
       />
     </div>
   );

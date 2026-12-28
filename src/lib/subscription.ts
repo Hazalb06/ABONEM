@@ -107,7 +107,12 @@ export const CATEGORY_TONE_CLASS = {
 const cardLike = /(?:\d[ -]*?){13,19}/;
 
 export function looksLikePaymentCard(value: string): boolean {
-  return cardLike.test(value.replace(/\s+/g, " "));
+  const normalized = value.replace(/\s+/g, " ");
+  if (cardLike.test(normalized)) {
+    return true;
+  }
+  const digits = value.replace(/\D/g, "");
+  return digits.length >= 13 && digits.length <= 19;
 }
 
 export function parsePriceInput(input: string): number | null {
@@ -169,6 +174,13 @@ export const subscriptionWriteSchema = z
     nextRenewalDate: isoDateSchema.optional().or(z.literal("")),
     autoRenew: z.boolean(),
     paymentLabel: paymentLabelSchema,
+    paymentCardId: z
+      .string()
+      .trim()
+      .max(64)
+      .nullable()
+      .optional()
+      .or(z.literal("")),
     notes: notesSchema.default(""),
     isTrial: z.boolean(),
     trialEndsAt: isoDateSchema.optional().or(z.literal("")),

@@ -2,6 +2,23 @@
 
 Her faz bitince buraya bir kayıt eklenir. En yeni kayıt en üstte.
 
+## [Faz 22] Kontrol sonrası düzeltme (28.12.2026)
+
+- Yıllık/aylık tasarruf yalnızca aynı planın aylık ve yıllık hâlini karşılaştırır; dönem ekleri dışında ad aynı olmalıdır
+- Öğrenci, aile gibi farklı planlar ve adı ilgisiz tek plan eşleşmez; emin olunamazsa tasarruf gösterilmez
+
+## [Faz 22] Kart takibi ve hesaplar (28.12.2026)
+
+- Kart yalnızca ad ve son kullanma ayı ile kaydedilir; kart numarası, IBAN ve CVV istenmez
+- Boşluklu veya tireli kart numarası sunucuda reddedilir; mevcut ödeme etiketi durur
+- Kart silinince abonelikler silinmez, yalnızca kart bağı kalkar
+- Süresi dolmak üzere olan kartta bağlı ödemeler listelenir
+- Harcama hedefi mevcut aylık bütçenin üstüne kurulur; yaklaşınca uyarı çıkar
+- Dondurmada not ve dönüş tarihi sorulur; tarih gelince abonelik kendiliğinden başlamaz, hatırlatılır
+- Yıllık/aylık tasarruf yalnızca bilinen katalog fiyatlarıyla hesaplanır
+- Zam bildirimine yıllık fark eklendi
+- Dövizli abonelikte lira karşılığı ve ortak ödemede kişi başı tutar gösterilir
+
 ## [Faz 21] Kontrol sonrası düzeltmeler (28.12.2026)
 
 - Biten taksitin geçmiş ayları grafik ve raporda durur; yalnızca son taksitten sonrası sayılmaz

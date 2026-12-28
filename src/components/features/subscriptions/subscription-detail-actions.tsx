@@ -13,6 +13,9 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { PAUSE_NOTE_MAX_LENGTH } from "@/lib/card";
 import { deleteSubscription, setStatus } from "@/server/actions/subscription";
 import { useT } from "@/components/i18n-provider";
 
@@ -29,15 +32,19 @@ export function SubscriptionDetailActions({
   const router = useRouter();
   const [current, setCurrent] = useState(status);
   const [confirmOpen, setConfirmOpen] = useState(false);
+  const [pauseOpen, setPauseOpen] = useState(false);
+  const [pauseNote, setPauseNote] = useState("");
+  const [resumeDate, setResumeDate] = useState("");
   const [pending, setPending] = useState(false);
 
   async function changeStatus(
     next: "ACTIVE" | "PAUSED" | "CANCELLED",
     success: string,
+    pause?: { pauseNote: string; resumeDate: string },
   ) {
     const previous = current;
     setCurrent(next);
-    const result = await setStatus(id, next);
+    const result = await setStatus(id, next, pause);
     if (result.error) {
       setCurrent(previous);
       toast.error(t(result.error));
@@ -47,7 +54,18 @@ export function SubscriptionDetailActions({
     router.refresh();
   }
 
-  // Silme hemen yapılır; sayfa yenilense de kaybolmaz.
+  async function confirmPause() {
+    if (!resumeDate) {
+      toast.error(t("Dönüş tarihini takvimden seç."));
+      return;
+    }
+    setPauseOpen(false);
+    await changeStatus("PAUSED", "Abonelik durduruldu.", {
+      pauseNote,
+      resumeDate,
+    });
+  }
+
   async function confirmDelete() {
     setPending(true);
     const result = await deleteSubscription(id);
@@ -81,7 +99,7 @@ export function SubscriptionDetailActions({
         <Button
           type="button"
           variant="outline"
-          onClick={() => void changeStatus("PAUSED", "Abonelik durduruldu.")}
+          onClick={() => setPauseOpen(true)}
         >
           {t("Durdur")}
         </Button>
@@ -107,6 +125,54 @@ export function SubscriptionDetailActions({
       >
         {t("Sil")}
       </Button>
+
+      <Dialog open={pauseOpen} onOpenChange={setPauseOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>{t("Aboneliği dondur")}</DialogTitle>
+            <DialogDescription>
+              {t(
+                "Dönüş tarihi gelince kendiliğinden başlamaz. Sana hatırlatırız.",
+              )}
+            </DialogDescription>
+          </DialogHeader>
+          <div className="flex flex-col gap-3">
+            <div className="flex flex-col gap-2">
+              <Label htmlFor="dondurma-notu">{t("Dondurma notu")}</Label>
+              <textarea
+                id="dondurma-notu"
+                rows={3}
+                maxLength={PAUSE_NOTE_MAX_LENGTH}
+                value={pauseNote}
+                onChange={(event) => setPauseNote(event.target.value)}
+                placeholder={t("Örneğin: Yazın ara veriyorum")}
+                className="border-input focus-visible:border-ring focus-visible:ring-ring/50 w-full rounded-lg border bg-transparent px-3 py-2 text-base outline-none focus-visible:ring-3"
+              />
+            </div>
+            <div className="flex flex-col gap-2">
+              <Label htmlFor="donus-tarihi">{t("Dönüş tarihi")}</Label>
+              <Input
+                id="donus-tarihi"
+                type="date"
+                value={resumeDate}
+                onChange={(event) => setResumeDate(event.target.value)}
+              />
+            </div>
+          </div>
+          <DialogFooter>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => setPauseOpen(false)}
+            >
+              {t("Vazgeç")}
+            </Button>
+            <Button type="button" onClick={() => void confirmPause()}>
+              {t("Durdur")}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
 
       <Dialog open={confirmOpen} onOpenChange={setConfirmOpen}>
         <DialogContent>

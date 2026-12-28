@@ -8,6 +8,7 @@ import { getOwnedSubscription } from "@/server/queries/subscription";
 const protectedPrefixes = [
   "/panel",
   "/abonelikler",
+  "/kartlar",
   "/analiz",
   "/kar-zarar",
   "/takvim",

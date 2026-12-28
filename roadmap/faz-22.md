@@ -21,35 +21,35 @@ Ana ekran widget'ı, telefon uygulaması, ülkeye göre fiyatlar. Kart numarası
 
 ## ✅ Yapılacaklar (TODO)
 
-- [ ] `docs/YAPILACAKLAR.md` içindeki "Faz 22" maddelerini de yap ve orada işaretle
+- [x] `docs/YAPILACAKLAR.md` içindeki "Faz 22" maddelerini de yap ve orada işaretle
 
 ### Kart takibi
-- [ ] Kart takibi: yalnızca karta verilen ad ve son kullanma ayı
-- [ ] Kart numarasına benzeyen giriş reddedilsin
-- [ ] Kartın süresi dolarken bağlı abonelikler gösterilsin
+- [x] Kart takibi: yalnızca karta verilen ad ve son kullanma ayı
+- [x] Kart numarasına benzeyen giriş reddedilsin
+- [x] Kartın süresi dolarken bağlı abonelikler gösterilsin
 
 ### Hesaplar ve uyarılar
-- [ ] Harcama hedefi uyarısı
-- [ ] Dondurma notu ve dönüş tarihi
-- [ ] Yıllık/aylık tasarruf hesabı
-- [ ] Zam uyarısında yıllık fark
-- [ ] Dövizli abonelikte lira karşılığı
-- [ ] Ortak abonelikte kişi başı tutar
+- [x] Harcama hedefi uyarısı
+- [x] Dondurma notu ve dönüş tarihi
+- [x] Yıllık/aylık tasarruf hesabı
+- [x] Zam uyarısında yıllık fark
+- [x] Dövizli abonelikte lira karşılığı
+- [x] Ortak abonelikte kişi başı tutar
 
 ## 🔐 4 İlke Kontrolü
 | İlke | Bu fazdaki zorunluluk | ✓ |
 |---|---|---|
-| **(i) Güvenlik** | Kart numarası, IBAN ve CVV istenmez ve saklanmaz; kart adına benzeyen numara reddedilir; sorgular `userId` ile filtrelenir. | ☐ |
-| **(ii) Performans ve Hız** | Kart–abonelik bağları tek sorguda gelir; tasarruf ve kişi başı hesaplar saf fonksiyonlarda, kuruş tamsayısıyla yapılır. | ☐ |
-| **(iii) Kullanıcı Deneyimi (UX)** | Kart süresi dolmadan bağlı ödemeler görünür; harcama hedefine yaklaşınca sade uyarı çıkar; dondurmada dönüş tarihi sorulur. | ☐ |
-| **(iv) Front-End Tasarım Kalitesi** | Kart kartları ve uyarılar mevcut token ve bileşenlerle; 360 px, açık ve koyu tema kontrol edilir. | ☐ |
+| **(i) Güvenlik** | Kart numarası, IBAN ve CVV istenmez ve saklanmaz; kart adına benzeyen numara reddedilir; sorgular `userId` ile filtrelenir. | ☑ |
+| **(ii) Performans ve Hız** | Kart–abonelik bağları tek sorguda gelir; tasarruf ve kişi başı hesaplar saf fonksiyonlarda, kuruş tamsayısıyla yapılır. | ☑ |
+| **(iii) Kullanıcı Deneyimi (UX)** | Kart süresi dolmadan bağlı ödemeler görünür; harcama hedefine yaklaşınca sade uyarı çıkar; dondurmada dönüş tarihi sorulur. | ☑ |
+| **(iv) Front-End Tasarım Kalitesi** | Kart kartları ve uyarılar mevcut token ve bileşenlerle; 360 px, açık ve koyu tema kontrol edilir. | ☑ |
 
 ## 🧪 Kabul Kriterleri ve Testler
-- [ ] Kart yalnızca ad ve son kullanma ayı ile kaydedilir
-- [ ] Kart numarasına benzeyen giriş reddedilir
-- [ ] Süresi dolmak üzere olan kartta bağlı abonelikler listelenir
-- [ ] Harcama hedefi, dondurma notu/dönüş tarihi, yıllık-aylık tasarruf, zamdaki yıllık fark, döviz karşılığı ve kişi başı tutar görünür
-- [ ] Uç durumlar: başka kullanıcının kartı 404; geçmiş son kullanma ayı uyarı verir; 0 ₺ tasarruf hesabı bozulmaz; 360 px'te kart listesi taşmaz
+- [x] Kart yalnızca ad ve son kullanma ayı ile kaydedilir
+- [x] Kart numarasına benzeyen giriş reddedilir
+- [x] Süresi dolmak üzere olan kartta bağlı abonelikler listelenir
+- [x] Harcama hedefi, dondurma notu/dönüş tarihi, yıllık-aylık tasarruf, zamdaki yıllık fark, döviz karşılığı ve kişi başı tutar görünür
+- [x] Uç durumlar: başka kullanıcının kartı 404; geçmiş son kullanma ayı uyarı verir; 0 ₺ tasarruf hesabı bozulmaz; 360 px'te kart listesi taşmaz
 
 ## 🤖 Sohbet Başlangıç Promptu
 ```
@@ -61,8 +61,8 @@ Sonunda kabul kriterlerini tek tek doğrula ve bir commit mesajı öner.
 ```
 
 ## 🏁 Faz Sonu
-- [ ] Tüm TODO ve kabul kriterleri işaretlendi
-- [ ] `npm run lint && npm run typecheck && npm test && npm run build` hatasız
-- [ ] `CHANGELOG.md` güncellendi ve `docs/IMZA_TAKIP.md` faz kaydı dolduruldu
-- [ ] Commit + push: `git commit -m "feat(faz-22): kart takibi ve hesaplar"` → `dev` dalına Pull Request ile birleştir
-- [ ] **Çıktı:** Kart adı ve son kullanma takibi, harcama hedefi, dondurma, tasarruf ve kişi başı hesaplar.
+- [x] Tüm TODO ve kabul kriterleri işaretlendi
+- [x] `npm run lint && npm run typecheck && npm test && npm run build` hatasız
+- [x] `CHANGELOG.md` güncellendi ve `docs/IMZA_TAKIP.md` faz kaydı dolduruldu
+- [x] Commit + push: `git commit -m "feat(faz-22): kart takibi ve hesaplar"` → `dev` dalına Pull Request ile birleştir
+- [x] **Çıktı:** Kart adı ve son kullanma takibi, harcama hedefi, dondurma, tasarruf ve kişi başı hesaplar.

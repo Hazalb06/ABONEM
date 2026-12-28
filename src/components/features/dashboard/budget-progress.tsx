@@ -39,7 +39,7 @@ export function BudgetProgress({
     >
       <div className="flex flex-wrap items-end justify-between gap-2">
         <h2 id="butce-baslik" className="text-base font-medium">
-          {t("Aylık bütçe")}
+          {t("Harcama hedefi")}
         </h2>
         <p className="text-muted-foreground text-sm">
           <MoneyText amountMinor={spentMinor} /> /{" "}
@@ -76,9 +76,9 @@ export function BudgetProgress({
             yuzde: progress.percent,
           })}
           {level === "warning"
-            ? ` ${t("Bütçenin yüzde 80'ine yaklaştın.")}`
+            ? ` ${t("Harcama hedefine yaklaştın.")}`
             : null}
-          {level === "danger" ? ` ${t("Aylık bütçeni aştın.")}` : null}
+          {level === "danger" ? ` ${t("Harcama hedefini aştın.")}` : null}
         </span>
       </p>
     </section>

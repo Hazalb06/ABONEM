@@ -21,6 +21,7 @@ export type SubscriptionDetailsValue = {
   billingCycle: (typeof CYCLES)[number];
   currency: (typeof CURRENCIES)[number];
   paymentLabel: string;
+  paymentCardId: string;
   notes: string;
   autoRenew: boolean;
   isTrial: boolean;
@@ -34,10 +35,16 @@ export type SubscriptionDetailsValue = {
   installmentCurrent: string;
 };
 
+type CardOption = {
+  id: string;
+  name: string;
+};
+
 type SubscriptionFieldsProps = {
   value: SubscriptionDetailsValue;
   onChange: (next: SubscriptionDetailsValue) => void;
   showPlanPrice?: boolean;
+  cards?: CardOption[];
 };
 
 const selectClassName =
@@ -47,6 +54,7 @@ export function SubscriptionFields({
   value,
   onChange,
   showPlanPrice = false,
+  cards = [],
 }: SubscriptionFieldsProps) {
   const t = useT();
   const [editingCurrency, setEditingCurrency] = useState(false);
@@ -193,6 +201,26 @@ export function SubscriptionFields({
           {t(
             "Kart numarası istenmez. Yalnızca Kredi kartı gibi bir etiket seç.",
           )}
+        </p>
+      </div>
+
+      <div className="flex flex-col gap-2">
+        <Label htmlFor="odeme-karti">{t("Çekildiği kart")}</Label>
+        <select
+          id="odeme-karti"
+          className={selectClassName}
+          value={value.paymentCardId}
+          onChange={(event) => patch({ paymentCardId: event.target.value })}
+        >
+          <option value="">{t("Kart seçilmedi")}</option>
+          {cards.map((card) => (
+            <option key={card.id} value={card.id}>
+              {card.name}
+            </option>
+          ))}
+        </select>
+        <p className="text-muted-foreground text-sm">
+          {t("Kart eklemek için Kartlar sayfasını kullan. Numara istenmez.")}
         </p>
       </div>
 
