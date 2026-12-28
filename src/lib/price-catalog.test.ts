@@ -55,6 +55,21 @@ describe("data/fiyatlar.json", () => {
   });
 });
 
+describe("data/servisler.json iptal bilgisi", () => {
+  it("her serviste iptal adımı vardır", () => {
+    for (const service of serviceFile) {
+      expect(service.cancelSteps?.trim().length).toBeGreaterThan(0);
+    }
+  });
+
+  it("iptal adresi varsa https olur", () => {
+    for (const service of serviceFile) {
+      if (!service.cancelUrl) continue;
+      expect(service.cancelUrl.startsWith("https://")).toBe(true);
+    }
+  });
+});
+
 describe("fiyat değişimi", () => {
   it("olağan zammı kabul eder", () => {
     expect(isSuspiciousChange(base, { ...base, priceMinor: 6000 })).toBe(false);
@@ -83,6 +98,19 @@ describe("fiyat değişimi", () => {
     });
     expect(copy.title).toBe("Spotify Öğrenci fiyatı 60,00 ₺ oldu");
     expect(copy.body).toContain("32,99 ₺");
+  });
+
+  it("zam bildirimine yıllık farkı ekler", () => {
+    const copy = priceChangeCopy({
+      serviceName: "Spotify",
+      planName: "Bireysel",
+      currency: "TRY",
+      newPriceMinor: 7999,
+      userPriceMinor: 5999,
+      billingCycle: "MONTHLY",
+    });
+    expect(copy.body).toContain("Yılda");
+    expect(copy.body).toContain("240,00 ₺");
   });
 
   it("zam ve indirim metnini yıllık etkiyle yazar", () => {

@@ -20,7 +20,10 @@ function createPrismaClient(): PrismaClient {
   }
 
   const adapter = new PrismaPg({ connectionString });
-  return new PrismaClient({ adapter });
+  return new PrismaClient({
+    adapter,
+    log: process.env.PRISMA_LOG_QUERIES === "1" ? ["query"] : undefined,
+  });
 }
 
 export function getPrismaClient(): PrismaClient {

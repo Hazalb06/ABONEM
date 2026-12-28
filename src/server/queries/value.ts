@@ -55,6 +55,7 @@ export const getValuePageData = cache(
           },
           category: { select: { slug: true, name: true } },
           isShared: true,
+          isMandatory: true,
           sharedMembers: { select: { shareMinor: true } },
         },
         orderBy: { nextRenewalDate: "asc" },
@@ -112,6 +113,7 @@ export const getValuePageData = cache(
         checkInCount30: snapshot.checkInCount30,
         plans: row.serviceId ? (plansByService.get(row.serviceId) ?? []) : [],
         alreadyShared: row.isShared && row.sharedMembers.length > 0,
+        isMandatory: row.isMandatory,
       };
     });
 

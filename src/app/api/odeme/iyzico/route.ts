@@ -1,9 +1,12 @@
 import { NextResponse } from "next/server";
+import { z } from "zod";
 
 import { appBaseUrl } from "@/server/iyzico";
 import { completeCheckoutByToken } from "@/server/premium-billing";
 
-async function readToken(request: Request): Promise<string | null> {
+const tokenSchema = z.string().trim().min(1).max(200);
+
+async function readRawToken(request: Request): Promise<string | null> {
   const contentType = request.headers.get("content-type") ?? "";
 
   if (contentType.includes("application/json")) {
@@ -23,7 +26,15 @@ async function readToken(request: Request): Promise<string | null> {
 async function handleCallback(request: Request) {
   let token: string | null = null;
   try {
-    token = await readToken(request);
+    const raw = await readRawToken(request);
+    if (raw && raw.length > 200) {
+      return NextResponse.json(
+        { error: "Ödeme doğrulanamadı." },
+        { status: 400 },
+      );
+    }
+    const parsed = tokenSchema.safeParse(raw);
+    token = parsed.success ? parsed.data : null;
   } catch {
     token = null;
   }

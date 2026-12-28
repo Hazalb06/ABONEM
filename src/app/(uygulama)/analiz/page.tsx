@@ -105,6 +105,12 @@ async function AnalysisContent({
               {t("Önerileri gör")}
             </Link>
             <Link
+              href="/rapor"
+              className={buttonVariants({ variant: "outline" })}
+            >
+              {t("Tasarruf raporu")}
+            </Link>
+            <Link
               href="/kar-zarar"
               className={buttonVariants({ variant: "outline" })}
             >

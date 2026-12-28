@@ -18,6 +18,13 @@ import { prisma } from "@/server/db";
 import { canSendEmail, sendAppEmail } from "@/server/email";
 import { DEFAULT_LOCALE } from "@/lib/i18n/config";
 import { getTranslator, getUserLocales } from "@/server/i18n";
+import { canSendPush, sendPushToUser } from "@/server/push";
+import {
+  currentPaymentMonthKey,
+  installmentPaidAfterAdvance,
+  isInstallmentFinished,
+  resolveMonthAmount,
+} from "@/lib/payment";
 
 type QueuedEmail = {
   to: string;
@@ -52,6 +59,7 @@ function signingSecret(): string | null {
 export async function runReminderJob(now: Date = new Date()): Promise<{
   created: number;
   emailed: number;
+  pushed: number;
   advanced: number;
   expired: number;
   skippedDuplicates: number;
@@ -60,7 +68,7 @@ export async function runReminderJob(now: Date = new Date()): Promise<{
 
   const rows = await prisma.subscription.findMany({
     where: {
-      status: { in: ["ACTIVE", "TRIAL"] },
+      status: { in: ["ACTIVE", "TRIAL", "PAUSED"] },
     },
     select: {
       id: true,
@@ -75,7 +83,13 @@ export async function runReminderJob(now: Date = new Date()): Promise<{
       status: true,
       trialEndsAt: true,
       autoRenew: true,
+      installmentCount: true,
+      installmentPaid: true,
+      resumeDate: true,
+      pauseNote: true,
+      amountKind: true,
       service: { select: { name: true } },
+      monthlyAmounts: { select: { monthKey: true, amountMinor: true } },
       user: {
         select: {
           email: true,
@@ -126,10 +140,16 @@ export async function runReminderJob(now: Date = new Date()): Promise<{
       ),
       items: [],
     };
+    const resolved = resolveMonthAmount({
+      amountKind: row.amountKind,
+      priceMinor: row.priceMinor,
+      monthlyAmounts: row.monthlyAmounts,
+      monthKey: currentPaymentMonthKey(now),
+    });
     current.items.push({
       id: row.id,
       name: displayName(row),
-      priceMinor: row.priceMinor,
+      priceMinor: resolved.amountMinor,
       currency: row.currency,
       billingCycle: row.billingCycle,
       startDate: row.startDate,
@@ -137,6 +157,10 @@ export async function runReminderJob(now: Date = new Date()): Promise<{
       status: row.status,
       trialEndsAt: row.trialEndsAt,
       autoRenew: row.autoRenew,
+      installmentCount: row.installmentCount,
+      installmentPaid: row.installmentPaid,
+      resumeDate: row.resumeDate,
+      pauseNote: row.pauseNote,
     });
     byUser.set(row.userId, current);
   }
@@ -144,8 +168,10 @@ export async function runReminderJob(now: Date = new Date()): Promise<{
   const locales = await getUserLocales();
   let created = 0;
   let skippedDuplicates = 0;
+  let pushed = 0;
   const queued: QueuedEmail[] = [];
   const secret = signingSecret();
+  const pushReady = canSendPush();
 
   for (const [userId, group] of byUser) {
     const t = await getTranslator(locales.get(userId) ?? DEFAULT_LOCALE);
@@ -213,6 +239,18 @@ export async function runReminderJob(now: Date = new Date()): Promise<{
         continue;
       }
 
+      if (group.notifyRenewals && pushReady) {
+        try {
+          pushed += await sendPushToUser(userId, {
+            title: reminder.title,
+            body: reminder.body,
+            url: "/takvim",
+          });
+        } catch {
+          // Push gitmese de e-posta gönderilir.
+        }
+      }
+
       if (
         group.notifyRenewals &&
         group.notifyEmail &&
@@ -257,7 +295,11 @@ export async function runReminderJob(now: Date = new Date()): Promise<{
     (row) =>
       row.autoRenew &&
       (row.status === "ACTIVE" || row.status === "TRIAL") &&
-      row.nextRenewalDate.getTime() < today.getTime(),
+      row.nextRenewalDate.getTime() < today.getTime() &&
+      !isInstallmentFinished({
+        installmentCount: row.installmentCount,
+        installmentPaid: row.installmentPaid,
+      }),
   );
 
   let advanced = 0;
@@ -271,12 +313,35 @@ export async function runReminderJob(now: Date = new Date()): Promise<{
     if (next.getTime() === row.nextRenewalDate.getTime()) {
       continue;
     }
-    await prisma.subscription.update({
-      where: { id: row.id },
-      data: { nextRenewalDate: next },
+    const installmentCount = row.installmentCount;
+    const nextPaid = installmentPaidAfterAdvance({
+      installmentCount,
+      installmentPaid: row.installmentPaid,
+      previousRenewalDate: row.nextRenewalDate,
+      nextRenewalDate: next,
+      billingCycle: row.billingCycle,
+      anchorDay: renewalAnchorDay(row.startDate, row.nextRenewalDate),
     });
+    const finished =
+      installmentCount !== null && nextPaid >= installmentCount;
+
+    const updated = await prisma.subscription.updateMany({
+      where: {
+        id: row.id,
+        nextRenewalDate: row.nextRenewalDate,
+        installmentPaid: row.installmentPaid,
+      },
+      data: {
+        nextRenewalDate: next,
+        installmentPaid: installmentCount === null ? row.installmentPaid : nextPaid,
+        autoRenew: finished ? false : row.autoRenew,
+      },
+    });
+    if (updated.count === 0) {
+      continue;
+    }
     advanced += 1;
   }
 
-  return { created, emailed, advanced, expired, skippedDuplicates };
+  return { created, emailed, pushed, advanced, expired, skippedDuplicates };
 }

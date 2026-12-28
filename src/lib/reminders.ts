@@ -7,6 +7,7 @@ import {
 } from "@/lib/calc";
 import { formatMoney, formatRelative } from "@/lib/format";
 import { turkish, type Translator } from "@/lib/i18n/translate";
+import { isInstallmentFinished } from "@/lib/payment";
 
 export const REMINDER_DAY_OPTIONS = [1, 3, 7] as const;
 export type ReminderDayOption = (typeof REMINDER_DAY_OPTIONS)[number];
@@ -17,6 +18,7 @@ export const NOTIFICATION_TYPES = {
   renewal: "renewal",
   trial3: "trial_3",
   trial1: "trial_1",
+  resume: "resume",
 } as const;
 
 export type NotificationType =
@@ -36,6 +38,10 @@ export type ReminderSubscription = {
   status: "ACTIVE" | "TRIAL" | "PAUSED" | "CANCELLED";
   trialEndsAt: Date | null;
   autoRenew: boolean;
+  installmentCount?: number | null;
+  installmentPaid?: number;
+  resumeDate?: Date | null;
+  pauseNote?: string | null;
 };
 
 export type DueReminder = {
@@ -111,7 +117,7 @@ export function reminderCopy(options: {
   priceMinor: number;
   currency: string;
   eventDate: Date;
-  kind: "renewal" | "trial";
+  kind: "renewal" | "trial" | "resume";
   now?: Date;
   t?: Translator;
 }): { title: string; body: string } {
@@ -120,7 +126,30 @@ export function reminderCopy(options: {
   const when = formatRelative(options.eventDate, options.now, t.locale);
   const amount = formatMoney(options.priceMinor, options.currency, t.locale);
 
+  if (options.kind === "resume") {
+    const title = t("{ad} için dönüş tarihi geldi", { ad: name });
+    return {
+      title,
+      body: t(
+        "{ad} hâlâ duruyor. Devam ettirmek istersen aboneliği açıp kendin başlat.",
+        { ad: name },
+      ),
+    };
+  }
+
   if (options.kind === "trial") {
+    const days = daysBetweenUtc(
+      istanbulTodayUtc(options.now),
+      utcDay(options.eventDate),
+    );
+    if (days === 1) {
+      return {
+        title: t("Bekçi kedi: Yarın para çekecekler"),
+        body: t("{ad} denemesi yarın bitiyor. Yarın para çekecekler.", {
+          ad: name,
+        }),
+      };
+    }
     const title = t("{ad} denemesi {zaman} bitecek", { ad: name, zaman: when });
     return {
       title,
@@ -176,7 +205,15 @@ function occurrencesInWindow(
     steps += 1;
   }
 
+  const remaining =
+    item.installmentCount == null
+      ? null
+      : Math.max(0, item.installmentCount - (item.installmentPaid ?? 0));
+
   while (next.getTime() <= to.getTime() && steps < MAX_OCCURRENCE_STEPS) {
+    if (remaining !== null && dates.length >= remaining) {
+      break;
+    }
     dates.push(next);
     next = addBillingCycle(next, item.billingCycle, anchorDay);
     steps += 1;
@@ -192,17 +229,53 @@ export function collectDueReminders(options: {
   now?: Date;
   t?: Translator;
 }): DueReminder[] {
-  if (!options.notifyRenewals) {
-    return [];
-  }
-
   const today = istanbulTodayUtc(options.now);
   const daysBefore = normalizeReminderDays(options.reminderDaysBefore);
   const windowEnd = addUtcDays(today, Math.max(daysBefore, 3));
   const due: DueReminder[] = [];
 
   for (const item of options.subscriptions) {
+    if (item.status === "PAUSED") {
+      if (!item.resumeDate) {
+        continue;
+      }
+      const resumeDay = utcDay(item.resumeDate);
+      if (resumeDay.getTime() > today.getTime()) {
+        continue;
+      }
+      const copy = reminderCopy({
+        name: item.name,
+        priceMinor: item.priceMinor,
+        currency: item.currency,
+        eventDate: resumeDay,
+        kind: "resume",
+        now: options.now,
+        t: options.t,
+      });
+      due.push({
+        subscriptionId: item.id,
+        type: NOTIFICATION_TYPES.resume,
+        scheduledFor: resumeDay,
+        eventDate: resumeDay,
+        title: copy.title,
+        body: copy.body,
+      });
+      continue;
+    }
+
+    if (!options.notifyRenewals) {
+      continue;
+    }
+
     if (item.status !== "ACTIVE" && item.status !== "TRIAL") {
+      continue;
+    }
+    if (
+      isInstallmentFinished({
+        installmentCount: item.installmentCount ?? null,
+        installmentPaid: item.installmentPaid ?? 0,
+      })
+    ) {
       continue;
     }
 

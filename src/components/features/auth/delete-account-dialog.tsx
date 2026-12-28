@@ -16,6 +16,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { authClient } from "@/lib/auth-client";
+import { clearPanelCache, clearPushSubscription } from "@/lib/pwa-client";
 import { deleteAccount, type ProfileState } from "@/server/actions/profile";
 import { useT } from "@/components/i18n-provider";
 
@@ -35,7 +36,14 @@ export function DeleteAccountDialog({
   const t = useT();
   const [open, setOpen] = useState(false);
   const [reauthPending, setReauthPending] = useState(false);
-  const [state, action, pending] = useActionState(deleteAccount, initialState);
+  const [state, action, pending] = useActionState(
+    async (prev: ProfileState, formData: FormData) => {
+      // Cihaz kaydı hesapla birlikte silinir; yanlış şifrede bildirim kapanmaz.
+      await clearPanelCache();
+      return deleteAccount(prev, formData);
+    },
+    initialState,
+  );
   const needsGoogleReauth = !hasPassword && !sessionFresh;
 
   return (
@@ -67,6 +75,8 @@ export function DeleteAccountDialog({
                     return;
                   }
                   setReauthPending(true);
+                  await clearPushSubscription();
+                  await clearPanelCache();
                   await authClient.signOut();
                   const { error } = await authClient.signIn.social({
                     provider: "google",

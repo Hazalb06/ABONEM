@@ -110,7 +110,7 @@ function DialogFooter({
       {children}
       {showCloseButton && (
         <DialogPrimitive.Close render={<Button variant="outline" />}>
-          Kapat
+          <CloseText />
         </DialogPrimitive.Close>
       )}
     </div>
@@ -162,4 +162,9 @@ export {
 function CloseLabel() {
   const t = useT();
   return <span className="sr-only">{t("Kapat")}</span>;
+}
+
+function CloseText() {
+  const t = useT();
+  return t("Kapat");
 }

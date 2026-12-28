@@ -14,6 +14,13 @@ import { SubscriptionUsagePanel } from "@/components/features/usage/subscription
 import { UsageEstimateForm } from "@/components/features/usage/usage-estimate-form";
 import { CatalogPriceNotice } from "@/components/features/subscriptions/catalog-price-notice";
 import { PlanCompareCard } from "@/components/features/subscriptions/plan-compare-card";
+import { MonthlyAmountForm } from "@/components/features/subscriptions/monthly-amount-form";
+import {
+  currentPaymentMonthKey,
+  installmentProgressLabel,
+  isInstallmentFinished,
+  resolveMonthAmount,
+} from "@/lib/payment";
 import { SharedSubscriptionPanel } from "@/components/features/subscriptions/shared-subscription-panel";
 import { PriceHistoryChartLoader } from "@/components/features/subscriptions/price-history-chart-loader";
 import { UsageStrip } from "@/components/features/usage/usage-strip";
@@ -36,6 +43,13 @@ import { cn } from "@/lib/utils";
 import { getCatalog, findPriceDifference } from "@/server/queries/catalog";
 import { getUserFxRates } from "@/server/queries/fx";
 import { getOwnedSubscriptionDetail } from "@/server/queries/subscription";
+import { listOwnedCardOptions } from "@/server/queries/cards";
+import { yearlyMonthlySavings, perPersonShareMinor } from "@/lib/savings";
+import { formatLaborHours, laborHoursTenths } from "@/lib/salary";
+import { getOwnSalaryMinor } from "@/server/queries/salary";
+import { LOCALE_TAGS } from "@/lib/i18n/config";
+import { peopleCount } from "@/lib/split";
+import { formatExpiryMonth } from "@/lib/card";
 import {
   getOwnedUsageLogs,
   getUsageSnapshots,
@@ -60,21 +74,45 @@ async function SubscriptionDetailContent({
   const user = await requireUser();
   const { id } = await params;
   const stripStart = addUtcDays(istanbulTodayUtc(), -(STRIP_DAYS - 1));
-  const [subscription, catalog, rates, snapshots, usageLogs, canShare] =
-    await Promise.all([
-      getOwnedSubscriptionDetail(user.id, id),
-      getCatalog(),
-      getUserFxRates(user.id),
-      getUsageSnapshots(user.id),
-      getOwnedUsageLogs(user.id, id, stripStart),
-      hasFeature(user, "shared"),
-    ]);
+  const [
+    subscription,
+    catalog,
+    rates,
+    snapshots,
+    usageLogs,
+    canShare,
+    cards,
+    salaryMinor,
+  ] = await Promise.all([
+    getOwnedSubscriptionDetail(user.id, id),
+    getCatalog(),
+    getUserFxRates(user.id),
+    getUsageSnapshots(user.id),
+    getOwnedUsageLogs(user.id, id, stripStart),
+    hasFeature(user, "shared"),
+    listOwnedCardOptions(user.id),
+    getOwnSalaryMinor(user.id),
+  ]);
 
   if (!subscription) {
     notFound();
   }
 
   const snapshot = snapshotFor(snapshots, subscription.id);
+  const resolved = resolveMonthAmount({
+    amountKind: subscription.amountKind,
+    priceMinor: subscription.priceMinor,
+    monthlyAmounts: subscription.monthlyAmounts,
+    monthKey: currentPaymentMonthKey(),
+  });
+  const installmentLabel = installmentProgressLabel({
+    installmentCount: subscription.installmentCount,
+    installmentPaid: subscription.installmentPaid,
+  });
+  const installmentFinished = isInstallmentFinished({
+    installmentCount: subscription.installmentCount,
+    installmentPaid: subscription.installmentPaid,
+  });
 
   const name =
     subscription.customName ??
@@ -82,13 +120,13 @@ async function SubscriptionDetailContent({
     subscription.planName;
   const category = subscriptionCategory(subscription);
   const baseMinor = toBase(
-    subscription.priceMinor,
+    resolved.amountMinor,
     subscription.currency,
     rates,
   );
   const monthlyMinor = monthlyCostBaseMinor(
     {
-      priceMinor: subscription.priceMinor,
+      priceMinor: resolved.amountMinor,
       currency: subscription.currency,
       billingCycle: subscription.billingCycle,
       status: subscription.status as UsageStatus,
@@ -103,6 +141,21 @@ async function SubscriptionDetailContent({
   const currentPlan = catalogService?.plans.find(
     (plan) => plan.name === subscription.planName,
   );
+  const cycleSavings = yearlyMonthlySavings({
+    planName: subscription.planName,
+    priceMinor: resolved.amountMinor,
+    currency: subscription.currency,
+    billingCycle: subscription.billingCycle,
+    plans: catalogService?.plans ?? [],
+  });
+  const sharedPeople = subscription.isShared
+    ? peopleCount(subscription.sharedMembers.length)
+    : 1;
+  const perPerson = subscription.isShared
+    ? perPersonShareMinor(resolved.amountMinor, sharedPeople)
+    : null;
+  const laborTenths = laborHoursTenths(monthlyMinor, salaryMinor);
+
   const planHints = (catalogService?.plans ?? []).map((plan) => ({
     name: plan.name,
     priceMinor: plan.priceMinor,
@@ -141,7 +194,9 @@ async function SubscriptionDetailContent({
             />
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-lg font-semibold text-pretty">{name}</h2>
+                <h2 className="text-lg font-semibold text-pretty wrap-anywhere">
+                  {name}
+                </h2>
                 <SubscriptionStatusBadge status={subscription.status} />
                 <span
                   className={cn(
@@ -161,12 +216,60 @@ async function SubscriptionDetailContent({
             </div>
           </div>
           <MoneyText
-            amountMinor={subscription.priceMinor}
+            amountMinor={resolved.amountMinor}
             currency={subscription.currency}
             baseMinor={baseMinor}
             className="text-lg font-semibold sm:justify-end"
           />
         </div>
+        {resolved.estimated ? (
+          <p className="text-muted-foreground text-sm">{t("Tahmini")}</p>
+        ) : null}
+        {installmentLabel ? (
+          <p className="text-sm">
+            {t("Taksit {ilerleme}", { ilerleme: installmentLabel })}
+            {installmentFinished ? ` · ${t("Taksit bitti")}` : ""}
+          </p>
+        ) : null}
+        {subscription.currency !== "TRY" && baseMinor !== null ? (
+          <p className="text-sm">
+            {t("Lira karşılığı")}:{" "}
+            <MoneyText amountMinor={baseMinor} currency="TRY" />
+          </p>
+        ) : null}
+        {laborTenths !== null ? (
+          <p className="text-sm text-pretty">
+            {t("Bu abonelik ayda {saat} saatlik emeğine mal oluyor.", {
+              saat: formatLaborHours(laborTenths, LOCALE_TAGS[t.locale]),
+            })}
+          </p>
+        ) : null}
+        {perPerson !== null ? (
+          <p className="text-sm">
+            {t("Kişi başı tutar")}:{" "}
+            <MoneyText
+              amountMinor={perPerson}
+              currency={subscription.currency}
+              baseMinor={toBase(perPerson, subscription.currency, rates)}
+            />
+          </p>
+        ) : null}
+        {cycleSavings ? (
+          <p className="text-sm text-pretty">
+            {cycleSavings.direction === "switch-yearly"
+              ? t("Yıllık alsan şu kadar tasarruf edersin:")
+              : t("Yıllık ödediğin için şu kadar tasarruf ediyorsun:")}{" "}
+            <MoneyText
+              amountMinor={cycleSavings.saveMinor}
+              currency={subscription.currency}
+              baseMinor={toBase(
+                cycleSavings.saveMinor,
+                subscription.currency,
+                rates,
+              )}
+            />
+          </p>
+        ) : null}
         <dl className="grid gap-3 sm:grid-cols-2">
           <div>
             <dt className="text-muted-foreground text-sm">{t("Başlangıç")}</dt>
@@ -193,6 +296,22 @@ async function SubscriptionDetailContent({
             <dd>{t(subscription.paymentLabel ?? t("Belirtilmedi"))}</dd>
           </div>
           <div>
+            <dt className="text-muted-foreground text-sm">{t("Kart")}</dt>
+            <dd>
+              {subscription.paymentCard ? (
+                <a
+                  href={`/kartlar/${subscription.paymentCard.id}`}
+                  className="text-primary underline-offset-4 hover:underline"
+                >
+                  {subscription.paymentCard.name} ·{" "}
+                  {formatExpiryMonth(subscription.paymentCard.expiryMonth)}
+                </a>
+              ) : (
+                t("Kart seçilmedi")
+              )}
+            </dd>
+          </div>
+          <div>
             <dt className="text-muted-foreground text-sm">
               {t("Otomatik yenileme")}
             </dt>
@@ -206,16 +325,41 @@ async function SubscriptionDetailContent({
               </dd>
             </div>
           ) : null}
+          {subscription.status === "PAUSED" ? (
+            <div className="sm:col-span-2">
+              <dt className="text-muted-foreground text-sm">
+                {t("Dondurma notu")}
+              </dt>
+              <dd className="break-words whitespace-pre-line">
+                {subscription.pauseNote || t("Not yok")}
+              </dd>
+              {subscription.resumeDate ? (
+                <p className="text-muted-foreground mt-1 text-sm">
+                  {t("Dönüş tarihi")}:{" "}
+                  {formatDate(subscription.resumeDate, t.locale)}
+                </p>
+              ) : null}
+            </div>
+          ) : null}
         </dl>
-        <SubscriptionUsagePanel
-          subscriptionId={subscription.id}
-          status={subscription.status as UsageStatus}
-          monthlyMinor={monthlyMinor}
-          checkInCount30={snapshot.checkInCount30}
-          fullWindow={snapshot.fullWindow}
-          frequency={snapshot.frequency as UsageFrequencyValue | null}
-          checkedInToday={snapshot.checkedInToday}
-        />
+        {subscription.isMandatory ? null : (
+          <SubscriptionUsagePanel
+            subscriptionId={subscription.id}
+            status={subscription.status as UsageStatus}
+            monthlyMinor={monthlyMinor}
+            checkInCount30={snapshot.checkInCount30}
+            fullWindow={snapshot.fullWindow}
+            frequency={snapshot.frequency as UsageFrequencyValue | null}
+            checkedInToday={snapshot.checkedInToday}
+          />
+        )}
+        {subscription.amountKind === "VARIABLE" ? (
+          <MonthlyAmountForm
+            subscriptionId={subscription.id}
+            amountMinor={resolved.amountMinor}
+            estimated={resolved.estimated}
+          />
+        ) : null}
         {catalogPlan ? (
           <CatalogPriceNotice
             subscriptionId={subscription.id}
@@ -227,7 +371,7 @@ async function SubscriptionDetailContent({
             )}
           />
         ) : null}
-        {snapshot.lastUsedAt ? (
+        {subscription.isMandatory ? null : snapshot.lastUsedAt ? (
           <p className="text-muted-foreground text-sm">
             {t("Son kullanım {zaman}", {
               zaman: `${formatDate(snapshot.lastUsedAt, t.locale)} (${formatRelative(snapshot.lastUsedAt, undefined, t.locale)})`,
@@ -284,13 +428,16 @@ async function SubscriptionDetailContent({
         />
       </div>
 
-      <UsageEstimateForm
-        subscriptionId={subscription.id}
-        frequency={snapshot.frequency as UsageFrequencyValue | null}
-        importance={snapshot.importance}
-      />
-
-      <UsageStrip days={strip} />
+      {subscription.isMandatory ? null : (
+        <>
+          <UsageEstimateForm
+            subscriptionId={subscription.id}
+            frequency={snapshot.frequency as UsageFrequencyValue | null}
+            importance={snapshot.importance}
+          />
+          <UsageStrip days={strip} />
+        </>
+      )}
 
       {subscription.service?.cancelUrl || subscription.service?.cancelSteps ? (
         <section className="bg-card ring-foreground/10 flex flex-col gap-3 rounded-xl p-4 ring-1">
@@ -408,6 +555,8 @@ async function SubscriptionDetailContent({
           nextRenewalDate={toIsoDateUtc(subscription.nextRenewalDate)}
           autoRenew={subscription.autoRenew}
           paymentLabel={subscription.paymentLabel ?? ""}
+          paymentCardId={subscription.paymentCardId ?? ""}
+          cards={cards}
           notes={subscription.notes ?? ""}
           isTrial={subscription.status === "TRIAL"}
           trialEndsAt={
@@ -415,6 +564,10 @@ async function SubscriptionDetailContent({
               ? toIsoDateUtc(subscription.trialEndsAt)
               : ""
           }
+          amountKind={subscription.amountKind}
+          isMandatory={subscription.isMandatory}
+          installmentCount={subscription.installmentCount}
+          installmentPaid={subscription.installmentPaid}
         />
       </section>
     </div>

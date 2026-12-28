@@ -46,7 +46,7 @@ async function SignUpContent() {
           a: (chunk) => (
             <Link
               href="/giris"
-              className="text-primary underline-offset-4 hover:underline"
+              className="text-primary underline underline-offset-4"
             >
               {chunk}
             </Link>

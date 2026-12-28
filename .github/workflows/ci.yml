@@ -9,6 +9,28 @@ on:
 jobs:
   kalite:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: abonem
+          POSTGRES_PASSWORD: abonem
+          POSTGRES_DB: abonem_e2e
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U abonem -d abonem_e2e"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: postgresql://abonem:abonem@127.0.0.1:5432/abonem_e2e
+      DIRECT_URL: postgresql://abonem:abonem@127.0.0.1:5432/abonem_e2e
+      E2E_DATABASE_URL: postgresql://abonem:abonem@127.0.0.1:5432/abonem_e2e
+      BETTER_AUTH_SECRET: ci-better-auth-secret-32chars-min
+      BETTER_AUTH_URL: http://127.0.0.1:3005
+      NEXT_PUBLIC_APP_URL: http://127.0.0.1:3005
+      DEMO_MODE: "false"
     steps:
       - uses: actions/checkout@v4
 
@@ -43,8 +65,14 @@ jobs:
         if: steps.kontrol.outputs.var == 'true'
         run: npm test --if-present
 
+      - name: Migration ve katalog
+        if: steps.kontrol.outputs.var == 'true'
+        run: npx prisma migrate deploy && npx prisma db seed
+
       - name: Build
         if: steps.kontrol.outputs.var == 'true'
-        env:
-          SKIP_ENV_VALIDATION: "true"
         run: npm run build
+
+      - name: Playwright
+        if: steps.kontrol.outputs.var == 'true'
+        run: npx playwright install --with-deps chromium && npm run test:e2e

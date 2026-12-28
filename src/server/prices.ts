@@ -91,6 +91,7 @@ async function notifySubscribers(options: {
         currency: plan.currency,
         newPriceMinor: plan.priceMinor,
         userPriceMinor: item.priceMinor,
+        billingCycle: plan.billingCycle,
         t: await getTranslator(locales.get(item.userId) ?? DEFAULT_LOCALE),
       }),
     })),

@@ -30,6 +30,7 @@ import {
 import { cn } from "@/lib/utils";
 import { BudgetAddWarning } from "@/components/features/subscriptions/budget-add-warning";
 import { createSubscription } from "@/server/actions/subscription";
+import { playGeneratedMoneySound } from "@/lib/money-sound";
 import type { FxRates } from "@/lib/calc";
 import { visibleCatalogPlans } from "@/lib/subscription";
 import type {
@@ -52,6 +53,8 @@ type AddSubscriptionWizardProps = {
   currentMonthlyMinor: number;
   rates: FxRates;
   budgetAlertsEnabled: boolean;
+  cards: { id: string; name: string }[];
+  playMoneySound: boolean;
 };
 
 function todayIso(): string {
@@ -65,12 +68,18 @@ function emptyDetails(defaultCurrency: CurrencyCode): SubscriptionDetailsValue {
     billingCycle: "MONTHLY",
     currency: defaultCurrency,
     paymentLabel: "Kredi kartı",
+    paymentCardId: "",
     notes: "",
     autoRenew: true,
     isTrial: false,
     trialEndsAt: "",
     priceInput: "",
     planName: "",
+    amountKind: "FIXED",
+    isMandatory: false,
+    installmentEnabled: false,
+    installmentCount: "12",
+    installmentCurrent: "1",
   };
 }
 
@@ -103,6 +112,8 @@ function WizardForm({
   currentMonthlyMinor,
   rates,
   budgetAlertsEnabled,
+  cards,
+  playMoneySound,
 }: AddSubscriptionWizardProps) {
   const t = useT();
   const router = useRouter();
@@ -185,6 +196,11 @@ function WizardForm({
     }
     setCustom(false);
     setService(next);
+    setDetails((current) => ({
+      ...current,
+      amountKind: next.amountKind,
+      isMandatory: next.isMandatory,
+    }));
     setError(null);
     setStep(2);
   }
@@ -290,9 +306,18 @@ function WizardForm({
       nextRenewalDate: details.nextRenewalDate,
       autoRenew: details.autoRenew,
       paymentLabel: details.paymentLabel,
+      paymentCardId: details.paymentCardId || null,
       notes: details.notes,
       isTrial: details.isTrial,
       trialEndsAt: details.trialEndsAt,
+      amountKind: details.amountKind,
+      isMandatory: details.isMandatory,
+      installmentCount: details.installmentEnabled
+        ? Number(details.installmentCount)
+        : null,
+      installmentCurrent: details.installmentEnabled
+        ? Number(details.installmentCurrent)
+        : undefined,
     });
 
     setPending(false);
@@ -303,6 +328,9 @@ function WizardForm({
     }
 
     toast.success(t(result.success ?? t("Abonelik eklendi.")));
+    if (playMoneySound) {
+      playGeneratedMoneySound();
+    }
     router.push("/abonelikler");
     router.refresh();
   }
@@ -406,7 +434,7 @@ function WizardForm({
           </section>
 
           <Button type="button" variant="secondary" onClick={chooseCustom}>
-            {t("Listede yok → Özel abonelik")}
+            {t("Listede yok → Kendi adınla ekle")}
           </Button>
         </div>
       ) : null}
@@ -586,6 +614,7 @@ function WizardForm({
             value={details}
             onChange={setDetails}
             showPlanPrice
+            cards={cards}
           />
           {budgetAlertsEnabled ? (
             <BudgetAddWarning

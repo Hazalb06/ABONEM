@@ -21,18 +21,30 @@ export type SubscriptionDetailsValue = {
   billingCycle: (typeof CYCLES)[number];
   currency: (typeof CURRENCIES)[number];
   paymentLabel: string;
+  paymentCardId: string;
   notes: string;
   autoRenew: boolean;
   isTrial: boolean;
   trialEndsAt: string;
   priceInput: string;
   planName: string;
+  amountKind: "FIXED" | "VARIABLE";
+  isMandatory: boolean;
+  installmentEnabled: boolean;
+  installmentCount: string;
+  installmentCurrent: string;
+};
+
+type CardOption = {
+  id: string;
+  name: string;
 };
 
 type SubscriptionFieldsProps = {
   value: SubscriptionDetailsValue;
   onChange: (next: SubscriptionDetailsValue) => void;
   showPlanPrice?: boolean;
+  cards?: CardOption[];
 };
 
 const selectClassName =
@@ -42,6 +54,7 @@ export function SubscriptionFields({
   value,
   onChange,
   showPlanPrice = false,
+  cards = [],
 }: SubscriptionFieldsProps) {
   const t = useT();
   const [editingCurrency, setEditingCurrency] = useState(false);
@@ -192,6 +205,26 @@ export function SubscriptionFields({
       </div>
 
       <div className="flex flex-col gap-2">
+        <Label htmlFor="odeme-karti">{t("Çekildiği kart")}</Label>
+        <select
+          id="odeme-karti"
+          className={selectClassName}
+          value={value.paymentCardId}
+          onChange={(event) => patch({ paymentCardId: event.target.value })}
+        >
+          <option value="">{t("Kart seçilmedi")}</option>
+          {cards.map((card) => (
+            <option key={card.id} value={card.id}>
+              {card.name}
+            </option>
+          ))}
+        </select>
+        <p className="text-muted-foreground text-sm">
+          {t("Kart eklemek için Kartlar sayfasını kullan. Numara istenmez.")}
+        </p>
+      </div>
+
+      <div className="flex flex-col gap-2">
         <Label htmlFor="abonelik-notu">{t("Not (isteğe bağlı)")}</Label>
         <textarea
           id="abonelik-notu"
@@ -236,6 +269,67 @@ export function SubscriptionFields({
             value={value.trialEndsAt}
             onChange={(event) => patch({ trialEndsAt: event.target.value })}
           />
+        </div>
+      ) : null}
+
+      <label className="flex min-h-11 items-center gap-3 text-sm">
+        <input
+          type="checkbox"
+          checked={value.amountKind === "VARIABLE"}
+          onChange={(event) =>
+            patch({ amountKind: event.target.checked ? "VARIABLE" : "FIXED" })
+          }
+          className="accent-primary size-5"
+        />
+        {t("Her ay değişen tutar")}
+      </label>
+
+      <label className="flex min-h-11 items-center gap-3 text-sm">
+        <input
+          type="checkbox"
+          checked={value.isMandatory}
+          onChange={(event) => patch({ isMandatory: event.target.checked })}
+          className="accent-primary size-5"
+        />
+        {t("Zorunlu ödeme (kira, fatura gibi)")}
+      </label>
+
+      <label className="flex min-h-11 items-center gap-3 text-sm">
+        <input
+          type="checkbox"
+          checked={value.installmentEnabled}
+          onChange={(event) =>
+            patch({ installmentEnabled: event.target.checked })
+          }
+          className="accent-primary size-5"
+        />
+        {t("Taksitli ödeme")}
+      </label>
+
+      {value.installmentEnabled ? (
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div className="flex flex-col gap-2">
+            <Label htmlFor="taksit-sayisi">{t("Taksit sayısı")}</Label>
+            <Input
+              id="taksit-sayisi"
+              inputMode="numeric"
+              value={value.installmentCount}
+              onChange={(event) =>
+                patch({ installmentCount: event.target.value })
+              }
+            />
+          </div>
+          <div className="flex flex-col gap-2">
+            <Label htmlFor="taksit-sira">{t("Kaçıncı taksit")}</Label>
+            <Input
+              id="taksit-sira"
+              inputMode="numeric"
+              value={value.installmentCurrent}
+              onChange={(event) =>
+                patch({ installmentCurrent: event.target.value })
+              }
+            />
+          </div>
         </div>
       ) : null}
     </div>

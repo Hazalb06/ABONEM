@@ -57,7 +57,7 @@ export function SignInForm({ nextPath }: SignInFormProps) {
         if (error) {
           if (error.status === 429) {
             setFormError(
-              t("Çok fazla deneme yaptın. Bir dakika sonra tekrar dene."),
+              t("Çok fazla deneme, 1 dakika sonra tekrar dene"),
             );
             return;
           }
@@ -114,7 +114,7 @@ export function SignInForm({ nextPath }: SignInFormProps) {
       <p className="text-center text-sm">
         <Link
           href="/sifremi-unuttum"
-          className="text-primary underline-offset-4 hover:underline"
+          className="text-primary underline underline-offset-4"
         >
           {t("Şifremi unuttum")}
         </Link>

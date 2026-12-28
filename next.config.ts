@@ -1,4 +1,17 @@
 import type { NextConfig } from "next";
+import bundleAnalyzer from "@next/bundle-analyzer";
+
+import {
+  hstsHeader,
+  STATIC_SECURITY_HEADERS,
+} from "./src/lib/security-headers";
+
+const withBundleAnalyzer = bundleAnalyzer({
+  enabled: process.env.ANALYZE === "true",
+});
+
+const isProduction = process.env.NODE_ENV === "production";
+const hsts = hstsHeader(isProduction);
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
@@ -18,6 +31,27 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async headers() {
+    const security = [
+      ...STATIC_SECURITY_HEADERS,
+      ...(hsts ? [hsts] : []),
+    ];
+
+    return [
+      {
+        source: "/:path*",
+        headers: security,
+      },
+      {
+        source: "/sw.js",
+        headers: [
+          { key: "Cache-Control", value: "no-cache, no-store, must-revalidate" },
+          { key: "Service-Worker-Allowed", value: "/" },
+          ...security,
+        ],
+      },
+    ];
+  },
 };
 
-export default nextConfig;
+export default withBundleAnalyzer(nextConfig);

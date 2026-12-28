@@ -14,6 +14,7 @@ import {
   utcDay,
   yearlyOccurrenceInYear,
 } from "@/lib/reminders";
+import { remainingInstallmentPayments } from "@/lib/payment";
 
 export type CalendarSubscription = {
   id: string;
@@ -26,6 +27,8 @@ export type CalendarSubscription = {
   nextRenewalDate: Date;
   status: "ACTIVE" | "TRIAL" | "PAUSED" | "CANCELLED";
   autoRenew?: boolean;
+  installmentCount?: number | null;
+  installmentPaid?: number;
 };
 
 export type CalendarPayment = {
@@ -99,6 +102,14 @@ function paymentsForSubscription(
     return [];
   }
 
+  const remaining = remainingInstallmentPayments({
+    installmentCount: item.installmentCount ?? null,
+    installmentPaid: item.installmentPaid ?? 0,
+  });
+  if (remaining === 0) {
+    return [];
+  }
+
   const payments: CalendarPayment[] = [];
   const baseMinor = toBase(item.priceMinor, item.currency, rates);
 
@@ -142,6 +153,9 @@ function paymentsForSubscription(
   }
 
   while (next.getTime() <= rangeEnd.getTime() && steps < MAX_STEPS) {
+    if (remaining !== null && payments.length >= remaining) {
+      break;
+    }
     if (next.getTime() >= rangeStart.getTime()) {
       push(next);
     }

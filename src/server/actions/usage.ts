@@ -11,8 +11,10 @@ import {
   weeklySurveySchema,
 } from "@/lib/usage";
 import { prisma } from "@/server/db";
+import { RATE_LIMIT_MESSAGE } from "@/lib/rate-limit";
 import { consumeRateLimit } from "@/server/rate-limit";
 import { requireUser } from "@/server/session";
+import { awardBadge } from "@/server/badges";
 
 export type UsageActionState = {
   error?: string;
@@ -72,8 +74,8 @@ export async function checkInToday(
 ): Promise<UsageActionState> {
   const user = await requireUser();
 
-  if (!consumeRateLimit(`checkin:${user.id}`, 30, 60_000)) {
-    return { error: "Çok sık denedin. Biraz sonra tekrar dene." };
+  if (!(await consumeRateLimit(`checkin:${user.id}`, 30, 60_000))) {
+    return { error: RATE_LIMIT_MESSAGE };
   }
 
   const parsed = checkInSchema.safeParse(input);
@@ -100,6 +102,9 @@ export async function checkInToday(
   }
 
   const result = await writeCheckIn(subscription.id, dateResult.date);
+  if (result === "created") {
+    await awardBadge(user.id, "kullanim-takipcisi");
+  }
   refreshUsagePages(subscription.id);
 
   if (result === "exists") {
@@ -117,8 +122,8 @@ export async function saveUsageEstimate(
 ): Promise<UsageActionState> {
   const user = await requireUser();
 
-  if (!consumeRateLimit(`estimate:${user.id}`, 20, 60_000)) {
-    return { error: "Çok sık denedin. Biraz sonra tekrar dene." };
+  if (!(await consumeRateLimit(`estimate:${user.id}`, 20, 60_000))) {
+    return { error: RATE_LIMIT_MESSAGE };
   }
 
   const parsed = usageEstimateSchema.safeParse(input);
@@ -157,8 +162,8 @@ export async function submitWeeklySurvey(
 ): Promise<UsageActionState> {
   const user = await requireUser();
 
-  if (!consumeRateLimit(`weekly:${user.id}`, 10, 60_000)) {
-    return { error: "Çok sık denedin. Biraz sonra tekrar dene." };
+  if (!(await consumeRateLimit(`weekly:${user.id}`, 10, 60_000))) {
+    return { error: RATE_LIMIT_MESSAGE };
   }
 
   const parsed = weeklySurveySchema.safeParse(input);

@@ -1,3 +1,4 @@
+import { BrandMark } from "@/components/features/brand-mark";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -18,7 +19,7 @@ export default async function PrivacyPage() {
           href="/"
           className="focus-visible:ring-ring text-lg font-semibold focus-visible:ring-3 focus-visible:outline-none"
         >
-          Abonem
+          <BrandMark />
         </Link>
         <ThemeToggle />
       </header>
@@ -35,7 +36,7 @@ export default async function PrivacyPage() {
         <h2 className="text-xl font-semibold">{t("Çerezler")}</h2>
         <p className="text-sm text-pretty">
           {t(
-            "Oturum çerezi httpOnly olur; tarayıcı betikleri bu çerezi okuyamaz. Giriş yaptığında oturumun güvenli şekilde tutulur.",
+            "Yalnızca zorunlu çerezler kullanılır: oturum ve dil tercihi. Reklam veya izleme çerezi yoktur. Oturum çerezi httpOnly olur; tarayıcı betikleri bu çerezi okuyamaz. Tema tercihi tarayıcıda saklanır.",
           )}
         </p>
         <h2 className="text-xl font-semibold">{t("Üçüncü taraflar")}</h2>
@@ -47,13 +48,24 @@ export default async function PrivacyPage() {
         <h2 className="text-xl font-semibold">{t("Yapay zekâ önerileri")}</h2>
         <p className="text-sm text-pretty">
           {t(
-            "Premium öneri için servis, plan, tutar ve kullanım sıklığı Google Gemini'ye gider. Adın ve e-postan gitmez. Ücretsiz katmanda Google bu veriyi ürün geliştirmede kullanabilir.",
+            "Premium öneri, rapor ve asistan için servis, plan, tutar ve kullanım sıklığı Google Gemini'ye gider. Adın, e-postan, notların ve özel abonelik adın gitmez. Ücretsiz katmanda Google bu veriyi ürün geliştirmede kullanabilir.",
+          )}
+        </p>
+        <h2 className="text-xl font-semibold">{t("Telefon bildirimleri")}</h2>
+        <p className="text-sm text-pretty">
+          {t(
+            "Telefon bildirimini açarsan cihazının bildirim adresi saklanır. Hatırlatma, tarayıcının bildirim servisi (Google, Apple, Mozilla veya Microsoft) üzerinden şifreli gider. Bildirimi kapatınca ya da çıkış yapınca bu adres silinir.",
           )}
         </p>
         <h2 className="text-xl font-semibold">{t("Saklama ve silme")}</h2>
         <p className="text-sm text-pretty">
           {t(
             "Hesabını sildiğinde profil, oturum ve abonelik kayıtların silinir.",
+          )}
+        </p>
+        <p className="text-sm text-pretty">
+          {t(
+            "Davet ödülünün aynı e-postayla ikinci kez alınmasını önlemek için e-postanın geri çevrilemez bir özeti hesap silinse de tutulur. Bu özetten e-posta adresi okunamaz.",
           )}
         </p>
         <p className="text-sm">

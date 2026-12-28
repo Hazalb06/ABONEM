@@ -6,11 +6,22 @@ import { ProfileForm } from "@/components/features/auth/profile-form";
 import { SignOutButton } from "@/components/features/auth/sign-out-button";
 import { VerifyEmailButton } from "@/components/features/auth/verify-email-button";
 import { ColorblindToggle } from "@/components/features/colorblind-toggle";
+import { PushToggle } from "@/components/features/pwa/push-toggle";
+import { vapidPublicKey } from "@/lib/push";
+import { canSendPush } from "@/server/push";
 import { PageFallback } from "@/components/features/page-fallback";
 import { PageHeader } from "@/components/features/page-header";
 import { formatDate, formatMoney } from "@/lib/format";
 import { getUserSettings } from "@/server/queries/settings";
 import { PremiumManage } from "@/components/features/premium/premium-manage";
+import { SalaryForm } from "@/components/features/auth/salary-form";
+import { MoneySoundToggle } from "@/components/features/auth/money-sound-toggle";
+import { InviteCard } from "@/components/features/invite/invite-card";
+import { BadgeList } from "@/components/features/badges/badge-list";
+import { getOwnMoneySound, getOwnSalaryMinor } from "@/server/queries/salary";
+import { getInviteSummary } from "@/server/invite";
+import { listOwnBadges } from "@/server/badges";
+import { salaryIsUsable } from "@/lib/salary";
 import { isPremiumActive } from "@/lib/premium";
 import { getUserPlan } from "@/server/entitlements";
 import { isAccountDeleteSessionFresh } from "@/lib/account-delete";
@@ -48,20 +59,42 @@ async function ProfileContent() {
     redirect("/giris");
   }
   const user = session.user;
-  const [settings, role, plan, credential] = await Promise.all([
-    getUserSettings(user.id),
-    getUserRole(user.id),
-    getUserPlan(user.id),
-    prisma.account.findFirst({
-      where: {
-        userId: user.id,
-        providerId: "credential",
-        password: { not: null },
-      },
-      select: { id: true },
-    }),
-  ]);
+  const [settings, role, plan, credential, salaryMinor, playMoneySound, invite, badges] =
+    await Promise.all([
+      getUserSettings(user.id),
+      getUserRole(user.id),
+      getUserPlan(user.id),
+      prisma.account.findFirst({
+        where: {
+          userId: user.id,
+          providerId: "credential",
+          password: { not: null },
+        },
+        select: { id: true },
+      }),
+      getOwnSalaryMinor(user.id),
+      getOwnMoneySound(user.id),
+      getInviteSummary(user.id),
+      listOwnBadges(user.id),
+    ]);
+  const salaryInput = salaryIsUsable(salaryMinor)
+    ? formatMoney(
+        salaryMinor,
+        settings?.defaultCurrency ?? "TRY",
+        t.locale,
+      ).replace(/[^\d.,]/g, "")
+    : "";
+  const appUrl =
+    process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, "") ??
+    "http://localhost:3000";
   const premiumActive = isPremiumActive(plan);
+  const pushKey = canSendPush() ? vapidPublicKey() : null;
+  const pushRecords = pushKey
+    ? await prisma.pushSubscription.findMany({
+        where: { userId: user.id },
+        select: { endpoint: true },
+      })
+    : [];
 
   return (
     <div className="flex flex-col gap-6">
@@ -82,6 +115,12 @@ async function ProfileContent() {
         isStudent={settings?.isStudent ?? false}
         countOwnShareOnly={settings?.countOwnShareOnly ?? true}
       />
+      {pushKey ? (
+        <PushToggle
+          vapidPublicKey={pushKey}
+          registeredEndpoints={pushRecords.map((record) => record.endpoint)}
+        />
+      ) : null}
       {shouldShowVerifyEmailButton(user.emailVerified) ? (
         <section className="bg-card ring-foreground/10 flex flex-col gap-3 rounded-xl p-4 ring-1">
           <h2 className="text-lg font-semibold">{t("E-posta doğrulama")}</h2>
@@ -93,19 +132,61 @@ async function ProfileContent() {
       ) : (
         <p className="text-success text-sm">{t("E-postan doğrulandı.")}</p>
       )}
+      <SalaryForm salaryInput={salaryInput} />
+      <MoneySoundToggle enabled={playMoneySound} />
+      <InviteCard
+        code={invite.code}
+        rewardedCount={invite.rewardedCount}
+        appUrl={appUrl}
+      />
+      <BadgeList badges={badges} />
       <PremiumManage
         premiumActive={premiumActive}
         trial={plan.status === "TRIALING"}
         periodEndLabel={
-          plan.currentPeriodEnd ? formatDate(plan.currentPeriodEnd, t.locale) : null
+          plan.currentPeriodEnd
+            ? formatDate(plan.currentPeriodEnd, t.locale)
+            : null
         }
         cancelAtPeriodEnd={plan.cancelAtPeriodEnd}
       />
       {role === "ADMIN" ? (
-        <Link href="/yonetim/katalog" className={buttonVariants({ variant: "outline" })}>
+        <Link
+          href="/yonetim/katalog"
+          className={buttonVariants({ variant: "outline" })}
+        >
           {t("Katalog yönetimi")}
         </Link>
       ) : null}
+      <section className="bg-card ring-foreground/10 flex flex-col gap-3 rounded-xl p-4 ring-1">
+        <h2 className="text-lg font-semibold">{t("Verilerimi indir")}</h2>
+        <p className="text-muted-foreground text-sm text-pretty">
+          {t(
+            "KVKK kapsamında tüm verini JSON olarak indirebilirsin. Şifre ve oturum bilgisi dosyaya girmez.",
+          )}
+        </p>
+        <a
+          href="/api/disa-aktar/json"
+          className={buttonVariants({ variant: "outline" })}
+        >
+          {t("Tüm verimi indir (JSON)")}
+        </a>
+        {premiumActive ? (
+          <a
+            href="/api/disa-aktar/csv"
+            className={buttonVariants({ variant: "outline" })}
+          >
+            {t("Abonelikleri CSV indir")}
+          </a>
+        ) : (
+          <p className="text-muted-foreground text-sm">
+            {t("CSV dışa aktarma Premium ile açılır.")}
+          </p>
+        )}
+      </section>
+      <Link href="/kartlar" className={buttonVariants({ variant: "outline" })}>
+        {t("Kartlar")}
+      </Link>
       <ColorblindToggle />
       <section className="bg-card ring-foreground/10 flex flex-col gap-3 rounded-xl p-4 ring-1">
         <h2 className="text-lg font-semibold">{t("Hesabı sil")}</h2>

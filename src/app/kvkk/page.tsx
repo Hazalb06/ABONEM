@@ -1,3 +1,4 @@
+import { BrandMark } from "@/components/features/brand-mark";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -19,7 +20,7 @@ export default async function KvkkPage() {
           href="/"
           className="focus-visible:ring-ring text-lg font-semibold focus-visible:ring-3 focus-visible:outline-none"
         >
-          Abonem
+          <BrandMark />
         </Link>
         <ThemeToggle />
       </header>
@@ -36,7 +37,7 @@ export default async function KvkkPage() {
         <h2 className="text-xl font-semibold">{t("İşlenen veriler")}</h2>
         <p className="text-sm text-pretty">
           {t(
-            "Ad, e-posta, şifrenin özeti, oturum bilgisi, abonelik kayıtların, kullanım işaretlerin ve tercihlerin. Kart numarası, IBAN veya CVV istenmez ve saklanmaz.",
+            "Ad, e-posta, şifrenin özeti, oturum bilgisi, abonelik kayıtların, kullanım işaretlerin ve tercihlerin. Kart numarası, IBAN veya CVV istenmez ve saklanmaz. Davet ödülü için e-postanın geri çevrilemez özeti de tutulur.",
           )}
         </p>
         <h2 className="text-xl font-semibold">{t("Amaç")}</h2>
@@ -48,13 +49,25 @@ export default async function KvkkPage() {
         <h2 className="text-xl font-semibold">{t("Yapay zekâ önerileri")}</h2>
         <p className="text-sm text-pretty">
           {t(
-            "Premium öneri için servis, plan, tutar ve kullanım sıklığı Google Gemini'ye gider. Adın ve e-postan gitmez. Ücretsiz katmanda Google bu veriyi ürün geliştirmede kullanabilir.",
+            "Premium öneri, rapor ve asistan için servis, plan, tutar ve kullanım sıklığı Google Gemini'ye gider. Adın, e-postan, notların ve özel abonelik adın gitmez. Ücretsiz katmanda Google bu veriyi ürün geliştirmede kullanabilir.",
+          )}
+        </p>
+        <h2 className="text-xl font-semibold">{t("Telefon bildirimleri")}</h2>
+        <p className="text-sm text-pretty">
+          {t(
+            "Telefon bildirimini açarsan cihazının bildirim adresi saklanır. Hatırlatma, tarayıcının bildirim servisi (Google, Apple, Mozilla veya Microsoft) üzerinden şifreli gider. Bildirimi kapatınca ya da çıkış yapınca bu adres silinir.",
+          )}
+        </p>
+        <h2 className="text-xl font-semibold">{t("Çerezler")}</h2>
+        <p className="text-sm text-pretty">
+          {t(
+            "Yalnızca zorunlu çerezler kullanılır: oturum ve dil tercihi. Reklam veya izleme çerezi yoktur. Oturum çerezi httpOnly olur; tarayıcı betikleri bu çerezi okuyamaz. Tema tercihi tarayıcıda saklanır.",
           )}
         </p>
         <h2 className="text-xl font-semibold">{t("Hakların")}</h2>
         <p className="text-sm text-pretty">
           {t(
-            "Verilerine erişebilir, düzeltebilir, silebilir ve hesabını profilden kapatabilirsin. Hesap silinince sana ait kayıtlar da silinir.",
+            "Verilerine erişebilir, düzeltebilir, silebilir, JSON olarak indirebilir ve hesabını profilden kapatabilirsin. Hesap silinince sana ait kayıtlar da silinir. Davet ödülünün kötüye kullanılmasını önlemek için e-posta özeti kalır.",
           )}
         </p>
         <p className="text-sm">
@@ -65,7 +78,7 @@ export default async function KvkkPage() {
               a: (chunk) => (
                 <Link
                   href="/gizlilik"
-                  className="text-primary underline-offset-4 hover:underline"
+                  className="text-primary underline underline-offset-4"
                 >
                   {chunk}
                 </Link>

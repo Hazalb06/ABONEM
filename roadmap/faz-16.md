@@ -14,31 +14,31 @@ Banka ekstresi içe aktarma (gelecek sürüm).
 
 ## ✅ Yapılacaklar (TODO)
 
-- [ ] `docs/YAPILACAKLAR.md` içindeki "Faz 16" maddelerini de yap ve orada işaretle
+- [x] `docs/YAPILACAKLAR.md` içindeki "Faz 16" maddelerini de yap ve orada işaretle
 
 ### Detaylı analiz
-- [ ] Abonelik sağlık skoru (Faz 11 skoru + YZ yorumu): her abonelik için 1–2 cümle kişisel değerlendirme
-- [ ] Aylık rapor: toplam harcama, geçen aya göre değişim, en çok/az değer veren abonelikler, uygulanabilir 3 öneri
-- [ ] Senaryo simülatörü: abonelikleri aç/kapat, plan değiştir → yeni aylık/yıllık toplam anında (YZ'siz, istemcide hesap)
-- [ ] İsteğe bağlı "Abonem'e sor" mini asistan: yalnızca kullanıcının abonelik verisi hakkında soru (ör. "Müzik için ne kadar ödüyorum?"), sınırlı kota
+- [x] Abonelik sağlık skoru (Faz 11 skoru + YZ yorumu): her abonelik için 1–2 cümle kişisel değerlendirme
+- [x] Aylık rapor: toplam harcama, geçen aya göre değişim, en çok/az değer veren abonelikler, uygulanabilir 3 öneri
+- [x] Senaryo simülatörü: abonelikleri aç/kapat, plan değiştir → yeni aylık/yıllık toplam anında (YZ'siz, istemcide hesap)
+- [x] İsteğe bağlı "Abonem'e sor" mini asistan: yalnızca kullanıcının abonelik verisi hakkında soru (ör. "Müzik için ne kadar ödüyorum?"), sınırlı kota
 
 ### Dışa aktarma
-- [ ] CSV dışa aktarma (tüm abonelikler)
-- [ ] Yazdırılabilir rapor sayfası (`/rapor/[ay]`, print CSS) → tarayıcıdan PDF olarak kaydet
-- [ ] KVKK veri taşınabilirliği: profilde "Tüm verimi indir (JSON)"
+- [x] CSV dışa aktarma (tüm abonelikler)
+- [x] Yazdırılabilir rapor sayfası (`/rapor/[ay]`, print CSS) → tarayıcıdan PDF olarak kaydet
+- [x] KVKK veri taşınabilirliği: profilde "Tüm verimi indir (JSON)"
 
 ## 🔐 4 İlke Kontrolü
 | İlke | Bu fazdaki zorunluluk | ✓ |
 |---|---|---|
-| **(i) Güvenlik** | Asistan sistem promptu yalnızca abonelik verisiyle sınırlı, konu dışı istekleri reddeder; dışa aktarılan dosyada başka kullanıcı verisi olamaz (testli); CSV enjeksiyonuna karşı `=`,`+`,`-`,`@` ile başlayan hücreler kaçışlanır. | ☐ |
-| **(ii) Performans ve Hız** | Aylık rapor ayda bir üretilip saklanır; simülatör sunucuya istek atmaz. | ☐ |
-| **(iii) Kullanıcı Deneyimi (UX)** | Rapor 1 dakikada okunur: önce özet, sonra ayrıntı; asistan yanıtları akışlı. | ☐ |
-| **(iv) Front-End Tasarım Kalitesi** | Yazdırma görünümü sade, siyah-beyaz okunur; rapor kartları panel ile aynı tasarım dili. | ☐ |
+| **(i) Güvenlik** | Asistan sistem promptu yalnızca abonelik verisiyle sınırlı, konu dışı istekleri reddeder; dışa aktarılan dosyada başka kullanıcı verisi olamaz (testli); CSV enjeksiyonuna karşı `=`,`+`,`-`,`@` ile başlayan hücreler kaçışlanır. | ☑ |
+| **(ii) Performans ve Hız** | Aylık rapor ayda bir üretilip saklanır; simülatör sunucuya istek atmaz. | ☑ |
+| **(iii) Kullanıcı Deneyimi (UX)** | Rapor 1 dakikada okunur: önce özet, sonra ayrıntı; asistan yanıtları akışlı. | ☑ |
+| **(iv) Front-End Tasarım Kalitesi** | Yazdırma görünümü sade, siyah-beyaz okunur; rapor kartları panel ile aynı tasarım dili. | ☑ |
 
 ## 🧪 Kabul Kriterleri ve Testler
-- [ ] Simülatörde bir aboneliği kapatınca toplam doğru azalıyor
-- [ ] CSV Excel'de Türkçe karakterlerle doğru açılıyor (UTF-8 BOM)
-- [ ] Uç durumlar: veri olmayan ay için rapor → "bu ay veri yok"; asistana konu dışı soru → kibar ret; `=HYPERLINK(...)` içeren abonelik adı CSV'de zararsız
+- [x] Simülatörde bir aboneliği kapatınca toplam doğru azalıyor
+- [ ] CSV Excel'de Türkçe karakterlerle doğru açılıyor (UTF-8 BOM) — dosya UTF-8 BOM ile iniyor; Excel'de açma denemesi yapılmadı
+- [x] Uç durumlar: veri olmayan ay için rapor → "bu ay veri yok"; asistana konu dışı soru → kibar ret; `=HYPERLINK(...)` içeren abonelik adı CSV'de zararsız
 
 ## 🤖 Sohbet Başlangıç Promptu
 ```
@@ -50,8 +50,8 @@ Sonunda kabul kriterlerini tek tek doğrula ve bir commit mesajı öner.
 ```
 
 ## 🏁 Faz Sonu
-- [ ] Tüm TODO ve kabul kriterleri işaretlendi
-- [ ] `npm run lint && npm run typecheck && npm run build` hatasız
-- [ ] `CHANGELOG.md` güncellendi ve `docs/IMZA_TAKIP.md` faz kaydı dolduruldu
-- [ ] Commit + push: `git commit -m "feat(faz-16): yapay zekâ: detaylı tasarruf raporu ve dışa aktarma"` → `dev` dalına Pull Request ile birleştir
-- [ ] **Çıktı:** YZ tasarruf raporu, senaryo simülatörü, dışa aktarma.
+- [ ] Tüm TODO ve kabul kriterleri işaretlendi — CSV'nin Excel'de açılması denenmedi
+- [x] `npm run lint && npm run typecheck && npm run build` hatasız
+- [x] `CHANGELOG.md` güncellendi ve `docs/IMZA_TAKIP.md` faz kaydı dolduruldu
+- [x] Commit + push: `git commit -m "feat(faz-16): yapay zekâ: detaylı tasarruf raporu ve dışa aktarma"` → `dev` dalına Pull Request ile birleştir
+- [x] **Çıktı:** YZ tasarruf raporu, senaryo simülatörü, dışa aktarma.

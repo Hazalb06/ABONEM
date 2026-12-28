@@ -65,6 +65,7 @@ async function loadSubscriptions(
         currency: true,
         billingCycle: true,
         status: true,
+        isMandatory: true,
         serviceId: true,
         isShared: true,
         sharedMembers: { select: { id: true } },
@@ -87,7 +88,7 @@ async function loadSubscriptions(
     catalog.services.map((service) => [service.id, service.plans]),
   );
 
-  return rows.map((row) => {
+  return rows.filter((row) => row.isMandatory !== true).map((row) => {
     const snapshot = snapshotFor(snapshots, row.id);
     const usage = resolveMonthlyUsage({
       checkInCount30: snapshot.checkInCount30,
@@ -243,7 +244,7 @@ export async function getAlternativesPageData(
   }
 
   const dayIso = toIsoDateUtc(new Date());
-  if (!consumeRateLimit(`ai:${userId}`, 10, 60_000)) {
+  if (!(await consumeRateLimit(`ai:${userId}`, 10, 60_000))) {
     return {
       ...emptyBase,
       suggestions: rules(),
@@ -254,7 +255,7 @@ export async function getAlternativesPageData(
     };
   }
 
-  if (!consumeDailyQuota(`ai:${userId}`, dailyQuotaLimit(), dayIso)) {
+  if (!(await consumeDailyQuota(`ai:${userId}`, dailyQuotaLimit(), dayIso))) {
     return {
       ...emptyBase,
       suggestions: rules(),

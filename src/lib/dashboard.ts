@@ -27,6 +27,8 @@ export type DashboardCalcItem = CalcSubscription & {
   lastUsedAt: Date | null;
   startDate?: Date;
   autoRenew?: boolean;
+  installmentFinished?: boolean;
+  isMandatory?: boolean;
   frequency?:
     "DAILY" | "WEEKLY_FEW" | "MONTHLY_FEW" | "RARELY" | "NEVER" | null;
 };
@@ -38,10 +40,12 @@ export function isSpendingStatus(status: DashboardStatus): boolean {
   return status === "ACTIVE" || status === "TRIAL";
 }
 
-export function spendingItems<T extends { status: DashboardStatus }>(
-  items: T[],
-): T[] {
-  return items.filter((item) => isSpendingStatus(item.status));
+export function spendingItems<
+  T extends { status: DashboardStatus; installmentFinished?: boolean },
+>(items: T[]): T[] {
+  return items.filter(
+    (item) => isSpendingStatus(item.status) && item.installmentFinished !== true,
+  );
 }
 
 function anchorDayOf(item: DashboardCalcItem): number {
@@ -51,7 +55,9 @@ function anchorDayOf(item: DashboardCalcItem): number {
 }
 
 function renewingItems<T extends DashboardCalcItem>(items: T[]): T[] {
-  return spendingItems(items).filter((item) => item.autoRenew !== false);
+  return spendingItems(items).filter(
+    (item) => item.autoRenew !== false && item.installmentFinished !== true,
+  );
 }
 
 function utcDay(date: Date): number {
@@ -68,10 +74,12 @@ export function daysUntil(date: Date, now: Date = new Date()): number {
 }
 
 /** Ücretsiz denemede henüz ödeme yok; harcama toplamına girmez. */
-export function paidItems<T extends { status: DashboardStatus }>(
-  items: T[],
-): T[] {
-  return items.filter((item) => item.status === "ACTIVE");
+export function paidItems<
+  T extends { status: DashboardStatus; installmentFinished?: boolean },
+>(items: T[]): T[] {
+  return items.filter(
+    (item) => item.status === "ACTIVE" && item.installmentFinished !== true,
+  );
 }
 
 function addConverted(
@@ -208,6 +216,9 @@ export function unusedSubscriptions<T extends DashboardCalcItem>(
   unusedDays: number = UNUSED_DAYS,
 ): T[] {
   return spendingItems(items).filter((item) => {
+    if (item.isMandatory) {
+      return false;
+    }
     if (item.lastUsedAt) {
       return daysUntil(item.lastUsedAt, now) <= -unusedDays;
     }
@@ -218,6 +229,18 @@ export function unusedSubscriptions<T extends DashboardCalcItem>(
 export type RankedExpense<T extends DashboardCalcItem> = T & {
   monthlyBaseMinor: number | null;
 };
+
+export function dueResumeItems<
+  T extends { status: DashboardStatus; resumeDate?: Date | null },
+>(items: T[], now: Date = new Date()): T[] {
+  const today = istanbulTodayUtc(now).getTime();
+  return items.filter(
+    (item) =>
+      item.status === "PAUSED" &&
+      item.resumeDate != null &&
+      item.resumeDate.getTime() <= today,
+  );
+}
 
 export function topExpensive<T extends DashboardCalcItem>(
   items: T[],

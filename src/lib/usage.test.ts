@@ -2,14 +2,20 @@ import { describe, expect, it } from "vitest";
 
 import { parseIsoDateUtc, toMonthly } from "@/lib/calc";
 import {
+  addUtcDays,
   costPerUse,
+  daysBetween,
   estimatedMonthlyUses,
   isFutureUsageDate,
+  isTrackableStatus,
   isUnusedForDays,
+  monthlyCostBaseMinor,
   monthlyCostMinor,
   hasFullUsageWindow,
   resolveMonthlyUsage,
   resolveCheckInDate,
+  snapshotFor,
+  usageDayUtc,
   usageStripDays,
   usageWindowStart,
   weekStartMonday,
@@ -181,5 +187,64 @@ describe("başka para biriminde kullanım başı maliyet", () => {
     expect(costPerUse(500, 1, "60")).toMatchObject({ band: "expensive" });
     expect(costPerUse(500, 1)).toMatchObject({ band: "cheap" });
     expect(costPerUse(500, 1, null)).toMatchObject({ band: null });
+  });
+});
+
+describe("kullanım yardımcıları", () => {
+  it("yalnızca aktif ve deneme kayıtlarını izler", () => {
+    expect(isTrackableStatus("ACTIVE")).toBe(true);
+    expect(isTrackableStatus("TRIAL")).toBe(true);
+    expect(isTrackableStatus("PAUSED")).toBe(false);
+    expect(isTrackableStatus("CANCELLED")).toBe(false);
+  });
+
+  it("eksik anlık görüntüde varsayılan kullanımı döner", () => {
+    const snapshot = snapshotFor(new Map(), "yok");
+    expect(snapshot.subscriptionId).toBe("yok");
+    expect(snapshot.usageCount).toBe(3);
+    expect(snapshot.checkedInToday).toBe(false);
+  });
+
+  it("geçersiz check-in tarihini reddeder", () => {
+    expect(resolveCheckInDate("2026-02-31", now)).toEqual({
+      ok: false,
+      error: "Geçerli bir tarih seç.",
+    });
+  });
+
+  it("dövizli aylık maliyeti kullanıcının kuruyla çevirir", () => {
+    expect(
+      monthlyCostBaseMinor(
+        {
+          priceMinor: 2000,
+          currency: "USD",
+          billingCycle: "MONTHLY",
+          status: "ACTIVE",
+        },
+        { USD: "34.52", EUR: null },
+      ),
+    ).toBe(69040);
+    expect(
+      monthlyCostBaseMinor(
+        {
+          priceMinor: 2000,
+          currency: "USD",
+          billingCycle: "MONTHLY",
+          status: "ACTIVE",
+        },
+        { USD: null, EUR: null },
+      ),
+    ).toBeNull();
+  });
+
+  it("gün farkını ve UTC gününü hesaplar", () => {
+    const start = parseIsoDateUtc("2026-12-20")!;
+    expect(daysBetween(start, parseIsoDateUtc("2026-12-22")!)).toBe(2);
+    expect(addUtcDays(start, 2).toISOString()).toBe(
+      parseIsoDateUtc("2026-12-22")!.toISOString(),
+    );
+    expect(usageDayUtc(new Date("2026-12-22T15:00:00.000Z")).toISOString()).toBe(
+      parseIsoDateUtc("2026-12-22")!.toISOString(),
+    );
   });
 });

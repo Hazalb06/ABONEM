@@ -3,6 +3,11 @@ import { z } from "zod";
 import { CURRENCY_CODES, parseIsoDateUtc, type CurrencyCode } from "@/lib/calc";
 import { parseBudgetToMinor } from "@/lib/auth-rules";
 import { PRICE_MINOR_MAX, priceMinorSchema } from "@/lib/money";
+import {
+  AMOUNT_KINDS,
+  INSTALLMENT_MAX,
+  INSTALLMENT_MIN,
+} from "@/lib/payment";
 
 export const NAME_MAX_LENGTH = 100;
 export const PAYMENT_LABEL_MAX_LENGTH = 40;
@@ -90,13 +95,24 @@ export const CATEGORY_TONE_CLASS = {
   iletisim: "bg-secondary text-secondary-foreground",
   sosyal: "bg-accent text-accent-foreground",
   ulasim: "bg-muted text-foreground",
+  ev: "bg-warning/15 text-warning",
+  arac: "bg-secondary text-secondary-foreground",
+  sigorta: "bg-primary/10 text-primary",
+  evcil: "bg-success/15 text-success",
+  uyelik: "bg-accent text-accent-foreground",
+  is: "bg-muted text-foreground",
   diger: "bg-muted text-muted-foreground",
 } as const;
 
 const cardLike = /(?:\d[ -]*?){13,19}/;
 
 export function looksLikePaymentCard(value: string): boolean {
-  return cardLike.test(value.replace(/\s+/g, " "));
+  const normalized = value.replace(/\s+/g, " ");
+  if (cardLike.test(normalized)) {
+    return true;
+  }
+  const digits = value.replace(/\D/g, "");
+  return digits.length >= 13 && digits.length <= 19;
 }
 
 export function parsePriceInput(input: string): number | null {
@@ -158,9 +174,31 @@ export const subscriptionWriteSchema = z
     nextRenewalDate: isoDateSchema.optional().or(z.literal("")),
     autoRenew: z.boolean(),
     paymentLabel: paymentLabelSchema,
+    paymentCardId: z
+      .string()
+      .trim()
+      .max(64)
+      .nullable()
+      .optional()
+      .or(z.literal("")),
     notes: notesSchema.default(""),
     isTrial: z.boolean(),
     trialEndsAt: isoDateSchema.optional().or(z.literal("")),
+    amountKind: z.enum(AMOUNT_KINDS).default("FIXED"),
+    isMandatory: z.boolean().default(false),
+    installmentCount: z
+      .number()
+      .int("Taksit sayısı tam sayı olmalı.")
+      .min(INSTALLMENT_MIN, "Taksit sayısı en az 1 olmalı.")
+      .max(INSTALLMENT_MAX, "Taksit sayısı en fazla 360 olabilir.")
+      .nullable()
+      .optional(),
+    installmentCurrent: z
+      .number()
+      .int("Taksit sırası tam sayı olmalı.")
+      .min(INSTALLMENT_MIN, "Taksit sırası en az 1 olmalı.")
+      .max(INSTALLMENT_MAX, "Taksit sırası en fazla 360 olabilir.")
+      .optional(),
   })
   .superRefine((value, ctx) => {
     if (!value.serviceId && !value.customName) {
@@ -192,6 +230,18 @@ export const subscriptionWriteSchema = z
         code: "custom",
         path: ["trialEndsAt"],
         message: "Deneme bitiş tarihini seç.",
+      });
+    }
+
+    if (
+      value.installmentCount &&
+      value.installmentCurrent &&
+      value.installmentCurrent > value.installmentCount
+    ) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["installmentCurrent"],
+        message: "Taksit sırası toplam taksitten büyük olamaz.",
       });
     }
   });

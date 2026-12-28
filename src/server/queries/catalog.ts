@@ -27,6 +27,8 @@ export type CatalogService = {
   brandColor: string;
   categorySlug: string;
   categoryName: string;
+  amountKind: "FIXED" | "VARIABLE";
+  isMandatory: boolean;
   plans: CatalogPlan[];
 };
 
@@ -41,7 +43,7 @@ export async function getCatalog(): Promise<{
   services: CatalogService[];
 }> {
   "use cache";
-  cacheLife("minutes");
+  cacheLife("hours");
   cacheTag(CATALOG_CACHE_TAG);
 
   const [categories, services] = await Promise.all([
@@ -56,6 +58,8 @@ export async function getCatalog(): Promise<{
         slug: true,
         name: true,
         brandColor: true,
+        amountKind: true,
+        isMandatory: true,
         category: { select: { slug: true, name: true } },
         plans: {
           orderBy: { priceMinor: "asc" },
@@ -83,6 +87,8 @@ export async function getCatalog(): Promise<{
       brandColor: service.brandColor,
       categorySlug: service.category.slug,
       categoryName: service.category.name,
+      amountKind: service.amountKind,
+      isMandatory: service.isMandatory,
       plans: service.plans
         .map(({ priceUpdatedAt, ...plan }) => ({
           ...plan,

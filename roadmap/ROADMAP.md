@@ -1,9 +1,9 @@
-# Abonem: Yol Haritası (20 Faz)
+# Abonem: Yol Haritası (24 Faz)
 
 > **Aşama C** · Bartın MYO Final Proje · Danışman: Öğr. Gör. Celal DEMİR
 
 ## Nasıl kullanılır? (token dostu çalışma)
-1. Her faz **ayrı bir dosyadır** (`faz-01.md` … `faz-20.md`). Bir fazı çalıştırırken yapay zekâ asistanına yalnızca o faz dosyası ve `.cursor/rules/` verilir. Böylece bağlam şişmez (C-c).
+1. Her faz **ayrı bir dosyadır** (`faz-01.md` … `faz-24.md`). Bir fazı çalıştırırken yapay zekâ asistanına yalnızca o faz dosyası ve `.cursor/rules/` verilir. Böylece bağlam şişmez (C-c).
 2. Her faz **yeni bir sohbette** başlatılır (D-a). Faz dosyasının sonundaki *Sohbet Başlangıç Promptu* kullanılır.
 3. Fazlar **sırayla** yapılır; bir faz, kabul kriterleri ✅ olmadan bitmiş sayılmaz (D-b, D-c).
 4. Her faz kendi Git dalında geliştirilir (`faz-XX-...`) → Pull Request ile `dev` dalına → sürümler `main` dalına birleştirilir (C-e).
@@ -45,7 +45,11 @@ Node.js 24 LTS · Next.js 16 · React 19 · TypeScript 5.9 · Tailwind CSS 4 · 
 | [17](faz-17.md) | PWA, Mobil Uyum ve Erişilebilirlik | Yüklenebilir PWA, push bildirimleri, erişilebilirlik denetimi. | 1–2 gün | D |
 | [18](faz-18.md) | Güvenlik ve Performans Sertleştirme | Güvenlik ve performans denetim raporları, sertleştirilmiş uygulama. | 2 gün | E |
 | [19](faz-19.md) | Test ve Production Hazırlığı | Test raporu, hatasız production build, hazır migration'lar. | 2 gün | E |
-| [20](faz-20.md) | Canlı Yayın (Sunucu, Alan Adı, SSL) | Canlıda çalışan Abonem v1.0.0. | 1 gün | F |
+| [20](faz-20.md) | Ücretsiz Sürümü Genişletme | Sınırsız ücretsiz abonelik, açık bütçe/dışa aktarma/ortak kullanım, aylık sade rapor. | 1–2 gün | D |
+| [21](faz-21.md) | Her Düzenli Ödeme | Aboneliklerin yanında kira, fatura, taksit ve değişen tutar. | 2 gün | D |
+| [22](faz-22.md) | Kart Takibi ve Hesaplar | Kart adı ve son kullanma takibi, harcama hedefi, tasarruf ve kişi başı hesaplar. | 2 gün | D |
+| [23](faz-23.md) | Bekçi Kedi, Rozetler ve Davet | Uyarılar, rozetler, yıl sonu özeti, davetle Premium, isteğe bağlı emek hesabı. | 2 gün | D |
+| [24](faz-24.md) | Canlı Yayın (Sunucu, Alan Adı, SSL) | Canlıda çalışan Abonem v1.0.0. | 1 gün | F |
 
 ## Kilometre taşları
 | Kilometre taşı | Fazlar | Sonuç |
@@ -55,10 +59,12 @@ Node.js 24 LTS · Next.js 16 · React 19 · TypeScript 5.9 · Tailwind CSS 4 · 
 | M3: Akıllı takip | 09–13 | Hatırlatma, kullanım, kâr/zarar, bütçe, paylaşım |
 | M4: Premium + YZ | 14–16 | Premium, YZ önerileri, YZ raporu |
 | M5: Yayına hazırlık | 17–19 | PWA, güvenlik/performans, test, production build (Aşama E) |
-| M6: Canlı | 20 | Alan adı + SSL ile canlı sistem (Aşama F) |
+| M6: Ürün genişletme | 20–23 | Ücretsiz plan, her düzenli ödeme, kart takibi, bekçi kedi ve davet |
+| M7: Canlı | 24 | Alan adı + SSL ile canlı sistem (Aşama F) |
 
 ## İlerleme
-- [x] Faz 01 · [x] Faz 02 · [x] Faz 03 · [x] Faz 04 anahtar bekliyor · [x] Faz 05
-- [x] Faz 06 anahtar bekliyor · [x] Faz 07 · [x] Faz 08 · [x] Faz 09 anahtar bekliyor · [x] Faz 10
-- [x] Faz 11 · [x] Faz 12 · [x] Faz 13 · [x] Faz 14 anahtar bekliyor · [x] Faz 15
-- [ ] Faz 16 · [ ] Faz 17 · [ ] Faz 18 · [ ] Faz 19 · [ ] Faz 20
+- [x] Faz 01 · [x] Faz 02 · [x] Faz 03 · [x] Faz 04 · [x] Faz 05
+- [x] Faz 06 · [x] Faz 07 · [x] Faz 08 · [x] Faz 09 · [x] Faz 10
+- [x] Faz 11 · [x] Faz 12 · [x] Faz 13 · [x] Faz 14 (iyzico sandbox anahtarı bekliyor) · [x] Faz 15
+- [x] Faz 16 · [x] Faz 17 · [x] Faz 18 · [x] Faz 19 · [x] Faz 20
+- [ ] Faz 21 · [ ] Faz 22 · [ ] Faz 23 · [ ] Faz 24

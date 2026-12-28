@@ -2,6 +2,171 @@
 
 Her faz bitince buraya bir kayıt eklenir. En yeni kayıt en üstte.
 
+## [Faz 23] Davet ödülü düzeltmesi (28.12.2026)
+
+- Hesap silinip aynı e-postayla yeniden kayıt olununca davet ödülü ikinci kez verilmez
+- Ödül için düz e-posta yerine geri çevrilemez özet tutulur; hesap silinse de bu özet kalır
+- Davet yalnızca son 24 saatte açılmış hesaba bağlanır; eski üye davet linkiyle yeni davetli sayılmaz
+- Google ile yeni kayıt olan kullanıcıda davet çalışmaya devam eder
+- Davet ödülünün canlı e-posta kutusuyla denemesi canlıda denenecek
+
+## [Faz 23] Bekçi kedi, rozetler ve davet (28.12.2026)
+
+- Deneme bitmeden bir gün önce mevcut uyarı Bekçi kedi diliyle yazıldı; ikinci bildirim eklenmedi
+- Bekçi kedi ayda bir "Bu ay hiç açtın mı?" diye sorar; hayır cevabında boşa giden para görünür
+- Kira, fatura gibi zorunlu ödemeler ve dondurulmuş abonelikler için aylık soru sorulmaz
+- "Bu yıl aboneliklere ne kadar verdin" kartı ve renkli yıl sonu özeti mevcut hesapla değişen tutar, taksit, ortak pay ve dövizi kapsar
+- Uydurma kesin fiyatla karşılaştırma yapılmaz
+- Rozetler gerçek eyleme göre bir kez verilir
+- Davet ödülü, davet edilen e-postasını doğrulayınca bir kez verilir; aynı kişi ikinci kez sayılmaz, kendini davet edemez
+- Ödemeli Premium'da davet ödülü bitiş tarihine bir ay ekler; provider ve ödeme bilgileri durur
+- Maaş isteğe bağlı ve silinebilir; boş veya 0 iken saatlik emek gösterilmez; maaş yalnızca sahibine görünür
+- Abonelik başarıyla eklenince kısa para sesi çalar; ayarlardan kapatılabilir; ses kodla üretilir
+
+## [Faz 22] Kontrol sonrası düzeltme (28.12.2026)
+
+- Yıllık/aylık tasarruf yalnızca aynı planın aylık ve yıllık hâlini karşılaştırır; dönem ekleri dışında ad aynı olmalıdır
+- Öğrenci, aile gibi farklı planlar ve adı ilgisiz tek plan eşleşmez; emin olunamazsa tasarruf gösterilmez
+
+## [Faz 22] Kart takibi ve hesaplar (28.12.2026)
+
+- Kart yalnızca ad ve son kullanma ayı ile kaydedilir; kart numarası, IBAN ve CVV istenmez
+- Boşluklu veya tireli kart numarası sunucuda reddedilir; mevcut ödeme etiketi durur
+- Kart silinince abonelikler silinmez, yalnızca kart bağı kalkar
+- Süresi dolmak üzere olan kartta bağlı ödemeler listelenir
+- Harcama hedefi mevcut aylık bütçenin üstüne kurulur; yaklaşınca uyarı çıkar
+- Dondurmada not ve dönüş tarihi sorulur; tarih gelince abonelik kendiliğinden başlamaz, hatırlatılır
+- Yıllık/aylık tasarruf yalnızca bilinen katalog fiyatlarıyla hesaplanır
+- Zam bildirimine yıllık fark eklendi
+- Dövizli abonelikte lira karşılığı ve ortak ödemede kişi başı tutar gösterilir
+
+## [Faz 21] Kontrol sonrası düzeltmeler (28.12.2026)
+
+- Biten taksitin geçmiş ayları grafik ve raporda durur; yalnızca son taksitten sonrası sayılmaz
+- Gelecek harcama tahmini kalan taksit kadar ödeme gösterir
+- Ortak ve değişen tutarlı ödemede her ayın tutarı kişinin payına çevrilir
+- Hatırlatma görevi tarih birden çok dönem ilerleyince ödenen taksiti o kadar artırır; taksit sayısını aşmaz, iki kez çalışınca iki kez saymaz
+
+## [Faz 21] Her düzenli ödeme (28.12.2026)
+
+- Kira, fatura, taksit ve diğer düzenli ödemeler için yeni kategoriler ve hazır seçenekler eklendi
+- Listede zaten olan servisler ikinci kez eklenmedi; doğrulanamayan fiyatlar boş kaldı
+- Listede olmayan ödeme kendi adıyla kaydedilir
+- Her ay değişen tutar ayrı aylık kayıtta tutulur; geçmiş ayların tutarı değişmez
+- Bu ayın tutarı girilmediyse son tutar tahmini diye gösterilir
+- Taksitte 3/12 gibi ilerleme görünür; son taksitten sonra ödeme toplam, takvim, bütçe ve hatırlatmadan çıkar
+- Kira ve fatura gibi zorunlu ödemeler kâr/zarar, kullanım sorusu ve iptal önerisinin dışında kalır
+
+## [Yol haritası] 24 faza genişletme (28.12.2026)
+
+- Yol haritası 20 fazdan 24 faza çıktı
+- Eski Faz 20 (Canlı Yayın) Faz 24 oldu; eski `faz-20-canli-yayin` dalındaki commit Faz 24'te alınacak
+- Yeni Faz 20 ücretsiz sürümü genişletir; Faz 21 her düzenli ödemeyi, Faz 22 kart takibini, Faz 23 bekçi kedi, rozet ve daveti kapsar
+- Ana ekran widget'ı, telefon uygulaması ve ülkeye göre fiyatlar kapsam dışında kaldı
+
+## [Faz 20] Ücretsiz sürümü genişletme (28.12.2026)
+
+- Ücretsiz planda 5 abonelik sınırı kalktı
+- Bütçe uyarıları, CSV dışa aktarma ve ortak abonelik herkese açık
+- Aylık sade rapor ücretsiz; ayda bir yapay zekâ rapor yorumu ücretsiz, fazlası Premium
+- Ücretsiz yorum hakkı sunucuda sayılır; eşzamanlı istek hakkı aşamaz, hata olursa hak yanmaz
+- Yapay zekâ önerileri, asistan ve senaryo Premium kaldı
+- Premium karşılaştırma tablosu yeni ayrıma göre güncellendi
+
+## [Faz 19] Test ve production hazırlığı (27.12.2026)
+
+- 160 hazır servise servise özel iptal adımı eklendi; doğrulanamayan iptal adresleri boş bırakıldı
+- Meditopia iptal e-postası ve X ile Kick iptal adresleri resmî sayfaya göre düzeltildi
+- Trendyol Plus iptal adresi eklendi; AliExpress, Getir ve Trendyol Go için doğrulanamayan ücretli iptal adımları kaldırıldı
+- Grok iptal adresi ve Cursor iptal adımları resmi sayfaya göre düzeltildi
+- Freepik iptal adresi eklendi; Togg, Kaspersky, Amazon Music ve Kindle Unlimited kayıtları resmi sayfaya göre düzeltildi
+- Resmî sayfada görülen güncel fiyatlar yazıldı; 380 planın fiyatı boş kaldı
+- fizy, OneDrive 100 GB ve YouTube Music yıllık fiyatları resmi sayfadan eklendi
+- lifebox, Roblox Premium, Busuu ve MasterClass iptal adımları resmi sayfaya göre düzeltildi; lifebox Standart ve Premium fiyatları yazıldı
+- Deezer, MUBI, MyFitnessPal, Strava aylık, pCloud aylık, Todoist, GitHub Team ve Vercel Pro fiyatları resmi sayfadan eklendi
+- AliExpress VIP iptal adresi ve yıllık fiyatı resmi sayfadan eklendi; Yves Rocher için ücretli abonelik görünmediği yazıldı
+- Notion Plus ve Business aylık fiyatları resmi sayfadaki aylık ödeme tutarına göre 12 ve 24 USD olarak düzeltildi
+- Her serviste iptal adımı ve varsa https iptal adresi birim testle kontrol edilir; 312 test geçti
+- Birim test kapsamı `calc`, `usage`, `value`, `split`, `history`, `format` için %80 üstünde; 310 test geçti
+- Playwright ile kayıt, abonelik, toplam, check-in, kâr/zarar, çıkış, Premium kilidi, hesap silme, 360 px, çevrimdışı ana sayfa ve giriş güvenliği denendi
+- CI geçici PostgreSQL kullanır; gerçek veritabanı adresi CI’a konmaz
+- Production’da `DEMO_MODE` kapalıdır; seed test kullanıcısı oluşturmaz
+- Yerel `next start` HTTP’de çalışır; HTTPS yayında güvenlik başlıkları durur
+- YouTube Premium yıllık ve ChatGPT Go fiyatı resmî sayfadan güncellendi; doğrulanamayan fiyatlar boş kaldı
+- Yayın için ayrı veritabanı adımları `docs/YAYIN_HAZIRLIGI.md` içinde
+
+## [Faz 18] Kontrol sonrası düzeltmeler (27.12.2026)
+
+- Giriş, kayıt ve şifre sıfırlama sınırı artık hesap başına; aynı Wi-Fi'ı kullanan kişiler (yurt, okul) birbirini engellemez. Ağ başına ayrıca toplu saldırı sınırı var
+- Şifre sıfırlamada sınır saatlik olduğu için "1 dakika" yerine "Biraz sonra tekrar dene" yazar
+- Ana sayfadaki "Ana ekrana ekle" kartı en alta alındı; sayfa artık kaymaz (yerel ölçüm: CLS 0,126 → 0)
+- Telefonda ana sayfadaki "Yaklaşan ödemeler" kartı ve uzun abonelik adı ekrandan taşmaz
+- Tarayıcının tanımadığı `notifications` izni başlıktan çıkarıldı
+- Bellek içi sınırda süresi geçen kayıtlar temizlenir
+
+## [Faz 18] Güvenlik ve performans sertleştirme (26.12.2026)
+
+- Sayfalara nonce’lu CSP, HSTS ve diğer güvenlik başlıkları eklendi; tema, dil, Google girişi ve bildirim stilleri çalışmaya devam eder
+- Giriş, kayıt, şifre sıfırlama, yapay zekâ, check-in ve `/api/push` hız sınırına alındı; Upstash yoksa bellek içi sınır çalışır
+- Sınıra takılan kullanıcı kendi dilinde “Çok fazla deneme, 1 dakika sonra tekrar dene” görür
+- Tüm Server Action ve API rotaları `docs/GUVENLIK_DENETIMI.md` tablosunda tek tek işaretlendi
+- `npm audit` temiz; Prisma duruyor, `effect` ve `mysql2` güvenli sürüme çekildi
+- Hata sayfaları yığın izi göstermez; KVKK ve gizlilikte zorunlu çerez bilgisi vardır
+- Katalog ve kurlar saatlik önbellekte; kişisel API yanıtları saklanmaz
+- Lighthouse mobil (27.12.2026, önce Faz 17 / sonra Faz 18): ana sayfa 96, giriş 100; ana sayfa CLS 0,126 kaldı (yükleme kartı); INP ölçülemedi
+
+## [Faz 17] Kontrol sonrası düzeltmeler (26.12.2026)
+
+- Yeni logo: kartını patileriyle tutan "Bekçi kedi". Telefon ikonu, tarayıcı sekmesi ve sayfa üstü yenilendi; küçük boylarda yalnızca yüzü görünür
+- Service worker olmayan tarayıcıda "Çıkış yap" düğmesi takılmaz
+- Ana sayfaya ilk girişten sonra da çevrimdışı kopya hazırdır; kayıt, sayfanın açılışını bekletmez
+- Çevrimdışıyken başka sayfa açılırsa ana sayfaya yönlenir; çevrimdışı mesajı 10 dildedir
+- "Uygulamayı yükle" isteği sayfa hazır olmadan gelirse kaçmaz; yeni iPad'ler de tanınır
+- Bildirim adresi yalnızca bilinen servislerden (Google, Apple, Mozilla, Microsoft) kabul edilir; hesap başına en çok 10 cihaz
+- Bildirim düğmesi bu hesabın kaydına bakar; başka hesaptan kalan kayıt "açık" görünmez
+- Yanlış şifreyle hesap silme denemesi telefon bildirimini kapatmaz
+- Bozuk VAPID anahtarı veya yanıt vermeyen cihaz e-posta hatırlatmalarını durdurmaz
+- KVKK ve gizlilik metnine telefon bildirimi maddesi eklendi
+
+## [Faz 17] PWA, mobil uyum ve erişilebilirlik (26.12.2026)
+
+- Abonem telefona uygulama gibi eklenebilir; ikon bordo zemin üzerinde krem "A" harfidir
+- Çevrimdışıyken son görülen ana sayfa açılır ve "Çevrimdışısın" şeridi görünür
+- `/api`, giriş ve ödeme sayfaları önbelleğe alınmaz; çıkış ve hesap silmede panel önbelleği silinir
+- Yeni sürümde eski önbellek kalkar; kullanıcı eski sayfada kalmaz
+- Profilde telefon bildirimi yalnızca VAPID anahtarı varken görünür; izin düğmeye basınca istenir
+- Yenileme hatırlatması e-postaya ek olarak push ile de gider; aynı hatırlatma iki kez gitmez
+- Geçersiz cihaz kaydı silinir; push gitmese de e-posta kuyruğu durmaz
+- Bildirim metni kullanıcının dilindedir; JSON indirmede push anahtarları yoktur
+- 360 / 768 / 1280 px taşma, klavye, Dialog odağı ve azaltılmış hareket kontrol edildi
+- Cümle içindeki bağlantılar altı çizili; giriş sayfası Lighthouse erişilebilirlik 100
+
+## [Faz 16] Kontrol sonrası düzeltmeler (26.12.2026)
+
+- CSV'de tutar kuruş yerine lira yazar (389,99); Türkçe Excel'de sütunlara ayrılır, başlık ve durumlar seçilen dildedir
+- Asistan "En pahalı aboneliğim hangisi?" gibi soruları ve diğer dilleri reddetmez; yapay zekâ hata verirse hazır özet görünür
+- Yapay zekâ yorumu kur veya kullanım değişince değil, ayda bir üretilir; içinde sayı olan yorum atılır
+- Ay bitince o ayın son raporu saklanır; gelecek ay ve yıl açılmaz
+- Son 6 ayın karşılaştırma tablosu eklendi; önerilerde abonelik adı yazar
+- "Yılın aboneliği" son 30 güne değil, o yılın kullanım işaretlerine bakar
+- Kullanım bilgisi olmayan abonelik en az değer veren seçilmez
+- JSON dosyasına fiyat geçmişi, paylaşım, plan ve ödeme kayıtları eklendi; kullanıcının yazdığı plan adı modele gitmez
+- Rapor yorumları 10 dilde; yazdırma koyu temada da beyaz
+
+## [Faz 16] Yapay zekâ: detaylı tasarruf raporu ve dışa aktarma (26.12.2026)
+
+- Premium kullanıcı `/rapor` sayfasında aylık tasarruf raporu, sağlık skoru yorumu ve 3 uygulanabilir öneri görür
+- Aylar arası karşılaştırma yıllık ödemeleri aylık karşılığıyla sayar; tutarlar koddan gelir, yapay zekâ yalnızca yorum yazar
+- Aylık rapor `AiInsight` içinde `report:` önekiyle ayda bir saklanır; Faz 15 öneri kayıtlarıyla karışmaz
+- Yapay zekâ çalışmazsa rapor rakamlar ve kural tabanlı önerilerle açılır
+- Kullanım bilgisi olmayan aboneliğe bırak önerisi gösterilmez
+- `/rapor/senaryo` aboneliği kapatınca veya plan değişince toplamı tarayıcıda hesaplar
+- `/rapor/asistan` yalnızca abonelik verisi hakkında soru kabul eder; konu dışı soruya kibar ret verir
+- `/rapor/yil` yılın toplam harcamasını ve en çok kullanılan aboneliği gösterir
+- CSV UTF-8 BOM ile iner; `=`, `+`, `-`, `@` ile başlayan hücreler kaçışlanır
+- Profilde "Tüm verimi indir (JSON)" KVKK hakkı olarak ücretsiz kullanıcıya da açıktır; şifre, oturum ve token dosyaya girmez
+- "Yalnızca kendi payımı say" ve kullanıcının para birimi rapor, simülatör ve yıl özetinde geçerlidir
+
 ## [Faz 15] Yapay zekâ: alternatif abonelik önerisi (25.12.2026)
 
 - Google Gemini anahtarı varsa öneri doğrudan Gemini'den gelir; yoksa mevcut AI Gateway yolu çalışır

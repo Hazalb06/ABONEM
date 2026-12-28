@@ -2,15 +2,27 @@ import { describe, expect, it } from "vitest";
 
 import { monthlyTotal, parseIsoDateUtc, type FxRates } from "@/lib/calc";
 import {
+  billedSpendBySubscription,
+  billedSpendInRange,
   currentMonthlyCategorySpend,
   hasPastSpendHistory,
+  historyMissingRate,
+  isAnalysisPeriod,
+  isSpendingStatus,
+  monthHasSpendData,
+  monthKeyOf,
   monthSpendChange,
+  monthlyEquivalentSeries,
+  monthlyEquivalentSpend,
   monthlySpendHistory,
   monthlySpendProjection,
+  parseMonthKey,
   periodCategorySpend,
+  previousMonthKey,
   cycleAtDate,
   priceAtDate,
   shouldRecordPriceHistory,
+  yearDateRange,
   type HistorySubscription,
   type PriceHistoryEntry,
 } from "@/lib/history";
@@ -105,6 +117,49 @@ describe("monthlySpendHistory", () => {
     const april = series.find((item) => item.key === "2026-04");
     expect(march?.totalMinor).toBe(120000);
     expect(april?.totalMinor).toBe(0);
+  });
+
+  it("karşılaştırmada yıllık ödemeyi aylık karşılığıyla sayar", () => {
+    const spend = monthlyEquivalentSpend(
+      [
+        sub({
+          id: "year",
+          priceMinor: 120000,
+          billingCycle: "YEARLY",
+          startDate: parseIsoDateUtc("2026-03-08")!,
+        }),
+      ],
+      [],
+      2026,
+      4,
+      rates,
+      now,
+    );
+    expect(spend.totalMinor).toBe(10000);
+  });
+
+  it("değişen tutarda geçmiş ayın kaydı bozulmaz", () => {
+    const subscription = sub({
+      id: "fatura",
+      priceMinor: 12000,
+      billingCycle: "MONTHLY",
+      startDate: parseIsoDateUtc("2026-10-05")!,
+      amountKind: "VARIABLE",
+      monthlyAmounts: [
+        { monthKey: "2026-10", amountMinor: 8000 },
+        { monthKey: "2026-11", amountMinor: 9500 },
+      ],
+    });
+
+    expect(priceAtDate(subscription, [], parseIsoDateUtc("2026-10-05")!)).toBe(
+      8000,
+    );
+    expect(priceAtDate(subscription, [], parseIsoDateUtc("2026-11-05")!)).toBe(
+      9500,
+    );
+    expect(priceAtDate(subscription, [], parseIsoDateUtc("2026-12-05")!)).toBe(
+      9500,
+    );
   });
 
   it("iptal tarihinden sonraki ödemeleri saymaz", () => {
@@ -212,6 +267,60 @@ describe("monthlySpendHistory", () => {
     expect(series.find((item) => item.key === "2026-05")?.totalMinor).toBe(8000);
     expect(series.find((item) => item.key === "2026-07")?.totalMinor).toBe(10000);
   });
+
+  it("biten taksitin geçmiş aylarını korur, son taksitten sonrasını saymaz", () => {
+    const series = monthlySpendHistory(
+      [
+        sub({
+          id: "taksit",
+          priceMinor: 15000,
+          billingCycle: "MONTHLY",
+          startDate: parseIsoDateUtc("2026-08-10")!,
+          nextRenewalDate: parseIsoDateUtc("2026-12-10")!,
+          installmentCount: 4,
+          installmentPaid: 4,
+          installmentFinished: true,
+          autoRenew: false,
+          endedAt: parseIsoDateUtc("2026-12-09")!,
+        }),
+      ],
+      [],
+      12,
+      rates,
+      now,
+    );
+
+    expect(series.find((item) => item.key === "2026-08")?.totalMinor).toBe(15000);
+    expect(series.find((item) => item.key === "2026-09")?.totalMinor).toBe(15000);
+    expect(series.find((item) => item.key === "2026-10")?.totalMinor).toBe(15000);
+    expect(series.find((item) => item.key === "2026-11")?.totalMinor).toBe(15000);
+    expect(series.find((item) => item.key === "2026-12")?.totalMinor).toBe(0);
+  });
+
+  it("biten taksit son 3 ay raporunda geçmiş ödemeleri sıfırlamaz", () => {
+    const result = periodCategorySpend(
+      [
+        sub({
+          id: "taksit",
+          priceMinor: 15000,
+          billingCycle: "MONTHLY",
+          startDate: parseIsoDateUtc("2026-08-10")!,
+          nextRenewalDate: parseIsoDateUtc("2026-12-10")!,
+          installmentCount: 4,
+          installmentPaid: 4,
+          installmentFinished: true,
+          autoRenew: false,
+          endedAt: parseIsoDateUtc("2026-12-09")!,
+        }),
+      ],
+      [],
+      "son-3-ay",
+      rates,
+      now,
+    );
+
+    expect(result.total.totalMinor).toBe(30000);
+  });
 });
 
 describe("shouldRecordPriceHistory", () => {
@@ -261,6 +370,32 @@ describe("monthlySpendProjection", () => {
     const april = series.find((item) => item.key === "2027-04");
     expect(march?.totalMinor).toBe(130000);
     expect(april?.totalMinor).toBe(10000);
+  });
+
+  it("kalan taksit kadar gelecek ödeme gösterir", () => {
+    const series = monthlySpendProjection(
+      [
+        sub({
+          id: "taksit",
+          priceMinor: 20000,
+          billingCycle: "MONTHLY",
+          startDate: parseIsoDateUtc("2026-10-08")!,
+          nextRenewalDate: parseIsoDateUtc("2027-01-08")!,
+          installmentCount: 6,
+          installmentPaid: 3,
+          autoRenew: true,
+        }),
+      ],
+      12,
+      rates,
+      now,
+    );
+
+    expect(series.find((item) => item.key === "2027-01")?.totalMinor).toBe(20000);
+    expect(series.find((item) => item.key === "2027-02")?.totalMinor).toBe(20000);
+    expect(series.find((item) => item.key === "2027-03")?.totalMinor).toBe(20000);
+    expect(series.find((item) => item.key === "2027-04")?.totalMinor).toBe(0);
+    expect(series.reduce((sum, item) => sum + item.totalMinor, 0)).toBe(60000);
   });
 });
 
@@ -373,6 +508,71 @@ describe("monthSpendChange", () => {
     expect(change?.thisMonthMinor).toBe(6000);
     expect(change?.lastMonthMinor).toBe(6000);
     expect(change?.deltaMinor).toBe(0);
+  });
+});
+
+describe("geçmiş yardımcıları", () => {
+  it("analiz dönemini ve harcama durumunu tanır", () => {
+    expect(isAnalysisPeriod("bu-ay")).toBe(true);
+    expect(isAnalysisPeriod("yok")).toBe(false);
+    expect(isSpendingStatus("ACTIVE")).toBe(true);
+    expect(isSpendingStatus("PAUSED")).toBe(false);
+  });
+
+  it("ay anahtarını okur ve önceki ayı bulur", () => {
+    expect(parseMonthKey("2026-12")).toEqual({ year: 2026, month: 12 });
+    expect(parseMonthKey("2026-13")).toBeNull();
+    expect(monthKeyOf(2026, 3)).toBe("2026-03");
+    expect(previousMonthKey("2026-01")).toBe("2025-12");
+    expect(previousMonthKey("bozuk")).toBeNull();
+  });
+
+  it("eşdeğer seri, fatura toplamı ve yıl aralığını hesaplar", () => {
+    const items = [
+      sub({
+        id: "netflix",
+        priceMinor: 12000,
+        billingCycle: "MONTHLY",
+        startDate: parseIsoDateUtc("2026-01-10")!,
+      }),
+    ];
+    const series = monthlyEquivalentSeries(items, [], 2, rates, now);
+    expect(series).toHaveLength(2);
+    expect(series.at(-1)?.totalMinor).toBe(12000);
+    expect(historyMissingRate(series)).toBe(false);
+
+    const billed = billedSpendInRange(
+      items,
+      [],
+      parseIsoDateUtc("2026-12-01")!,
+      parseIsoDateUtc("2026-12-31")!,
+      rates,
+    );
+    expect(billed.totalMinor).toBeGreaterThanOrEqual(0);
+    expect(billedSpendBySubscription(items, [], parseIsoDateUtc("2026-12-01")!, parseIsoDateUtc("2026-12-31")!, rates)[0]?.id).toBe("netflix");
+
+    const range = yearDateRange(2026, now);
+    expect(range.from.toISOString().startsWith("2026-01-01")).toBe(true);
+    expect(monthHasSpendData(items, 2026, 12, now)).toBe(true);
+  });
+
+  it("kur yoksa eksik kur bildirir", () => {
+    const series = monthlyEquivalentSeries(
+      [
+        sub({
+          id: "usd",
+          priceMinor: 2000,
+          billingCycle: "MONTHLY",
+          startDate: parseIsoDateUtc("2026-01-10")!,
+          currency: "USD",
+        }),
+      ],
+      [],
+      1,
+      { USD: null, EUR: null },
+      now,
+    );
+    expect(historyMissingRate(series)).toBe(true);
   });
 });
 

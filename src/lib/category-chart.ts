@@ -14,6 +14,12 @@ export const CATEGORY_SLUGS = [
   "iletisim",
   "sosyal",
   "ulasim",
+  "ev",
+  "arac",
+  "sigorta",
+  "evcil",
+  "uyelik",
+  "is",
   "diger",
 ] as const;
 
@@ -35,6 +41,12 @@ export const CATEGORY_NAMES: Record<CategorySlug, string> = {
   iletisim: "İnternet ve Telefon",
   sosyal: "Sosyal ve İletişim",
   ulasim: "Ulaşım ve Seyahat",
+  ev: "Ev",
+  arac: "Araç",
+  sigorta: "Sigorta ve Finans",
+  evcil: "Evcil Hayvan",
+  uyelik: "Üyelik ve Bağış",
+  is: "İş ve Site",
   diger: "Diğer",
 };
 
@@ -54,6 +66,12 @@ export const CATEGORY_SWATCH_CLASS: Record<CategorySlug, string> = {
   iletisim: "bg-category-iletisim",
   sosyal: "bg-category-sosyal",
   ulasim: "bg-category-ulasim",
+  ev: "bg-category-ev",
+  arac: "bg-category-arac",
+  sigorta: "bg-category-sigorta",
+  evcil: "bg-category-evcil",
+  uyelik: "bg-category-uyelik",
+  is: "bg-category-is",
   diger: "bg-category-diger",
 };
 
@@ -73,6 +91,12 @@ export const CATEGORY_CHART_FILL: Record<CategorySlug, string> = {
   iletisim: "var(--category-iletisim)",
   sosyal: "var(--category-sosyal)",
   ulasim: "var(--category-ulasim)",
+  ev: "var(--category-ev)",
+  arac: "var(--category-arac)",
+  sigorta: "var(--category-sigorta)",
+  evcil: "var(--category-evcil)",
+  uyelik: "var(--category-uyelik)",
+  is: "var(--category-is)",
   diger: "var(--category-diger)",
 };
 

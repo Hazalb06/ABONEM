@@ -35,9 +35,15 @@ type EditSubscriptionFormProps = {
   nextRenewalDate: string;
   autoRenew: boolean;
   paymentLabel: string;
+  paymentCardId: string;
+  cards: { id: string; name: string }[];
   notes: string;
   isTrial: boolean;
   trialEndsAt: string;
+  amountKind: "FIXED" | "VARIABLE";
+  isMandatory: boolean;
+  installmentCount: number | null;
+  installmentPaid: number;
 };
 
 export function EditSubscriptionForm(props: EditSubscriptionFormProps) {
@@ -64,12 +70,18 @@ export function EditSubscriptionForm(props: EditSubscriptionFormProps) {
     billingCycle: props.billingCycle,
     currency: props.currency,
     paymentLabel: props.paymentLabel || t("Kredi kartı"),
+    paymentCardId: props.paymentCardId,
     notes: props.notes,
     autoRenew: props.autoRenew,
     isTrial: props.isTrial,
     trialEndsAt: props.trialEndsAt,
     priceInput: formatPriceInput(props.priceMinor),
     planName: props.planName,
+    amountKind: props.amountKind,
+    isMandatory: props.isMandatory,
+    installmentEnabled: props.installmentCount !== null,
+    installmentCount: String(props.installmentCount ?? 12),
+    installmentCurrent: String((props.installmentPaid ?? 0) + 1),
   });
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
@@ -101,9 +113,18 @@ export function EditSubscriptionForm(props: EditSubscriptionFormProps) {
       nextRenewalDate: details.nextRenewalDate,
       autoRenew: details.autoRenew,
       paymentLabel: details.paymentLabel,
+      paymentCardId: details.paymentCardId || null,
       notes: details.notes,
       isTrial: details.isTrial,
       trialEndsAt: details.trialEndsAt,
+      amountKind: details.amountKind,
+      isMandatory: details.isMandatory,
+      installmentCount: details.installmentEnabled
+        ? Number(details.installmentCount)
+        : null,
+      installmentCurrent: details.installmentEnabled
+        ? Number(details.installmentCurrent)
+        : undefined,
     });
 
     setPending(false);
@@ -152,7 +173,12 @@ export function EditSubscriptionForm(props: EditSubscriptionFormProps) {
           </div>
         </>
       ) : null}
-      <SubscriptionFields value={details} onChange={setDetails} showPlanPrice />
+      <SubscriptionFields
+        value={details}
+        onChange={setDetails}
+        showPlanPrice
+        cards={props.cards}
+      />
       {error ? (
         <p role="alert" className="text-danger text-sm">
           {t(error)}

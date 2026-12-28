@@ -17,6 +17,7 @@ import { useState } from "react";
 import { NEW_SUBSCRIPTION_EVENT } from "@/lib/new-subscription-event";
 import { cn } from "cn";
 
+import { BrandMark } from "@/components/features/brand-mark";
 import { NotificationBell } from "@/components/features/notifications/notification-bell";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { buttonVariants } from "@/components/ui/button";
@@ -77,7 +78,7 @@ export function AppShell({
             href="/panel"
             className="focus-visible:ring-ring rounded-md text-lg font-semibold focus-visible:ring-3 focus-visible:outline-none"
           >
-            {collapsed ? "A" : t("Abonem")}
+            <BrandMark compact={collapsed} />
           </Link>
         </div>
         <nav
@@ -147,8 +148,10 @@ export function AppShell({
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="border-border bg-background/95 sticky top-0 z-30 flex h-14 items-center justify-between border-b px-4 backdrop-blur">
-          <p className="text-lg font-semibold lg:sr-only">Abonem</p>
+        <header className="border-border bg-background/95 sticky top-0 z-30 flex h-[calc(3.5rem+env(safe-area-inset-top))] items-center justify-between border-b px-4 pt-[env(safe-area-inset-top)] backdrop-blur">
+          <p className="text-lg font-semibold lg:sr-only">
+            <BrandMark />
+          </p>
           <div className="ml-auto flex items-center gap-1">
             <NotificationBell unreadCount={unreadCount} items={notifications} />
             <LanguageSelect className="max-sm:w-11 max-sm:overflow-hidden max-sm:px-3" />

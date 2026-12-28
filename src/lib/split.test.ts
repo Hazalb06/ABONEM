@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   comparePlanCosts,
+  countedMonthlyAmounts,
   countedPriceMinor,
   exceedsPlanLimit,
   isIndividualShare,
@@ -131,6 +132,21 @@ describe("panel payı ve alacak", () => {
     expect(scaleMinorByShare(20_000, 10_000, 3334)).toBe(6668);
   });
 
+  it("ortak değişen tutarda her ayın tutarını kişi payına çevirir", () => {
+    const rows = countedMonthlyAmounts(
+      [
+        { monthKey: "2026-10", amountMinor: 8_000 },
+        { monthKey: "2026-11", amountMinor: 12_000 },
+      ],
+      10_000,
+      5_000,
+    );
+    expect(rows).toEqual([
+      { monthKey: "2026-10", amountMinor: 4_000 },
+      { monthKey: "2026-11", amountMinor: 6_000 },
+    ]);
+  });
+
   it("ödenmeyen payları alacak olarak toplar", () => {
     expect(
       receivableMinor([
@@ -181,6 +197,40 @@ describe("karşılaştırma ve hatırlatma", () => {
       familyCheaper: true,
       savePerPersonMinor: 8183,
     });
+  });
+
+  it("geçersiz üye payını ve yüzdeyi reddeder", () => {
+    expect(
+      splitShares({
+        totalMinor: 10_000,
+        mode: "AMOUNT",
+        members: [{ name: "Ayşe", amountMinor: -1 }],
+      }),
+    ).toEqual({ ok: false, error: "Üye payını 45,00 gibi yaz." });
+    expect(
+      splitShares({
+        totalMinor: 10_000,
+        mode: "AMOUNT",
+        members: [
+          { name: "Ayşe", amountMinor: 6000 },
+          { name: "Can", amountMinor: 5000 },
+        ],
+      }),
+    ).toEqual({ ok: false, error: "Paylar toplamı abonelik tutarını aşamaz." });
+    expect(
+      splitShares({
+        totalMinor: 10_000,
+        mode: "PERCENT",
+        ownerPercent: 40,
+        members: [{ name: "Ayşe", percent: 140 }],
+      }),
+    ).toEqual({ ok: false, error: "Yüzdeyi 0–100 arasında tam sayı yaz." });
+    expect(() => comparePlanCosts({
+      individualMonthlyMinor: 1000,
+      familyMonthlyMinor: 2000,
+      familyMembers: 1,
+    })).toThrow("Aile planı kişi sayısı geçersiz.");
+    expect(scaleMinorByShare(1000, 0, 0)).toBe(1000);
   });
 
   it("hatırlatma metninde kişisel veri kullanmaz", () => {

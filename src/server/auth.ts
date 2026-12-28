@@ -5,11 +5,23 @@ import { prismaAdapter } from "better-auth/adapters/prisma";
 import { nextCookies } from "better-auth/next-js";
 import { APIError, createAuthMiddleware } from "better-auth/api";
 
+import {
+  AUTH_IP_RESET_LIMIT,
+  AUTH_IP_SIGN_IN_LIMIT,
+  AUTH_IP_SIGN_UP_LIMIT,
+} from "@/lib/rate-limit";
 import { normalizeEmail, passwordIssues } from "@/lib/auth-rules";
 import { REQUIRE_EMAIL_VERIFICATION_TO_SIGN_IN } from "@/lib/email-verification";
+import { appUsesHttps } from "@/lib/security-headers";
+import { readInviteCodeFromCookieHeader } from "@/lib/invite";
 import { getPrismaClient } from "@/server/db";
 import { sendAppEmail } from "@/server/email";
 import { getT } from "@/server/i18n";
+import {
+  attachInviteFromCode,
+  ensureInviteCode,
+  grantInviteRewardIfEligible,
+} from "@/server/invite";
 
 function readSecret(): string {
   const secret = process.env.BETTER_AUTH_SECRET;
@@ -83,6 +95,26 @@ export const auth = betterAuth({
         text: `${t("E-postanı doğrulamak için bu bağlantıyı aç:")} ${url}\n\n${t("Bu isteği sen yapmadıysan bu e-postayı yok sayabilirsin.")}`,
       });
     },
+    afterEmailVerification: async (user) => {
+      await grantInviteRewardIfEligible(user.id);
+    },
+  },
+  databaseHooks: {
+    user: {
+      create: {
+        after: async (user, context) => {
+          await ensureInviteCode(user.id);
+          const cookieHeader =
+            context?.request?.headers.get("cookie") ??
+            context?.headers?.get("cookie") ??
+            null;
+          await attachInviteFromCode({
+            inviteeId: user.id,
+            code: readInviteCodeFromCookieHeader(cookieHeader),
+          });
+        },
+      },
+    },
   },
   socialProviders: googleProvider(),
   user: {
@@ -94,10 +126,14 @@ export const auth = betterAuth({
     enabled: true,
     window: 60,
     max: 100,
+    // IP başına üst sınır; hesap başına dar sınır api/auth rotasındadır.
     customRules: {
-      "/sign-in/email": { window: 60, max: 5 },
-      "/sign-up/email": { window: 60, max: 5 },
-      "/request-password-reset": { window: 3600, max: 3 },
+      "/sign-in/email": { window: 60, max: AUTH_IP_SIGN_IN_LIMIT.max },
+      "/sign-up/email": { window: 60, max: AUTH_IP_SIGN_UP_LIMIT.max },
+      "/request-password-reset": {
+        window: 3600,
+        max: AUTH_IP_RESET_LIMIT.max,
+      },
       "/send-verification-email": { window: 3600, max: 3 },
     },
   },
@@ -108,7 +144,7 @@ export const auth = betterAuth({
     defaultCookieAttributes: {
       httpOnly: true,
       sameSite: "lax",
-      secure: process.env.NODE_ENV === "production",
+      secure: appUsesHttps(),
     },
   },
   hooks: {
