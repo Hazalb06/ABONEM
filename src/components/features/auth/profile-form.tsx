@@ -94,7 +94,7 @@ export function ProfileForm({
           defaultChecked={isStudent}
           className="accent-primary size-5"
         />
-        {t("Öğrenciyim, öğrenci fiyatlarını göster")}
+        {t("Öğrenciyim, öğrenci planlarını öne çıkar")}
       </label>
       <label className="flex min-h-11 items-center gap-3 text-sm">
         <input

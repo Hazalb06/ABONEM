@@ -601,7 +601,7 @@
   "Bu abonelikle bütçeni": "Con esta suscripción superarás tu presupuesto en",
   "aşacaksın.": ".",
   "Boş veya 0 yazarsan bütçe uyarısı kapanır.": "Déjalo vacío o escribe 0 para desactivar el aviso de presupuesto.",
-  "Öğrenciyim, öğrenci fiyatlarını göster": "Soy estudiante, mostrar precios de estudiante",
+  "Öğrenciyim, öğrenci planlarını öne çıkar": "Soy estudiante, mostrar primero los planes de estudiante",
   "Katalog yönetimi": "Gestión del catálogo",
   "Katalog fiyatını güncelleyince o planı kullananlara kontrol bildirimi gider.": "Al actualizar un precio del catálogo, quienes usan ese plan reciben un aviso.",
   "Yeni fiyat": "Nuevo precio",
@@ -1096,5 +1096,11 @@
   "E-posta adresini kontrol et.": "Revisa el correo.",
   "Ödemeli Premium süresi uzatıldı.": "Plazo del Premium de pago alargado.",
   "Premium verildi.": "Premium dado.",
-  "Hediye Premium geri alındı.": "Premium de regalo retirado."
+  "Hediye Premium geri alındı.": "Premium de regalo retirado.",
+  "Bu plan öğrenci doğrulaması ister": "Este plan requiere verificación de estudiante",
+  "Öğrenci misin?": "¿Eres estudiante?",
+  "Evet": "Sí",
+  "Hayır": "No",
+  "Atla": "Omitir",
+  "Öğrenciysen öğrenci planlarını en üstte görürsün. Sonra profilden değiştirebilirsin.": "Si eres estudiante, verás los planes de estudiante arriba. Puedes cambiarlo luego en tu perfil."
 }

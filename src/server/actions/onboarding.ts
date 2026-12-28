@@ -16,6 +16,7 @@ import { awardBadge } from "@/server/badges";
 const onboardingSchema = z.object({
   defaultCurrency: z.enum(CURRENCY_CODES),
   monthlyBudget: z.string().max(20).optional(),
+  student: z.enum(["yes", "no", "skip"]),
 });
 
 export type OnboardingState = {
@@ -30,6 +31,7 @@ export async function saveOnboarding(
   const parsed = onboardingSchema.safeParse({
     defaultCurrency: formData.get("defaultCurrency"),
     monthlyBudget: String(formData.get("monthlyBudget") ?? ""),
+    student: formData.get("student") ?? "skip",
   });
 
   if (!parsed.success) {
@@ -56,10 +58,14 @@ export async function saveOnboarding(
       userId: user.id,
       defaultCurrency: parsed.data.defaultCurrency,
       monthlyBudgetMinor,
+      isStudent: parsed.data.student === "yes",
     },
     update: {
       defaultCurrency: parsed.data.defaultCurrency,
       monthlyBudgetMinor,
+      ...(parsed.data.student === "skip"
+        ? {}
+        : { isStudent: parsed.data.student === "yes" }),
     },
   });
 
@@ -71,5 +77,6 @@ export async function saveOnboarding(
 
   revalidatePath("/panel");
   revalidatePath("/profil");
+  revalidatePath("/abonelikler/ekle");
   redirect("/panel");
 }

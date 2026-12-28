@@ -2,6 +2,12 @@
 
 Her faz bitince buraya bir kayıt eklenir. En yeni kayıt en üstte.
 
+## Öğrenci planları (28.12.2026)
+
+- Öğrenci planları herkese "Öğrenci" etiketiyle gösterilir, öğrencide en üstte yer alır
+- Öğrenci olmayan biri öğrenci planı seçerse doğrulama notu çıkar
+- Karşılama ekranında atlanabilir "Öğrenci misin?" sorusu sorulur
+
 ## Yıllık tutar ve tahmin metinleri (28.12.2026)
 
 - Ana sayfadaki yıllık kart "Yıllık tutar" oldu ve altına açıklama notu eklendi
