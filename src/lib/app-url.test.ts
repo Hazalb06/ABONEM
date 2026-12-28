@@ -10,9 +10,19 @@ describe("metadataBaseUrl", () => {
   });
 
   it("boş veya bozuk adreste yerel köke düşer", () => {
-    expect(metadataBaseUrl("").href).toBe("http://localhost:3000/");
-    expect(metadataBaseUrl("   ").href).toBe("http://localhost:3000/");
-    expect(metadataBaseUrl("not-a-url").href).toBe("http://localhost:3000/");
-    expect(metadataBaseUrl(undefined).href).toBe("http://localhost:3000/");
+    const previous = process.env.NEXT_PUBLIC_APP_URL;
+    delete process.env.NEXT_PUBLIC_APP_URL;
+    try {
+      expect(metadataBaseUrl("").href).toBe("http://localhost:3000/");
+      expect(metadataBaseUrl("   ").href).toBe("http://localhost:3000/");
+      expect(metadataBaseUrl("not-a-url").href).toBe("http://localhost:3000/");
+      expect(metadataBaseUrl().href).toBe("http://localhost:3000/");
+    } finally {
+      if (previous === undefined) {
+        delete process.env.NEXT_PUBLIC_APP_URL;
+      } else {
+        process.env.NEXT_PUBLIC_APP_URL = previous;
+      }
+    }
   });
 });
