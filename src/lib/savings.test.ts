@@ -62,6 +62,149 @@ describe("yearlyMonthlySavings", () => {
     ).toBeNull();
     expect(perPersonShareMinor(0, 2)).toBe(0);
   });
+
+  it("Premium ile Premium Öğrenci planını eşleştirmez", () => {
+    const result = yearlyMonthlySavings({
+      planName: "Premium",
+      priceMinor: 10000,
+      currency: "TRY",
+      billingCycle: "MONTHLY",
+      plans: [
+        {
+          name: "Premium",
+          priceMinor: 10000,
+          currency: "TRY",
+          billingCycle: "MONTHLY",
+          checkedAt: "2026-12-01",
+        },
+        {
+          name: "Premium Öğrenci",
+          priceMinor: 5000,
+          currency: "TRY",
+          billingCycle: "YEARLY",
+          checkedAt: "2026-12-01",
+        },
+      ],
+    });
+    expect(result).toBeNull();
+  });
+
+  it("adı ilgisiz tek yıllık planı seçmez", () => {
+    const result = yearlyMonthlySavings({
+      planName: "Premium",
+      priceMinor: 10000,
+      currency: "TRY",
+      billingCycle: "MONTHLY",
+      plans: [
+        {
+          name: "Aile",
+          priceMinor: 20000,
+          currency: "TRY",
+          billingCycle: "YEARLY",
+          checkedAt: "2026-12-01",
+        },
+      ],
+    });
+    expect(result).toBeNull();
+  });
+
+  it("aynı planın yıllık hâlini dönem eki dışında eşleştirir", () => {
+    const result = yearlyMonthlySavings({
+      planName: "Premium",
+      priceMinor: 10000,
+      currency: "TRY",
+      billingCycle: "MONTHLY",
+      plans: [
+        {
+          name: "Premium yıllık",
+          priceMinor: 100000,
+          currency: "TRY",
+          billingCycle: "YEARLY",
+          checkedAt: "2026-12-01",
+        },
+        {
+          name: "Premium Öğrenci yıllık",
+          priceMinor: 50000,
+          currency: "TRY",
+          billingCycle: "YEARLY",
+          checkedAt: "2026-12-01",
+        },
+      ],
+    });
+    expect(result?.yearlyPlanName).toBe("Premium yıllık");
+    expect(result?.saveMinor).toBe(10000 * 12 - 100000);
+  });
+
+  it("yalnızca Aylık ve Yıllık adlı aynı planı eşleştirir", () => {
+    const result = yearlyMonthlySavings({
+      planName: "Aylık",
+      priceMinor: 9990,
+      currency: "TRY",
+      billingCycle: "MONTHLY",
+      plans: [
+        {
+          name: "Yıllık",
+          priceMinor: 69900,
+          currency: "TRY",
+          billingCycle: "YEARLY",
+          checkedAt: "2026-12-01",
+        },
+      ],
+    });
+    expect(result?.saveMinor).toBe(9990 * 12 - 69900);
+  });
+
+  it("aile planını bireysel yıllık planla eşleştirmez", () => {
+    const result = yearlyMonthlySavings({
+      planName: "Aile",
+      priceMinor: 23999,
+      currency: "TRY",
+      billingCycle: "MONTHLY",
+      plans: [
+        {
+          name: "Bireysel yıllık",
+          priceMinor: 119999,
+          currency: "TRY",
+          billingCycle: "YEARLY",
+          checkedAt: "2026-12-01",
+        },
+        {
+          name: "Aile yıllık",
+          priceMinor: 199999,
+          currency: "TRY",
+          billingCycle: "YEARLY",
+          checkedAt: "2026-12-01",
+        },
+      ],
+    });
+    expect(result?.yearlyPlanName).toBe("Aile yıllık");
+  });
+
+  it("aynı ada inen birden fazla yıllık plan varsa tasarruf göstermez", () => {
+    const result = yearlyMonthlySavings({
+      planName: "Premium",
+      priceMinor: 10000,
+      currency: "TRY",
+      billingCycle: "MONTHLY",
+      plans: [
+        {
+          name: "Premium yıllık",
+          priceMinor: 100000,
+          currency: "TRY",
+          billingCycle: "YEARLY",
+          checkedAt: "2026-12-01",
+        },
+        {
+          name: "Premium Yıllık",
+          priceMinor: 90000,
+          currency: "TRY",
+          billingCycle: "YEARLY",
+          checkedAt: "2026-12-01",
+        },
+      ],
+    });
+    expect(result).toBeNull();
+  });
 });
 
 describe("perPersonShareMinor", () => {

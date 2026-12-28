@@ -12,13 +12,16 @@ export type KnownPlanPrice = {
   checkedAt: string | null;
 };
 
-function namesRelated(left: string, right: string): boolean {
-  const a = left.trim().toLocaleLowerCase("tr");
-  const b = right.trim().toLocaleLowerCase("tr");
-  if (!a || !b) {
-    return false;
-  }
-  return a === b || a.includes(b) || b.includes(a);
+const PERIOD_TOKENS = new Set(["aylık", "yıllık"]);
+
+/** Dönem ekleri dışında plan adı. Öğrenci, aile gibi ekler kalır. */
+export function planBaseName(name: string): string {
+  return name
+    .trim()
+    .toLocaleLowerCase("tr")
+    .split(/[\s/_-]+/)
+    .filter((token) => token.length > 0 && !PERIOD_TOKENS.has(token))
+    .join(" ");
 }
 
 function knownPlans(
@@ -40,19 +43,10 @@ function pickRelated(
   plans: KnownPlanPrice[],
   planName: string,
 ): KnownPlanPrice | null {
-  const related = plans.filter((plan) => namesRelated(plan.name, planName));
+  const base = planBaseName(planName);
+  const related = plans.filter((plan) => planBaseName(plan.name) === base);
   if (related.length === 1) {
     return related[0] ?? null;
-  }
-  if (related.length > 1) {
-    return (
-      related
-        .slice()
-        .sort((left, right) => left.priceMinor - right.priceMinor)[0] ?? null
-    );
-  }
-  if (plans.length === 1) {
-    return plans[0] ?? null;
   }
   return null;
 }

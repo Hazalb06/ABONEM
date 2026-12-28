@@ -2,6 +2,11 @@
 
 Her faz bitince buraya bir kayıt eklenir. En yeni kayıt en üstte.
 
+## [Faz 22] Kontrol sonrası düzeltme (28.12.2026)
+
+- Yıllık/aylık tasarruf yalnızca aynı planın aylık ve yıllık hâlini karşılaştırır; dönem ekleri dışında ad aynı olmalıdır
+- Öğrenci, aile gibi farklı planlar ve adı ilgisiz tek plan eşleşmez; emin olunamazsa tasarruf gösterilmez
+
 ## [Faz 22] Kart takibi ve hesaplar (28.12.2026)
 
 - Kart yalnızca ad ve son kullanma ayı ile kaydedilir; kart numarası, IBAN ve CVV istenmez
