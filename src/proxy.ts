@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSessionCookie } from "better-auth/cookies";
 
-import { buildContentSecurityPolicy } from "@/lib/security-headers";
+import { INVITE_COOKIE, normalizeInviteCode } from "@/lib/invite";
+import { buildContentSecurityPolicy, appUsesHttps } from "@/lib/security-headers";
 import { auth } from "@/server/auth";
 import { getOwnedSubscription } from "@/server/queries/subscription";
 
@@ -46,6 +47,27 @@ function applyPageSecurity(
   return response;
 }
 
+function rememberInviteCode(
+  request: NextRequest,
+  response: NextResponse,
+): NextResponse {
+  if (request.nextUrl.pathname !== "/kayit") {
+    return response;
+  }
+  const code = normalizeInviteCode(request.nextUrl.searchParams.get("davet"));
+  if (!code) {
+    return response;
+  }
+  response.cookies.set(INVITE_COOKIE, code, {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: appUsesHttps(),
+    path: "/",
+    maxAge: 60 * 60 * 24 * 14,
+  });
+  return response;
+}
+
 function nextWithCsp(request: NextRequest, nonce: string, csp: string) {
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set("x-nonce", nonce);
@@ -79,7 +101,7 @@ export async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
 
   if (!isProtectedPath(pathname)) {
-    return nextWithCsp(request, nonce, csp);
+    return rememberInviteCode(request, nextWithCsp(request, nonce, csp));
   }
 
   const sessionCookie = getSessionCookie(request);

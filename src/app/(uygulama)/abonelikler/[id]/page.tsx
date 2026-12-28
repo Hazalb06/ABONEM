@@ -45,6 +45,9 @@ import { getUserFxRates } from "@/server/queries/fx";
 import { getOwnedSubscriptionDetail } from "@/server/queries/subscription";
 import { listOwnedCardOptions } from "@/server/queries/cards";
 import { yearlyMonthlySavings, perPersonShareMinor } from "@/lib/savings";
+import { formatLaborHours, laborHoursTenths } from "@/lib/salary";
+import { getOwnSalaryMinor } from "@/server/queries/salary";
+import { LOCALE_TAGS } from "@/lib/i18n/config";
 import { peopleCount } from "@/lib/split";
 import { formatExpiryMonth } from "@/lib/card";
 import {
@@ -71,16 +74,25 @@ async function SubscriptionDetailContent({
   const user = await requireUser();
   const { id } = await params;
   const stripStart = addUtcDays(istanbulTodayUtc(), -(STRIP_DAYS - 1));
-  const [subscription, catalog, rates, snapshots, usageLogs, canShare, cards] =
-    await Promise.all([
-      getOwnedSubscriptionDetail(user.id, id),
-      getCatalog(),
-      getUserFxRates(user.id),
-      getUsageSnapshots(user.id),
-      getOwnedUsageLogs(user.id, id, stripStart),
-      hasFeature(user, "shared"),
-      listOwnedCardOptions(user.id),
-    ]);
+  const [
+    subscription,
+    catalog,
+    rates,
+    snapshots,
+    usageLogs,
+    canShare,
+    cards,
+    salaryMinor,
+  ] = await Promise.all([
+    getOwnedSubscriptionDetail(user.id, id),
+    getCatalog(),
+    getUserFxRates(user.id),
+    getUsageSnapshots(user.id),
+    getOwnedUsageLogs(user.id, id, stripStart),
+    hasFeature(user, "shared"),
+    listOwnedCardOptions(user.id),
+    getOwnSalaryMinor(user.id),
+  ]);
 
   if (!subscription) {
     notFound();
@@ -142,6 +154,7 @@ async function SubscriptionDetailContent({
   const perPerson = subscription.isShared
     ? perPersonShareMinor(resolved.amountMinor, sharedPeople)
     : null;
+  const laborTenths = laborHoursTenths(monthlyMinor, salaryMinor);
 
   const planHints = (catalogService?.plans ?? []).map((plan) => ({
     name: plan.name,
@@ -222,6 +235,13 @@ async function SubscriptionDetailContent({
           <p className="text-sm">
             {t("Lira karşılığı")}:{" "}
             <MoneyText amountMinor={baseMinor} currency="TRY" />
+          </p>
+        ) : null}
+        {laborTenths !== null ? (
+          <p className="text-sm text-pretty">
+            {t("Bu abonelik ayda {saat} saatlik emeğine mal oluyor.", {
+              saat: formatLaborHours(laborTenths, LOCALE_TAGS[t.locale]),
+            })}
           </p>
         ) : null}
         {perPerson !== null ? (

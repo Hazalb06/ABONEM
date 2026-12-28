@@ -63,6 +63,11 @@ export default async function PrivacyPage() {
             "Hesabını sildiğinde profil, oturum ve abonelik kayıtların silinir.",
           )}
         </p>
+        <p className="text-sm text-pretty">
+          {t(
+            "Davet ödülünün aynı e-postayla ikinci kez alınmasını önlemek için e-postanın geri çevrilemez bir özeti hesap silinse de tutulur. Bu özetten e-posta adresi okunamaz.",
+          )}
+        </p>
         <p className="text-sm">
           <Link
             href="/kvkk"

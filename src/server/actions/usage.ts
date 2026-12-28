@@ -14,6 +14,7 @@ import { prisma } from "@/server/db";
 import { RATE_LIMIT_MESSAGE } from "@/lib/rate-limit";
 import { consumeRateLimit } from "@/server/rate-limit";
 import { requireUser } from "@/server/session";
+import { awardBadge } from "@/server/badges";
 
 export type UsageActionState = {
   error?: string;
@@ -101,6 +102,9 @@ export async function checkInToday(
   }
 
   const result = await writeCheckIn(subscription.id, dateResult.date);
+  if (result === "created") {
+    await awardBadge(user.id, "kullanim-takipcisi");
+  }
   refreshUsagePages(subscription.id);
 
   if (result === "exists") {

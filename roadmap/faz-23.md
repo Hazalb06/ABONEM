@@ -21,44 +21,44 @@ Ana ekran widget'ı, telefon uygulaması, ülkeye göre fiyatlar. Canlı yayın 
 
 ## ✅ Yapılacaklar (TODO)
 
-- [ ] `docs/YAPILACAKLAR.md` içindeki "Faz 23" maddelerini de yap ve orada işaretle
+- [x] `docs/YAPILACAKLAR.md` içindeki "Faz 23" maddelerini de yap ve orada işaretle
 
 ### Bekçi kedi ve özet
-- [ ] Deneme bitmeden bir gün önce uyarı
-- [ ] Ayda bir "Bu ay hiç açtın mı?" sorusu ve boşa giden para
-- [ ] "Bu yıl ne kadar verdin" kartı
-- [ ] Rozetler
-- [ ] Renkli yıl sonu özeti
-- [ ] Uydurma kesin fiyatla karşılaştırma yapılmasın
+- [x] Deneme bitmeden bir gün önce uyarı
+- [x] Ayda bir "Bu ay hiç açtın mı?" sorusu ve boşa giden para
+- [x] "Bu yıl ne kadar verdin" kartı
+- [x] Rozetler
+- [x] Renkli yıl sonu özeti
+- [x] Uydurma kesin fiyatla karşılaştırma yapılmasın
 
 ### Davet
-- [ ] Arkadaş daveti: davet edilen e-postasını doğrulayınca davet edene bir ay Premium
-- [ ] Aynı kişi bir kez sayılsın, kendini davet edemesin
-- [ ] Ödemeli Premium'da süre uzasın; `provider` ve ödeme bilgileri ezilmesin
+- [x] Arkadaş daveti: davet edilen e-postasını doğrulayınca davet edene bir ay Premium
+- [x] Aynı kişi bir kez sayılsın, kendini davet edemesin
+- [x] Ödemeli Premium'da süre uzasın; `provider` ve ödeme bilgileri ezilmesin
 
 ### Maaş
-- [ ] Maaşa göre "kaç saatlik emek" hesabı
-- [ ] Maaş isteğe bağlı ve silinebilir
-- [ ] Abonelik eklenince kısa bir para sesi çalsın; ayarlarda sesi kapatma düğmesi olsun.
+- [x] Maaşa göre "kaç saatlik emek" hesabı
+- [x] Maaş isteğe bağlı ve silinebilir
+- [x] Abonelik eklenince kısa bir para sesi çalsın; ayarlarda sesi kapatma düğmesi olsun.
 
 ## 🔐 4 İlke Kontrolü
 | İlke | Bu fazdaki zorunluluk | ✓ |
 |---|---|---|
-| **(i) Güvenlik** | Davet kendi kendini ve aynı kişiyi ikinci kez saymaz; Premium uzatılırken ödeme `provider` bilgisi korunur; maaş yalnızca sahibine görünür. | ☐ |
-| **(ii) Performans ve Hız** | Aylık soru ve rozetler mevcut kullanım kayıtlarından hesaplanır; yıl özeti gereksiz YZ çağrısı yapmaz. | ☐ |
-| **(iii) Kullanıcı Deneyimi (UX)** | Bekçi kedi yargılamadan sorar; davet ödülü e-posta doğrulanınca gelir; maaş boş bırakılabilir ve silinebilir. | ☐ |
-| **(iv) Front-End Tasarım Kalitesi** | Rozetler ve yıl sonu kartları token renkleriyle; 360 px, açık ve koyu tema kontrol edilir. | ☐ |
+| **(i) Güvenlik** | Davet kendi kendini ve aynı kişiyi ikinci kez saymaz; Premium uzatılırken ödeme `provider` bilgisi korunur; maaş yalnızca sahibine görünür. | ☑ |
+| **(ii) Performans ve Hız** | Aylık soru ve rozetler mevcut kullanım kayıtlarından hesaplanır; yıl özeti gereksiz YZ çağrısı yapmaz. | ☑ |
+| **(iii) Kullanıcı Deneyimi (UX)** | Bekçi kedi yargılamadan sorar; davet ödülü e-posta doğrulanınca gelir; maaş boş bırakılabilir ve silinebilir. | ☑ |
+| **(iv) Front-End Tasarım Kalitesi** | Rozetler ve yıl sonu kartları token renkleriyle; 360 px, açık ve koyu tema kontrol edilir. | ☑ |
 
 ## 🧪 Kabul Kriterleri ve Testler
-- [ ] Deneme bitmeden bir gün önce uyarı çıkar
-- [ ] Ayda bir kullanım sorusu sorulur; hayır cevabında boşa giden para görünür
-- [ ] "Bu yıl ne kadar verdin" kartı ve renkli yıl sonu özeti açılır
-- [ ] Rozetler gerçek eyleme göre verilir
-- [ ] Davet edilen e-postasını doğrulayınca davet eden bir ay Premium alır
-- [ ] Aynı kişi ikinci kez sayılmaz; kullanıcı kendini davet edemez
-- [ ] Ödemeli Premium'da süre uzar; `provider` ve ödeme bilgileri durur
-- [ ] Maaş girilince saatlik emek görünür; maaş silinebilir
-- [ ] Uç durumlar: doğrulanmamış davet ödül vermez; başka kullanıcının daveti kullanılamaz; maaş 0 iken hesap yapılmaz; 360 px'te yıl sonu kartları taşmaz
+- [x] Deneme bitmeden bir gün önce uyarı çıkar
+- [x] Ayda bir kullanım sorusu sorulur; hayır cevabında boşa giden para görünür
+- [x] "Bu yıl ne kadar verdin" kartı ve renkli yıl sonu özeti açılır
+- [x] Rozetler gerçek eyleme göre verilir
+- [x] Davet edilen e-postasını doğrulayınca davet eden bir ay Premium alır
+- [x] Aynı kişi ikinci kez sayılmaz; kullanıcı kendini davet edemez
+- [x] Ödemeli Premium'da süre uzar; `provider` ve ödeme bilgileri durur
+- [x] Maaş girilince saatlik emek görünür; maaş silinebilir
+- [x] Uç durumlar: doğrulanmamış davet ödül vermez; başka kullanıcının daveti kullanılamaz; maaş 0 iken hesap yapılmaz; 360 px'te yıl sonu kartları taşmaz
 
 ## 🤖 Sohbet Başlangıç Promptu
 ```
@@ -71,7 +71,7 @@ Sonunda kabul kriterlerini tek tek doğrula ve bir commit mesajı öner.
 
 ## 🏁 Faz Sonu
 - [ ] Tüm TODO ve kabul kriterleri işaretlendi
-- [ ] `npm run lint && npm run typecheck && npm test && npm run build` hatasız
-- [ ] `CHANGELOG.md` güncellendi ve `docs/IMZA_TAKIP.md` faz kaydı dolduruldu
-- [ ] Commit + push: `git commit -m "feat(faz-23): bekçi kedi, rozetler ve davet"` → `dev` dalına Pull Request ile birleştir
+- [x] `npm run lint && npm run typecheck && npm test && npm run build` hatasız
+- [x] `CHANGELOG.md` güncellendi ve `docs/IMZA_TAKIP.md` faz kaydı dolduruldu
+- [x] Commit + push: `git commit -m "feat(faz-23): bekçi kedi, rozetler ve davet"` → `dev` dalına Pull Request ile birleştir
 - [ ] **Çıktı:** Bekçi kedi uyarıları, rozetler, yıl sonu özeti, davetle Premium ve isteğe bağlı emek hesabı.

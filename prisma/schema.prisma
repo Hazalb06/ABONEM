@@ -176,6 +176,7 @@ model Subscription {
   priceHistory    PriceHistory[]
   monthlyAmounts  MonthlyAmount[]
   sharedMembers   SharedMember[]
+  monthlyUsageAsks MonthlyUsageAsk[]
 
   @@index([userId, status])
   @@index([nextRenewalDate])
@@ -304,6 +305,8 @@ model UserSettings {
   notifyEmail        Boolean  @default(true)
   reminderDaysBefore Int      @default(3)
   locale             String   @default("tr")
+  monthlySalaryMinor Int?
+  playMoneySound     Boolean  @default(true)
   createdAt          DateTime @default(now())
   updatedAt          DateTime @updatedAt
 }
@@ -381,6 +384,65 @@ model PaymentCheckout {
 // Prisma 7 şemada CHECK kısıtı tanımlamaz.
 // priceMinor / shareMinor / monthlyBudgetMinor için CHECK'ler init migration SQL'indedir.
 
+model Invite {
+  id           String    @id @default(cuid())
+  inviterId    String
+  inviter      User      @relation("InvitesSent", fields: [inviterId], references: [id], onDelete: Cascade)
+  inviteeId    String    @unique
+  invitee      User      @relation("InviteReceived", fields: [inviteeId], references: [id], onDelete: Cascade)
+  inviteeEmail String
+  createdAt    DateTime  @default(now())
+  reward       InviteReward?
+
+  @@index([inviterId])
+}
+
+model InviteReward {
+  id        String   @id @default(cuid())
+  inviteId  String   @unique
+  invite    Invite   @relation(fields: [inviteId], references: [id], onDelete: Cascade)
+  inviterId String
+  inviter   User     @relation("InviteRewardsSent", fields: [inviterId], references: [id], onDelete: Cascade)
+  inviteeId String   @unique
+  invitee   User     @relation("InviteRewardReceived", fields: [inviteeId], references: [id], onDelete: Cascade)
+  grantedAt DateTime @default(now())
+
+  @@index([inviterId])
+}
+
+/// Hesap silinse de kalır. Kullanıcıya foreign key yoktur.
+model InviteRewardedEmail {
+  id        String   @id @default(cuid())
+  emailHash String   @unique
+  createdAt DateTime @default(now())
+}
+
+model UserBadge {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  badgeKey  String
+  awardedAt DateTime @default(now())
+
+  @@unique([userId, badgeKey])
+  @@index([userId])
+}
+
+model MonthlyUsageAsk {
+  id             String       @id @default(cuid())
+  userId         String
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  subscriptionId String
+  subscription   Subscription @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+  monthKey       String
+  opened         Boolean
+  wastedMinor    Int          @default(0)
+  answeredAt     DateTime     @default(now())
+
+  @@unique([subscriptionId, monthKey])
+  @@index([userId, monthKey])
+}
+
 model User {
   id            String    @id
   name          String
@@ -388,6 +450,7 @@ model User {
   emailVerified Boolean   @default(false)
   image         String?
   role          UserRole  @default(USER)
+  inviteCode    String?   @unique
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
   sessions      Session[]
@@ -401,6 +464,12 @@ model User {
   plan             UserPlan?
   paymentCheckouts PaymentCheckout[]
   pushSubscriptions PushSubscription[]
+  invitesSent      Invite[]       @relation("InvitesSent")
+  inviteReceived   Invite?        @relation("InviteReceived")
+  inviteRewardsSent InviteReward[] @relation("InviteRewardsSent")
+  inviteRewardReceived InviteReward? @relation("InviteRewardReceived")
+  badges           UserBadge[]
+  monthlyUsageAsks MonthlyUsageAsk[]
 
   @@unique([email])
   @@map("user")

@@ -30,6 +30,7 @@ import {
 import { cn } from "@/lib/utils";
 import { BudgetAddWarning } from "@/components/features/subscriptions/budget-add-warning";
 import { createSubscription } from "@/server/actions/subscription";
+import { playGeneratedMoneySound } from "@/lib/money-sound";
 import type { FxRates } from "@/lib/calc";
 import { visibleCatalogPlans } from "@/lib/subscription";
 import type {
@@ -53,6 +54,7 @@ type AddSubscriptionWizardProps = {
   rates: FxRates;
   budgetAlertsEnabled: boolean;
   cards: { id: string; name: string }[];
+  playMoneySound: boolean;
 };
 
 function todayIso(): string {
@@ -111,6 +113,7 @@ function WizardForm({
   rates,
   budgetAlertsEnabled,
   cards,
+  playMoneySound,
 }: AddSubscriptionWizardProps) {
   const t = useT();
   const router = useRouter();
@@ -325,6 +328,9 @@ function WizardForm({
     }
 
     toast.success(t(result.success ?? t("Abonelik eklendi.")));
+    if (playMoneySound) {
+      playGeneratedMoneySound();
+    }
     router.push("/abonelikler");
     router.refresh();
   }

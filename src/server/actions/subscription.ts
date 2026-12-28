@@ -17,6 +17,7 @@ import {
 } from "@/lib/subscription";
 import { Prisma } from "@/generated/prisma/client";
 import { prisma } from "@/server/db";
+import { awardBadge } from "@/server/badges";
 import { findPriceDifference, getCatalog } from "@/server/queries/catalog";
 import { requireUser } from "@/server/session";
 import { getT } from "@/server/i18n";
@@ -274,6 +275,7 @@ export async function createSubscription(
 
   refreshSubscriptionPages(created.id);
   await syncBudgetNotification(user.id);
+  await awardBadge(user.id, "ilk-adim");
   return { success: "Abonelik eklendi.", id: created.id };
 }
 
@@ -576,6 +578,9 @@ export async function setStatus(
 
   refreshSubscriptionPages(existing.id);
   await syncBudgetNotification(user.id);
+  if (nextStatus === "CANCELLED") {
+    await awardBadge(user.id, "para-avcisi");
+  }
   return { success: "Durum güncellendi." };
 }
 

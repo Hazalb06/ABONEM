@@ -30,7 +30,7 @@ export async function ReportNav() {
         href="/rapor/yil"
         className={buttonVariants({ variant: "outline" })}
       >
-        {t("Yılın aboneliği")}
+        {t("Yıl sonu özeti")}
       </Link>
     </div>
   );

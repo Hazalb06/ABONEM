@@ -12,6 +12,8 @@ import { WelcomePanel } from "@/components/features/dashboard/welcome-panel";
 import { InstallPrompt } from "@/components/features/pwa/install-prompt";
 import { PageHeader } from "@/components/features/page-header";
 import { WeeklySurvey } from "@/components/features/usage/weekly-survey";
+import { YearSpendCard } from "@/components/features/dashboard/year-spend-card";
+import { MonthlyAsk } from "@/components/features/watchcat/monthly-ask";
 import { FxRateNote } from "@/components/features/fx-rate-note";
 import {
   dashboardMonthlyTotal,
@@ -37,6 +39,9 @@ import { hasFeature } from "@/server/entitlements";
 import { requireUser } from "@/server/session";
 import { PremiumLock } from "@/components/features/premium/premium-lock";
 import { getT } from "@/server/i18n";
+import { getYearSpendCard } from "@/server/queries/year-spend";
+import { getMonthlyAskState } from "@/server/queries/watchcat";
+import { syncInviteForUser } from "@/server/invite-cookie";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
@@ -46,13 +51,16 @@ export async function generateMetadata(): Promise<Metadata> {
 async function PanelContent() {
   const t = await getT();
   const user = await requireUser();
-  const [data, snapshots, surveyItems, analysis, budgetAlerts] =
+  await syncInviteForUser(user);
+  const [data, snapshots, surveyItems, analysis, budgetAlerts, yearSpend, monthlyAsk] =
     await Promise.all([
       getDashboardData(user.id),
       getUsageSnapshots(user.id),
       getWeeklySurveyItems(user.id),
       getAnalysisData(user.id, "bu-ay"),
       hasFeature(user, "budget_alerts"),
+      getYearSpendCard(user.id),
+      getMonthlyAskState(user.id),
     ]);
 
   if (data.subscriptions.length === 0) {
@@ -60,6 +68,7 @@ async function PanelContent() {
       <div className="flex flex-col gap-6">
         <InstallPrompt />
         <WelcomePanel services={data.popularServices} />
+        <YearSpendCard year={yearSpend.year} total={yearSpend.total} />
       </div>
     );
   }
@@ -108,7 +117,12 @@ async function PanelContent() {
           {t("Paylaşılan aboneliklerde toplam yalnızca senin payını sayar.")}
         </p>
       ) : null}
+      <YearSpendCard year={yearSpend.year} total={yearSpend.total} />
       <MonthSpendSummary history={analysis.history} />
+      <MonthlyAsk
+        items={monthlyAsk.pending}
+        wastedMinor={monthlyAsk.wastedMinor}
+      />
       {budgetAlerts ? (
         isBudgetActive(data.monthlyBudgetMinor) ? (
           <BudgetProgress

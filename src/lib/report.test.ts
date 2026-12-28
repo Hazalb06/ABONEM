@@ -191,6 +191,64 @@ describe("yılın aboneliği", () => {
     expect(summary.mostUsed?.usageCount).toBe(40);
   });
 
+  it("değişen tutar, taksit, pay ve dövizi mevcut hesapla toplar", () => {
+    const summary = buildYearSummary({
+      year: 2026,
+      historySubs: [
+        historySub({
+          id: "fatura",
+          priceMinor: 12000,
+          billingCycle: "MONTHLY",
+          startDate: parseIsoDateUtc("2026-10-05")!,
+          amountKind: "VARIABLE",
+          monthlyAmounts: [
+            { monthKey: "2026-10", amountMinor: 8000 },
+            { monthKey: "2026-11", amountMinor: 9500 },
+          ],
+        }),
+        historySub({
+          id: "taksit",
+          priceMinor: 10000,
+          billingCycle: "MONTHLY",
+          startDate: parseIsoDateUtc("2026-10-01")!,
+          installmentCount: 3,
+          installmentPaid: 3,
+          installmentFinished: true,
+          autoRenew: false,
+          nextRenewalDate: parseIsoDateUtc("2027-01-01")!,
+        }),
+        historySub({
+          id: "ortak",
+          priceMinor: 5000,
+          billingCycle: "MONTHLY",
+          startDate: parseIsoDateUtc("2026-12-01")!,
+        }),
+        historySub({
+          id: "doviz",
+          priceMinor: 2000,
+          currency: "USD",
+          billingCycle: "MONTHLY",
+          startDate: parseIsoDateUtc("2026-12-10")!,
+        }),
+      ],
+      priceHistory: [
+        {
+          subscriptionId: "ortak",
+          oldPriceMinor: 4000,
+          newPriceMinor: 5000,
+          changedAt: parseIsoDateUtc("2026-12-01")!,
+        },
+      ],
+      usageById: {},
+      rates: { base: "TRY", USD: "34.52" },
+      now: new Date("2026-12-22T12:00:00.000Z"),
+    });
+
+    expect(summary.hasData).toBe(true);
+    expect(summary.total.missingRate).toBe(false);
+    expect(summary.total.totalMinor).toBeGreaterThan(8000 + 9500);
+  });
+
   it("kullanım işareti yoksa kimseyi seçmez", () => {
     const summary = buildYearSummary({
       year: 2026,

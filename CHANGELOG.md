@@ -2,6 +2,27 @@
 
 Her faz bitince buraya bir kayıt eklenir. En yeni kayıt en üstte.
 
+## [Faz 23] Davet ödülü düzeltmesi (28.12.2026)
+
+- Hesap silinip aynı e-postayla yeniden kayıt olununca davet ödülü ikinci kez verilmez
+- Ödül için düz e-posta yerine geri çevrilemez özet tutulur; hesap silinse de bu özet kalır
+- Davet yalnızca son 24 saatte açılmış hesaba bağlanır; eski üye davet linkiyle yeni davetli sayılmaz
+- Google ile yeni kayıt olan kullanıcıda davet çalışmaya devam eder
+- Davet ödülünün canlı e-posta kutusuyla denemesi canlıda denenecek
+
+## [Faz 23] Bekçi kedi, rozetler ve davet (28.12.2026)
+
+- Deneme bitmeden bir gün önce mevcut uyarı Bekçi kedi diliyle yazıldı; ikinci bildirim eklenmedi
+- Bekçi kedi ayda bir "Bu ay hiç açtın mı?" diye sorar; hayır cevabında boşa giden para görünür
+- Kira, fatura gibi zorunlu ödemeler ve dondurulmuş abonelikler için aylık soru sorulmaz
+- "Bu yıl aboneliklere ne kadar verdin" kartı ve renkli yıl sonu özeti mevcut hesapla değişen tutar, taksit, ortak pay ve dövizi kapsar
+- Uydurma kesin fiyatla karşılaştırma yapılmaz
+- Rozetler gerçek eyleme göre bir kez verilir
+- Davet ödülü, davet edilen e-postasını doğrulayınca bir kez verilir; aynı kişi ikinci kez sayılmaz, kendini davet edemez
+- Ödemeli Premium'da davet ödülü bitiş tarihine bir ay ekler; provider ve ödeme bilgileri durur
+- Maaş isteğe bağlı ve silinebilir; boş veya 0 iken saatlik emek gösterilmez; maaş yalnızca sahibine görünür
+- Abonelik başarıyla eklenince kısa para sesi çalar; ayarlardan kapatılabilir; ses kodla üretilir
+
 ## [Faz 22] Kontrol sonrası düzeltme (28.12.2026)
 
 - Yıllık/aylık tasarruf yalnızca aynı planın aylık ve yıllık hâlini karşılaştırır; dönem ekleri dışında ad aynı olmalıdır

@@ -7,10 +7,8 @@ import { FxRateNote } from "@/components/features/fx-rate-note";
 import { MoneyText } from "@/components/features/money-text";
 import { PageFallback } from "@/components/features/page-fallback";
 import { PageHeader } from "@/components/features/page-header";
-import { PremiumLock } from "@/components/features/premium/premium-lock";
 import { ReportNav } from "@/components/features/report/report-nav";
 import { currentMonthKey } from "@/lib/history";
-import { hasFeature } from "@/server/entitlements";
 import { getT } from "@/server/i18n";
 import { getYearReportPageData } from "@/server/queries/report";
 import { requireUser } from "@/server/session";
@@ -18,7 +16,7 @@ import { SparklesIcon } from "lucide-react";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
-  return { title: t("Yılın aboneliği") };
+  return { title: t("Yıl sonu özeti") };
 }
 
 async function YearContent({ params }: { params: Promise<{ yil: string }> }) {
@@ -34,27 +32,12 @@ async function YearContent({ params }: { params: Promise<{ yil: string }> }) {
     notFound();
   }
 
-  if (!(await hasFeature(user, "ai_report"))) {
-    return (
-      <div className="flex flex-col gap-6">
-        <PageHeader
-          title={t("Yılın aboneliği")}
-          description={t("Yıl sonu özeti Premium ile açılır.")}
-        />
-        <PremiumLock
-          title={t("Yılın aboneliği")}
-          description={t("Toplam harcama ve en çok kullandığın abonelik.")}
-        />
-      </div>
-    );
-  }
-
   const data = await getYearReportPageData(user.id, year);
 
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
-        title={t("Yılın aboneliği")}
+        title={t("Yıl sonu özeti")}
         description={t("{yil} yılı özeti", { yil: String(year) })}
       />
       <ReportNav />
@@ -75,21 +58,22 @@ async function YearContent({ params }: { params: Promise<{ yil: string }> }) {
           description={t("Bu yıl için hesaplanacak harcama bulunamadı.")}
         />
       ) : (
-        <>
-          <section>
-            <p className="text-muted-foreground text-sm">
-              {t("Toplam harcama")}
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <section className="bg-primary text-primary-foreground rounded-xl p-4">
+            <p className="text-sm opacity-90">
+              {t("Bu yıl aboneliklere ne kadar verdin")}
             </p>
-            <p className="text-2xl font-semibold tracking-tight tabular-nums">
+            <p className="mt-2 text-2xl font-semibold tracking-tight tabular-nums sm:text-3xl">
               <MoneyText amountMinor={data.summary.total.totalMinor} />
+            </p>
+            <p className="mt-2 text-sm text-pretty opacity-90">
+              {t("Tutar değişen ödemeleri, taksitleri, ortak payı ve dövizi kapsar.")}
             </p>
           </section>
           {data.summary.mostUsed ? (
-            <section className="bg-card ring-foreground/10 rounded-xl p-4 ring-1">
-              <h2 className="text-lg font-semibold">
-                {t("En çok kullanılan")}
-              </h2>
-              <p className="mt-2">
+            <section className="bg-success text-success-foreground rounded-xl p-4">
+              <h2 className="text-lg font-semibold">{t("En çok kullanılan")}</h2>
+              <p className="mt-2 text-pretty">
                 {data.summary.mostUsed.name} ·{" "}
                 {t("{adet} gün kullandın", {
                   adet: data.summary.mostUsed.usageCount,
@@ -97,13 +81,23 @@ async function YearContent({ params }: { params: Promise<{ yil: string }> }) {
               </p>
             </section>
           ) : (
-            <p className="text-sm text-pretty">
+            <section className="bg-muted rounded-xl p-4">
+              <p className="text-sm text-pretty">
+                {t(
+                  "Bu yıl kullanım işareti yok. Aboneliğini kullandığın gün işaretlersen burada görünür.",
+                )}
+              </p>
+            </section>
+          )}
+          <section className="bg-warning text-warning-foreground rounded-xl p-4 md:col-span-2">
+            <h2 className="text-lg font-semibold">{t("Yılın aboneliği")}</h2>
+            <p className="mt-2 text-sm text-pretty">
               {t(
-                "Bu yıl kullanım işareti yok. Aboneliğini kullandığın gün işaretlersen burada görünür.",
+                "Bu özet kayıtlı ödemelerine dayanır. Uydurma kesin fiyatla karşılaştırma yapılmaz.",
               )}
             </p>
-          )}
-        </>
+          </section>
+        </div>
       )}
     </div>
   );
