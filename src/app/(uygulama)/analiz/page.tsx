@@ -94,7 +94,7 @@ async function AnalysisContent({
       <PageHeader
         title={t("Analiz")}
         description={t(
-          "Kategori dağılımı, son 12 ay ve gelecek 12 ay projeksiyonu.",
+          "Kategori dağılımı, son 12 ay ve gelecek 12 ayın tahmini.",
         )}
         action={
           <div className="flex flex-wrap gap-2">
@@ -213,7 +213,7 @@ async function AnalysisContent({
 
       <Card>
         <CardHeader>
-          <CardTitle>{t("Gelecek 12 ay projeksiyonu")}</CardTitle>
+          <CardTitle>{t("Gelecek 12 ayın tahmini")}</CardTitle>
           <CardDescription>
             {t("Yıllık ödemeler yenilendiği ayda tepe yapar.")}
           </CardDescription>
@@ -222,7 +222,7 @@ async function AnalysisContent({
           <div
             role="img"
             aria-label={t(
-              "Gelecek 12 ay harcama projeksiyonu. Ayrıntılar tabloda.",
+              "Gelecek 12 ayın harcama tahmini. Ayrıntılar tabloda.",
             )}
           >
             <ProjectionChart series={data.projection} />

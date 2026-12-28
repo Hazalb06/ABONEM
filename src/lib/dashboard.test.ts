@@ -153,7 +153,7 @@ describe("ücretsiz denemeler", () => {
 });
 
 describe("dashboardYearlyTotal", () => {
-  it("yıllık projeksiyonu aylık eşdeğerin 12 katı olarak toplar", () => {
+  it("yıllık tutarı aylık eşdeğerin 12 katı olarak toplar", () => {
     const result = dashboardYearlyTotal(
       [
         item({
