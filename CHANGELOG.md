@@ -2,6 +2,11 @@
 
 Her faz bitince buraya bir kayıt eklenir. En yeni kayıt en üstte.
 
+## Yıllık tutar ve tahmin metinleri (28.12.2026)
+
+- Ana sayfadaki yıllık kart "Yıllık tutar" oldu ve altına açıklama notu eklendi
+- Analiz sayfasında gelecek 12 ay için "tahmin" ifadesi kullanıldı
+
 ## Hediye Premium ve ana sayfa karşılaştırması (28.12.2026)
 
 - Yönetici `/yonetim/premium` sayfasından kayıtlı kullanıcıya 1 ay, 3 ay veya 1 yıl hediye Premium verebilir
