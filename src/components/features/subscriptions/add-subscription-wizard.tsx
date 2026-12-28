@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { CheckIcon, SearchIcon } from "lucide-react";
+import { CheckIcon, GraduationCapIcon, SearchIcon } from "lucide-react";
 import { toast } from "sonner";
 
 import { MoneyText } from "@/components/features/money-text";
@@ -32,7 +32,7 @@ import { BudgetAddWarning } from "@/components/features/subscriptions/budget-add
 import { createSubscription } from "@/server/actions/subscription";
 import { playGeneratedMoneySound } from "@/lib/money-sound";
 import type { FxRates } from "@/lib/calc";
-import { visibleCatalogPlans } from "@/lib/subscription";
+import { orderedCatalogPlans } from "@/lib/subscription";
 import type {
   CatalogCategory,
   CatalogPlan,
@@ -250,6 +250,7 @@ function WizardForm({
     });
     setError(null);
     setStep(3);
+    window.scrollTo({ top: 0 });
   }
 
   function chooseUnlistedPlan() {
@@ -454,12 +455,12 @@ function WizardForm({
             </div>
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
-            {visibleCatalogPlans(service.plans, isStudent).length === 0 ? (
+            {service.plans.length === 0 ? (
               <p className="text-muted-foreground text-sm">
                 {t("Bu serviste sana uygun plan yok. Planım listede yok ile devam edebilirsin.")}
               </p>
             ) : null}
-            {visibleCatalogPlans(service.plans, isStudent).map((item) => (
+            {orderedCatalogPlans(service.plans, isStudent).map((item) => (
               <button
                 key={item.id}
                 type="button"
@@ -610,6 +611,22 @@ function WizardForm({
 
       {step === 3 ? (
         <div className="flex flex-col gap-4">
+          {!isStudent &&
+          !custom &&
+          service?.plans.some(
+            (plan) => plan.isStudent && plan.name === details.planName,
+          ) ? (
+            <p
+              role="status"
+              className="text-warning flex items-start gap-2 text-sm text-pretty"
+            >
+              <GraduationCapIcon
+                className="mt-0.5 size-4 shrink-0"
+                aria-hidden="true"
+              />
+              <span>{t("Bu plan öğrenci doğrulaması ister")}</span>
+            </p>
+          ) : null}
           <SubscriptionFields
             value={details}
             onChange={setDetails}

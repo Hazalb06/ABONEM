@@ -601,7 +601,7 @@
   "Bu abonelikle bütçeni": "With this subscription you will exceed your budget by",
   "aşacaksın.": ".",
   "Boş veya 0 yazarsan bütçe uyarısı kapanır.": "Leave it empty or enter 0 to turn budget alerts off.",
-  "Öğrenciyim, öğrenci fiyatlarını göster": "I am a student, show student prices",
+  "Öğrenciyim, öğrenci planlarını öne çıkar": "I am a student, show student plans first",
   "Katalog yönetimi": "Catalog management",
   "Katalog fiyatını güncelleyince o planı kullananlara kontrol bildirimi gider.": "When you update a catalog price, people on that plan get a check reminder.",
   "Yeni fiyat": "New price",
@@ -1096,5 +1096,11 @@
   "E-posta adresini kontrol et.": "Check the email address.",
   "Ödemeli Premium süresi uzatıldı.": "Paid Premium period extended.",
   "Premium verildi.": "Premium given.",
-  "Hediye Premium geri alındı.": "Gift Premium revoked."
+  "Hediye Premium geri alındı.": "Gift Premium revoked.",
+  "Bu plan öğrenci doğrulaması ister": "This plan requires student verification",
+  "Öğrenci misin?": "Are you a student?",
+  "Evet": "Yes",
+  "Hayır": "No",
+  "Atla": "Skip",
+  "Öğrenciysen öğrenci planlarını en üstte görürsün. Sonra profilden değiştirebilirsin.": "If you are a student, you will see student plans at the top. You can change this later in your profile."
 }

@@ -7,6 +7,7 @@ import {
   subscriptionNameKey,
   subscriptionWriteSchema,
   visibleCatalogPlans,
+  orderedCatalogPlans,
 } from "@/lib/subscription";
 
 const valid = {
@@ -172,5 +173,18 @@ describe("visibleCatalogPlans", () => {
       "Bireysel",
     ]);
     expect(visibleCatalogPlans(plans, true)).toHaveLength(2);
+  });
+
+  it("ekleme ekranında öğrenci planını herkese gösterir, öğrencide üste alır", () => {
+    expect(
+      orderedCatalogPlans([...plans].reverse(), false).map((plan) => plan.name),
+    ).toEqual([
+      "Bireysel",
+      "Öğrenci",
+    ]);
+    expect(orderedCatalogPlans(plans, true).map((plan) => plan.name)).toEqual([
+      "Öğrenci",
+      "Bireysel",
+    ]);
   });
 });
