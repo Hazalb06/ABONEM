@@ -87,6 +87,8 @@ export async function applyAlternativeSuggestion(
     where: {
       serviceId: suggestion.apply.serviceId,
       name: suggestion.apply.planName,
+      isClosed: false,
+      isStartingPrice: false,
     },
     select: {
       name: true,

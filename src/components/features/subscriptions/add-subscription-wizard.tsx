@@ -17,7 +17,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { NEW_SUBSCRIPTION_EVENT } from "@/lib/new-subscription-event";
 import { toIsoDateUtc, istanbulTodayUtc, type CurrencyCode } from "@/lib/calc";
-import { formatDate } from "@/lib/format";
+import { formatDate, formatMoney } from "@/lib/format";
 import {
   CATEGORY_TONE_CLASS,
   CYCLE_LABELS,
@@ -32,7 +32,7 @@ import { BudgetAddWarning } from "@/components/features/subscriptions/budget-add
 import { createSubscription } from "@/server/actions/subscription";
 import { playGeneratedMoneySound } from "@/lib/money-sound";
 import type { FxRates } from "@/lib/calc";
-import { orderedCatalogPlans } from "@/lib/subscription";
+import { directAmountPlan, orderedCatalogPlans } from "@/lib/subscription";
 import type {
   CatalogCategory,
   CatalogPlan,
@@ -129,6 +129,7 @@ function WizardForm({
       "",
   );
   const [service, setService] = useState<CatalogService | null>(null);
+  const [chosenPlanName, setChosenPlanName] = useState("");
   const [details, setDetails] = useState(() => emptyDetails(defaultCurrency));
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
@@ -149,6 +150,10 @@ function WizardForm({
         needle.length === 0 ||
         subscriptionNameKey(item.name).includes(needle) ||
         subscriptionNameKey(t(item.name)).includes(needle) ||
+        (item.slug === "icloud-plus" &&
+          ["Apple TV+", "Apple Arcade"].some((name) =>
+            subscriptionNameKey(name).includes(needle),
+          )) ||
         item.plans.some((plan) =>
           subscriptionNameKey(`${item.name} ${plan.name}`).includes(needle),
         );
@@ -164,9 +169,18 @@ function WizardForm({
     [services],
   );
 
+  const skippedPlans =
+    !custom &&
+    service !== null &&
+    directAmountPlan(service, isStudent) !== null;
+  const selectedPlan = custom
+    ? undefined
+    : service?.plans.find((plan) => plan.name === chosenPlanName);
+  const hasKnownPrice = Boolean(service?.plans.some((plan) => plan.checkedAt));
+
   // Fiyatı bilinen planların en eski kontrol tarihi yazılır.
   const oldestCheck = service?.plans
-    .map((plan) => plan.checkedAt)
+    .map((plan) => plan.checkedAt ?? plan.startingPrice?.checkedAt ?? null)
     .filter((value): value is string => value !== null)
     .sort()[0];
   const checkedLabel = oldestCheck
@@ -174,6 +188,7 @@ function WizardForm({
     : null;
 
   function clearPlan() {
+    setChosenPlanName("");
     setDetails((current) => ({
       ...current,
       planName: "",
@@ -202,7 +217,56 @@ function WizardForm({
       isMandatory: next.isMandatory,
     }));
     setError(null);
+    const direct = directAmountPlan(next, isStudent);
+    if (direct) {
+      const kept =
+        !custom && next.id === service?.id
+          ? next.plans.find((plan) => plan.name === chosenPlanName)
+          : undefined;
+      if (!kept) {
+        setChosenPlanName(direct.name);
+        setDetails((current) => ({
+          ...current,
+          planName: direct.name,
+          priceInput: "",
+          currency: defaultCurrency,
+          billingCycle: direct.billingCycle,
+        }));
+      }
+      setStep(3);
+      window.scrollTo({ top: 0 });
+      return;
+    }
     setStep(2);
+  }
+
+  function chooseDirectPlan(name: string) {
+    const next = service?.plans.find((plan) => plan.name === name);
+    if (!next) {
+      return;
+    }
+    setChosenPlanName(next.name);
+    setDetails((current) => ({
+      ...current,
+      planName: next.name,
+      billingCycle: next.billingCycle,
+    }));
+  }
+
+  function startingPriceLabel(plan: CatalogPlan): string | null {
+    if (!plan.startingPrice) {
+      return null;
+    }
+    return t("{tutar} / {donem} fiyatından başlayan", {
+      tutar: formatMoney(
+        plan.startingPrice.priceMinor,
+        plan.currency,
+        t.locale,
+      ),
+      donem: t(CYCLE_LABELS[plan.billingCycle]).toLocaleLowerCase(
+        LOCALE_TAGS[t.locale],
+      ),
+    });
   }
 
   function chooseCustom() {
@@ -226,6 +290,7 @@ function WizardForm({
 
   function choosePlan(next: CatalogPlan) {
     const usable = next.checkedAt !== null && !isTurkeyPrice(next);
+    setChosenPlanName(next.name);
     setDetails((current) => {
       const typed = current.priceInput.trim();
       // Önceki plandan otomatik gelen fiyat, elle yazılmış sayılmaz.
@@ -345,7 +410,9 @@ function WizardForm({
             <li key={label}>
               <button
                 type="button"
-                disabled={current >= step || pending}
+                disabled={
+                  current >= step || pending || (current === 2 && skippedPlans)
+                }
                 aria-current={step === current ? "step" : undefined}
                 onClick={() => {
                   setError(null);
@@ -357,6 +424,7 @@ function WizardForm({
                     ? "bg-primary text-primary-foreground"
                     : "bg-muted text-muted-foreground",
                   current < step &&
+                    !(current === 2 && skippedPlans) &&
                     "hover:text-foreground underline-offset-4 hover:underline",
                 )}
               >
@@ -452,12 +520,21 @@ function WizardForm({
               <p className="text-muted-foreground text-sm">
                 {t("Planını seç.")}
               </p>
+              {service.slug === "icloud-plus" ? (
+                <p className="text-sm text-pretty">
+                  {t(
+                    "Türkiye'de Apple TV ve Apple Arcade iCloud+ ile birlikte gelir.",
+                  )}
+                </p>
+              ) : null}
             </div>
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
             {service.plans.length === 0 ? (
               <p className="text-muted-foreground text-sm">
-                {t("Bu serviste sana uygun plan yok. Planım listede yok ile devam edebilirsin.")}
+                {t(
+                  "Bu serviste sana uygun plan yok. Planım listede yok ile devam edebilirsin.",
+                )}
               </p>
             ) : null}
             {orderedCatalogPlans(service.plans, isStudent).map((item) => (
@@ -481,9 +558,11 @@ function WizardForm({
                       )}
                     </span>
                   </span>
+                ) : item.startingPrice ? (
+                  <span className="text-sm">{startingPriceLabel(item)}</span>
                 ) : (
                   <span className="text-muted-foreground text-sm">
-                    {t("Ödediğin tutarı sen yaz")}
+                    {t("Seç ve tutarını yaz")}
                   </span>
                 )}
                 <span className="flex flex-wrap gap-2">
@@ -516,27 +595,33 @@ function WizardForm({
           ) : null}
           {checkedLabel ? (
             <p className="text-muted-foreground text-sm">
-              {t(
-                "Fiyatlar {tarih} tarihinde kontrol edildi. Senin tutarın farklıysa aşağıya yaz.",
-                { tarih: checkedLabel },
-              )}
+              {hasKnownPrice
+                ? t(
+                    "Fiyatlar {tarih} tarihinde kontrol edildi. Senin tutarın farklıysa aşağıya yaz.",
+                    { tarih: checkedLabel },
+                  )
+                : t("Fiyatlar {tarih} tarihinde kontrol edildi.", {
+                    tarih: checkedLabel,
+                  })}
             </p>
           ) : null}
-          <div className="flex flex-col gap-2">
-            <Label htmlFor="elle-fiyat">{t("Fiyatı elle değiştir")}</Label>
-            <Input
-              id="elle-fiyat"
-              inputMode="decimal"
-              value={details.priceInput}
-              onChange={(event) =>
-                setDetails((current) => ({
-                  ...current,
-                  priceInput: event.target.value,
-                }))
-              }
-              placeholder={t("Plan seçince dolar, istersen değiştir")}
-            />
-          </div>
+          {hasKnownPrice ? (
+            <div className="flex flex-col gap-2">
+              <Label htmlFor="elle-fiyat">{t("Fiyatı elle değiştir")}</Label>
+              <Input
+                id="elle-fiyat"
+                inputMode="decimal"
+                value={details.priceInput}
+                onChange={(event) =>
+                  setDetails((current) => ({
+                    ...current,
+                    priceInput: event.target.value,
+                  }))
+                }
+                placeholder={t("Plan seçince dolar, istersen değiştir")}
+              />
+            </div>
+          ) : null}
           <Button type="button" variant="outline" onClick={() => setStep(1)}>
             {t("Geri")}
           </Button>
@@ -611,6 +696,42 @@ function WizardForm({
 
       {step === 3 ? (
         <div className="flex flex-col gap-4">
+          {!custom && service && selectedPlan && !selectedPlan.checkedAt ? (
+            <div className="flex items-center gap-3">
+              <ServiceAvatar
+                name={service.name}
+                brandColor={service.brandColor}
+              />
+              <div className="min-w-0">
+                <h2 className="text-lg font-semibold">{t(service.name)}</h2>
+                <p className="text-muted-foreground text-sm text-pretty">
+                  {service.directAmount || selectedPlan.startingPrice
+                    ? t("Bu ödeme kişiye göre değişir. Kendi tutarını yaz.")
+                    : t("Ödediğin tutarı yaz.")}
+                </p>
+                {selectedPlan.startingPrice ? (
+                  <p className="text-sm">{startingPriceLabel(selectedPlan)}</p>
+                ) : null}
+              </div>
+            </div>
+          ) : null}
+          {skippedPlans && service && service.plans.length > 1 ? (
+            <div className="flex flex-col gap-2">
+              <Label htmlFor="odeme-turu">{t("Ödeme türü")}</Label>
+              <select
+                id="odeme-turu"
+                className="border-input focus-visible:border-ring focus-visible:ring-ring/50 h-11 w-full rounded-lg border bg-transparent px-3 text-base outline-none focus-visible:ring-3"
+                value={selectedPlan?.name ?? ""}
+                onChange={(event) => chooseDirectPlan(event.target.value)}
+              >
+                {orderedCatalogPlans(service.plans, isStudent).map((plan) => (
+                  <option key={plan.id} value={plan.name}>
+                    {planLabel(t, plan.name)}
+                  </option>
+                ))}
+              </select>
+            </div>
+          ) : null}
           {!isStudent &&
           !custom &&
           service?.plans.some(
@@ -631,6 +752,8 @@ function WizardForm({
             value={details}
             onChange={setDetails}
             showPlanPrice
+            focusPrice={Boolean(selectedPlan && !selectedPlan.checkedAt)}
+            hidePlanName={skippedPlans}
             cards={cards}
           />
           {budgetAlertsEnabled ? (
@@ -645,7 +768,11 @@ function WizardForm({
             />
           ) : null}
           <div className="flex gap-2">
-            <Button type="button" variant="outline" onClick={() => setStep(2)}>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => setStep(skippedPlans ? 1 : 2)}
+            >
               {t("Geri")}
             </Button>
             <Button type="button" onClick={submit} disabled={pending}>

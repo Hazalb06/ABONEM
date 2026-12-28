@@ -9,6 +9,7 @@ import { priceMinorSchema } from "@/lib/money";
 import { z } from "zod";
 import {
   firstZodError,
+  isClosedPlanSelection,
   statusSchema,
   subscriptionNameKey,
   subscriptionIdSchema,
@@ -204,6 +205,16 @@ export async function createSubscription(
         ? "Seçilen servis bulunamadı."
         : "Seçilen kategori bulunamadı.",
     };
+  }
+
+  if (catalog.serviceId) {
+    const plans = await prisma.servicePlan.findMany({
+      where: { serviceId: catalog.serviceId },
+      select: { name: true, isClosed: true },
+    });
+    if (isClosedPlanSelection(plans, parsed.data.planName)) {
+      return { error: "Bu plan artık yeni eklemeye kapalı." };
+    }
   }
 
   const dates = toStoredDates(parsed.data);

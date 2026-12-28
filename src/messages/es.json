@@ -1102,5 +1102,15 @@
   "Evet": "Sí",
   "Hayır": "No",
   "Atla": "Omitir",
-  "Öğrenciysen öğrenci planlarını en üstte görürsün. Sonra profilden değiştirebilirsin.": "Si eres estudiante, verás los planes de estudiante arriba. Puedes cambiarlo luego en tu perfil."
+  "Öğrenciysen öğrenci planlarını en üstte görürsün. Sonra profilden değiştirebilirsin.": "Si eres estudiante, verás los planes de estudiante arriba. Puedes cambiarlo luego en tu perfil.",
+  "Bu plan artık yeni eklemeye kapalı.": "Este plan ya no se puede añadir.",
+  "{tutar} / {donem} fiyatından başlayan": "Desde {tutar} / {donem}",
+  "Seç ve tutarını yaz": "Elige y escribe tu importe",
+  "Bu ödeme kişiye göre değişir. Kendi tutarını yaz.": "Este pago varía según la persona. Escribe tu importe.",
+  "Ödediğin tutarı yaz.": "Escribe el importe que pagas.",
+  "Ödeme türü": "Tipo de pago",
+  "Türkiye'de Apple TV ve Apple Arcade iCloud+ ile birlikte gelir.": "En Turquía, Apple TV y Apple Arcade vienen con iCloud+.",
+  "Fiyatlar {tarih} tarihinde kontrol edildi.": "Los precios se comprobaron el {tarih}.",
+  "GO Süper": "GO Súper",
+  "GO Sinema": "GO Cine"
 }

@@ -3,11 +3,7 @@ import { z } from "zod";
 import { CURRENCY_CODES, parseIsoDateUtc, type CurrencyCode } from "@/lib/calc";
 import { parseBudgetToMinor } from "@/lib/auth-rules";
 import { PRICE_MINOR_MAX, priceMinorSchema } from "@/lib/money";
-import {
-  AMOUNT_KINDS,
-  INSTALLMENT_MAX,
-  INSTALLMENT_MIN,
-} from "@/lib/payment";
+import { AMOUNT_KINDS, INSTALLMENT_MAX, INSTALLMENT_MIN } from "@/lib/payment";
 
 export const NAME_MAX_LENGTH = 100;
 export const PAYMENT_LABEL_MAX_LENGTH = 40;
@@ -30,6 +26,40 @@ export function orderedCatalogPlans<T extends { isStudent: boolean }>(
   const student = plans.filter((plan) => plan.isStudent);
   const regular = plans.filter((plan) => !plan.isStudent);
   return isStudent ? [...student, ...regular] : [...regular, ...student];
+}
+
+/** Kapatılan plan veya tüm planları kapalı servis yeni eklenemez. */
+export function isClosedPlanSelection(
+  plans: { name: string; isClosed: boolean }[],
+  planName: string,
+): boolean {
+  if (plans.length === 0) {
+    return false;
+  }
+  return (
+    plans.every((plan) => plan.isClosed) ||
+    plans.some((plan) => plan.isClosed && plan.name === planName)
+  );
+}
+
+/**
+ * Plan seçimi atlanacaksa doğrudan açılacak planı döner:
+ * kişiye göre değişen ödemeler ve fiyatı bilinmeyen tek plan.
+ */
+export function directAmountPlan<
+  T extends { isStudent: boolean; checkedAt: string | null },
+>(
+  service: { directAmount: boolean; plans: T[] },
+  isStudent: boolean,
+): T | null {
+  const first = orderedCatalogPlans(service.plans, isStudent)[0];
+  if (!first) {
+    return null;
+  }
+  if (service.directAmount) {
+    return first;
+  }
+  return service.plans.length === 1 && first.checkedAt === null ? first : null;
 }
 
 export const CURRENCIES = CURRENCY_CODES;

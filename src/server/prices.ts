@@ -2,6 +2,7 @@ import "server-only";
 
 import { istanbulTodayUtc } from "@/lib/calc";
 import {
+  catalogPlanFlags,
   checkedAtDate,
   hasPriceChanged,
   isSuspiciousChange,
@@ -118,6 +119,7 @@ export async function refreshCatalogPrices(
       id: true,
       slug: true,
       name: true,
+      directAmount: true,
       plans: {
         select: {
           id: true,
@@ -126,6 +128,9 @@ export async function refreshCatalogPrices(
           currency: true,
           billingCycle: true,
           priceUpdatedAt: true,
+          sourceUrl: true,
+          isClosed: true,
+          isStartingPrice: true,
         },
       },
     },
@@ -136,6 +141,23 @@ export async function refreshCatalogPrices(
   let updated = 0;
   let notified = 0;
   const needsReview: string[] = [];
+
+  for (const directAmount of [true, false]) {
+    const ids = catalog.flatMap((entry) => {
+      const service = serviceBySlug.get(entry.slug);
+      return service &&
+        entry.directAmount === directAmount &&
+        service.directAmount !== directAmount
+        ? [service.id]
+        : [];
+    });
+    if (ids.length > 0) {
+      await prisma.service.updateMany({
+        where: { id: { in: ids } },
+        data: { directAmount },
+      });
+    }
+  }
 
   for (const entry of catalog) {
     const service = serviceBySlug.get(entry.slug);
@@ -153,6 +175,7 @@ export async function refreshCatalogPrices(
         maxMembers: plan.maxMembers,
         isStudent: plan.isStudent,
         priceUpdatedAt: checkedAtDate(plan.checkedAt),
+        ...catalogPlanFlags(plan),
       };
 
       if (!current) {
@@ -161,6 +184,33 @@ export async function refreshCatalogPrices(
         });
         updated += 1;
         continue;
+      }
+
+      if (current.isClosed !== plan.isClosed) {
+        await prisma.servicePlan.update({
+          where: { id: current.id },
+          data: { isClosed: plan.isClosed },
+        });
+      }
+      if (plan.isClosed) {
+        continue;
+      }
+
+      // Aynı fiyata sonradan eklenen kaynak ve başlangıç işareti de kaydedilir.
+      if (
+        !hasPriceChanged(current, plan) &&
+        checkedAtDate(plan.checkedAt).getTime() ===
+          current.priceUpdatedAt.getTime() &&
+        ((plan.source && current.sourceUrl !== plan.source) ||
+          current.isStartingPrice !== plan.isStartingPrice)
+      ) {
+        await prisma.servicePlan.update({
+          where: { id: current.id },
+          data: {
+            sourceUrl: plan.source ?? current.sourceUrl,
+            isStartingPrice: plan.isStartingPrice,
+          },
+        });
       }
 
       if (
@@ -179,6 +229,7 @@ export async function refreshCatalogPrices(
         changed &&
         wasVerified &&
         plan.checkedAt &&
+        !plan.correction &&
         isSuspiciousChange(current, plan)
       ) {
         needsReview.push(`${service.name} ${plan.name}`);
@@ -188,7 +239,7 @@ export async function refreshCatalogPrices(
       await prisma.servicePlan.update({ where: { id: current.id }, data });
       if (changed && plan.checkedAt) {
         updated += 1;
-        if (!wasVerified) {
+        if (!wasVerified || plan.correction || plan.isStartingPrice) {
           continue;
         }
         notified += await notifySubscribers({

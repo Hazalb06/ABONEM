@@ -44,6 +44,8 @@ type SubscriptionFieldsProps = {
   value: SubscriptionDetailsValue;
   onChange: (next: SubscriptionDetailsValue) => void;
   showPlanPrice?: boolean;
+  focusPrice?: boolean;
+  hidePlanName?: boolean;
   cards?: CardOption[];
 };
 
@@ -54,6 +56,8 @@ export function SubscriptionFields({
   value,
   onChange,
   showPlanPrice = false,
+  focusPrice = false,
+  hidePlanName = false,
   cards = [],
 }: SubscriptionFieldsProps) {
   const t = useT();
@@ -67,20 +71,23 @@ export function SubscriptionFields({
     <div className="flex flex-col gap-4">
       {showPlanPrice ? (
         <>
-          <div className="flex flex-col gap-2">
-            <Label htmlFor="plan-adi">{t("Plan adı")}</Label>
-            <Input
-              id="plan-adi"
-              value={value.planName}
-              maxLength={100}
-              onChange={(event) => patch({ planName: event.target.value })}
-            />
-          </div>
+          {hidePlanName ? null : (
+            <div className="flex flex-col gap-2">
+              <Label htmlFor="plan-adi">{t("Plan adı")}</Label>
+              <Input
+                id="plan-adi"
+                value={value.planName}
+                maxLength={100}
+                onChange={(event) => patch({ planName: event.target.value })}
+              />
+            </div>
+          )}
           <div className="flex flex-col gap-2">
             <Label htmlFor="plan-tutar">{t("Tutar")}</Label>
             <Input
               id="plan-tutar"
               inputMode="decimal"
+              autoFocus={focusPrice}
               value={value.priceInput}
               onChange={(event) => patch({ priceInput: event.target.value })}
               placeholder="229,99"

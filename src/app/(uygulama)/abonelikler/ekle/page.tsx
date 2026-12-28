@@ -45,7 +45,9 @@ async function AddSubscriptionContent() {
       />
       <AddSubscriptionWizard
         categories={catalog.categories}
-        services={catalog.services}
+        services={catalog.services.filter(
+          (service) => service.plans.length > 0,
+        )}
         defaultCurrency={settings?.defaultCurrency ?? "TRY"}
         owned={owned}
         isStudent={settings?.isStudent ?? false}

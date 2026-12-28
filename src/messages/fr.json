@@ -1102,5 +1102,15 @@
   "Evet": "Oui",
   "Hayır": "Non",
   "Atla": "Passer",
-  "Öğrenciysen öğrenci planlarını en üstte görürsün. Sonra profilden değiştirebilirsin.": "Si tu es étudiant, les offres étudiantes s'affichent en premier. Tu peux modifier ce choix dans ton profil."
+  "Öğrenciysen öğrenci planlarını en üstte görürsün. Sonra profilden değiştirebilirsin.": "Si tu es étudiant, les offres étudiantes s'affichent en premier. Tu peux modifier ce choix dans ton profil.",
+  "Bu plan artık yeni eklemeye kapalı.": "Cette formule ne peut plus être ajoutée.",
+  "{tutar} / {donem} fiyatından başlayan": "À partir de {tutar} / {donem}",
+  "Seç ve tutarını yaz": "Choisis et saisis ton montant",
+  "Bu ödeme kişiye göre değişir. Kendi tutarını yaz.": "Ce paiement varie selon la personne. Saisis ton montant.",
+  "Ödediğin tutarı yaz.": "Saisis le montant que tu paies.",
+  "Ödeme türü": "Type de paiement",
+  "Türkiye'de Apple TV ve Apple Arcade iCloud+ ile birlikte gelir.": "En Turquie, Apple TV et Apple Arcade sont inclus avec iCloud+.",
+  "Fiyatlar {tarih} tarihinde kontrol edildi.": "Les prix ont été vérifiés le {tarih}.",
+  "GO Süper": "GO Super",
+  "GO Sinema": "GO Cinéma"
 }
