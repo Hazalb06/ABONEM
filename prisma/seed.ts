@@ -3,7 +3,11 @@ import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../src/generated/prisma/client";
 import priceFile from "../data/fiyatlar.json";
 import serviceFile from "../data/servisler.json";
-import { checkedAtDate, parsePriceCatalog } from "../src/lib/price-catalog";
+import {
+  catalogPlanFlags,
+  checkedAtDate,
+  parsePriceCatalog,
+} from "../src/lib/price-catalog";
 
 const connectionString = process.env.DATABASE_URL;
 
@@ -60,11 +64,8 @@ function defaultCancelSteps(name: string): string {
 }
 
 async function main() {
-  const plansBySlug = new Map(
-    parsePriceCatalog(priceFile).map((service) => [
-      service.slug,
-      service.plans,
-    ]),
+  const catalogBySlug = new Map(
+    parsePriceCatalog(priceFile).map((service) => [service.slug, service]),
   );
 
   if (services.length < 25) {
@@ -92,6 +93,12 @@ async function main() {
       throw new Error(`Kategori bulunamadı: ${service.categorySlug}`);
     }
 
+    const entry = catalogBySlug.get(service.slug);
+    if (!entry) {
+      throw new Error(`Fiyat listesinde yok: ${service.slug}`);
+    }
+    const { plans, directAmount } = entry;
+
     const saved = await prisma.service.upsert({
       where: { slug: service.slug },
       update: {
@@ -103,6 +110,7 @@ async function main() {
         brandColor: service.brandColor,
         amountKind: service.amountKind ?? "FIXED",
         isMandatory: service.isMandatory ?? false,
+        directAmount,
       },
       create: {
         slug: service.slug,
@@ -114,13 +122,9 @@ async function main() {
         brandColor: service.brandColor,
         amountKind: service.amountKind ?? "FIXED",
         isMandatory: service.isMandatory ?? false,
+        directAmount,
       },
     });
-
-    const plans = plansBySlug.get(service.slug);
-    if (!plans) {
-      throw new Error(`Fiyat listesinde yok: ${service.slug}`);
-    }
 
     await Promise.all(
       plans.map(async (plan) => {
@@ -131,6 +135,7 @@ async function main() {
           maxMembers: plan.maxMembers,
           isStudent: plan.isStudent,
           priceUpdatedAt: checkedAtDate(plan.checkedAt),
+          ...catalogPlanFlags(plan),
         };
 
         await prisma.servicePlan.upsert({

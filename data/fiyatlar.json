@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27",
+  "updatedAt": "2026-12-29",
   "services": [
     {
       "slug": "netflix",
@@ -9,7 +9,8 @@
           "price": 259.99,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": "2026-12-23"
+          "checkedAt": "2026-12-23",
+          "source": "https://help.netflix.com/tr/node/24926"
         },
         {
           "name": "Standart",
@@ -17,7 +18,8 @@
           "currency": "TRY",
           "billingCycle": "MONTHLY",
           "maxMembers": 2,
-          "checkedAt": "2026-12-23"
+          "checkedAt": "2026-12-23",
+          "source": "https://help.netflix.com/tr/node/24926"
         },
         {
           "name": "Özel",
@@ -25,7 +27,8 @@
           "currency": "TRY",
           "billingCycle": "MONTHLY",
           "maxMembers": 4,
-          "checkedAt": "2026-12-23"
+          "checkedAt": "2026-12-23",
+          "source": "https://help.netflix.com/tr/node/24926"
         }
       ]
     },
@@ -38,14 +41,16 @@
           "currency": "TRY",
           "billingCycle": "MONTHLY",
           "isStudent": true,
-          "checkedAt": "2026-12-27"
+          "checkedAt": "2026-12-27",
+          "source": "https://www.spotify.com/tr/premium/"
         },
         {
           "name": "Bireysel",
           "price": 115,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": "2026-12-27"
+          "checkedAt": "2026-12-27",
+          "source": "https://www.spotify.com/tr/premium/"
         },
         {
           "name": "Duo",
@@ -53,7 +58,8 @@
           "currency": "TRY",
           "billingCycle": "MONTHLY",
           "maxMembers": 2,
-          "checkedAt": "2026-12-27"
+          "checkedAt": "2026-12-27",
+          "source": "https://www.spotify.com/tr/premium/"
         },
         {
           "name": "Aile",
@@ -61,7 +67,8 @@
           "currency": "TRY",
           "billingCycle": "MONTHLY",
           "maxMembers": 6,
-          "checkedAt": "2026-12-27"
+          "checkedAt": "2026-12-27",
+          "source": "https://www.spotify.com/tr/premium/"
         }
       ]
     },
@@ -73,7 +80,8 @@
           "price": 79.99,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": "2026-12-23"
+          "checkedAt": "2026-12-23",
+          "source": "https://www.youtube.com/premium"
         },
         {
           "name": "Öğrenci",
@@ -81,14 +89,16 @@
           "currency": "TRY",
           "billingCycle": "MONTHLY",
           "isStudent": true,
-          "checkedAt": "2026-12-23"
+          "checkedAt": "2026-12-23",
+          "source": "https://www.youtube.com/premium"
         },
         {
           "name": "Bireysel",
           "price": 119.99,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": "2026-12-23"
+          "checkedAt": "2026-12-23",
+          "source": "https://www.youtube.com/premium"
         },
         {
           "name": "Aile",
@@ -96,7 +106,8 @@
           "currency": "TRY",
           "billingCycle": "MONTHLY",
           "maxMembers": 6,
-          "checkedAt": "2026-12-23"
+          "checkedAt": "2026-12-23",
+          "source": "https://www.youtube.com/premium"
         },
         {
           "name": "Bireysel yıllık",
@@ -115,28 +126,32 @@
           "price": 249.9,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": "2026-12-27"
+          "checkedAt": "2026-12-27",
+          "source": "https://www.disneyplus.com/tr-tr"
         },
         {
           "name": "Reklamsız",
           "price": 449.9,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": "2026-12-27"
+          "checkedAt": "2026-12-27",
+          "source": "https://www.disneyplus.com/tr-tr"
         },
         {
           "name": "Reklamlı yıllık",
           "price": 2499,
           "currency": "TRY",
           "billingCycle": "YEARLY",
-          "checkedAt": "2026-12-27"
+          "checkedAt": "2026-12-27",
+          "source": "https://www.disneyplus.com/tr-tr"
         },
         {
           "name": "Reklamsız yıllık",
           "price": 4499,
           "currency": "TRY",
           "billingCycle": "YEARLY",
-          "checkedAt": "2026-12-27"
+          "checkedAt": "2026-12-27",
+          "source": "https://www.disneyplus.com/tr-tr"
         }
       ]
     },
@@ -168,14 +183,16 @@
           "currency": "TRY",
           "billingCycle": "MONTHLY",
           "isStudent": true,
-          "checkedAt": "2026-12-27"
+          "checkedAt": "2026-12-27",
+          "source": "https://www.apple.com/tr/apple-music/"
         },
         {
           "name": "Bireysel",
           "price": 89.99,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": "2026-12-27"
+          "checkedAt": "2026-12-27",
+          "source": "https://www.apple.com/tr/apple-music/"
         },
         {
           "name": "Aile",
@@ -183,7 +200,8 @@
           "currency": "TRY",
           "billingCycle": "MONTHLY",
           "maxMembers": 6,
-          "checkedAt": "2026-12-27"
+          "checkedAt": "2026-12-27",
+          "source": "https://www.apple.com/tr/apple-music/"
         },
         {
           "name": "Bireysel yıllık",
@@ -203,7 +221,8 @@
           "currency": "TRY",
           "billingCycle": "MONTHLY",
           "maxMembers": 6,
-          "checkedAt": "2026-12-27"
+          "checkedAt": "2026-12-27",
+          "source": "https://www.apple.com/tr/icloud/"
         },
         {
           "name": "200 GB",
@@ -211,7 +230,8 @@
           "currency": "TRY",
           "billingCycle": "MONTHLY",
           "maxMembers": 6,
-          "checkedAt": "2026-12-27"
+          "checkedAt": "2026-12-27",
+          "source": "https://www.apple.com/tr/icloud/"
         },
         {
           "name": "2 TB",
@@ -219,7 +239,8 @@
           "currency": "TRY",
           "billingCycle": "MONTHLY",
           "maxMembers": 6,
-          "checkedAt": "2026-12-27"
+          "checkedAt": "2026-12-27",
+          "source": "https://www.apple.com/tr/icloud/"
         },
         {
           "name": "6 TB",
@@ -227,7 +248,8 @@
           "currency": "TRY",
           "billingCycle": "MONTHLY",
           "maxMembers": 6,
-          "checkedAt": "2026-12-27"
+          "checkedAt": "2026-12-27",
+          "source": "https://www.apple.com/tr/icloud/"
         },
         {
           "name": "12 TB",
@@ -235,7 +257,8 @@
           "currency": "TRY",
           "billingCycle": "MONTHLY",
           "maxMembers": 6,
-          "checkedAt": "2026-12-27"
+          "checkedAt": "2026-12-27",
+          "source": "https://www.apple.com/tr/icloud/"
         }
       ]
     },
@@ -248,7 +271,8 @@
           "currency": "TRY",
           "billingCycle": "MONTHLY",
           "maxMembers": 6,
-          "checkedAt": "2026-12-23"
+          "checkedAt": "2026-12-23",
+          "source": "https://one.google.com/about/plans"
         },
         {
           "name": "200 GB",
@@ -264,7 +288,8 @@
           "currency": "TRY",
           "billingCycle": "MONTHLY",
           "maxMembers": 6,
-          "checkedAt": "2026-12-23"
+          "checkedAt": "2026-12-23",
+          "source": "https://one.google.com/about/plans"
         }
       ]
     },
@@ -290,14 +315,16 @@
           "price": 249.99,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": "2026-12-23"
+          "checkedAt": "2026-12-23",
+          "source": "https://apps.apple.com/tr/app/chatgpt/id6448311069"
         },
         {
           "name": "Plus (App Store)",
           "price": 999.99,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": "2026-12-23"
+          "checkedAt": "2026-12-23",
+          "source": "https://apps.apple.com/tr/app/chatgpt/id6448311069"
         },
         {
           "name": "Pro",
@@ -311,7 +338,8 @@
           "price": 5299.99,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": "2026-12-23"
+          "checkedAt": "2026-12-23",
+          "source": "https://apps.apple.com/tr/app/chatgpt/id6448311069"
         }
       ]
     },
@@ -323,35 +351,40 @@
           "price": 20,
           "currency": "USD",
           "billingCycle": "MONTHLY",
-          "checkedAt": "2026-12-23"
+          "checkedAt": "2026-12-23",
+          "source": "https://claude.com/pricing"
         },
         {
           "name": "Pro yıllık",
           "price": 200,
           "currency": "USD",
           "billingCycle": "YEARLY",
-          "checkedAt": "2026-12-23"
+          "checkedAt": "2026-12-23",
+          "source": "https://claude.com/pricing"
         },
         {
           "name": "Max",
           "price": 100,
           "currency": "USD",
           "billingCycle": "MONTHLY",
-          "checkedAt": "2026-12-23"
+          "checkedAt": "2026-12-23",
+          "source": "https://claude.com/pricing"
         },
         {
           "name": "Ultra",
           "price": 200,
           "currency": "USD",
           "billingCycle": "MONTHLY",
-          "checkedAt": "2026-12-23"
+          "checkedAt": "2026-12-23",
+          "source": "https://claude.com/pricing"
         },
         {
           "name": "Pro (App Store)",
           "price": 999.99,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": "2026-12-23"
+          "checkedAt": "2026-12-23",
+          "source": "https://apps.apple.com/tr/app/claude-by-anthropic/id6473753684"
         }
       ]
     },
@@ -363,21 +396,32 @@
           "price": 869.99,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": "2026-12-27"
+          "checkedAt": "2026-12-27",
+          "source": "https://one.google.com/about/google-ai-plans/"
         },
         {
           "name": "Google AI Plus",
           "price": 199.99,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": "2026-12-27"
+          "checkedAt": "2026-12-27",
+          "source": "https://one.google.com/about/google-ai-plans/"
         },
         {
           "name": "Google AI Ultra",
-          "price": null,
+          "price": 4749.99,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://one.google.com/about/google-ai-plans/"
+        },
+        {
+          "name": "Google AI Ultra 20x",
+          "price": 8999.99,
+          "currency": "TRY",
+          "billingCycle": "MONTHLY",
+          "checkedAt": "2026-12-29",
+          "source": "https://one.google.com/about/google-ai-plans/"
         }
       ]
     },
@@ -389,28 +433,32 @@
           "price": 269,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": "2026-12-27"
+          "checkedAt": "2026-12-27",
+          "source": "https://www.xbox.com/tr-TR/xbox-game-pass"
         },
         {
           "name": "Premium",
           "price": 409,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": "2026-12-27"
+          "checkedAt": "2026-12-27",
+          "source": "https://www.xbox.com/tr-TR/xbox-game-pass"
         },
         {
           "name": "PC",
           "price": 419,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": "2026-12-27"
+          "checkedAt": "2026-12-27",
+          "source": "https://www.xbox.com/tr-TR/xbox-game-pass"
         },
         {
           "name": "Ultimate",
           "price": 529,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": "2026-12-27"
+          "checkedAt": "2026-12-27",
+          "source": "https://www.xbox.com/tr-TR/xbox-game-pass"
         }
       ]
     },
@@ -546,24 +594,43 @@
       "plans": [
         {
           "name": "Eğlence",
-          "price": 129,
+          "price": 169,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": "2026-12-23"
+          "checkedAt": "2026-12-29",
+          "source": "https://www.todtv.com.tr/sinirsiz-spor/super-lig"
         },
         {
           "name": "Spor Dünyası",
           "price": 350,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": "2026-12-23"
+          "checkedAt": "2026-12-29",
+          "source": "https://www.todtv.com.tr/sinirsiz-spor/super-lig"
         },
         {
           "name": "Süper Lig",
-          "price": 1590,
+          "price": 1990,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": "2026-12-23"
+          "checkedAt": "2026-12-29",
+          "source": "https://www.todtv.com.tr/sinirsiz-spor/super-lig"
+        },
+        {
+          "name": "Eğlence yıllık",
+          "price": 1548,
+          "currency": "TRY",
+          "billingCycle": "YEARLY",
+          "checkedAt": "2026-12-29",
+          "source": "https://www.todtv.com.tr/sinirsiz-spor/super-lig"
+        },
+        {
+          "name": "Spor Dünyası yıllık",
+          "price": 2748,
+          "currency": "TRY",
+          "billingCycle": "YEARLY",
+          "checkedAt": "2026-12-29",
+          "source": "https://www.todtv.com.tr/sinirsiz-spor/super-lig"
         }
       ]
     },
@@ -657,7 +724,8 @@
           "price": 329.99,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": "2026-12-27"
+          "checkedAt": "2026-12-27",
+          "source": "https://www.microsoft.com/tr-tr/microsoft-365/buy/compare-all-microsoft-365-products"
         },
         {
           "name": "Aile",
@@ -665,14 +733,16 @@
           "currency": "TRY",
           "billingCycle": "MONTHLY",
           "maxMembers": 6,
-          "checkedAt": "2026-12-27"
+          "checkedAt": "2026-12-27",
+          "source": "https://www.microsoft.com/tr-tr/microsoft-365/buy/compare-all-microsoft-365-products"
         },
         {
           "name": "Bireysel yıllık",
           "price": 3299.99,
           "currency": "TRY",
           "billingCycle": "YEARLY",
-          "checkedAt": "2026-12-27"
+          "checkedAt": "2026-12-27",
+          "source": "https://www.microsoft.com/tr-tr/microsoft-365/buy/compare-all-microsoft-365-products"
         },
         {
           "name": "Aile yıllık",
@@ -680,14 +750,16 @@
           "currency": "TRY",
           "billingCycle": "YEARLY",
           "maxMembers": 6,
-          "checkedAt": "2026-12-27"
+          "checkedAt": "2026-12-27",
+          "source": "https://www.microsoft.com/tr-tr/microsoft-365/buy/compare-all-microsoft-365-products"
         },
         {
           "name": "Premium",
           "price": 719.99,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": "2026-12-27"
+          "checkedAt": "2026-12-27",
+          "source": "https://www.microsoft.com/tr-tr/microsoft-365/buy/compare-all-microsoft-365-products"
         }
       ]
     },
@@ -754,7 +826,8 @@
           "price": 99,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": "2026-12-23"
+          "checkedAt": "2026-12-23",
+          "source": "https://www.tabii.com/tr"
         },
         {
           "name": "Premium yıllık",
@@ -773,7 +846,8 @@
           "price": 249,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": "2026-12-23"
+          "checkedAt": "2026-12-23",
+          "source": "https://apps.apple.com/tr/app/gai-n/id1516180910"
         },
         {
           "name": "Premium yıllık",
@@ -792,14 +866,16 @@
           "price": 329.99,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": "2026-12-27"
+          "checkedAt": "2026-12-27",
+          "source": "https://www.storytel.com/tr"
         },
         {
           "name": "Sınırsız yıllık",
           "price": 1979.99,
           "currency": "TRY",
           "billingCycle": "YEARLY",
-          "checkedAt": "2026-12-27"
+          "checkedAt": "2026-12-27",
+          "source": "https://www.storytel.com/tr"
         }
       ]
     },
@@ -815,10 +891,11 @@
         },
         {
           "name": "Kişisel Plan",
-          "price": null,
+          "price": 389.99,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://apps.apple.com/tr/app/udemy-online-video-courses/id562413829"
         }
       ]
     },
@@ -827,17 +904,21 @@
       "plans": [
         {
           "name": "Plus Aylık",
-          "price": 59,
+          "price": 35,
           "currency": "USD",
           "billingCycle": "MONTHLY",
-          "checkedAt": "2026-12-23"
+          "checkedAt": "2026-12-29",
+          "source": "https://www.coursera.org/courseraplus",
+          "correction": true
         },
         {
           "name": "Plus Yıllık",
-          "price": 399,
+          "price": 239,
           "currency": "USD",
           "billingCycle": "YEARLY",
-          "checkedAt": "2026-12-23"
+          "checkedAt": "2026-12-29",
+          "source": "https://www.coursera.org/courseraplus",
+          "correction": true
         }
       ]
     },
@@ -849,28 +930,32 @@
           "price": 12,
           "currency": "USD",
           "billingCycle": "MONTHLY",
-          "checkedAt": "2026-12-27"
+          "checkedAt": "2026-12-27",
+          "source": "https://www.notion.com/pricing"
         },
         {
           "name": "Business",
           "price": 24,
           "currency": "USD",
           "billingCycle": "MONTHLY",
-          "checkedAt": "2026-12-27"
+          "checkedAt": "2026-12-27",
+          "source": "https://www.notion.com/pricing"
         },
         {
           "name": "Plus yıllık",
-          "price": null,
-          "currency": "TRY",
+          "price": 120,
+          "currency": "USD",
           "billingCycle": "YEARLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://www.notion.com/pricing"
         },
         {
           "name": "Business yıllık",
-          "price": null,
-          "currency": "TRY",
+          "price": 240,
+          "currency": "USD",
           "billingCycle": "YEARLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://www.notion.com/pricing"
         }
       ]
     },
@@ -883,7 +968,8 @@
           "currency": "TRY",
           "billingCycle": "MONTHLY",
           "maxMembers": 6,
-          "checkedAt": null
+          "checkedAt": null,
+          "isClosed": true
         }
       ]
     },
@@ -954,7 +1040,8 @@
           "price": 8,
           "currency": "USD",
           "billingCycle": "MONTHLY",
-          "checkedAt": "2026-12-23"
+          "checkedAt": "2026-12-23",
+          "source": "https://grok.com/pricing"
         },
         {
           "name": "Plus yıllık",
@@ -968,7 +1055,8 @@
           "price": 30,
           "currency": "USD",
           "billingCycle": "MONTHLY",
-          "checkedAt": "2026-12-23"
+          "checkedAt": "2026-12-23",
+          "source": "https://grok.com/pricing"
         },
         {
           "name": "Premium yıllık",
@@ -982,14 +1070,16 @@
           "price": 100,
           "currency": "USD",
           "billingCycle": "MONTHLY",
-          "checkedAt": "2026-12-23"
+          "checkedAt": "2026-12-23",
+          "source": "https://grok.com/pricing"
         },
         {
           "name": "Ultra",
           "price": 200,
           "currency": "USD",
           "billingCycle": "MONTHLY",
-          "checkedAt": "2026-12-23"
+          "checkedAt": "2026-12-23",
+          "source": "https://grok.com/pricing"
         }
       ]
     },
@@ -1076,21 +1166,24 @@
           "price": 10,
           "currency": "USD",
           "billingCycle": "MONTHLY",
-          "checkedAt": "2026-12-23"
+          "checkedAt": "2026-12-23",
+          "source": "https://github.com/features/copilot/plans"
         },
         {
           "name": "Pro+",
           "price": 39,
           "currency": "USD",
           "billingCycle": "MONTHLY",
-          "checkedAt": "2026-12-23"
+          "checkedAt": "2026-12-23",
+          "source": "https://github.com/features/copilot/plans"
         },
         {
           "name": "Max",
           "price": 100,
           "currency": "USD",
           "billingCycle": "MONTHLY",
-          "checkedAt": "2026-12-23"
+          "checkedAt": "2026-12-23",
+          "source": "https://github.com/features/copilot/plans"
         },
         {
           "name": "Business (kişi başı)",
@@ -1142,7 +1235,8 @@
           "price": 14.99,
           "currency": "USD",
           "billingCycle": "MONTHLY",
-          "checkedAt": "2026-12-23"
+          "checkedAt": "2026-12-23",
+          "source": "https://mistral.ai/pricing"
         }
       ]
     },
@@ -1241,21 +1335,24 @@
           "price": 15,
           "currency": "USD",
           "billingCycle": "MONTHLY",
-          "checkedAt": "2026-12-23"
+          "checkedAt": "2026-12-23",
+          "source": "https://runwayml.com/pricing"
         },
         {
           "name": "Pro",
           "price": 35,
           "currency": "USD",
           "billingCycle": "MONTHLY",
-          "checkedAt": "2026-12-23"
+          "checkedAt": "2026-12-23",
+          "source": "https://runwayml.com/pricing"
         },
         {
           "name": "Max",
           "price": 95,
           "currency": "USD",
           "billingCycle": "MONTHLY",
-          "checkedAt": "2026-12-23"
+          "checkedAt": "2026-12-23",
+          "source": "https://runwayml.com/pricing"
         },
         {
           "name": "Standard yıllık",
@@ -1314,21 +1411,24 @@
           "price": 6,
           "currency": "USD",
           "billingCycle": "MONTHLY",
-          "checkedAt": "2026-12-23"
+          "checkedAt": "2026-12-23",
+          "source": "https://elevenlabs.io/pricing"
         },
         {
           "name": "Creator",
           "price": 22,
           "currency": "USD",
           "billingCycle": "MONTHLY",
-          "checkedAt": "2026-12-23"
+          "checkedAt": "2026-12-23",
+          "source": "https://elevenlabs.io/pricing"
         },
         {
           "name": "Pro",
           "price": 99,
           "currency": "USD",
           "billingCycle": "MONTHLY",
-          "checkedAt": "2026-12-23"
+          "checkedAt": "2026-12-23",
+          "source": "https://elevenlabs.io/pricing"
         }
       ]
     },
@@ -1337,31 +1437,35 @@
       "plans": [
         {
           "name": "Pro",
-          "price": null,
+          "price": 400,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://suno.com/pricing"
         },
         {
           "name": "Premier",
-          "price": null,
+          "price": 1100,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://suno.com/pricing"
         },
         {
           "name": "Pro yıllık",
-          "price": null,
+          "price": 3840,
           "currency": "TRY",
           "billingCycle": "YEARLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://suno.com/pricing"
         },
         {
           "name": "Premier yıllık",
-          "price": null,
+          "price": 11400,
           "currency": "TRY",
           "billingCycle": "YEARLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://suno.com/pricing"
         }
       ]
     },
@@ -1462,17 +1566,19 @@
       "plans": [
         {
           "name": "Pro",
-          "price": null,
-          "currency": "TRY",
+          "price": 30,
+          "currency": "USD",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://support.grammarly.com/hc/en-us/articles/115000090011-How-much-does-Grammarly-Pro-cost"
         },
         {
           "name": "Pro yıllık",
-          "price": null,
-          "currency": "TRY",
+          "price": 144,
+          "currency": "USD",
           "billingCycle": "YEARLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://support.grammarly.com/hc/en-us/articles/115000090011-How-much-does-Grammarly-Pro-cost"
         }
       ]
     },
@@ -1484,14 +1590,16 @@
           "price": 16.99,
           "currency": "USD",
           "billingCycle": "MONTHLY",
-          "checkedAt": "2026-12-23"
+          "checkedAt": "2026-12-23",
+          "source": "https://otter.ai/pricing"
         },
         {
           "name": "Business",
-          "price": null,
-          "currency": "TRY",
+          "price": 30,
+          "currency": "USD",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://otter.ai/pricing"
         }
       ]
     },
@@ -1500,17 +1608,19 @@
       "plans": [
         {
           "name": "Aylık",
-          "price": null,
+          "price": 799.99,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://apps.apple.com/tr/app/poe-fast-ai-chat/id1640745955"
         },
         {
           "name": "Yıllık",
-          "price": null,
+          "price": 7999.99,
           "currency": "TRY",
           "billingCycle": "YEARLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://apps.apple.com/tr/app/poe-fast-ai-chat/id1640745955"
         }
       ]
     },
@@ -1519,10 +1629,11 @@
       "plans": [
         {
           "name": "Core",
-          "price": null,
-          "currency": "TRY",
+          "price": 20,
+          "currency": "USD",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://replit.com/pricing"
         },
         {
           "name": "Core yıllık",
@@ -1545,17 +1656,19 @@
       "plans": [
         {
           "name": "Pro",
-          "price": null,
-          "currency": "TRY",
+          "price": 25,
+          "currency": "USD",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://lovable.dev/pricing"
         },
         {
           "name": "Business",
-          "price": null,
-          "currency": "TRY",
+          "price": 50,
+          "currency": "USD",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://lovable.dev/pricing"
         }
       ]
     },
@@ -1590,10 +1703,11 @@
       "plans": [
         {
           "name": "Pro",
-          "price": null,
+          "price": 125,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://www.photoroom.com/pricing"
         },
         {
           "name": "Pro yıllık",
@@ -1643,14 +1757,16 @@
           "price": null,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": null,
+          "isClosed": true
         },
         {
           "name": "Yıllık",
           "price": null,
           "currency": "TRY",
           "billingCycle": "YEARLY",
-          "checkedAt": null
+          "checkedAt": null,
+          "isClosed": true
         }
       ]
     },
@@ -1662,14 +1778,16 @@
           "price": null,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": null,
+          "isClosed": true
         },
         {
           "name": "Yıllık",
           "price": null,
           "currency": "TRY",
           "billingCycle": "YEARLY",
-          "checkedAt": null
+          "checkedAt": null,
+          "isClosed": true
         }
       ]
     },
@@ -1700,14 +1818,16 @@
           "price": null,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": null,
+          "isClosed": true
         },
         {
           "name": "Yıllık",
           "price": null,
           "currency": "TRY",
           "billingCycle": "YEARLY",
-          "checkedAt": null
+          "checkedAt": null,
+          "isClosed": true
         }
       ]
     },
@@ -1738,14 +1858,16 @@
           "price": null,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": null,
+          "isClosed": true
         },
         {
           "name": "Yıllık",
           "price": null,
           "currency": "TRY",
           "billingCycle": "YEARLY",
-          "checkedAt": null
+          "checkedAt": null,
+          "isClosed": true
         }
       ]
     },
@@ -1757,14 +1879,16 @@
           "price": null,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": null,
+          "isClosed": true
         },
         {
           "name": "Yıllık",
           "price": null,
           "currency": "TRY",
           "billingCycle": "YEARLY",
-          "checkedAt": null
+          "checkedAt": null,
+          "isClosed": true
         }
       ]
     },
@@ -1776,14 +1900,16 @@
           "price": null,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": null,
+          "isClosed": true
         },
         {
           "name": "Yıllık",
           "price": null,
           "currency": "TRY",
           "billingCycle": "YEARLY",
-          "checkedAt": null
+          "checkedAt": null,
+          "isClosed": true
         }
       ]
     },
@@ -1795,14 +1921,16 @@
           "price": null,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": null,
+          "isClosed": true
         },
         {
           "name": "Yıllık",
           "price": null,
           "currency": "TRY",
           "billingCycle": "YEARLY",
-          "checkedAt": null
+          "checkedAt": null,
+          "isClosed": true
         }
       ]
     },
@@ -1814,14 +1942,16 @@
           "price": null,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": null,
+          "isClosed": true
         },
         {
           "name": "Yıllık",
           "price": null,
           "currency": "TRY",
           "billingCycle": "YEARLY",
-          "checkedAt": null
+          "checkedAt": null,
+          "isClosed": true
         }
       ]
     },
@@ -1833,14 +1963,16 @@
           "price": null,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": null,
+          "isClosed": true
         },
         {
           "name": "Yıllık",
           "price": null,
           "currency": "TRY",
           "billingCycle": "YEARLY",
-          "checkedAt": null
+          "checkedAt": null,
+          "isClosed": true
         }
       ]
     },
@@ -1852,14 +1984,16 @@
           "price": null,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": null,
+          "isClosed": true
         },
         {
           "name": "Yıllık üyelik",
           "price": null,
           "currency": "TRY",
           "billingCycle": "YEARLY",
-          "checkedAt": null
+          "checkedAt": null,
+          "isClosed": true
         }
       ]
     },
@@ -1871,14 +2005,16 @@
           "price": null,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": null,
+          "isClosed": true
         },
         {
           "name": "Yıllık üyelik",
           "price": null,
           "currency": "TRY",
           "billingCycle": "YEARLY",
-          "checkedAt": null
+          "checkedAt": null,
+          "isClosed": true
         }
       ]
     },
@@ -1890,14 +2026,16 @@
           "price": null,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": null,
+          "isClosed": true
         },
         {
           "name": "Yıllık üyelik",
           "price": null,
           "currency": "TRY",
           "billingCycle": "YEARLY",
-          "checkedAt": null
+          "checkedAt": null,
+          "isClosed": true
         }
       ]
     },
@@ -1909,14 +2047,16 @@
           "price": null,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": null,
+          "isClosed": true
         },
         {
           "name": "Yıllık üyelik",
           "price": null,
           "currency": "TRY",
           "billingCycle": "YEARLY",
-          "checkedAt": null
+          "checkedAt": null,
+          "isClosed": true
         }
       ]
     },
@@ -1928,14 +2068,16 @@
           "price": null,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": null,
+          "isClosed": true
         },
         {
           "name": "Yıllık üyelik",
           "price": null,
           "currency": "TRY",
           "billingCycle": "YEARLY",
-          "checkedAt": null
+          "checkedAt": null,
+          "isClosed": true
         }
       ]
     },
@@ -1947,14 +2089,16 @@
           "price": null,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": null,
+          "isClosed": true
         },
         {
           "name": "Yıllık üyelik",
           "price": null,
           "currency": "TRY",
           "billingCycle": "YEARLY",
-          "checkedAt": null
+          "checkedAt": null,
+          "isClosed": true
         }
       ]
     },
@@ -1966,19 +2110,22 @@
           "price": null,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": null,
+          "isClosed": true
         },
         {
           "name": "Yıllık üyelik",
           "price": null,
           "currency": "TRY",
           "billingCycle": "YEARLY",
-          "checkedAt": null
+          "checkedAt": null,
+          "isClosed": true
         }
       ]
     },
     {
       "slug": "guzellik-salonu",
+      "directAmount": true,
       "plans": [
         {
           "name": "Aylık paket",
@@ -2005,6 +2152,7 @@
     },
     {
       "slug": "kuafor",
+      "directAmount": true,
       "plans": [
         {
           "name": "Aylık paket",
@@ -2031,13 +2179,16 @@
     },
     {
       "slug": "macfit",
+      "directAmount": true,
       "plans": [
         {
           "name": "Tek kulüp",
-          "price": null,
+          "price": 1887,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://www.macfit.com/fiyat-listesi",
+          "isStartingPrice": true
         },
         {
           "name": "Çoklu kulüp",
@@ -2064,6 +2215,7 @@
     },
     {
       "slug": "marsathletic",
+      "directAmount": true,
       "plans": [
         {
           "name": "Aylık",
@@ -2083,6 +2235,7 @@
     },
     {
       "slug": "spor-salonu",
+      "directAmount": true,
       "plans": [
         {
           "name": "Aylık",
@@ -2117,6 +2270,7 @@
     },
     {
       "slug": "pilates",
+      "directAmount": true,
       "plans": [
         {
           "name": "Aylık",
@@ -2143,6 +2297,7 @@
     },
     {
       "slug": "yuzme-havuzu",
+      "directAmount": true,
       "plans": [
         {
           "name": "Aylık",
@@ -2183,14 +2338,16 @@
           "price": 4.99,
           "currency": "USD",
           "billingCycle": "MONTHLY",
-          "checkedAt": "2026-12-27"
+          "checkedAt": "2026-12-27",
+          "source": "https://www.strava.com/subscribe"
         },
         {
           "name": "Bireysel yıllık",
-          "price": null,
-          "currency": "TRY",
+          "price": 29.99,
+          "currency": "USD",
           "billingCycle": "YEARLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://www.strava.com/subscribe"
         },
         {
           "name": "Aile yıllık",
@@ -2202,11 +2359,12 @@
         },
         {
           "name": "Öğrenci yıllık",
-          "price": null,
-          "currency": "TRY",
+          "price": 14.99,
+          "currency": "USD",
           "billingCycle": "YEARLY",
           "isStudent": true,
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://www.strava.com/subscribe"
         }
       ]
     },
@@ -2313,17 +2471,19 @@
       "plans": [
         {
           "name": "Aylık",
-          "price": null,
-          "currency": "TRY",
+          "price": 12.99,
+          "currency": "USD",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://www.headspace.com/subscriptions"
         },
         {
           "name": "Yıllık",
-          "price": null,
-          "currency": "TRY",
+          "price": 69.99,
+          "currency": "USD",
           "billingCycle": "YEARLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://www.headspace.com/subscriptions"
         },
         {
           "name": "Öğrenci yıllık",
@@ -2340,17 +2500,19 @@
       "plans": [
         {
           "name": "Premium",
-          "price": null,
+          "price": 359,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://apps.apple.com/tr/app/meditopia-sleep-meditation/id1190294015"
         },
         {
           "name": "Premium yıllık",
-          "price": null,
+          "price": 1599.99,
           "currency": "TRY",
           "billingCycle": "YEARLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://apps.apple.com/tr/app/meditopia-sleep-meditation/id1190294015"
         }
       ]
     },
@@ -2457,7 +2619,8 @@
           "price": 99.99,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": "2026-12-27"
+          "checkedAt": "2026-12-27",
+          "source": "https://www.migros.com.tr/money-gold"
         },
         {
           "name": "Yıllık",
@@ -2476,19 +2639,22 @@
           "price": null,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": null,
+          "isClosed": true
         },
         {
           "name": "Yıllık",
           "price": null,
           "currency": "TRY",
           "billingCycle": "YEARLY",
-          "checkedAt": null
+          "checkedAt": null,
+          "isClosed": true
         }
       ]
     },
     {
       "slug": "kahve-aboneligi",
+      "directAmount": true,
       "plans": [
         {
           "name": "Aylık",
@@ -2515,6 +2681,7 @@
     },
     {
       "slug": "yemek-paketi",
+      "directAmount": true,
       "plans": [
         {
           "name": "Haftalık",
@@ -2534,6 +2701,7 @@
     },
     {
       "slug": "su-aboneligi",
+      "directAmount": true,
       "plans": [
         {
           "name": "Haftalık",
@@ -2553,6 +2721,7 @@
     },
     {
       "slug": "turkcell",
+      "directAmount": true,
       "plans": [
         {
           "name": "Faturalı hat",
@@ -2587,6 +2756,7 @@
     },
     {
       "slug": "vodafone",
+      "directAmount": true,
       "plans": [
         {
           "name": "Faturalı hat",
@@ -2621,6 +2791,7 @@
     },
     {
       "slug": "turk-telekom",
+      "directAmount": true,
       "plans": [
         {
           "name": "Faturalı hat",
@@ -2655,6 +2826,7 @@
     },
     {
       "slug": "superonline",
+      "directAmount": true,
       "plans": [
         {
           "name": "Ev interneti",
@@ -2678,10 +2850,11 @@
       "plans": [
         {
           "name": "GigaFiber",
-          "price": null,
+          "price": 949.9,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://www.turk.net/gigafiber"
         },
         {
           "name": "Fiber",
@@ -2704,10 +2877,11 @@
       "plans": [
         {
           "name": "Ev interneti",
-          "price": null,
+          "price": 869,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://www.milleni.com.tr/"
         },
         {
           "name": "Ev interneti yıllık",
@@ -2720,6 +2894,7 @@
     },
     {
       "slug": "kablonet",
+      "directAmount": true,
       "plans": [
         {
           "name": "Ev interneti",
@@ -2746,6 +2921,7 @@
     },
     {
       "slug": "pttcell",
+      "directAmount": true,
       "plans": [
         {
           "name": "Faturalı hat",
@@ -2765,6 +2941,7 @@
     },
     {
       "slug": "bimcell",
+      "directAmount": true,
       "plans": [
         {
           "name": "Aylık paket",
@@ -2777,6 +2954,7 @@
     },
     {
       "slug": "digiturk",
+      "directAmount": true,
       "plans": [
         {
           "name": "Eğlence paketi",
@@ -2803,13 +2981,16 @@
     },
     {
       "slug": "dsmart",
+      "directAmount": true,
       "plans": [
         {
           "name": "TV paketi",
-          "price": null,
+          "price": 159,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://www.dsmart.com.tr/fiyatlar-tv",
+          "isStartingPrice": true
         },
         {
           "name": "Ev interneti",
@@ -2835,7 +3016,8 @@
           "price": null,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": null,
+          "isClosed": true
         },
         {
           "name": "Tivibu Ev",
@@ -2843,6 +3025,38 @@
           "currency": "TRY",
           "billingCycle": "MONTHLY",
           "checkedAt": null
+        },
+        {
+          "name": "GO Süper",
+          "price": 159.9,
+          "currency": "TRY",
+          "billingCycle": "MONTHLY",
+          "checkedAt": "2026-12-29",
+          "source": "https://www.tivibu.com.tr/"
+        },
+        {
+          "name": "GO Süper yıllık",
+          "price": 1918.8,
+          "currency": "TRY",
+          "billingCycle": "YEARLY",
+          "checkedAt": "2026-12-29",
+          "source": "https://www.tivibu.com.tr/"
+        },
+        {
+          "name": "GO Sinema",
+          "price": 139.9,
+          "currency": "TRY",
+          "billingCycle": "MONTHLY",
+          "checkedAt": "2026-12-29",
+          "source": "https://www.tivibu.com.tr/"
+        },
+        {
+          "name": "GO Sinema yıllık",
+          "price": 1678.8,
+          "currency": "TRY",
+          "billingCycle": "YEARLY",
+          "checkedAt": "2026-12-29",
+          "source": "https://www.tivibu.com.tr/"
         }
       ]
     },
@@ -2854,14 +3068,32 @@
           "price": null,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": null,
+          "isClosed": true
         },
         {
           "name": "Ev",
           "price": null,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": null,
+          "isClosed": true
+        },
+        {
+          "name": "Aylık",
+          "price": 299,
+          "currency": "TRY",
+          "billingCycle": "MONTHLY",
+          "checkedAt": "2026-12-29",
+          "source": "https://tvplus.com.tr/tv-plus-nedir"
+        },
+        {
+          "name": "Yıllık",
+          "price": 2990,
+          "currency": "TRY",
+          "billingCycle": "YEARLY",
+          "checkedAt": "2026-12-29",
+          "source": "https://tvplus.com.tr/tv-plus-nedir"
         }
       ]
     },
@@ -2957,10 +3189,11 @@
         },
         {
           "name": "Yıllık",
-          "price": null,
+          "price": 1359.99,
           "currency": "TRY",
           "billingCycle": "YEARLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://apps.apple.com/tr/app/telegram-messenger/id686449807"
         }
       ]
     },
@@ -3040,10 +3273,11 @@
         },
         {
           "name": "Yıllık",
-          "price": null,
+          "price": 439.99,
           "currency": "TRY",
           "billingCycle": "YEARLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://apps.apple.com/tr/app/reddit/id1064216828"
         }
       ]
     },
@@ -3094,6 +3328,7 @@
     },
     {
       "slug": "patreon",
+      "directAmount": true,
       "plans": [
         {
           "name": "Aylık destek",
@@ -3113,6 +3348,7 @@
     },
     {
       "slug": "tinder",
+      "directAmount": true,
       "plans": [
         {
           "name": "Plus",
@@ -3139,6 +3375,7 @@
     },
     {
       "slug": "bumble",
+      "directAmount": true,
       "plans": [
         {
           "name": "Boost",
@@ -3168,10 +3405,11 @@
       "plans": [
         {
           "name": "Pro",
-          "price": null,
+          "price": 779,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://apps.apple.com/tr/app/zoom-workplace/id546505307"
         },
         {
           "name": "Business",
@@ -3182,10 +3420,11 @@
         },
         {
           "name": "Pro yıllık",
-          "price": null,
+          "price": 7799.99,
           "currency": "TRY",
           "billingCycle": "YEARLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://apps.apple.com/tr/app/zoom-workplace/id546505307"
         }
       ]
     },
@@ -3194,24 +3433,27 @@
       "plans": [
         {
           "name": "Pro",
-          "price": null,
-          "currency": "TRY",
+          "price": 8.75,
+          "currency": "USD",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://slack.com/pricing"
         },
         {
           "name": "Business+",
-          "price": null,
-          "currency": "TRY",
+          "price": 18,
+          "currency": "USD",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://slack.com/pricing"
         },
         {
           "name": "Pro yıllık",
-          "price": null,
-          "currency": "TRY",
+          "price": 87,
+          "currency": "USD",
           "billingCycle": "YEARLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://slack.com/pricing"
         }
       ]
     },
@@ -3254,11 +3496,12 @@
         },
         {
           "name": "Mega Fan",
-          "price": null,
+          "price": 89.9,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
           "maxMembers": 4,
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://apps.apple.com/tr/app/crunchyroll/id329913454"
         },
         {
           "name": "Ultimate Fan",
@@ -3277,10 +3520,11 @@
         },
         {
           "name": "Mega Fan yıllık",
-          "price": null,
+          "price": 749,
           "currency": "TRY",
           "billingCycle": "YEARLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://apps.apple.com/tr/app/crunchyroll/id329913454"
         }
       ]
     },
@@ -3289,17 +3533,19 @@
       "plans": [
         {
           "name": "Aylık",
-          "price": null,
+          "price": 399,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://www.ssportplus.com/"
         },
         {
           "name": "Yıllık",
           "price": 2799,
           "currency": "TRY",
           "billingCycle": "YEARLY",
-          "checkedAt": "2026-12-27"
+          "checkedAt": "2026-12-27",
+          "source": "https://www.ssportplus.com/"
         }
       ]
     },
@@ -3308,45 +3554,51 @@
       "plans": [
         {
           "name": "Access",
-          "price": null,
+          "price": 109.99,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://apps.apple.com/tr/app/f1-tv/id1315007279"
         },
         {
           "name": "Pro",
-          "price": null,
+          "price": 284.99,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://apps.apple.com/tr/app/f1-tv/id1315007279"
         },
         {
           "name": "Premium",
-          "price": null,
+          "price": 449,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://apps.apple.com/tr/app/f1-tv/id1315007279"
         },
         {
           "name": "Access yıllık",
-          "price": null,
+          "price": 950,
           "currency": "TRY",
           "billingCycle": "YEARLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://apps.apple.com/tr/app/f1-tv/id1315007279"
         },
         {
           "name": "Pro yıllık",
-          "price": null,
+          "price": 2349.99,
           "currency": "TRY",
           "billingCycle": "YEARLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://apps.apple.com/tr/app/f1-tv/id1315007279"
         },
         {
           "name": "Premium yıllık",
-          "price": null,
+          "price": 3799,
           "currency": "TRY",
           "billingCycle": "YEARLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://apps.apple.com/tr/app/f1-tv/id1315007279"
         }
       ]
     },
@@ -3388,17 +3640,19 @@
       "plans": [
         {
           "name": "Aylık",
-          "price": null,
+          "price": 249.99,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://curiositystream.com/signup"
         },
         {
           "name": "Yıllık",
-          "price": null,
+          "price": 2149.99,
           "currency": "TRY",
           "billingCycle": "YEARLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://curiositystream.com/signup"
         }
       ]
     },
@@ -3407,17 +3661,19 @@
       "plans": [
         {
           "name": "Pro yıllık",
-          "price": null,
+          "price": 229.99,
           "currency": "TRY",
           "billingCycle": "YEARLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://apps.apple.com/tr/app/letterboxd/id1054271011"
         },
         {
           "name": "Patron yıllık",
-          "price": null,
+          "price": 599.99,
           "currency": "TRY",
           "billingCycle": "YEARLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://apps.apple.com/tr/app/letterboxd/id1054271011"
         }
       ]
     },
@@ -3430,14 +3686,16 @@
           "currency": "TRY",
           "billingCycle": "MONTHLY",
           "isStudent": true,
-          "checkedAt": "2026-12-27"
+          "checkedAt": "2026-12-27",
+          "source": "https://music.youtube.com/music_premium"
         },
         {
           "name": "Bireysel",
           "price": 89.99,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": "2026-12-27"
+          "checkedAt": "2026-12-27",
+          "source": "https://music.youtube.com/music_premium"
         },
         {
           "name": "Aile",
@@ -3445,7 +3703,8 @@
           "currency": "TRY",
           "billingCycle": "MONTHLY",
           "maxMembers": 6,
-          "checkedAt": "2026-12-27"
+          "checkedAt": "2026-12-27",
+          "source": "https://music.youtube.com/music_premium"
         },
         {
           "name": "Bireysel yıllık",
@@ -3461,26 +3720,32 @@
       "plans": [
         {
           "name": "Bireysel",
-          "price": 11.99,
-          "currency": "USD",
+          "price": 59.99,
+          "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": "2026-12-27"
+          "checkedAt": "2026-12-29",
+          "source": "https://www.deezer.com/tr/offers",
+          "correction": true
         },
         {
           "name": "Duo",
-          "price": 15.99,
-          "currency": "USD",
+          "price": 79.99,
+          "currency": "TRY",
           "billingCycle": "MONTHLY",
           "maxMembers": 2,
-          "checkedAt": "2026-12-27"
+          "checkedAt": "2026-12-29",
+          "source": "https://www.deezer.com/tr/offers",
+          "correction": true
         },
         {
           "name": "Aile",
-          "price": 19.99,
-          "currency": "USD",
+          "price": 99.99,
+          "currency": "TRY",
           "billingCycle": "MONTHLY",
           "maxMembers": 6,
-          "checkedAt": "2026-12-27"
+          "checkedAt": "2026-12-29",
+          "source": "https://www.deezer.com/tr/offers",
+          "correction": true
         },
         {
           "name": "Öğrenci",
@@ -3492,10 +3757,30 @@
         },
         {
           "name": "Bireysel yıllık",
-          "price": 107.99,
-          "currency": "USD",
+          "price": 539.99,
+          "currency": "TRY",
           "billingCycle": "YEARLY",
-          "checkedAt": "2026-12-27"
+          "checkedAt": "2026-12-29",
+          "source": "https://www.deezer.com/tr/offers",
+          "correction": true
+        },
+        {
+          "name": "Duo yıllık",
+          "price": 719.99,
+          "currency": "TRY",
+          "billingCycle": "YEARLY",
+          "maxMembers": 2,
+          "checkedAt": "2026-12-29",
+          "source": "https://www.deezer.com/tr/offers"
+        },
+        {
+          "name": "Aile yıllık",
+          "price": 899.99,
+          "currency": "TRY",
+          "billingCycle": "YEARLY",
+          "maxMembers": 6,
+          "checkedAt": "2026-12-29",
+          "source": "https://www.deezer.com/tr/offers"
         }
       ]
     },
@@ -3507,7 +3792,8 @@
           "price": 69.99,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": "2026-12-27"
+          "checkedAt": "2026-12-27",
+          "source": "https://fizy.com/"
         },
         {
           "name": "Aile",
@@ -3515,7 +3801,8 @@
           "currency": "TRY",
           "billingCycle": "MONTHLY",
           "maxMembers": 6,
-          "checkedAt": "2026-12-27"
+          "checkedAt": "2026-12-27",
+          "source": "https://fizy.com/"
         },
         {
           "name": "Öğrenci",
@@ -3523,7 +3810,8 @@
           "currency": "TRY",
           "billingCycle": "MONTHLY",
           "isStudent": true,
-          "checkedAt": "2026-12-27"
+          "checkedAt": "2026-12-27",
+          "source": "https://fizy.com/"
         }
       ]
     },
@@ -3546,17 +3834,27 @@
         },
         {
           "name": "Artist",
-          "price": null,
+          "price": 129.99,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://apps.apple.com/tr/app/soundcloud-the-music-you-love/id336353151"
         },
         {
           "name": "Artist Pro",
-          "price": null,
+          "price": 319.99,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://apps.apple.com/tr/app/soundcloud-the-music-you-love/id336353151"
+        },
+        {
+          "name": "Artist Pro yıllık",
+          "price": 2249.99,
+          "currency": "TRY",
+          "billingCycle": "YEARLY",
+          "checkedAt": "2026-12-29",
+          "source": "https://apps.apple.com/tr/app/soundcloud-the-music-you-love/id336353151"
         }
       ]
     },
@@ -3633,10 +3931,11 @@
         },
         {
           "name": "Premium+",
-          "price": null,
+          "price": 279.99,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://apps.apple.com/tr/app/yousician-learn-guitar-more/id959883039"
         },
         {
           "name": "Premium yıllık",
@@ -3659,10 +3958,11 @@
       "plans": [
         {
           "name": "Plus",
-          "price": null,
+          "price": 79.99,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://apps.apple.com/tr/app/dropbox-cloud-file-storage/id327630330"
         },
         {
           "name": "Essentials",
@@ -3673,18 +3973,20 @@
         },
         {
           "name": "Aile",
-          "price": null,
+          "price": 134.99,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
           "maxMembers": 6,
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://apps.apple.com/tr/app/dropbox-cloud-file-storage/id327630330"
         },
         {
           "name": "Plus yıllık",
-          "price": null,
+          "price": 799.99,
           "currency": "TRY",
           "billingCycle": "YEARLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://apps.apple.com/tr/app/dropbox-cloud-file-storage/id327630330"
         }
       ]
     },
@@ -3696,14 +3998,16 @@
           "price": 76.99,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": "2026-12-27"
+          "checkedAt": "2026-12-27",
+          "source": "https://www.microsoft.com/tr-tr/microsoft-365/onedrive/compare-onedrive-plans"
         },
         {
           "name": "100 GB yıllık",
           "price": 779.99,
           "currency": "TRY",
           "billingCycle": "YEARLY",
-          "checkedAt": "2026-12-27"
+          "checkedAt": "2026-12-27",
+          "source": "https://www.microsoft.com/tr-tr/microsoft-365/onedrive/compare-onedrive-plans"
         }
       ]
     },
@@ -3712,31 +4016,35 @@
       "plans": [
         {
           "name": "Pro Lite",
-          "price": null,
+          "price": 249.99,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://apps.apple.com/tr/app/mega-encrypted-cloud-storage/id706857885"
         },
         {
           "name": "Pro I",
-          "price": null,
+          "price": 499.99,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://apps.apple.com/tr/app/mega-encrypted-cloud-storage/id706857885"
         },
         {
           "name": "Pro II",
-          "price": null,
+          "price": 999.99,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://apps.apple.com/tr/app/mega-encrypted-cloud-storage/id706857885"
         },
         {
           "name": "Pro III",
-          "price": null,
+          "price": 1499.99,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://apps.apple.com/tr/app/mega-encrypted-cloud-storage/id706857885"
         }
       ]
     },
@@ -3778,17 +4086,19 @@
       "plans": [
         {
           "name": "Mail Plus",
-          "price": null,
+          "price": 189.9,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://apps.apple.com/tr/app/encrypted-email-proton-mail/id979659905"
         },
         {
           "name": "Unlimited",
-          "price": null,
+          "price": 489.9,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://apps.apple.com/tr/app/encrypted-email-proton-mail/id979659905"
         },
         {
           "name": "Duo",
@@ -3805,6 +4115,22 @@
           "billingCycle": "MONTHLY",
           "maxMembers": 6,
           "checkedAt": null
+        },
+        {
+          "name": "Mail Plus yıllık",
+          "price": 1829.99,
+          "currency": "TRY",
+          "billingCycle": "YEARLY",
+          "checkedAt": "2026-12-29",
+          "source": "https://apps.apple.com/tr/app/encrypted-email-proton-mail/id979659905"
+        },
+        {
+          "name": "Unlimited yıllık",
+          "price": 4549.99,
+          "currency": "TRY",
+          "billingCycle": "YEARLY",
+          "checkedAt": "2026-12-29",
+          "source": "https://apps.apple.com/tr/app/encrypted-email-proton-mail/id979659905"
         }
       ]
     },
@@ -3829,6 +4155,7 @@
     },
     {
       "slug": "alan-adi-hosting",
+      "directAmount": true,
       "plans": [
         {
           "name": "Alan adı yıllık",
@@ -3899,17 +4226,19 @@
       "plans": [
         {
           "name": "EA Play",
-          "price": null,
+          "price": 219.99,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://store.playstation.com/tr-tr/product/EP5679-CUSA15082_00-PSEAA1M000000000"
         },
         {
           "name": "EA Play yıllık",
-          "price": null,
+          "price": 1499.99,
           "currency": "TRY",
           "billingCycle": "YEARLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://store.playstation.com/tr-tr/product/EP5679-CUSA15082_00-PSEAA12M00000000"
         },
         {
           "name": "EA Play Pro",
@@ -3932,17 +4261,19 @@
       "plans": [
         {
           "name": "Classics",
-          "price": null,
+          "price": 199,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://gameplus.com.tr/ubisoft/paketler"
         },
         {
           "name": "Premium",
-          "price": null,
+          "price": 399,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://gameplus.com.tr/ubisoft/paketler"
         }
       ]
     },
@@ -3951,17 +4282,19 @@
       "plans": [
         {
           "name": "Performance",
-          "price": null,
+          "price": 599,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://gameplus.com.tr/gfn"
         },
         {
           "name": "Ultimate",
-          "price": null,
+          "price": 1199,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://gameplus.com.tr/gfn"
         },
         {
           "name": "Günlük geçiş (aylık karşılığı)",
@@ -3969,6 +4302,22 @@
           "currency": "TRY",
           "billingCycle": "MONTHLY",
           "checkedAt": null
+        },
+        {
+          "name": "Performance yıllık",
+          "price": 6588,
+          "currency": "TRY",
+          "billingCycle": "YEARLY",
+          "checkedAt": "2026-12-29",
+          "source": "https://gameplus.com.tr/gfn"
+        },
+        {
+          "name": "Ultimate yıllık",
+          "price": 11988,
+          "currency": "TRY",
+          "billingCycle": "YEARLY",
+          "checkedAt": "2026-12-29",
+          "source": "https://gameplus.com.tr/gfn"
         }
       ]
     },
@@ -3981,7 +4330,8 @@
           "currency": "TRY",
           "billingCycle": "MONTHLY",
           "maxMembers": 6,
-          "checkedAt": null
+          "checkedAt": null,
+          "isClosed": true
         }
       ]
     },
@@ -4134,17 +4484,27 @@
       "plans": [
         {
           "name": "Professional",
-          "price": null,
-          "currency": "TRY",
+          "price": 20,
+          "currency": "USD",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://www.figma.com/tr-tr/pricing/"
         },
         {
           "name": "Organization yıllık",
-          "price": null,
-          "currency": "TRY",
+          "price": 660,
+          "currency": "USD",
           "billingCycle": "YEARLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://www.figma.com/tr-tr/pricing/"
+        },
+        {
+          "name": "Professional yıllık",
+          "price": 192,
+          "currency": "USD",
+          "billingCycle": "YEARLY",
+          "checkedAt": "2026-12-29",
+          "source": "https://www.figma.com/tr-tr/pricing/"
         }
       ]
     },
@@ -4153,24 +4513,35 @@
       "plans": [
         {
           "name": "Standart",
-          "price": null,
+          "price": 199.99,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://apps.apple.com/tr/app/capcut-video-photo-editor/id1500855883"
         },
         {
           "name": "Pro",
-          "price": null,
+          "price": 499.99,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://www.capcut.com/tr-tr/pricing"
         },
         {
           "name": "Pro yıllık",
-          "price": null,
+          "price": 2999.99,
           "currency": "TRY",
           "billingCycle": "YEARLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://www.capcut.com/tr-tr/pricing"
+        },
+        {
+          "name": "Standart yıllık",
+          "price": 1199.99,
+          "currency": "TRY",
+          "billingCycle": "YEARLY",
+          "checkedAt": "2026-12-29",
+          "source": "https://apps.apple.com/tr/app/capcut-video-photo-editor/id1500855883"
         }
       ]
     },
@@ -4179,24 +4550,27 @@
       "plans": [
         {
           "name": "Plus",
-          "price": null,
+          "price": 119.99,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://apps.apple.com/tr/app/picsart-ai-photo-editor-video/id587366035"
         },
         {
           "name": "Pro",
-          "price": null,
+          "price": 704.99,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://picsart.com/pricing/"
         },
         {
           "name": "Plus yıllık",
-          "price": null,
+          "price": 799.99,
           "currency": "TRY",
           "billingCycle": "YEARLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://apps.apple.com/tr/app/picsart-ai-photo-editor-video/id587366035"
         },
         {
           "name": "Pro yıllık",
@@ -4219,10 +4593,11 @@
         },
         {
           "name": "Premium",
-          "price": null,
+          "price": 675,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://www.magnific.com/pricing"
         },
         {
           "name": "Premium+",
@@ -4233,10 +4608,11 @@
         },
         {
           "name": "Pro",
-          "price": null,
+          "price": 3710,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://www.magnific.com/pricing"
         }
       ]
     },
@@ -4378,33 +4754,37 @@
       "plans": [
         {
           "name": "Bireysel",
-          "price": null,
-          "currency": "TRY",
+          "price": 4.99,
+          "currency": "USD",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://1password.com/pricing/personal"
         },
         {
           "name": "Aile",
-          "price": null,
-          "currency": "TRY",
+          "price": 7.99,
+          "currency": "USD",
           "billingCycle": "MONTHLY",
           "maxMembers": 5,
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://1password.com/pricing/personal"
         },
         {
           "name": "Bireysel yıllık",
-          "price": null,
-          "currency": "TRY",
+          "price": 47.88,
+          "currency": "USD",
           "billingCycle": "YEARLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://1password.com/pricing/personal"
         },
         {
           "name": "Aile yıllık",
-          "price": null,
-          "currency": "TRY",
+          "price": 71.88,
+          "currency": "USD",
           "billingCycle": "YEARLY",
           "maxMembers": 5,
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://1password.com/pricing/personal"
         }
       ]
     },
@@ -4413,24 +4793,27 @@
       "plans": [
         {
           "name": "Standard yıllık",
-          "price": null,
+          "price": 637.99,
           "currency": "TRY",
           "billingCycle": "YEARLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://www.kaspersky.com.tr/standard"
         },
         {
           "name": "Plus yıllık",
-          "price": null,
+          "price": 759.99,
           "currency": "TRY",
           "billingCycle": "YEARLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://www.kaspersky.com.tr/plus"
         },
         {
           "name": "Premium yıllık",
-          "price": null,
+          "price": 1023.99,
           "currency": "TRY",
           "billingCycle": "YEARLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://www.kaspersky.com.tr/premium"
         }
       ]
     },
@@ -4439,24 +4822,27 @@
       "plans": [
         {
           "name": "Essential yıllık",
-          "price": null,
+          "price": 1927.2,
           "currency": "TRY",
           "billingCycle": "YEARLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://www.eset.com/tr/home/protection-plans/"
         },
         {
           "name": "Premium yıllık",
-          "price": null,
+          "price": 3070.8,
           "currency": "TRY",
           "billingCycle": "YEARLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://www.eset.com/tr/home/protection-plans/"
         },
         {
           "name": "Ultimate yıllık",
-          "price": null,
+          "price": 5741.4,
           "currency": "TRY",
           "billingCycle": "YEARLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://www.eset.com/tr/home/protection-plans/"
         }
       ]
     },
@@ -4468,21 +4854,24 @@
           "price": 7,
           "currency": "USD",
           "billingCycle": "MONTHLY",
-          "checkedAt": "2026-12-27"
+          "checkedAt": "2026-12-27",
+          "source": "https://www.todoist.com/pricing"
         },
         {
           "name": "Pro yıllık",
           "price": 60,
           "currency": "USD",
           "billingCycle": "YEARLY",
-          "checkedAt": "2026-12-27"
+          "checkedAt": "2026-12-27",
+          "source": "https://www.todoist.com/pricing"
         },
         {
           "name": "Business",
           "price": 10,
           "currency": "USD",
           "billingCycle": "MONTHLY",
-          "checkedAt": "2026-12-27"
+          "checkedAt": "2026-12-27",
+          "source": "https://www.todoist.com/pricing"
         }
       ]
     },
@@ -4491,31 +4880,35 @@
       "plans": [
         {
           "name": "Starter",
-          "price": null,
+          "price": 109.99,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://evernote.com/compare-plans"
         },
         {
           "name": "Advanced",
-          "price": null,
+          "price": 539.99,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://evernote.com/compare-plans"
         },
         {
           "name": "Starter yıllık",
-          "price": null,
+          "price": 759.99,
           "currency": "TRY",
           "billingCycle": "YEARLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://evernote.com/compare-plans"
         },
         {
           "name": "Advanced yıllık",
-          "price": null,
+          "price": 5399,
           "currency": "TRY",
           "billingCycle": "YEARLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://evernote.com/compare-plans"
         }
       ]
     },
@@ -4524,17 +4917,19 @@
       "plans": [
         {
           "name": "Essential yıllık",
-          "price": null,
-          "currency": "TRY",
+          "price": 11.99,
+          "currency": "USD",
           "billingCycle": "YEARLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://www.goodnotes.com/pricing"
         },
         {
           "name": "Pro yıllık",
-          "price": null,
-          "currency": "TRY",
+          "price": 35.99,
+          "currency": "USD",
           "billingCycle": "YEARLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://www.goodnotes.com/pricing"
         }
       ]
     },
@@ -4543,24 +4938,27 @@
       "plans": [
         {
           "name": "Mac",
-          "price": null,
-          "currency": "TRY",
+          "price": 14.99,
+          "currency": "USD",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://setapp.com/pricing"
         },
         {
           "name": "Mac ve iOS",
-          "price": null,
-          "currency": "TRY",
+          "price": 18.99,
+          "currency": "USD",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://setapp.com/pricing"
         },
         {
           "name": "Power User",
-          "price": null,
-          "currency": "TRY",
+          "price": 22.99,
+          "currency": "USD",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://setapp.com/pricing"
         }
       ]
     },
@@ -4579,7 +4977,8 @@
           "price": 4,
           "currency": "USD",
           "billingCycle": "MONTHLY",
-          "checkedAt": "2026-12-27"
+          "checkedAt": "2026-12-27",
+          "source": "https://github.com/pricing"
         }
       ]
     },
@@ -4591,7 +4990,8 @@
           "price": 20,
           "currency": "USD",
           "billingCycle": "MONTHLY",
-          "checkedAt": "2026-12-27"
+          "checkedAt": "2026-12-27",
+          "source": "https://vercel.com/pricing"
         }
       ]
     },
@@ -4630,6 +5030,7 @@
     },
     {
       "slug": "cambly",
+      "directAmount": true,
       "plans": [
         {
           "name": "Grup dersi",
@@ -4666,10 +5067,11 @@
       "plans": [
         {
           "name": "Premium",
-          "price": null,
+          "price": 84.9,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://apps.apple.com/tr/app/busuu-language-learning/id379968583"
         },
         {
           "name": "Premium yıllık",
@@ -4692,17 +5094,19 @@
         },
         {
           "name": "3 aylık",
-          "price": null,
-          "currency": "TRY",
+          "price": 45.75,
+          "currency": "USD",
           "billingCycle": "QUARTERLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://my.babbel.com/en/prices"
         },
         {
           "name": "Yıllık",
-          "price": null,
-          "currency": "TRY",
+          "price": 107.4,
+          "currency": "USD",
           "billingCycle": "YEARLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://my.babbel.com/en/prices"
         }
       ]
     },
@@ -4756,10 +5160,11 @@
       "plans": [
         {
           "name": "Plus",
-          "price": null,
+          "price": 66.99,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://apps.apple.com/tr/app/photomath/id919087726"
         },
         {
           "name": "Plus yıllık",
@@ -4879,10 +5284,11 @@
         },
         {
           "name": "Games yıllık",
-          "price": null,
+          "price": 999.99,
           "currency": "TRY",
           "billingCycle": "YEARLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://apps.apple.com/tr/app/nyt-games-wordle-crossword/id307569751"
         }
       ]
     },
@@ -4891,17 +5297,19 @@
       "plans": [
         {
           "name": "Dijital",
-          "price": null,
+          "price": 1559.99,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://apps.apple.com/tr/app/the-economist-news-analysis/id1239397626"
         },
         {
           "name": "Dijital yıllık",
-          "price": null,
+          "price": 14499,
           "currency": "TRY",
           "billingCycle": "YEARLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://apps.apple.com/tr/app/the-economist-news-analysis/id1239397626"
         },
         {
           "name": "Öğrenci",
@@ -4915,6 +5323,7 @@
     },
     {
       "slug": "substack",
+      "directAmount": true,
       "plans": [
         {
           "name": "Aylık bülten",
@@ -4937,17 +5346,19 @@
       "plans": [
         {
           "name": "Aylık",
-          "price": null,
+          "price": 99.99,
           "currency": "TRY",
           "billingCycle": "MONTHLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://apps.apple.com/tr/app/aposto/id1504328530"
         },
         {
           "name": "Yıllık",
-          "price": null,
+          "price": 999.99,
           "currency": "TRY",
           "billingCycle": "YEARLY",
-          "checkedAt": null
+          "checkedAt": "2026-12-29",
+          "source": "https://apps.apple.com/tr/app/aposto/id1504328530"
         }
       ]
     },
@@ -4984,6 +5395,7 @@
     },
     {
       "slug": "sehir-karti",
+      "directAmount": true,
       "plans": [
         {
           "name": "Aylık abonman",
@@ -5004,6 +5416,7 @@
     },
     {
       "slug": "otopark",
+      "directAmount": true,
       "plans": [
         {
           "name": "Aylık",
@@ -5023,6 +5436,7 @@
     },
     {
       "slug": "kira",
+      "directAmount": true,
       "plans": [
         {
           "name": "Aylık",
@@ -5035,6 +5449,7 @@
     },
     {
       "slug": "aidat",
+      "directAmount": true,
       "plans": [
         {
           "name": "Aylık",
@@ -5047,6 +5462,7 @@
     },
     {
       "slug": "elektrik",
+      "directAmount": true,
       "plans": [
         {
           "name": "Aylık",
@@ -5059,6 +5475,7 @@
     },
     {
       "slug": "su-faturasi",
+      "directAmount": true,
       "plans": [
         {
           "name": "Aylık",
@@ -5071,6 +5488,7 @@
     },
     {
       "slug": "dogal-gaz",
+      "directAmount": true,
       "plans": [
         {
           "name": "Aylık",
@@ -5083,6 +5501,7 @@
     },
     {
       "slug": "internet-faturasi",
+      "directAmount": true,
       "plans": [
         {
           "name": "Aylık",
@@ -5095,6 +5514,7 @@
     },
     {
       "slug": "ev-telefonu",
+      "directAmount": true,
       "plans": [
         {
           "name": "Aylık",
@@ -5107,6 +5527,7 @@
     },
     {
       "slug": "temizlik",
+      "directAmount": true,
       "plans": [
         {
           "name": "Aylık",
@@ -5119,6 +5540,7 @@
     },
     {
       "slug": "guvenlik-alarm",
+      "directAmount": true,
       "plans": [
         {
           "name": "Aylık",
@@ -5131,6 +5553,7 @@
     },
     {
       "slug": "cep-telefonu-faturasi",
+      "directAmount": true,
       "plans": [
         {
           "name": "Aylık",
@@ -5143,6 +5566,7 @@
     },
     {
       "slug": "ek-paket",
+      "directAmount": true,
       "plans": [
         {
           "name": "Aylık",
@@ -5155,6 +5579,7 @@
     },
     {
       "slug": "telefon-taksiti",
+      "directAmount": true,
       "plans": [
         {
           "name": "Aylık",
@@ -5167,6 +5592,7 @@
     },
     {
       "slug": "hgs-ogs",
+      "directAmount": true,
       "plans": [
         {
           "name": "Aylık",
@@ -5179,6 +5605,7 @@
     },
     {
       "slug": "servis-ulasim",
+      "directAmount": true,
       "plans": [
         {
           "name": "Aylık",
@@ -5191,6 +5618,7 @@
     },
     {
       "slug": "arac-kiralama",
+      "directAmount": true,
       "plans": [
         {
           "name": "Aylık",
@@ -5203,6 +5631,7 @@
     },
     {
       "slug": "scooter-uyeligi",
+      "directAmount": true,
       "plans": [
         {
           "name": "Aylık",
@@ -5215,6 +5644,7 @@
     },
     {
       "slug": "trafik-sigortasi",
+      "directAmount": true,
       "plans": [
         {
           "name": "Yıllık",
@@ -5227,6 +5657,7 @@
     },
     {
       "slug": "kasko",
+      "directAmount": true,
       "plans": [
         {
           "name": "Yıllık",
@@ -5239,6 +5670,7 @@
     },
     {
       "slug": "mtv",
+      "directAmount": true,
       "plans": [
         {
           "name": "Yıllık",
@@ -5251,6 +5683,7 @@
     },
     {
       "slug": "arac-muayene",
+      "directAmount": true,
       "plans": [
         {
           "name": "Yıllık",
@@ -5263,6 +5696,7 @@
     },
     {
       "slug": "arac-bakim",
+      "directAmount": true,
       "plans": [
         {
           "name": "Aylık",
@@ -5275,6 +5709,7 @@
     },
     {
       "slug": "ozel-saglik-sigortasi",
+      "directAmount": true,
       "plans": [
         {
           "name": "Yıllık",
@@ -5287,6 +5722,7 @@
     },
     {
       "slug": "lens",
+      "directAmount": true,
       "plans": [
         {
           "name": "Aylık",
@@ -5299,6 +5735,7 @@
     },
     {
       "slug": "duzenli-ilac",
+      "directAmount": true,
       "plans": [
         {
           "name": "Aylık",
@@ -5311,6 +5748,7 @@
     },
     {
       "slug": "diyetisyen",
+      "directAmount": true,
       "plans": [
         {
           "name": "Aylık",
@@ -5323,6 +5761,7 @@
     },
     {
       "slug": "yurt-ucreti",
+      "directAmount": true,
       "plans": [
         {
           "name": "Aylık",
@@ -5335,6 +5774,7 @@
     },
     {
       "slug": "okul-taksiti",
+      "directAmount": true,
       "plans": [
         {
           "name": "Aylık",
@@ -5347,6 +5787,7 @@
     },
     {
       "slug": "kurs",
+      "directAmount": true,
       "plans": [
         {
           "name": "Aylık",
@@ -5359,6 +5800,7 @@
     },
     {
       "slug": "ozel-ders",
+      "directAmount": true,
       "plans": [
         {
           "name": "Aylık",
@@ -5371,6 +5813,7 @@
     },
     {
       "slug": "kres",
+      "directAmount": true,
       "plans": [
         {
           "name": "Aylık",
@@ -5383,6 +5826,7 @@
     },
     {
       "slug": "sinav-hazirlik",
+      "directAmount": true,
       "plans": [
         {
           "name": "Aylık",
@@ -5395,6 +5839,7 @@
     },
     {
       "slug": "yemekhane",
+      "directAmount": true,
       "plans": [
         {
           "name": "Aylık",
@@ -5407,6 +5852,7 @@
     },
     {
       "slug": "dask",
+      "directAmount": true,
       "plans": [
         {
           "name": "Yıllık",
@@ -5419,6 +5865,7 @@
     },
     {
       "slug": "konut-sigortasi",
+      "directAmount": true,
       "plans": [
         {
           "name": "Yıllık",
@@ -5431,6 +5878,7 @@
     },
     {
       "slug": "hayat-sigortasi",
+      "directAmount": true,
       "plans": [
         {
           "name": "Yıllık",
@@ -5443,6 +5891,7 @@
     },
     {
       "slug": "bireysel-emeklilik",
+      "directAmount": true,
       "plans": [
         {
           "name": "Aylık",
@@ -5455,6 +5904,7 @@
     },
     {
       "slug": "kredi-taksiti",
+      "directAmount": true,
       "plans": [
         {
           "name": "Aylık",
@@ -5467,6 +5917,7 @@
     },
     {
       "slug": "kart-yillik-ucreti",
+      "directAmount": true,
       "plans": [
         {
           "name": "Yıllık",
@@ -5479,6 +5930,7 @@
     },
     {
       "slug": "cilt-bakimi",
+      "directAmount": true,
       "plans": [
         {
           "name": "Aylık",
@@ -5491,6 +5943,7 @@
     },
     {
       "slug": "manikur",
+      "directAmount": true,
       "plans": [
         {
           "name": "Aylık",
@@ -5503,6 +5956,7 @@
     },
     {
       "slug": "lazer-epilasyon",
+      "directAmount": true,
       "plans": [
         {
           "name": "Aylık",
@@ -5515,6 +5969,7 @@
     },
     {
       "slug": "evcil-mama",
+      "directAmount": true,
       "plans": [
         {
           "name": "Aylık",
@@ -5527,6 +5982,7 @@
     },
     {
       "slug": "evcil-kum",
+      "directAmount": true,
       "plans": [
         {
           "name": "Aylık",
@@ -5539,6 +5995,7 @@
     },
     {
       "slug": "veteriner",
+      "directAmount": true,
       "plans": [
         {
           "name": "Aylık",
@@ -5551,6 +6008,7 @@
     },
     {
       "slug": "evcil-asi",
+      "directAmount": true,
       "plans": [
         {
           "name": "Aylık",
@@ -5563,6 +6021,7 @@
     },
     {
       "slug": "evcil-sigorta",
+      "directAmount": true,
       "plans": [
         {
           "name": "Yıllık",
@@ -5575,6 +6034,7 @@
     },
     {
       "slug": "kitap-kutusu",
+      "directAmount": true,
       "plans": [
         {
           "name": "Aylık",
@@ -5587,6 +6047,7 @@
     },
     {
       "slug": "cicek-kutusu",
+      "directAmount": true,
       "plans": [
         {
           "name": "Aylık",
@@ -5599,6 +6060,7 @@
     },
     {
       "slug": "atistirmalik-kutusu",
+      "directAmount": true,
       "plans": [
         {
           "name": "Aylık",
@@ -5611,6 +6073,7 @@
     },
     {
       "slug": "market-uyeligi",
+      "directAmount": true,
       "plans": [
         {
           "name": "Aylık",
@@ -5623,6 +6086,7 @@
     },
     {
       "slug": "dernek-uyeligi",
+      "directAmount": true,
       "plans": [
         {
           "name": "Aylık",
@@ -5635,6 +6099,7 @@
     },
     {
       "slug": "kulup-uyeligi",
+      "directAmount": true,
       "plans": [
         {
           "name": "Aylık",
@@ -5647,6 +6112,7 @@
     },
     {
       "slug": "taraftar-karti",
+      "directAmount": true,
       "plans": [
         {
           "name": "Yıllık",
@@ -5659,6 +6125,7 @@
     },
     {
       "slug": "meslek-odasi",
+      "directAmount": true,
       "plans": [
         {
           "name": "Yıllık",
@@ -5671,6 +6138,7 @@
     },
     {
       "slug": "duzenli-bagis",
+      "directAmount": true,
       "plans": [
         {
           "name": "Aylık",
@@ -5683,6 +6151,7 @@
     },
     {
       "slug": "sunucu",
+      "directAmount": true,
       "plans": [
         {
           "name": "Aylık",
@@ -5695,6 +6164,7 @@
     },
     {
       "slug": "ortak-calisma",
+      "directAmount": true,
       "plans": [
         {
           "name": "Aylık",
@@ -5707,6 +6177,7 @@
     },
     {
       "slug": "muhasebeci",
+      "directAmount": true,
       "plans": [
         {
           "name": "Aylık",

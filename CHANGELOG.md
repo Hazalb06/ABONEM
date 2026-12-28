@@ -2,6 +2,13 @@
 
 Her faz bitince buraya bir kayıt eklenir. En yeni kayıt en üstte.
 
+## Katalog fiyatları (29.12.2026)
+
+- Kaynağı doğrulanan katalog fiyatları eklendi; Deezer TL'ye, TOD Süper Lig 1.990 TL'ye güncellendi
+- Kira ve fatura gibi ödemelerde plan seçimi atlanır; fiyatsız planda tutar kutusu açılır
+- Ücretli üyeliği olmayan mağazalar ile iCloud+ içindeki Apple TV ve Apple Arcade yeni eklemeye kapatıldı
+- Durum `docs/FIYAT_DURUMU.md` dosyasında
+
 ## Vercel yayın ayarları (29.12.2026)
 
 - Vercel yalnızca main dalını yayınlar

@@ -8,6 +8,8 @@ import {
   subscriptionWriteSchema,
   visibleCatalogPlans,
   orderedCatalogPlans,
+  directAmountPlan,
+  isClosedPlanSelection,
 } from "@/lib/subscription";
 
 const valid = {
@@ -178,13 +180,51 @@ describe("visibleCatalogPlans", () => {
   it("ekleme ekranında öğrenci planını herkese gösterir, öğrencide üste alır", () => {
     expect(
       orderedCatalogPlans([...plans].reverse(), false).map((plan) => plan.name),
-    ).toEqual([
-      "Bireysel",
-      "Öğrenci",
-    ]);
+    ).toEqual(["Bireysel", "Öğrenci"]);
     expect(orderedCatalogPlans(plans, true).map((plan) => plan.name)).toEqual([
       "Öğrenci",
       "Bireysel",
     ]);
+  });
+});
+
+describe("katalog plan seçimi", () => {
+  const open = { name: "Aylık", isClosed: false };
+  const closed = { name: "Yıllık", isClosed: true };
+
+  it("kapalı planı ve tamamen kapalı servisi reddeder", () => {
+    expect(isClosedPlanSelection([open, closed], "Yıllık")).toBe(true);
+    expect(isClosedPlanSelection([open, closed], "Aylık")).toBe(false);
+    expect(isClosedPlanSelection([open, closed], "Kendi planım")).toBe(false);
+    expect(isClosedPlanSelection([closed], "Kendi planım")).toBe(true);
+    expect(isClosedPlanSelection([], "Aylık")).toBe(false);
+  });
+
+  const unpriced = { name: "Aylık", isStudent: false, checkedAt: null };
+  const student = { name: "Öğrenci", isStudent: true, checkedAt: null };
+  const priced = { ...unpriced, checkedAt: "2026-12-29" };
+
+  it("kişiye göre değişen ödemede plan seçimini atlar", () => {
+    const service = { directAmount: true, plans: [unpriced, student] };
+    expect(directAmountPlan(service, false)?.name).toBe("Aylık");
+    expect(directAmountPlan(service, true)?.name).toBe("Öğrenci");
+  });
+
+  it("fiyatı bilinmeyen tek planda doğrudan tutara geçer", () => {
+    expect(
+      directAmountPlan({ directAmount: false, plans: [unpriced] }, false),
+    ).toBe(unpriced);
+    expect(
+      directAmountPlan({ directAmount: false, plans: [priced] }, false),
+    ).toBeNull();
+    expect(
+      directAmountPlan(
+        { directAmount: false, plans: [unpriced, student] },
+        false,
+      ),
+    ).toBeNull();
+    expect(
+      directAmountPlan({ directAmount: true, plans: [] }, false),
+    ).toBeNull();
   });
 });

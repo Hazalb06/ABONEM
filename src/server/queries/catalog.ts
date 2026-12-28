@@ -18,6 +18,8 @@ export type CatalogPlan = {
   isStudent: boolean;
   /** Fiyatın doğrulandığı gün; doğrulanmadıysa null. */
   checkedAt: string | null;
+  /** Kişiye göre değişen planda resmî başlangıç fiyatı. */
+  startingPrice: { priceMinor: number; checkedAt: string } | null;
 };
 
 export type CatalogService = {
@@ -29,6 +31,7 @@ export type CatalogService = {
   categoryName: string;
   amountKind: "FIXED" | "VARIABLE";
   isMandatory: boolean;
+  directAmount: boolean;
   plans: CatalogPlan[];
 };
 
@@ -60,8 +63,10 @@ export async function getCatalog(): Promise<{
         brandColor: true,
         amountKind: true,
         isMandatory: true,
+        directAmount: true,
         category: { select: { slug: true, name: true } },
         plans: {
+          where: { isClosed: false },
           orderBy: { priceMinor: "asc" },
           select: {
             id: true,
@@ -72,6 +77,7 @@ export async function getCatalog(): Promise<{
             maxMembers: true,
             isStudent: true,
             priceUpdatedAt: true,
+            isStartingPrice: true,
           },
         },
       },
@@ -89,15 +95,29 @@ export async function getCatalog(): Promise<{
       categoryName: service.category.name,
       amountKind: service.amountKind,
       isMandatory: service.isMandatory,
+      directAmount: service.directAmount,
       plans: service.plans
-        .map(({ priceUpdatedAt, ...plan }) => ({
-          ...plan,
-          checkedAt: isVerifiedPriceDate(priceUpdatedAt)
+        .map(({ priceUpdatedAt, isStartingPrice, ...plan }) => {
+          const checkedAt = isVerifiedPriceDate(priceUpdatedAt)
             ? toIsoDateUtc(priceUpdatedAt)
-            : null,
-        }))
-        // Fiyatı bilinen planlar önce gelir.
-        .sort((a, b) => Number(!a.checkedAt) - Number(!b.checkedAt)),
+            : null;
+          // Başlangıç fiyatı sabit fiyat sayılmaz; öneri ve kıyaslara girmez.
+          if (isStartingPrice && checkedAt) {
+            return {
+              ...plan,
+              priceMinor: 0,
+              checkedAt: null,
+              startingPrice: { priceMinor: plan.priceMinor, checkedAt },
+            };
+          }
+          return { ...plan, checkedAt, startingPrice: null };
+        })
+        // Fiyatı veya başlangıç fiyatı bilinen planlar önce gelir.
+        .sort(
+          (a, b) =>
+            Number(!a.checkedAt && !a.startingPrice) -
+            Number(!b.checkedAt && !b.startingPrice),
+        ),
     })),
   };
 }
