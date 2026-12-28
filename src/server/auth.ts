@@ -155,6 +155,7 @@ export const auth = betterAuth({
             password?: unknown;
             newPassword?: unknown;
             role?: unknown;
+            plan?: unknown;
           }
         | undefined;
 
@@ -162,7 +163,7 @@ export const auth = betterAuth({
         return;
       }
 
-      if (body.role !== undefined) {
+      if (body.role !== undefined || body.plan !== undefined) {
         throw new APIError("BAD_REQUEST", {
           message: "Bu bilgi değiştirilemez.",
         });

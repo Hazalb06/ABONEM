@@ -65,3 +65,15 @@ test("yanlış şifreyle hesap silinmez", async ({ page }) => {
   await expect(page).toHaveURL(/\/panel/);
   await deleteAccount(page, email);
 });
+
+test("yönetici olmayan Premium yönetimini göremez", async ({ page }) => {
+  const email = uniqueEmail("e2e-yonetim");
+  await register(page, email);
+  await page.goto("/yonetim/premium");
+  await expect(page.getByText("Sayfa bulunamadı")).toBeVisible();
+  await page.goto("/profil");
+  await expect(page.getByRole("link", { name: "Premium yönetimi" })).toHaveCount(
+    0,
+  );
+  await deleteAccount(page, email);
+});

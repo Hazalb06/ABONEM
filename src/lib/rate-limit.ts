@@ -7,6 +7,7 @@ export const AUTH_RESET_LIMIT = { max: 3, windowMs: 60 * 60_000 } as const;
 export const AI_MINUTE_LIMIT = { max: 10, windowMs: 60_000 } as const;
 export const CHECKIN_LIMIT = { max: 30, windowMs: 60_000 } as const;
 export const PUSH_LIMIT = { max: 10, windowMs: 60_000 } as const;
+export const ADMIN_GIFT_LIMIT = { max: 20, windowMs: 60_000 } as const;
 
 /**
  * Aynı ağı paylaşan herkes (yurt, okul) tek IP görünür. Dar sınır bu yüzden

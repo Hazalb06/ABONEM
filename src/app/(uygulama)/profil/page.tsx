@@ -151,12 +151,21 @@ async function ProfileContent() {
         cancelAtPeriodEnd={plan.cancelAtPeriodEnd}
       />
       {role === "ADMIN" ? (
-        <Link
-          href="/yonetim/katalog"
-          className={buttonVariants({ variant: "outline" })}
-        >
-          {t("Katalog yönetimi")}
-        </Link>
+        <section className="bg-card ring-foreground/10 flex flex-col gap-3 rounded-xl p-4 ring-1">
+          <h2 className="text-lg font-semibold">{t("Yönetim")}</h2>
+          <Link
+            href="/yonetim/katalog"
+            className={buttonVariants({ variant: "outline" })}
+          >
+            {t("Katalog yönetimi")}
+          </Link>
+          <Link
+            href="/yonetim/premium"
+            className={buttonVariants({ variant: "outline" })}
+          >
+            {t("Premium yönetimi")}
+          </Link>
+        </section>
       ) : null}
       <section className="bg-card ring-foreground/10 flex flex-col gap-3 rounded-xl p-4 ring-1">
         <h2 className="text-lg font-semibold">{t("Verilerimi indir")}</h2>
