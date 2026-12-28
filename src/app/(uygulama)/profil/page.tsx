@@ -14,6 +14,14 @@ import { PageHeader } from "@/components/features/page-header";
 import { formatDate, formatMoney } from "@/lib/format";
 import { getUserSettings } from "@/server/queries/settings";
 import { PremiumManage } from "@/components/features/premium/premium-manage";
+import { SalaryForm } from "@/components/features/auth/salary-form";
+import { MoneySoundToggle } from "@/components/features/auth/money-sound-toggle";
+import { InviteCard } from "@/components/features/invite/invite-card";
+import { BadgeList } from "@/components/features/badges/badge-list";
+import { getOwnMoneySound, getOwnSalaryMinor } from "@/server/queries/salary";
+import { getInviteSummary } from "@/server/invite";
+import { listOwnBadges } from "@/server/badges";
+import { salaryIsUsable } from "@/lib/salary";
 import { isPremiumActive } from "@/lib/premium";
 import { getUserPlan } from "@/server/entitlements";
 import { isAccountDeleteSessionFresh } from "@/lib/account-delete";
@@ -51,19 +59,34 @@ async function ProfileContent() {
     redirect("/giris");
   }
   const user = session.user;
-  const [settings, role, plan, credential] = await Promise.all([
-    getUserSettings(user.id),
-    getUserRole(user.id),
-    getUserPlan(user.id),
-    prisma.account.findFirst({
-      where: {
-        userId: user.id,
-        providerId: "credential",
-        password: { not: null },
-      },
-      select: { id: true },
-    }),
-  ]);
+  const [settings, role, plan, credential, salaryMinor, playMoneySound, invite, badges] =
+    await Promise.all([
+      getUserSettings(user.id),
+      getUserRole(user.id),
+      getUserPlan(user.id),
+      prisma.account.findFirst({
+        where: {
+          userId: user.id,
+          providerId: "credential",
+          password: { not: null },
+        },
+        select: { id: true },
+      }),
+      getOwnSalaryMinor(user.id),
+      getOwnMoneySound(user.id),
+      getInviteSummary(user.id),
+      listOwnBadges(user.id),
+    ]);
+  const salaryInput = salaryIsUsable(salaryMinor)
+    ? formatMoney(
+        salaryMinor,
+        settings?.defaultCurrency ?? "TRY",
+        t.locale,
+      ).replace(/[^\d.,]/g, "")
+    : "";
+  const appUrl =
+    process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, "") ??
+    "http://localhost:3000";
   const premiumActive = isPremiumActive(plan);
   const pushKey = canSendPush() ? vapidPublicKey() : null;
   const pushRecords = pushKey
@@ -109,6 +132,14 @@ async function ProfileContent() {
       ) : (
         <p className="text-success text-sm">{t("E-postan doğrulandı.")}</p>
       )}
+      <SalaryForm salaryInput={salaryInput} />
+      <MoneySoundToggle enabled={playMoneySound} />
+      <InviteCard
+        code={invite.code}
+        rewardedCount={invite.rewardedCount}
+        appUrl={appUrl}
+      />
+      <BadgeList badges={badges} />
       <PremiumManage
         premiumActive={premiumActive}
         trial={plan.status === "TRIALING"}

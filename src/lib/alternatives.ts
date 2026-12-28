@@ -340,7 +340,10 @@ export function payloadContainsForbiddenFields(payload: unknown): boolean {
     text.includes("email") ||
     text.includes("customname") ||
     text.includes("notes") ||
-    text.includes("sharedmember")
+    text.includes("sharedmember") ||
+    text.includes("salary") ||
+    text.includes("maas") ||
+    text.includes("maaş")
   );
 }
 

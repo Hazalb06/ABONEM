@@ -105,14 +105,14 @@ Hazal'ın kararı (27.12.2026): Önce insanlar uygulamayı kullansın, Premium'a
 
 ## Faz 23: Bekçi kedi, rozetler ve davet
 
-- [ ] Ücretsiz deneme bitmeden bir gün önce uyarı (şu an ücretsiz; Bekçi kedi "Yarın para çekecekler" diye söylesin)
-- [ ] Bekçi kedi ayda bir sorar: "Bu ay Netflix'i hiç açtın mı?" Cevap hayırsa "boşa giden para" gösterilir
-- [ ] "Bu yıl aboneliklere ne kadar verdin": büyük sayı. Uydurma kesin fiyatla karşılaştırma yapılmaz
-- [ ] Rozetler (ör. bir aboneliği iptal edince "Para Avcısı")
-- [ ] Yıl sonu özeti: aralıkta renkli kartlarla ("Yılın aboneliği" sayfası buna dönüşür)
+- [x] Ücretsiz deneme bitmeden bir gün önce uyarı (şu an ücretsiz; Bekçi kedi "Yarın para çekecekler" diye söylesin)
+- [x] Bekçi kedi ayda bir sorar: "Bu ay Netflix'i hiç açtın mı?" Cevap hayırsa "boşa giden para" gösterilir
+- [x] "Bu yıl aboneliklere ne kadar verdin": büyük sayı. Uydurma kesin fiyatla karşılaştırma yapılmaz
+- [x] Rozetler (ör. bir aboneliği iptal edince "Para Avcısı")
+- [x] Yıl sonu özeti: aralıkta renkli kartlarla ("Yılın aboneliği" sayfası buna dönüşür)
 - [ ] Arkadaşını davet edene bir ay Premium hediye; davet edilen e-postasını doğrulayınca. Aynı kişi bir kez sayılır, kendini davet edemez. Ödemeli Premium'da süre uzar; provider ve ödeme bilgileri ezilmez
-- [ ] Maaşa göre hesap: "Bu abonelik ayda şu kadar saatlik emeğine mal oluyor". Maaş isteğe bağlı ve silinebilir
-- [ ] Abonelik eklenince kısa bir para sesi çalsın; ayarlarda sesi kapatma düğmesi olsun.
+- [x] Maaşa göre hesap: "Bu abonelik ayda şu kadar saatlik emeğine mal oluyor". Maaş isteğe bağlı ve silinebilir
+- [x] Abonelik eklenince kısa bir para sesi çalsın; ayarlarda sesi kapatma düğmesi olsun.
 
 ## Faz 24: Yayın
 

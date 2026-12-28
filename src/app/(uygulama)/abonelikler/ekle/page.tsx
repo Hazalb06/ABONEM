@@ -11,6 +11,7 @@ import { getUserFxRates } from "@/server/queries/fx";
 import { getUserSettings } from "@/server/queries/settings";
 import { getOwnedServices } from "@/server/queries/subscription";
 import { listOwnedCardOptions } from "@/server/queries/cards";
+import { getOwnMoneySound } from "@/server/queries/salary";
 import { hasFeature } from "@/server/entitlements";
 import { requireUser } from "@/server/session";
 import { getT } from "@/server/i18n";
@@ -23,7 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
 async function AddSubscriptionContent() {
   const t = await getT();
   const user = await requireUser();
-  const [catalog, settings, owned, dashboard, rates, budgetAlerts, cards] =
+  const [catalog, settings, owned, dashboard, rates, budgetAlerts, cards, playMoneySound] =
     await Promise.all([
       getCatalog(),
       getUserSettings(user.id),
@@ -32,6 +33,7 @@ async function AddSubscriptionContent() {
       getUserFxRates(user.id),
       hasFeature(user, "budget_alerts"),
       listOwnedCardOptions(user.id),
+      getOwnMoneySound(user.id),
     ]);
   const monthly = dashboardMonthlyTotal(dashboard.subscriptions, rates);
 
@@ -52,6 +54,7 @@ async function AddSubscriptionContent() {
         rates={rates}
         budgetAlertsEnabled={budgetAlerts}
         cards={cards}
+        playMoneySound={playMoneySound}
       />
     </div>
   );

@@ -11,6 +11,7 @@ import { getUserSettings } from "@/server/queries/settings";
 import { requireUser } from "@/server/session";
 import { LanguageSelect } from "@/components/features/language-select";
 import { getT } from "@/server/i18n";
+import { syncInviteForUser } from "@/server/invite-cookie";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
@@ -20,6 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
 async function WelcomeContent() {
   const t = await getT();
   const user = await requireUser();
+  await syncInviteForUser(user);
   const settings = await getUserSettings(user.id);
 
   if (settings) {

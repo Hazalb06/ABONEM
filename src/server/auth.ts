@@ -13,9 +13,15 @@ import {
 import { normalizeEmail, passwordIssues } from "@/lib/auth-rules";
 import { REQUIRE_EMAIL_VERIFICATION_TO_SIGN_IN } from "@/lib/email-verification";
 import { appUsesHttps } from "@/lib/security-headers";
+import { readInviteCodeFromCookieHeader } from "@/lib/invite";
 import { getPrismaClient } from "@/server/db";
 import { sendAppEmail } from "@/server/email";
 import { getT } from "@/server/i18n";
+import {
+  attachInviteFromCode,
+  ensureInviteCode,
+  grantInviteRewardIfEligible,
+} from "@/server/invite";
 
 function readSecret(): string {
   const secret = process.env.BETTER_AUTH_SECRET;
@@ -88,6 +94,26 @@ export const auth = betterAuth({
         subject: t("Abonem e-posta doğrulama"),
         text: `${t("E-postanı doğrulamak için bu bağlantıyı aç:")} ${url}\n\n${t("Bu isteği sen yapmadıysan bu e-postayı yok sayabilirsin.")}`,
       });
+    },
+    afterEmailVerification: async (user) => {
+      await grantInviteRewardIfEligible(user.id);
+    },
+  },
+  databaseHooks: {
+    user: {
+      create: {
+        after: async (user, context) => {
+          await ensureInviteCode(user.id);
+          const cookieHeader =
+            context?.request?.headers.get("cookie") ??
+            context?.headers?.get("cookie") ??
+            null;
+          await attachInviteFromCode({
+            inviteeId: user.id,
+            code: readInviteCodeFromCookieHeader(cookieHeader),
+          });
+        },
+      },
     },
   },
   socialProviders: googleProvider(),

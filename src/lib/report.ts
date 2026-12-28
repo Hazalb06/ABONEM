@@ -525,6 +525,9 @@ export function reportPayloadHasPersonalData(payload: unknown): boolean {
     text.includes("email") ||
     text.includes("customname") ||
     text.includes("notes") ||
-    text.includes("password")
+    text.includes("password") ||
+    text.includes("salary") ||
+    text.includes("maas") ||
+    text.includes("maaş")
   );
 }

@@ -11,6 +11,7 @@ import { prisma } from "@/server/db";
 import { requireUser } from "@/server/session";
 import { getLocale, saveUserLocale } from "@/server/i18n";
 import { syncBudgetNotification } from "@/server/budget-alerts";
+import { awardBadge } from "@/server/badges";
 
 const onboardingSchema = z.object({
   defaultCurrency: z.enum(CURRENCY_CODES),
@@ -64,6 +65,9 @@ export async function saveOnboarding(
 
   await saveUserLocale(user.id, await getLocale());
   await syncBudgetNotification(user.id);
+  if ((monthlyBudgetMinor ?? 0) > 0) {
+    await awardBadge(user.id, "butce-bekcisi");
+  }
 
   revalidatePath("/panel");
   revalidatePath("/profil");

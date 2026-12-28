@@ -4,6 +4,7 @@ import Link from "next/link";
 
 import { ServiceAvatar } from "@/components/features/service-avatar";
 import { StatusCue } from "@/components/features/status-cue";
+import { daysUntil } from "@/lib/dashboard";
 import { formatDate, formatRelative } from "@/lib/format";
 import type { DashboardSubscription } from "@/server/queries/dashboard";
 import { useT } from "@/components/i18n-provider";
@@ -76,7 +77,11 @@ export function AttentionBox({
                 />
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-medium">{t(item.name)}</p>
-                  <StatusCue tone="warning">{t("Deneme bitiyor")}</StatusCue>
+                  <StatusCue tone="warning">
+                    {item.trialEndsAt && daysUntil(item.trialEndsAt) === 1
+                      ? t("Yarın para çekecekler")
+                      : t("Deneme bitiyor")}
+                  </StatusCue>
                   {item.trialEndsAt ? (
                     <p className="text-muted-foreground text-sm">
                       {formatDate(item.trialEndsAt, t.locale)} ·{" "}

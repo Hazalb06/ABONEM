@@ -15,6 +15,7 @@ import { getUserFxRates } from "@/server/queries/fx";
 import { getUserSettings } from "@/server/queries/settings";
 import { getSession, requireUser } from "@/server/session";
 import { syncBudgetNotification } from "@/server/budget-alerts";
+import { awardBadge } from "@/server/badges";
 
 const profileSchema = z.object({
   name: z
@@ -107,6 +108,29 @@ export async function updateProfile(
     typedBudgetMinor,
     parsed.data.defaultCurrency,
   );
+  const settingsBefore = await getUserSettings(user.id);
+  let monthlySalaryMinor = settingsBefore
+    ? (
+        await prisma.userSettings.findUnique({
+          where: { userId: user.id },
+          select: { monthlySalaryMinor: true },
+        })
+      )?.monthlySalaryMinor ?? null
+    : null;
+  if (
+    monthlySalaryMinor !== null &&
+    settingsBefore &&
+    settingsBefore.defaultCurrency !== parsed.data.defaultCurrency
+  ) {
+    const rates = await getUserFxRates(user.id);
+    const converted = toBase(monthlySalaryMinor, settingsBefore.defaultCurrency, {
+      ...rates,
+      base: parsed.data.defaultCurrency,
+    });
+    if (converted !== null && converted <= PRICE_MINOR_MAX) {
+      monthlySalaryMinor = converted;
+    }
+  }
 
   await auth.api.updateUser({
     body: { name: parsed.data.name },
@@ -125,6 +149,7 @@ export async function updateProfile(
       reminderDaysBefore: parsed.data.reminderDaysBefore,
       isStudent: parsed.data.isStudent,
       countOwnShareOnly: parsed.data.countOwnShareOnly,
+      monthlySalaryMinor,
     },
     update: {
       defaultCurrency: parsed.data.defaultCurrency,
@@ -135,10 +160,14 @@ export async function updateProfile(
       reminderDaysBefore: parsed.data.reminderDaysBefore,
       isStudent: parsed.data.isStudent,
       countOwnShareOnly: parsed.data.countOwnShareOnly,
+      monthlySalaryMinor,
     },
   });
 
   await syncBudgetNotification(user.id);
+  if ((monthlyBudgetMinor ?? 0) > 0) {
+    await awardBadge(user.id, "butce-bekcisi");
+  }
 
   // Para birimi değişince bütün sayfalardaki toplamlar değişir.
   revalidatePath("/", "layout");

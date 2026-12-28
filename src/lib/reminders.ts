@@ -138,6 +138,18 @@ export function reminderCopy(options: {
   }
 
   if (options.kind === "trial") {
+    const days = daysBetweenUtc(
+      istanbulTodayUtc(options.now),
+      utcDay(options.eventDate),
+    );
+    if (days === 1) {
+      return {
+        title: t("Bekçi kedi: Yarın para çekecekler"),
+        body: t("{ad} denemesi yarın bitiyor. Yarın para çekecekler.", {
+          ad: name,
+        }),
+      };
+    }
     const title = t("{ad} denemesi {zaman} bitecek", { ad: name, zaman: when });
     return {
       title,

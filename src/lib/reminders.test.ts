@@ -145,6 +145,9 @@ describe("collectDueReminders", () => {
       now,
     });
     expect(oneDay.some((item) => item.type === "trial_1")).toBe(true);
+    expect(
+      oneDay.find((item) => item.type === "trial_1")?.title,
+    ).toBe("Bekçi kedi: Yarın para çekecekler");
   });
 
   it("29 Şubat yıllık abonelik için 28 Şubat'ta hatırlatma üretir", () => {

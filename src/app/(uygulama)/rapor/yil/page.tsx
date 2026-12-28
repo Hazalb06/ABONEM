@@ -9,7 +9,7 @@ import { requireUser } from "@/server/session";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
-  return { title: t("Yılın aboneliği") };
+  return { title: t("Yıl sonu özeti") };
 }
 
 async function YearIndexRedirect() {
