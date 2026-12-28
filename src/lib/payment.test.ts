@@ -5,10 +5,12 @@ import {
   installmentProgressLabel,
   isInstallmentFinished,
   isValidInstallmentCount,
+  installmentPaidAfterAdvance,
   remainingInstallmentPayments,
   resolveMonthAmount,
   tracksUsage,
 } from "@/lib/payment";
+import { parseIsoDateUtc } from "@/lib/calc";
 
 describe("değişen tutar", () => {
   const amounts = [
@@ -81,6 +83,51 @@ describe("taksit", () => {
     expect(isValidInstallmentCount(-3)).toBe(false);
     expect(isValidInstallmentCount(12)).toBe(true);
     expect(isValidInstallmentCount(null)).toBe(true);
+  });
+
+  it("tarih birden çok dönem ilerleyince ödenen taksiti o kadar artırır", () => {
+    const nextPaid = installmentPaidAfterAdvance({
+      installmentCount: 12,
+      installmentPaid: 2,
+      previousRenewalDate: parseIsoDateUtc("2026-09-05")!,
+      nextRenewalDate: parseIsoDateUtc("2026-12-05")!,
+      billingCycle: "MONTHLY",
+      anchorDay: 5,
+    });
+    expect(nextPaid).toBe(5);
+  });
+
+  it("ödenen taksiti taksit sayısını aşırmaz", () => {
+    const nextPaid = installmentPaidAfterAdvance({
+      installmentCount: 4,
+      installmentPaid: 2,
+      previousRenewalDate: parseIsoDateUtc("2026-09-05")!,
+      nextRenewalDate: parseIsoDateUtc("2026-12-05")!,
+      billingCycle: "MONTHLY",
+      anchorDay: 5,
+    });
+    expect(nextPaid).toBe(4);
+  });
+
+  it("görev iki kez çalışınca ödenen taksiti ikinci kez artırmaz", () => {
+    const first = installmentPaidAfterAdvance({
+      installmentCount: 12,
+      installmentPaid: 2,
+      previousRenewalDate: parseIsoDateUtc("2026-09-05")!,
+      nextRenewalDate: parseIsoDateUtc("2026-12-05")!,
+      billingCycle: "MONTHLY",
+      anchorDay: 5,
+    });
+    const second = installmentPaidAfterAdvance({
+      installmentCount: 12,
+      installmentPaid: first,
+      previousRenewalDate: parseIsoDateUtc("2026-12-05")!,
+      nextRenewalDate: parseIsoDateUtc("2026-12-05")!,
+      billingCycle: "MONTHLY",
+      anchorDay: 5,
+    });
+    expect(first).toBe(5);
+    expect(second).toBe(5);
   });
 });
 

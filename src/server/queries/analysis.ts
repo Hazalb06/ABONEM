@@ -21,6 +21,7 @@ import {
   isInstallmentFinished,
   resolveMonthAmount,
 } from "@/lib/payment";
+import { countedMonthlyAmounts } from "@/lib/split";
 import { subscriptionCategory } from "@/lib/subscription";
 import { prisma } from "@/server/db";
 import { getUserFxRates } from "@/server/queries/fx";
@@ -132,8 +133,15 @@ export const getAnalysisData = cache(
         categorySlug: categorySlugOf(category.slug),
         categoryName: categoryNameOf(category.slug, category.name),
         amountKind: row.amountKind,
-        monthlyAmounts: row.monthlyAmounts,
+        monthlyAmounts: countedMonthlyAmounts(
+          row.monthlyAmounts,
+          resolved.amountMinor,
+          counted,
+        ),
         installmentFinished: finished,
+        installmentCount: row.installmentCount,
+        installmentPaid: row.installmentPaid,
+        nextRenewalDate: row.nextRenewalDate,
       };
     });
 

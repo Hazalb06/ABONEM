@@ -21,6 +21,7 @@ import { getTranslator, getUserLocales } from "@/server/i18n";
 import { canSendPush, sendPushToUser } from "@/server/push";
 import {
   currentPaymentMonthKey,
+  installmentPaidAfterAdvance,
   isInstallmentFinished,
   resolveMonthAmount,
 } from "@/lib/payment";
@@ -309,19 +310,32 @@ export async function runReminderJob(now: Date = new Date()): Promise<{
       continue;
     }
     const installmentCount = row.installmentCount;
-    const nextPaid =
-      installmentCount === null ? row.installmentPaid : row.installmentPaid + 1;
+    const nextPaid = installmentPaidAfterAdvance({
+      installmentCount,
+      installmentPaid: row.installmentPaid,
+      previousRenewalDate: row.nextRenewalDate,
+      nextRenewalDate: next,
+      billingCycle: row.billingCycle,
+      anchorDay: renewalAnchorDay(row.startDate, row.nextRenewalDate),
+    });
     const finished =
       installmentCount !== null && nextPaid >= installmentCount;
 
-    await prisma.subscription.update({
-      where: { id: row.id },
+    const updated = await prisma.subscription.updateMany({
+      where: {
+        id: row.id,
+        nextRenewalDate: row.nextRenewalDate,
+        installmentPaid: row.installmentPaid,
+      },
       data: {
         nextRenewalDate: next,
         installmentPaid: installmentCount === null ? row.installmentPaid : nextPaid,
         autoRenew: finished ? false : row.autoRenew,
       },
     });
+    if (updated.count === 0) {
+      continue;
+    }
     advanced += 1;
   }
 

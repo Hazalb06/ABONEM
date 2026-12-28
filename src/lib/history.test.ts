@@ -267,6 +267,60 @@ describe("monthlySpendHistory", () => {
     expect(series.find((item) => item.key === "2026-05")?.totalMinor).toBe(8000);
     expect(series.find((item) => item.key === "2026-07")?.totalMinor).toBe(10000);
   });
+
+  it("biten taksitin geçmiş aylarını korur, son taksitten sonrasını saymaz", () => {
+    const series = monthlySpendHistory(
+      [
+        sub({
+          id: "taksit",
+          priceMinor: 15000,
+          billingCycle: "MONTHLY",
+          startDate: parseIsoDateUtc("2026-08-10")!,
+          nextRenewalDate: parseIsoDateUtc("2026-12-10")!,
+          installmentCount: 4,
+          installmentPaid: 4,
+          installmentFinished: true,
+          autoRenew: false,
+          endedAt: parseIsoDateUtc("2026-12-09")!,
+        }),
+      ],
+      [],
+      12,
+      rates,
+      now,
+    );
+
+    expect(series.find((item) => item.key === "2026-08")?.totalMinor).toBe(15000);
+    expect(series.find((item) => item.key === "2026-09")?.totalMinor).toBe(15000);
+    expect(series.find((item) => item.key === "2026-10")?.totalMinor).toBe(15000);
+    expect(series.find((item) => item.key === "2026-11")?.totalMinor).toBe(15000);
+    expect(series.find((item) => item.key === "2026-12")?.totalMinor).toBe(0);
+  });
+
+  it("biten taksit son 3 ay raporunda geçmiş ödemeleri sıfırlamaz", () => {
+    const result = periodCategorySpend(
+      [
+        sub({
+          id: "taksit",
+          priceMinor: 15000,
+          billingCycle: "MONTHLY",
+          startDate: parseIsoDateUtc("2026-08-10")!,
+          nextRenewalDate: parseIsoDateUtc("2026-12-10")!,
+          installmentCount: 4,
+          installmentPaid: 4,
+          installmentFinished: true,
+          autoRenew: false,
+          endedAt: parseIsoDateUtc("2026-12-09")!,
+        }),
+      ],
+      [],
+      "son-3-ay",
+      rates,
+      now,
+    );
+
+    expect(result.total.totalMinor).toBe(30000);
+  });
 });
 
 describe("shouldRecordPriceHistory", () => {
@@ -316,6 +370,32 @@ describe("monthlySpendProjection", () => {
     const april = series.find((item) => item.key === "2027-04");
     expect(march?.totalMinor).toBe(130000);
     expect(april?.totalMinor).toBe(10000);
+  });
+
+  it("kalan taksit kadar gelecek ödeme gösterir", () => {
+    const series = monthlySpendProjection(
+      [
+        sub({
+          id: "taksit",
+          priceMinor: 20000,
+          billingCycle: "MONTHLY",
+          startDate: parseIsoDateUtc("2026-10-08")!,
+          nextRenewalDate: parseIsoDateUtc("2027-01-08")!,
+          installmentCount: 6,
+          installmentPaid: 3,
+          autoRenew: true,
+        }),
+      ],
+      12,
+      rates,
+      now,
+    );
+
+    expect(series.find((item) => item.key === "2027-01")?.totalMinor).toBe(20000);
+    expect(series.find((item) => item.key === "2027-02")?.totalMinor).toBe(20000);
+    expect(series.find((item) => item.key === "2027-03")?.totalMinor).toBe(20000);
+    expect(series.find((item) => item.key === "2027-04")?.totalMinor).toBe(0);
+    expect(series.reduce((sum, item) => sum + item.totalMinor, 0)).toBe(60000);
   });
 });
 

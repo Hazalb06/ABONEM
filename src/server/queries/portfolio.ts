@@ -4,6 +4,7 @@ import { categoryNameOf, categorySlugOf } from "@/lib/category-chart";
 import type { CurrencyCode } from "@/lib/calc";
 import type { HistorySubscription, PriceHistoryEntry } from "@/lib/history";
 import { addUtcDays } from "@/lib/reminders";
+import { countedMonthlyAmounts } from "@/lib/split";
 import { subscriptionCategory } from "@/lib/subscription";
 import { resolveMonthlyUsage } from "@/lib/usage";
 import type { CatalogPlanHint, ValueInput } from "@/lib/value";
@@ -180,8 +181,15 @@ export async function loadPortfolio(userId: string, now: Date = new Date()) {
       categorySlug: categorySlugOf(category.slug),
       categoryName: categoryNameOf(category.slug, category.name),
       amountKind: row.amountKind,
-      monthlyAmounts: row.monthlyAmounts,
+      monthlyAmounts: countedMonthlyAmounts(
+        row.monthlyAmounts,
+        resolved.amountMinor,
+        counted,
+      ),
       installmentFinished: finished,
+      installmentCount: row.installmentCount,
+      installmentPaid: row.installmentPaid,
+      nextRenewalDate: row.nextRenewalDate,
     });
 
     if (row.status === "ACTIVE" || row.status === "TRIAL") {

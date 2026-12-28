@@ -1,4 +1,8 @@
-import { istanbulTodayUtc } from "@/lib/calc";
+import {
+  addBillingCycle,
+  istanbulTodayUtc,
+  type BillingCycleValue,
+} from "@/lib/calc";
 
 export const AMOUNT_KINDS = ["FIXED", "VARIABLE"] as const;
 export type AmountKindValue = (typeof AMOUNT_KINDS)[number];
@@ -79,6 +83,38 @@ export function remainingInstallmentPayments(
     return null;
   }
   return Math.max(0, item.installmentCount - item.installmentPaid);
+}
+
+const MAX_INSTALLMENT_ADVANCE_STEPS = 2400;
+
+export function installmentPaidAfterAdvance(options: {
+  installmentCount: number | null;
+  installmentPaid: number;
+  previousRenewalDate: Date;
+  nextRenewalDate: Date;
+  billingCycle: BillingCycleValue;
+  anchorDay: number;
+}): number {
+  if (options.installmentCount === null) {
+    return options.installmentPaid;
+  }
+  if (
+    options.nextRenewalDate.getTime() === options.previousRenewalDate.getTime()
+  ) {
+    return options.installmentPaid;
+  }
+
+  let cursor = options.previousRenewalDate;
+  let steps = 0;
+  while (
+    cursor.getTime() < options.nextRenewalDate.getTime() &&
+    steps < MAX_INSTALLMENT_ADVANCE_STEPS
+  ) {
+    cursor = addBillingCycle(cursor, options.billingCycle, options.anchorDay);
+    steps += 1;
+  }
+
+  return Math.min(options.installmentCount, options.installmentPaid + steps);
 }
 
 export function countsTowardSpend(item: {
