@@ -9,6 +9,7 @@ import { I18nProvider } from "@/components/i18n-provider";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { metadataBaseUrl } from "@/lib/app-url";
 import { getLocale, getT, loadMessages } from "@/server/i18n";
 
 import "./globals.css";
@@ -31,18 +32,37 @@ export const viewport: Viewport = {
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
+  const description = t(
+    "Aboneliklerini tek yerde topla, ayda ne kadar ödediğini gör.",
+  );
   return {
+    metadataBase: metadataBaseUrl(),
     title: { default: "Abonem", template: "%s · Abonem" },
-    description: t(
-      "Aboneliklerini tek yerde topla, ayda ne kadar ödediğini gör.",
-    ),
+    description,
     appleWebApp: {
       capable: true,
       title: "Abonem",
       statusBarStyle: "default",
     },
     icons: {
+      icon: [
+        { url: "/favicon.ico" },
+        { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+        { url: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
+      ],
       apple: "/icons/apple-touch-icon.png",
+    },
+    openGraph: {
+      type: "website",
+      locale: "tr_TR",
+      siteName: "Abonem",
+      title: "Abonem",
+      description,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: "Abonem",
+      description,
     },
   };
 }
@@ -59,7 +79,11 @@ async function Document({ children }: { children: React.ReactNode }) {
       suppressHydrationWarning
     >
       <body className="flex min-h-full flex-col font-sans">
-        <Script id="abonem-colorblind" strategy="beforeInteractive" nonce={nonce}>
+        <Script
+          id="abonem-colorblind"
+          strategy="beforeInteractive"
+          nonce={nonce}
+        >
           {`try{if(localStorage.getItem("abonem-colorblind")==="1")document.documentElement.classList.add("colorblind")}catch(e){}try{var n=document.currentScript&&document.currentScript.nonce;if(n){var c=Document.prototype.createElement;Document.prototype.createElement=function(t,o){var el=c.call(this,t,o);if(String(t).toLowerCase()==="style")el.nonce=n;return el}}}catch(e){}`}
         </Script>
         {/* Tarayıcı kurulum isteğini sayfa hazır olmadan gönderir; kaçmasın. */}
