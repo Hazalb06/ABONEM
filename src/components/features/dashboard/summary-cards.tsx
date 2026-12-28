@@ -48,10 +48,13 @@ export function SummaryCards({
         </Card>
         <Card>
           <CardHeader>
-            <CardDescription>{t("Yıllık projeksiyon")}</CardDescription>
+            <CardDescription>{t("Yıllık tutar")}</CardDescription>
             <CardTitle className="text-xl tabular-nums">
               <MoneyText amountMinor={yearly.totalMinor} />
             </CardTitle>
+            <p className="text-muted-foreground text-xs text-pretty">
+              {t("Aboneliklerin böyle devam ederse")}
+            </p>
           </CardHeader>
         </Card>
         <Card>
