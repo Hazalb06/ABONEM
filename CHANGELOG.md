@@ -2,6 +2,13 @@
 
 Her faz bitince buraya bir kayıt eklenir. En yeni kayıt en üstte.
 
+## [Yol haritası] 24 faza genişletme (28.12.2026)
+
+- Yol haritası 20 fazdan 24 faza çıktı
+- Eski Faz 20 (Canlı Yayın) Faz 24 oldu; eski `faz-20-canli-yayin` dalındaki commit Faz 24'te alınacak
+- Yeni Faz 20 ücretsiz sürümü genişletir; Faz 21 her düzenli ödemeyi, Faz 22 kart takibini, Faz 23 bekçi kedi, rozet ve daveti kapsar
+- Ana ekran widget'ı, telefon uygulaması ve ülkeye göre fiyatlar kapsam dışında kaldı
+
 ## [Faz 19] Test ve production hazırlığı (27.12.2026)
 
 - 160 hazır servise servise özel iptal adımı eklendi; doğrulanamayan iptal adresleri boş bırakıldı

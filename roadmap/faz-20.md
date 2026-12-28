@@ -1,59 +1,57 @@
-# Faz 20: Canlı Yayın (Sunucu, Alan Adı, SSL)
+# Faz 20: Ücretsiz Sürümü Genişletme
 
 | Aşama | Ön koşul | Tahmini süre | Git dalı | Sonraki |
 |---|---|---|---|---|
-| F | [Faz 19](faz-19.md) tamamlanmış ve commit'lenmiş olmalı | 1 gün | `faz-20-canli-yayin` | Teslim 🎉 |
+| D | [Faz 19](faz-19.md) tamamlanmış ve commit'lenmiş olmalı | 1–2 gün | `faz-20-ucretsiz-genisletme` | [Faz 21](faz-21.md) |
 
 > ⚠️ Bu faz yapay zekâ asistanında **yeni ve ayrı bir sohbette** çalıştırılır. Sohbete yalnızca bu dosya, `.cursor/rules/` ve gerekirse `docs/TEKNOLOJILER.md` verilir. Önceki fazların sohbetleri taşınmaz (token dostu).
 
 ## 🎯 Amaç
-Abonem'i Vercel'e yükleyip alan adına bağlamak, SSL'in aktif olduğunu ve tüm fonksiyonların canlıda çalıştığını doğrulamak; teslim dosyalarını tamamlamak.
+Ücretsiz plandaki 5 abonelik sınırını kaldırmak; bütçe uyarısı, dışa aktarma ve ortak aboneliği herkese açmak; aylık sade raporu ve ayda bir yapay zekâ rapor yorumunu ücretsiz yapmak. Yapay zekâ önerileri, asistan ve senaryo Premium kalır.
 
 ## 🚫 Kapsam dışı
-—
+Ana ekran widget'ı, telefon uygulaması, ülkeye göre fiyatlar. Her düzenli ödeme (Faz 21), kart takibi (Faz 22), bekçi kedi / rozet / davet (Faz 23), canlı yayın (Faz 24).
+
+## 📌 Yeni faz kuralları
+- Önce mevcut koda bak; var olanı baştan yazma, genişlet.
+- Yalnızca ekleme yapan migration kullan. `migrate reset` ve `db push` yasak.
+- Kullanıcı yalnızca kendi verisine erişsin. Para kuruş cinsinden tamsayı.
+- Yeni metinler 9 çeviri dosyasına da eklensin. 360 px mobil, gündüz ve gece teması kontrol edilsin.
+- Yeni hesaplara test yazılsın; lint, typecheck, test ve build geçsin.
 
 ## ✅ Yapılacaklar (TODO)
 
 - [ ] `docs/YAPILACAKLAR.md` içindeki "Faz 20" maddelerini de yap ve orada işaretle
 
-### Yayın
-- [ ] Vercel'de GitHub reposunu içe aktar; production dalı `main`
-- [ ] Production ortam değişkenlerini Vercel paneline gir (DATABASE_URL, BETTER_AUTH_SECRET, BETTER_AUTH_URL, Google, Resend, Upstash, iyzico sandbox, AI Gateway, CRON_SECRET, VAPID)
-- [ ] Build komutu: `prisma generate && prisma migrate deploy && next build`
-- [ ] `vercel.json` cron'ları (kur, hatırlatma) aktif
-- [ ] `dev` → `main` birleştirme (Pull Request ile) → otomatik yayın
-
-### Alan adı ve SSL
-- [ ] Alan adı bağla (ör. `abonem.com.tr` / `abonem.app` ya da ücretsiz `abonem.vercel.app`); DNS kayıtlarını yap
-- [ ] HTTPS zorunlu, SSL sertifikası aktif (Vercel otomatik), `www` → kök yönlendirmesi
-- [ ] Google OAuth yönlendirme adresine canlı alan adını ekle; `BETTER_AUTH_URL` canlı adres
-- [ ] Resend'de alan adı doğrulaması (SPF/DKIM) veya test göndericisi
-
-### Canlı doğrulama
-- [ ] Canlıda tam tur: kayıt, giriş, abonelik ekle, takvim, check-in, kâr/zarar, Premium (sandbox/demo), YZ önerisi, PWA yükleme, hesap silme
-- [ ] Lighthouse (canlı URL) ve securityheaders.com sonuçlarını `docs/` klasörüne ekle
-- [ ] README künyesine **Canlı Sunucu (Demo) URL** yaz; kapak sayfasıyla birebir eşitle
-- [ ] `CHANGELOG.md` → v1.0.0; GitHub'da `v1.0.0` sürüm etiketi (release)
-- [ ] `docs/IMZA_TAKIP.md` ve teslim belgelerini tamamla
+### Sınır ve özellik izni
+- [ ] 5 abonelik sınırı tamamen kalksın (ekleme, yeniden açma, arayüz kilidi)
+- [ ] Özellik izni özelliğe göre verilsin: `budget_alerts`, `export` ve `shared` herkese açık; `ai_suggestions` Premium
+- [ ] Aylık sade rapor (yalnızca rakamlar) ücretsiz olsun
+- [ ] Ayda bir yapay zekâ rapor yorumu ücretsiz; fazlası Premium
+- [ ] Ücretsiz yorum hakkı sunucuda sayılsın, eşzamanlı isteklerle aşılamasın, hata olursa yanmasın
+- [ ] Asistan ve senaryo Premium kalsın
+- [ ] Premium sayfası ve karşılaştırma tablosu yeni duruma göre düzelsin
 
 ## 🔐 4 İlke Kontrolü
 | İlke | Bu fazdaki zorunluluk | ✓ |
 |---|---|---|
-| **(i) Güvenlik** | SSL aktif, HSTS başlığı canlıda görünüyor; production anahtarları repoda yok (son kontrol: `git log -p | grep -i secret`). | ☐ |
-| **(ii) Performans ve Hız** | Canlı URL'de mobil Lighthouse ≥ 90; Vercel bölgesi Avrupa (fra1) seçildi. | ☐ |
-| **(iii) Kullanıcı Deneyimi (UX)** | Canlıda Türkçe karakterler, saat dilimi (Europe/Istanbul) ve e-postalar doğru. | ☐ |
-| **(iv) Front-End Tasarım Kalitesi** | Canlıda favicon, PWA ikonu, paylaşım önizlemesi (Open Graph görseli) görünüyor. | ☐ |
+| **(i) Güvenlik** | Özellik izni sunucuda `hasFeature()` ile kontrol edilir; ücretsiz yorum hakkı istemciden değil veritabanından sayılır; başka kullanıcının hakkı tüketilemez. | ☐ |
+| **(ii) Performans ve Hız** | Yetki kontrolü mevcut plan sorgusunu kullanır; rapor rakamları her açılışta hesaplanır, yapay zekâ yorumu ayda bir üretilir. | ☐ |
+| **(iii) Kullanıcı Deneyimi (UX)** | Kilitli özellik gizlenmez; ücretsiz kullanıcı sade raporu ve kalan yorum hakkını görür; asistan/senaryo için "Premium ile aç" durur. | ☐ |
+| **(iv) Front-End Tasarım Kalitesi** | Premium karşılaştırma tablosu ve rapor ekranı 360 / 768 / 1280 px ile açık ve koyu temada kontrol edilir. | ☐ |
 
 ## 🧪 Kabul Kriterleri ve Testler
-- [ ] Canlı URL HTTPS ile açılıyor, tarayıcıda kilit simgesi var
-- [ ] Tüm fonksiyonlar canlıda çalışıyor (yukarıdaki tam tur listesi ✅)
-- [ ] Cron işleri Vercel panelinde başarılı çalışmış görünüyor
-- [ ] README'deki demo URL ve GitHub linki kapak sayfasıyla aynı
-- [ ] Uç durumlar: `http://` adresi otomatik `https://` adresine yönleniyor; olmayan bir sayfa özel 404 sayfasını gösteriyor; veritabanı geçici olarak erişilemezse kullanıcı dostu hata sayfası çıkıyor; mobil (360 px) cihazda tüm akış çalışıyor
+- [ ] Ücretsiz hesap 5'ten fazla abonelik ekleyebilir
+- [ ] Ücretsiz hesap bütçe uyarısı, CSV dışa aktarma ve ortak aboneliği kullanabilir
+- [ ] Ücretsiz hesap aylık raporda rakamları görür; asistan ve senaryo kilitli kalır
+- [ ] Ücretsiz hesap ayda bir yapay zekâ rapor yorumu alır; ikinci istek Premium ister
+- [ ] Yapay zekâ hata verirse ücretsiz hak yanmaz; iki eşzamanlı istek hakkı iki kez kullanamaz
+- [ ] Premium sayfasındaki tablo yeni ücretsiz/Premium ayrımını gösterir
+- [ ] Uç durumlar: oturumsuz CSV isteği 401; başka kullanıcının raporu görünmez; ay değişince yeni ücretsiz hak açılır; 360 px'te tablo yatay taşmaz
 
 ## 🤖 Sohbet Başlangıç Promptu
 ```
-Abonem projesinin Faz 20'ini yapıyoruz. Ekteki roadmap/faz-20.md dosyası bu fazın tek kaynağıdır.
+Abonem projesinin Faz 20'sini yapıyoruz. Ekteki roadmap/faz-20.md dosyası bu fazın tek kaynağıdır.
 .cursor/rules/ altındaki kurallara (özellikle 4 ilke: güvenlik, performans, UX, tasarım) uy.
 Yalnızca bu fazın TODO maddelerini sırayla uygula; kapsam dışına çıkma.
 Her bölümden sonra çalıştırılacak komutları ve kontrol adımlarını yaz.
@@ -62,7 +60,7 @@ Sonunda kabul kriterlerini tek tek doğrula ve bir commit mesajı öner.
 
 ## 🏁 Faz Sonu
 - [ ] Tüm TODO ve kabul kriterleri işaretlendi
-- [ ] `npm run lint && npm run typecheck && npm run build` hatasız
+- [ ] `npm run lint && npm run typecheck && npm test && npm run build` hatasız
 - [ ] `CHANGELOG.md` güncellendi ve `docs/IMZA_TAKIP.md` faz kaydı dolduruldu
-- [ ] Commit + push: `git commit -m "feat(faz-20): canlı yayın (sunucu, alan adı, ssl)"` → `dev` dalına Pull Request ile birleştir
-- [ ] **Çıktı:** Canlıda çalışan Abonem v1.0.0.
+- [ ] Commit + push: `git commit -m "feat(faz-20): ücretsiz sürümü genişletme"` → `dev` dalına Pull Request (birleştirilmez)
+- [ ] **Çıktı:** Sınırsız ücretsiz abonelik, açık bütçe/dışa aktarma/ortak kullanım, aylık sade rapor ve ayda bir ücretsiz YZ yorumu.

@@ -74,7 +74,7 @@ Kritik akış süresi (kayıt → silme) 90 sn sınırının altında kaldı. An
 - Gerçek telefonda uçak modu ve ana ekrana ekleme
 - Lighthouse (bu fazda yeniden ölçülmedi)
 - Canlı Gemini, iyzico veya e-posta (testlerde sahte/boş anahtar kullanıldı)
-- Vercel üzerinde production yayını (Faz 20)
+- Vercel üzerinde production yayını (Faz 24)
 - Kalan 420 doğrulanamayan katalog fiyatı (resmî sayfada net fiyat görülmedi, boş bırakıldı)
 
 ## Fiyat

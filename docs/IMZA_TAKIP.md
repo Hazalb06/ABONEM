@@ -10,7 +10,7 @@
 | 03 | Veritabanı Şeması | 22.12.2026 | Faz 03 ayrı sohbet | `885db2e` | lint, typecheck, test, build, migrate ve seed geçti | ☐ |
 | 04 | Kimlik Doğrulama ve Hesap | 22.12.2026 | Faz 04 ayrı sohbet | `cf841ed` | lint, typecheck, test ve build geçti; e-posta/şifre kabul testleri geçti; şifre sıfırlama e-postası denendi; Google anahtarı eklendi | ☐ |
 | 05 | Abonelik Ekleme, Düzenleme, Silme ve Hazır Şablonlar | 22.12.2026 | Faz 05 ayrı sohbet | `ab2f534` | lint, typecheck, test, build ve kabul testleri geçti | ☐ |
-| 06 | Kategori ve Döviz Desteği | 22.12.2026 | Faz 06 ayrı sohbet | `558a48c` | lint, typecheck, test, build ve kabul testleri geçti; CRON_SECRET eklendi; zamanlanmış çalışma Faz 20 yayınıyla başlar | ☐ |
+| 06 | Kategori ve Döviz Desteği | 22.12.2026 | Faz 06 ayrı sohbet | `558a48c` | lint, typecheck, test, build ve kabul testleri geçti; CRON_SECRET eklendi; zamanlanmış çalışma Faz 24 yayınıyla başlar | ☐ |
 | 07 | Ana Panel (Dashboard) | 22.12.2026 | Faz 07 ayrı sohbet | `3eeeb89` | lint, typecheck, test, build, kabul testleri ve mobil Lighthouse Performance 100 geçti | ☐ |
 | 08 | Grafikler ve Harcama Geçmişi | 22.12.2026 | Faz 08 ayrı sohbet | `797ebca` | lint, typecheck, test, build ve kabul testleri geçti | ☐ |
 | 09 | Yenileme Takvimi ve Hatırlatmalar | 22.12.2026 | Faz 09 ayrı sohbet | `adb54e7` | lint, typecheck, test, build geçti; cron kopya/tarih/kapatma doğrulandı; RESEND_API_KEY eklendi, Google Takvim denemesi yapıldı | ☐ |
@@ -24,4 +24,8 @@
 | 17 | PWA, Mobil Uyum ve Erişilebilirlik | 26.12.2026 | Faz 17 ayrı sohbet | `1f07d68` · [PR #10](https://github.com/Hazalb06/ABONEM/pull/10) | lint, typecheck, 284 test ve build geçti; çevrimdışı şerit ve panel önbelleği tarayıcıda denendi; Android kurulum, gerçek telefon push ve Lighthouse panel/abonelikler/analiz skoru bekliyor | ☐ |
 | 18 | Güvenlik ve Performans Sertleştirme | 27.12.2026 | Faz 18 ayrı sohbet | `aabcdee` · [PR #11](https://github.com/Hazalb06/ABONEM/pull/11) | lint, typecheck, 293 test ve build geçti; başlıklar, 6. giriş 429, check-in yük testi, 404, süresi dolmuş oturum, 10.000 karakter, cron 401 ve Lighthouse kabul skorları doğrulandı; ana sayfa CLS 0,126 ve INP ölçülemedi | ☐ |
 | 19 | Test ve Production Hazırlığı | 27.12.2026 | Faz 19 ayrı sohbet | [PR #12](https://github.com/Hazalb06/ABONEM/pull/12) · `dev`'e birleştirildi, CI yeşil | lint, typecheck, 310 test, 7 E2E ve build geçti; uç durumlar `docs/TEST_RAPORU.md` içinde; production Neon henüz açılmadı | ☐ |
-| 20 | Canlı Yayın (Sunucu, Alan Adı, SSL) | | | | ☐ | ☐ |
+| 20 | Ücretsiz Sürümü Genişletme | | | | ☐ | ☐ |
+| 21 | Her Düzenli Ödeme | | | | ☐ | ☐ |
+| 22 | Kart Takibi ve Hesaplar | | | | ☐ | ☐ |
+| 23 | Bekçi Kedi, Rozetler ve Davet | | | | ☐ | ☐ |
+| 24 | Canlı Yayın (Sunucu, Alan Adı, SSL) | | | | ☐ | ☐ |
