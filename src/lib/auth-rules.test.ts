@@ -55,6 +55,8 @@ describe("safeNextPath", () => {
     expect(safeNextPath("/abonelikler")).toBe("/abonelikler");
     expect(safeNextPath("https://evil.example")).toBe("/panel");
     expect(safeNextPath("//evil.example")).toBe("/panel");
+    expect(safeNextPath("/\\evil.example")).toBe("/panel");
+    expect(safeNextPath("/\t/evil.example")).toBe("/panel");
     expect(safeNextPath(null)).toBe("/panel");
   });
 });

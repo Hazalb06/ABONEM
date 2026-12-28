@@ -23,6 +23,8 @@ import {
 } from "@/server/iyzico";
 import { buyerFromUser } from "@/server/premium-billing";
 import { requireUser } from "@/server/session";
+import { RATE_LIMIT_MESSAGE } from "@/lib/rate-limit";
+import { consumeRateLimit } from "@/server/rate-limit";
 
 export type PremiumActionState = {
   error?: string;
@@ -90,6 +92,10 @@ export async function startPremiumCheckout(
 
   if (!hasIyzicoKeys()) {
     return { error: "Ödeme şu an açılamıyor. Daha sonra tekrar dene." };
+  }
+
+  if (!(await consumeRateLimit(`checkout:${user.id}`, 5, 60_000))) {
+    return { error: RATE_LIMIT_MESSAGE };
   }
 
   const plan = await getUserPlan(user.id);

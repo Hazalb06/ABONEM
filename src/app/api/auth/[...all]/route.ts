@@ -1,9 +1,7 @@
-import { createHash } from "node:crypto";
-
 import { toNextJsHandler } from "better-auth/next-js";
 import { NextResponse } from "next/server";
 
-import { jsonBodyTooLarge } from "@/lib/request-body";
+import { jsonBodyTooLarge, MAX_JSON_BODY_BYTES } from "@/lib/request-body";
 import {
   accountKeyFromBody,
   authRateLimitRule,
@@ -26,11 +24,6 @@ function tooMany() {
   );
 }
 
-/** Upstash'te e-posta açık durmasın diye anahtar özetlenir. */
-function hashKey(value: string): string {
-  return createHash("sha256").update(value).digest("hex").slice(0, 32);
-}
-
 export async function POST(request: Request) {
   const pathname = new URL(request.url).pathname;
   const rule = authRateLimitRule(pathname);
@@ -41,16 +34,30 @@ export async function POST(request: Request) {
     }
 
     const ip = clientIpFromHeaders(request.headers);
-    const body: unknown = await request
+    // Form gövdesi hesap başına sınırı atlatabilirdi; uygulama yalnızca JSON gönderir.
+    const contentType = request.headers.get("content-type")?.toLowerCase();
+    if (contentType && !contentType.startsWith("application/json")) {
+      return NextResponse.json({ error: "İstek geçersiz." }, { status: 415 });
+    }
+    const raw = await request
       .clone()
-      .json()
-      .catch(() => null);
+      .text()
+      .catch(() => "");
+    if (raw.length > MAX_JSON_BODY_BYTES) {
+      return NextResponse.json({ error: "İstek geçersiz." }, { status: 400 });
+    }
+    let body: unknown = null;
+    try {
+      body = JSON.parse(raw);
+    } catch {
+      body = null;
+    }
     const account = accountKeyFromBody(body);
 
     if (
       account &&
       !(await consumeRateLimit(
-        `${rule.name}:${hashKey(`${ip}:${account}`)}`,
+        `${rule.name}:${ip}:${account}`,
         rule.account.max,
         rule.account.windowMs,
       ))

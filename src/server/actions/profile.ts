@@ -16,6 +16,8 @@ import { getUserSettings } from "@/server/queries/settings";
 import { getSession, requireUser } from "@/server/session";
 import { syncBudgetNotification } from "@/server/budget-alerts";
 import { awardBadge } from "@/server/badges";
+import { RATE_LIMIT_MESSAGE } from "@/lib/rate-limit";
+import { consumeRateLimit } from "@/server/rate-limit";
 
 const profileSchema = z.object({
   name: z
@@ -217,6 +219,12 @@ export async function deleteAccount(
   }
 
   if (hasPassword) {
+    if (password.length > 128) {
+      return { error: "Şifre hatalı." };
+    }
+    if (!(await consumeRateLimit(`delete-account:${user.id}`, 5, 60_000))) {
+      return { error: RATE_LIMIT_MESSAGE };
+    }
     try {
       await auth.api.verifyPassword({
         body: { password },
