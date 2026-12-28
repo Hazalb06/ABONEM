@@ -16,6 +16,11 @@ import {
   type PriceHistoryEntry,
 } from "@/lib/history";
 import { addUtcDays } from "@/lib/reminders";
+import {
+  currentPaymentMonthKey,
+  isInstallmentFinished,
+  resolveMonthAmount,
+} from "@/lib/payment";
 import { subscriptionCategory } from "@/lib/subscription";
 import { prisma } from "@/server/db";
 import { getUserFxRates } from "@/server/queries/fx";
@@ -44,6 +49,10 @@ const analysisSelect = {
     },
   },
   category: { select: { slug: true, name: true } },
+  amountKind: true,
+  installmentCount: true,
+  installmentPaid: true,
+  monthlyAmounts: { select: { monthKey: true, amountMinor: true } },
   priceHistory: {
     orderBy: { changedAt: "asc" as const },
     select: {
@@ -93,13 +102,23 @@ export const getAnalysisData = cache(
     const countedById = new Map<string, { full: number; counted: number }>();
     const subscriptions: HistorySubscription[] = rows.map((row) => {
       const category = subscriptionCategory(row);
-      const counted = countedSubscriptionPrice({
+      const resolved = resolveMonthAmount({
+        amountKind: row.amountKind,
         priceMinor: row.priceMinor,
+        monthlyAmounts: row.monthlyAmounts,
+        monthKey: currentPaymentMonthKey(),
+      });
+      const counted = countedSubscriptionPrice({
+        priceMinor: resolved.amountMinor,
         isShared: row.isShared,
         memberShareMinors: row.sharedMembers.map((member) => member.shareMinor),
         countOwnShareOnly,
       });
-      countedById.set(row.id, { full: row.priceMinor, counted });
+      countedById.set(row.id, { full: resolved.amountMinor, counted });
+      const finished = isInstallmentFinished({
+        installmentCount: row.installmentCount,
+        installmentPaid: row.installmentPaid,
+      });
       return {
         id: row.id,
         priceMinor: counted,
@@ -108,10 +127,13 @@ export const getAnalysisData = cache(
         startDate: row.startDate,
         status: row.status,
         endedAt: endedAt(row),
-        autoRenew: row.autoRenew,
+        autoRenew: finished ? false : row.autoRenew,
         trialEndsAt: row.trialEndsAt,
         categorySlug: categorySlugOf(category.slug),
         categoryName: categoryNameOf(category.slug, category.name),
+        amountKind: row.amountKind,
+        monthlyAmounts: row.monthlyAmounts,
+        installmentFinished: finished,
       };
     });
 

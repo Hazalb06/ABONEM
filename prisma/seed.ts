@@ -24,6 +24,8 @@ type ServiceSeed = {
   /** Boşsa genel adımlar yazılır. */
   cancelSteps?: string;
   brandColor: string;
+  amountKind?: "FIXED" | "VARIABLE";
+  isMandatory?: boolean;
 };
 
 const categories = [
@@ -42,10 +44,16 @@ const categories = [
   { slug: "iletisim", name: "İnternet ve Telefon", icon: "wifi" },
   { slug: "sosyal", name: "Sosyal ve İletişim", icon: "messages-square" },
   { slug: "ulasim", name: "Ulaşım ve Seyahat", icon: "car" },
+  { slug: "ev", name: "Ev", icon: "house" },
+  { slug: "arac", name: "Araç", icon: "car-front" },
+  { slug: "sigorta", name: "Sigorta ve Finans", icon: "shield" },
+  { slug: "evcil", name: "Evcil Hayvan", icon: "paw-print" },
+  { slug: "uyelik", name: "Üyelik ve Bağış", icon: "heart-handshake" },
+  { slug: "is", name: "İş ve Site", icon: "briefcase" },
   { slug: "diger", name: "Diğer", icon: "shapes" },
 ] as const;
 
-const services: ServiceSeed[] = serviceFile;
+const services = serviceFile as ServiceSeed[];
 
 function defaultCancelSteps(name: string): string {
   return `${name} üyeliğinin hesap veya üyelik ayarlarından iptal et. Yerinde açılan üyeliklerde işletmeye başvur. App Store ya da Google Play üzerinden aldıysan mağazanın Abonelikler bölümünden iptal et.`;
@@ -93,6 +101,8 @@ async function main() {
         cancelUrl: service.cancelUrl ?? service.website ?? null,
         cancelSteps: service.cancelSteps ?? defaultCancelSteps(service.name),
         brandColor: service.brandColor,
+        amountKind: service.amountKind ?? "FIXED",
+        isMandatory: service.isMandatory ?? false,
       },
       create: {
         slug: service.slug,
@@ -102,6 +112,8 @@ async function main() {
         cancelUrl: service.cancelUrl ?? service.website ?? null,
         cancelSteps: service.cancelSteps ?? defaultCancelSteps(service.name),
         brandColor: service.brandColor,
+        amountKind: service.amountKind ?? "FIXED",
+        isMandatory: service.isMandatory ?? false,
       },
     });
 

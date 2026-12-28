@@ -138,6 +138,30 @@ describe("monthlySpendHistory", () => {
     expect(spend.totalMinor).toBe(10000);
   });
 
+  it("değişen tutarda geçmiş ayın kaydı bozulmaz", () => {
+    const subscription = sub({
+      id: "fatura",
+      priceMinor: 12000,
+      billingCycle: "MONTHLY",
+      startDate: parseIsoDateUtc("2026-10-05")!,
+      amountKind: "VARIABLE",
+      monthlyAmounts: [
+        { monthKey: "2026-10", amountMinor: 8000 },
+        { monthKey: "2026-11", amountMinor: 9500 },
+      ],
+    });
+
+    expect(priceAtDate(subscription, [], parseIsoDateUtc("2026-10-05")!)).toBe(
+      8000,
+    );
+    expect(priceAtDate(subscription, [], parseIsoDateUtc("2026-11-05")!)).toBe(
+      9500,
+    );
+    expect(priceAtDate(subscription, [], parseIsoDateUtc("2026-12-05")!)).toBe(
+      9500,
+    );
+  });
+
   it("iptal tarihinden sonraki ödemeleri saymaz", () => {
     const series = monthlySpendHistory(
       [

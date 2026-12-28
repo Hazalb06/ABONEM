@@ -85,6 +85,11 @@ enum AiReportCommentStatus {
   USED
 }
 
+enum AmountKind {
+  FIXED
+  VARIABLE
+}
+
 enum CheckoutStatus {
   PENDING
   SUCCESS
@@ -110,6 +115,8 @@ model Service {
   cancelUrl     String?
   cancelSteps   String?
   brandColor    String
+  amountKind    AmountKind     @default(FIXED)
+  isMandatory   Boolean        @default(false)
   plans         ServicePlan[]
   subscriptions Subscription[]
 
@@ -154,11 +161,16 @@ model Subscription {
   notes           String?
   isShared        Boolean            @default(false)
   shareMode       ShareMode          @default(EQUAL)
+  amountKind      AmountKind         @default(FIXED)
+  isMandatory     Boolean            @default(false)
+  installmentCount Int?
+  installmentPaid  Int               @default(0)
   createdAt       DateTime           @default(now())
   updatedAt       DateTime           @updatedAt
   usageLogs       UsageLog[]
   usageEstimate   UsageEstimate?
   priceHistory    PriceHistory[]
+  monthlyAmounts  MonthlyAmount[]
   sharedMembers   SharedMember[]
 
   @@index([userId, status])
@@ -183,6 +195,19 @@ model UsageEstimate {
   subscription   Subscription   @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
   frequency      UsageFrequency
   importance     Int
+}
+
+model MonthlyAmount {
+  id             String       @id @default(cuid())
+  subscriptionId String
+  subscription   Subscription @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+  monthKey       String
+  amountMinor    Int
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  @@unique([subscriptionId, monthKey])
+  @@index([subscriptionId])
 }
 
 model PriceHistory {

@@ -2,6 +2,16 @@
 
 Her faz bitince buraya bir kayıt eklenir. En yeni kayıt en üstte.
 
+## [Faz 21] Her düzenli ödeme (28.12.2026)
+
+- Kira, fatura, taksit ve diğer düzenli ödemeler için yeni kategoriler ve hazır seçenekler eklendi
+- Listede zaten olan servisler ikinci kez eklenmedi; doğrulanamayan fiyatlar boş kaldı
+- Listede olmayan ödeme kendi adıyla kaydedilir
+- Her ay değişen tutar ayrı aylık kayıtta tutulur; geçmiş ayların tutarı değişmez
+- Bu ayın tutarı girilmediyse son tutar tahmini diye gösterilir
+- Taksitte 3/12 gibi ilerleme görünür; son taksitten sonra ödeme toplam, takvim, bütçe ve hatırlatmadan çıkar
+- Kira ve fatura gibi zorunlu ödemeler kâr/zarar, kullanım sorusu ve iptal önerisinin dışında kalır
+
 ## [Yol haritası] 24 faza genişletme (28.12.2026)
 
 - Yol haritası 20 fazdan 24 faza çıktı

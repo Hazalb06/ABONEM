@@ -14,6 +14,11 @@ const listSelect = {
   status: true,
   trialEndsAt: true,
   categoryId: true,
+  amountKind: true,
+  isMandatory: true,
+  installmentCount: true,
+  installmentPaid: true,
+  monthlyAmounts: { select: { monthKey: true, amountMinor: true } },
   service: {
     select: {
       name: true,
@@ -69,6 +74,14 @@ export async function getOwnedSubscriptionDetail(userId: string, id: string) {
       autoRenew: true,
       paymentLabel: true,
       notes: true,
+      amountKind: true,
+      isMandatory: true,
+      installmentCount: true,
+      installmentPaid: true,
+      monthlyAmounts: {
+        orderBy: { monthKey: "desc" },
+        select: { monthKey: true, amountMinor: true },
+      },
       isShared: true,
       shareMode: true,
       sharedMembers: {

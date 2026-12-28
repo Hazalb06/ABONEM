@@ -7,6 +7,7 @@ import { formatMoney } from "@/lib/format";
 import type { CalendarSubscription } from "@/lib/calendar";
 import { utcDay } from "@/lib/reminders";
 import { turkish, type Translator } from "@/lib/i18n/translate";
+import { remainingInstallmentPayments } from "@/lib/payment";
 
 /** Tüm gün süren ödeme gününden 15 saat önce: bir gün önce saat 09.00. */
 const REMINDER_TRIGGER = "-PT15H";
@@ -94,7 +95,19 @@ export function buildRenewalCalendar(options: {
       continue;
     }
 
+    const remaining = remainingInstallmentPayments({
+      installmentCount: item.installmentCount ?? null,
+      installmentPaid: item.installmentPaid ?? 0,
+    });
+    if (remaining === 0) {
+      continue;
+    }
+
     const start = utcDay(item.nextRenewalDate);
+    const rule = rruleFor(
+      item.billingCycle,
+      renewalAnchorDay(item.startDate, item.nextRenewalDate),
+    );
     const summary = escapeIcsText(t("{ad} yenileme", { ad: t(item.name) }));
     const description = escapeIcsText(
       `${item.name} ${formatMoney(item.priceMinor, item.currency, t.locale)}`,
@@ -106,10 +119,7 @@ export function buildRenewalCalendar(options: {
       `DTSTAMP:${stamp}`,
       `DTSTART;VALUE=DATE:${icsDate(start)}`,
       `DTEND;VALUE=DATE:${icsDate(new Date(start.getTime() + 86_400_000))}`,
-      `RRULE:${rruleFor(
-        item.billingCycle,
-        renewalAnchorDay(item.startDate, item.nextRenewalDate),
-      )}`,
+      `RRULE:${remaining === null ? rule : `${rule};COUNT=${remaining}`}`,
       `SUMMARY:${summary}`,
       `DESCRIPTION:${description}`,
       "BEGIN:VALARM",

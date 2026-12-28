@@ -12,6 +12,12 @@ import {
   type MoneyTotal,
 } from "@/lib/calc";
 import { categoryNameOf, categorySlugOf } from "@/lib/category-chart";
+import {
+  monthKeyFromUtc,
+  resolveMonthAmount,
+  type AmountKindValue,
+  type MonthlyAmountRow,
+} from "@/lib/payment";
 
 export const HISTORY_MONTHS = 12;
 export const PROJECTION_MONTHS = 12;
@@ -32,6 +38,9 @@ export type HistorySubscription = {
   trialEndsAt?: Date | null;
   categorySlug?: string;
   categoryName?: string;
+  amountKind?: AmountKindValue;
+  monthlyAmounts?: MonthlyAmountRow[];
+  installmentFinished?: boolean;
 };
 
 export type PriceHistoryEntry = {
@@ -145,6 +154,15 @@ export function priceAtDate(
   priceHistory: PriceHistoryEntry[],
   date: Date,
 ): number {
+  if (subscription.amountKind === "VARIABLE") {
+    return resolveMonthAmount({
+      amountKind: "VARIABLE",
+      priceMinor: subscription.priceMinor,
+      monthlyAmounts: subscription.monthlyAmounts ?? [],
+      monthKey: monthKeyFromUtc(date),
+    }).amountMinor;
+  }
+
   const rows = priceHistory
     .filter((entry) => entry.subscriptionId === subscription.id)
     .sort(
@@ -195,6 +213,9 @@ function isActiveOn(subscription: HistorySubscription, date: Date): boolean {
     return false;
   }
   if (subscription.endedAt && utcDay(date) > utcDay(subscription.endedAt)) {
+    return false;
+  }
+  if (subscription.installmentFinished) {
     return false;
   }
   return true;
@@ -375,7 +396,9 @@ export function hasPastSpendHistory(
 function spendingCalcItems(subs: HistorySubscription[]): CalcSubscription[] {
   // Panel toplamıyla aynı kural: ücretsiz deneme harcama sayılmaz.
   return subs
-    .filter((item) => item.status === "ACTIVE")
+    .filter(
+      (item) => item.status === "ACTIVE" && item.installmentFinished !== true,
+    )
     .map((item) => ({
       priceMinor: item.priceMinor,
       currency: item.currency,

@@ -27,6 +27,11 @@ export type SubscriptionDetailsValue = {
   trialEndsAt: string;
   priceInput: string;
   planName: string;
+  amountKind: "FIXED" | "VARIABLE";
+  isMandatory: boolean;
+  installmentEnabled: boolean;
+  installmentCount: string;
+  installmentCurrent: string;
 };
 
 type SubscriptionFieldsProps = {
@@ -236,6 +241,67 @@ export function SubscriptionFields({
             value={value.trialEndsAt}
             onChange={(event) => patch({ trialEndsAt: event.target.value })}
           />
+        </div>
+      ) : null}
+
+      <label className="flex min-h-11 items-center gap-3 text-sm">
+        <input
+          type="checkbox"
+          checked={value.amountKind === "VARIABLE"}
+          onChange={(event) =>
+            patch({ amountKind: event.target.checked ? "VARIABLE" : "FIXED" })
+          }
+          className="accent-primary size-5"
+        />
+        {t("Her ay değişen tutar")}
+      </label>
+
+      <label className="flex min-h-11 items-center gap-3 text-sm">
+        <input
+          type="checkbox"
+          checked={value.isMandatory}
+          onChange={(event) => patch({ isMandatory: event.target.checked })}
+          className="accent-primary size-5"
+        />
+        {t("Zorunlu ödeme (kira, fatura gibi)")}
+      </label>
+
+      <label className="flex min-h-11 items-center gap-3 text-sm">
+        <input
+          type="checkbox"
+          checked={value.installmentEnabled}
+          onChange={(event) =>
+            patch({ installmentEnabled: event.target.checked })
+          }
+          className="accent-primary size-5"
+        />
+        {t("Taksitli ödeme")}
+      </label>
+
+      {value.installmentEnabled ? (
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div className="flex flex-col gap-2">
+            <Label htmlFor="taksit-sayisi">{t("Taksit sayısı")}</Label>
+            <Input
+              id="taksit-sayisi"
+              inputMode="numeric"
+              value={value.installmentCount}
+              onChange={(event) =>
+                patch({ installmentCount: event.target.value })
+              }
+            />
+          </div>
+          <div className="flex flex-col gap-2">
+            <Label htmlFor="taksit-sira">{t("Kaçıncı taksit")}</Label>
+            <Input
+              id="taksit-sira"
+              inputMode="numeric"
+              value={value.installmentCurrent}
+              onChange={(event) =>
+                patch({ installmentCurrent: event.target.value })
+              }
+            />
+          </div>
         </div>
       ) : null}
     </div>

@@ -20,6 +20,12 @@ import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { SubscriptionListItem } from "@/server/queries/subscription";
 import { planLabel } from "@/lib/i18n/translate";
+import {
+  currentPaymentMonthKey,
+  installmentProgressLabel,
+  isInstallmentFinished,
+  resolveMonthAmount,
+} from "@/lib/payment";
 import { useT } from "@/components/i18n-provider";
 
 function displayName(item: SubscriptionListItem): string {
@@ -46,11 +52,25 @@ export function SubscriptionList({
         const name = displayName(item);
         const cancelled = item.status === "CANCELLED";
         const category = subscriptionCategory(item);
-        const baseMinor = toBase(item.priceMinor, item.currency, rates);
+        const resolved = resolveMonthAmount({
+          amountKind: item.amountKind,
+          priceMinor: item.priceMinor,
+          monthlyAmounts: item.monthlyAmounts,
+          monthKey: currentPaymentMonthKey(),
+        });
+        const installmentLabel = installmentProgressLabel({
+          installmentCount: item.installmentCount,
+          installmentPaid: item.installmentPaid,
+        });
+        const finished = isInstallmentFinished({
+          installmentCount: item.installmentCount,
+          installmentPaid: item.installmentPaid,
+        });
+        const baseMinor = toBase(resolved.amountMinor, item.currency, rates);
         const snapshot = snapshotFor(usage.snapshots, item.id);
         const monthlyMinor = monthlyCostBaseMinor(
           {
-            priceMinor: item.priceMinor,
+            priceMinor: resolved.amountMinor,
             currency: item.currency,
             billingCycle: item.billingCycle,
             status: item.status as UsageStatus,
@@ -92,6 +112,11 @@ export function SubscriptionList({
                     </div>
                     <p className="text-muted-foreground text-sm">
                       {planLabel(t, item.planName)}
+                      {installmentLabel
+                        ? ` · ${t("Taksit {ilerleme}", { ilerleme: installmentLabel })}`
+                        : ""}
+                      {resolved.estimated ? ` · ${t("Tahmini")}` : ""}
+                      {finished ? ` · ${t("Taksit bitti")}` : ""}
                     </p>
                     <p className="text-muted-foreground text-sm">
                       {t("Sonraki ödeme {zaman}", {
@@ -102,7 +127,7 @@ export function SubscriptionList({
                         ),
                       })}
                     </p>
-                    {snapshot.lastUsedAt ? (
+                    {item.isMandatory ? null : snapshot.lastUsedAt ? (
                       <p className="text-muted-foreground text-sm">
                         {t("Son kullanım {zaman}", {
                           zaman: formatRelative(
@@ -120,7 +145,7 @@ export function SubscriptionList({
                   </div>
                 </div>
                 <MoneyText
-                  amountMinor={item.priceMinor}
+                  amountMinor={resolved.amountMinor}
                   currency={item.currency}
                   baseMinor={baseMinor}
                   className="font-medium sm:shrink-0 sm:justify-end"
@@ -136,16 +161,18 @@ export function SubscriptionList({
               >
                 {t("Düzenle")}
               </Link>
-              <SubscriptionUsagePanel
-                subscriptionId={item.id}
-                status={item.status as UsageStatus}
-                monthlyMinor={monthlyMinor}
-                checkInCount30={snapshot.checkInCount30}
-                fullWindow={snapshot.fullWindow}
-                frequency={snapshot.frequency as UsageFrequencyValue | null}
-                checkedInToday={snapshot.checkedInToday}
-                compact
-              />
+              {item.isMandatory ? null : (
+                <SubscriptionUsagePanel
+                  subscriptionId={item.id}
+                  status={item.status as UsageStatus}
+                  monthlyMinor={monthlyMinor}
+                  checkInCount30={snapshot.checkInCount30}
+                  fullWindow={snapshot.fullWindow}
+                  frequency={snapshot.frequency as UsageFrequencyValue | null}
+                  checkedInToday={snapshot.checkedInToday}
+                  compact
+                />
+              )}
             </article>
           </li>
         );

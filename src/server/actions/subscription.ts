@@ -4,6 +4,9 @@ import { revalidatePath } from "next/cache";
 
 import { computeNextRenewalDate, parseIsoDateUtc } from "@/lib/calc";
 import { shouldRecordPriceHistory } from "@/lib/history";
+import { currentPaymentMonthKey } from "@/lib/payment";
+import { priceMinorSchema } from "@/lib/money";
+import { z } from "zod";
 import {
   firstZodError,
   statusSchema,
@@ -69,12 +72,19 @@ async function resolveCatalogLink(data: SubscriptionWriteInput) {
       name: data.customName ?? "",
       customName: data.customName,
       categoryId: category.id,
+      amountKind: data.amountKind,
+      isMandatory: data.isMandatory,
     };
   }
 
   const service = await prisma.service.findUnique({
     where: { id: data.serviceId },
-    select: { id: true, name: true },
+    select: {
+      id: true,
+      name: true,
+      amountKind: true,
+      isMandatory: true,
+    },
   });
 
   if (!service) {
@@ -86,6 +96,8 @@ async function resolveCatalogLink(data: SubscriptionWriteInput) {
     name: service.name,
     customName: null as string | null,
     categoryId: null as string | null,
+    amountKind: service.amountKind,
+    isMandatory: service.isMandatory,
   };
 }
 
@@ -191,7 +203,9 @@ export async function createSubscription(
       return { duplicate };
     }
 
-    return tx.subscription.create({
+    const installmentCount = parsed.data.installmentCount ?? null;
+    const installmentCurrent = parsed.data.installmentCurrent ?? 1;
+    const createdRow = await tx.subscription.create({
       data: {
         userId: user.id,
         serviceId: catalog.serviceId,
@@ -208,9 +222,27 @@ export async function createSubscription(
         autoRenew: parsed.data.autoRenew,
         paymentLabel: parsed.data.paymentLabel || null,
         notes: parsed.data.notes || null,
+        amountKind: parsed.data.amountKind,
+        isMandatory: parsed.data.isMandatory,
+        installmentCount,
+        installmentPaid: installmentCount
+          ? Math.max(0, installmentCurrent - 1)
+          : 0,
       },
-      select: { id: true },
+      select: { id: true, amountKind: true },
     });
+
+    if (createdRow.amountKind === "VARIABLE") {
+      await tx.monthlyAmount.create({
+        data: {
+          subscriptionId: createdRow.id,
+          monthKey: currentPaymentMonthKey(),
+          amountMinor: parsed.data.priceMinor,
+        },
+      });
+    }
+
+    return createdRow;
   });
 
   if ("duplicate" in created) {
@@ -246,6 +278,7 @@ export async function updateSubscription(
       billingCycle: true,
       status: true,
       customName: true,
+      amountKind: true,
       service: { select: { name: true } },
     },
   });
@@ -297,8 +330,12 @@ export async function updateSubscription(
       }
     }
 
-    // Para birimi değişince eski ve yeni tutar kıyaslanamaz; döngü yine yazılır.
+    const nextAmountKind = parsed.data.amountKind;
+    const variableAmount = nextAmountKind === "VARIABLE";
+
+    // Değişen tutarda geçmiş aylar MonthlyAmount'ta durur; PriceHistory yazılmaz.
     if (
+      !variableAmount &&
       shouldRecordPriceHistory({
         currencyChanged: existing.currency !== parsed.data.currency,
         priceChanged: existing.priceMinor !== parsed.data.priceMinor,
@@ -333,8 +370,32 @@ export async function updateSubscription(
         autoRenew: parsed.data.autoRenew,
         paymentLabel: parsed.data.paymentLabel || null,
         notes: parsed.data.notes || null,
+        amountKind: nextAmountKind,
+        isMandatory: parsed.data.isMandatory,
+        installmentCount: parsed.data.installmentCount ?? null,
+        installmentPaid: parsed.data.installmentCount
+          ? Math.max(0, (parsed.data.installmentCurrent ?? 1) - 1)
+          : 0,
       },
     });
+
+    if (variableAmount) {
+      await tx.monthlyAmount.upsert({
+        where: {
+          subscriptionId_monthKey: {
+            subscriptionId: existing.id,
+            monthKey: currentPaymentMonthKey(),
+          },
+        },
+        update: { amountMinor: parsed.data.priceMinor },
+        create: {
+          subscriptionId: existing.id,
+          monthKey: currentPaymentMonthKey(),
+          amountMinor: parsed.data.priceMinor,
+        },
+      });
+    }
+
     return null;
   });
 
@@ -522,4 +583,58 @@ export async function applyCatalogPrice(
   refreshSubscriptionPages(existing.id);
   await syncBudgetNotification(user.id);
   return { success: "Fiyat güncellendi.", id: existing.id };
+}
+
+const monthlyAmountWriteSchema = z.object({
+  subscriptionId: subscriptionIdSchema,
+  amountMinor: priceMinorSchema,
+});
+
+export async function saveMonthlyAmount(
+  input: unknown,
+): Promise<SubscriptionActionState> {
+  const user = await requireUser();
+  const parsed = monthlyAmountWriteSchema.safeParse(input);
+  if (!parsed.success) {
+    return { error: firstZodError(parsed.error) };
+  }
+
+  const existing = await prisma.subscription.findFirst({
+    where: { id: parsed.data.subscriptionId, userId: user.id },
+    select: { id: true, amountKind: true },
+  });
+
+  if (!existing) {
+    return { error: "Abonelik bulunamadı." };
+  }
+
+  if (existing.amountKind !== "VARIABLE") {
+    return { error: "Bu ödeme için her ay tutar girilmez." };
+  }
+
+  const monthKey = currentPaymentMonthKey();
+  await prisma.$transaction([
+    prisma.monthlyAmount.upsert({
+      where: {
+        subscriptionId_monthKey: {
+          subscriptionId: existing.id,
+          monthKey,
+        },
+      },
+      update: { amountMinor: parsed.data.amountMinor },
+      create: {
+        subscriptionId: existing.id,
+        monthKey,
+        amountMinor: parsed.data.amountMinor,
+      },
+    }),
+    prisma.subscription.updateMany({
+      where: { id: existing.id, userId: user.id },
+      data: { priceMinor: parsed.data.amountMinor },
+    }),
+  ]);
+
+  refreshSubscriptionPages(existing.id);
+  await syncBudgetNotification(user.id);
+  return { success: "Bu ayın tutarı kaydedildi.", id: existing.id };
 }

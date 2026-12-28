@@ -14,6 +14,13 @@ import { SubscriptionUsagePanel } from "@/components/features/usage/subscription
 import { UsageEstimateForm } from "@/components/features/usage/usage-estimate-form";
 import { CatalogPriceNotice } from "@/components/features/subscriptions/catalog-price-notice";
 import { PlanCompareCard } from "@/components/features/subscriptions/plan-compare-card";
+import { MonthlyAmountForm } from "@/components/features/subscriptions/monthly-amount-form";
+import {
+  currentPaymentMonthKey,
+  installmentProgressLabel,
+  isInstallmentFinished,
+  resolveMonthAmount,
+} from "@/lib/payment";
 import { SharedSubscriptionPanel } from "@/components/features/subscriptions/shared-subscription-panel";
 import { PriceHistoryChartLoader } from "@/components/features/subscriptions/price-history-chart-loader";
 import { UsageStrip } from "@/components/features/usage/usage-strip";
@@ -75,6 +82,20 @@ async function SubscriptionDetailContent({
   }
 
   const snapshot = snapshotFor(snapshots, subscription.id);
+  const resolved = resolveMonthAmount({
+    amountKind: subscription.amountKind,
+    priceMinor: subscription.priceMinor,
+    monthlyAmounts: subscription.monthlyAmounts,
+    monthKey: currentPaymentMonthKey(),
+  });
+  const installmentLabel = installmentProgressLabel({
+    installmentCount: subscription.installmentCount,
+    installmentPaid: subscription.installmentPaid,
+  });
+  const installmentFinished = isInstallmentFinished({
+    installmentCount: subscription.installmentCount,
+    installmentPaid: subscription.installmentPaid,
+  });
 
   const name =
     subscription.customName ??
@@ -82,13 +103,13 @@ async function SubscriptionDetailContent({
     subscription.planName;
   const category = subscriptionCategory(subscription);
   const baseMinor = toBase(
-    subscription.priceMinor,
+    resolved.amountMinor,
     subscription.currency,
     rates,
   );
   const monthlyMinor = monthlyCostBaseMinor(
     {
-      priceMinor: subscription.priceMinor,
+      priceMinor: resolved.amountMinor,
       currency: subscription.currency,
       billingCycle: subscription.billingCycle,
       status: subscription.status as UsageStatus,
@@ -163,12 +184,21 @@ async function SubscriptionDetailContent({
             </div>
           </div>
           <MoneyText
-            amountMinor={subscription.priceMinor}
+            amountMinor={resolved.amountMinor}
             currency={subscription.currency}
             baseMinor={baseMinor}
             className="text-lg font-semibold sm:justify-end"
           />
         </div>
+        {resolved.estimated ? (
+          <p className="text-muted-foreground text-sm">{t("Tahmini")}</p>
+        ) : null}
+        {installmentLabel ? (
+          <p className="text-sm">
+            {t("Taksit {ilerleme}", { ilerleme: installmentLabel })}
+            {installmentFinished ? ` · ${t("Taksit bitti")}` : ""}
+          </p>
+        ) : null}
         <dl className="grid gap-3 sm:grid-cols-2">
           <div>
             <dt className="text-muted-foreground text-sm">{t("Başlangıç")}</dt>
@@ -209,15 +239,24 @@ async function SubscriptionDetailContent({
             </div>
           ) : null}
         </dl>
-        <SubscriptionUsagePanel
-          subscriptionId={subscription.id}
-          status={subscription.status as UsageStatus}
-          monthlyMinor={monthlyMinor}
-          checkInCount30={snapshot.checkInCount30}
-          fullWindow={snapshot.fullWindow}
-          frequency={snapshot.frequency as UsageFrequencyValue | null}
-          checkedInToday={snapshot.checkedInToday}
-        />
+        {subscription.isMandatory ? null : (
+          <SubscriptionUsagePanel
+            subscriptionId={subscription.id}
+            status={subscription.status as UsageStatus}
+            monthlyMinor={monthlyMinor}
+            checkInCount30={snapshot.checkInCount30}
+            fullWindow={snapshot.fullWindow}
+            frequency={snapshot.frequency as UsageFrequencyValue | null}
+            checkedInToday={snapshot.checkedInToday}
+          />
+        )}
+        {subscription.amountKind === "VARIABLE" ? (
+          <MonthlyAmountForm
+            subscriptionId={subscription.id}
+            amountMinor={resolved.amountMinor}
+            estimated={resolved.estimated}
+          />
+        ) : null}
         {catalogPlan ? (
           <CatalogPriceNotice
             subscriptionId={subscription.id}
@@ -229,7 +268,7 @@ async function SubscriptionDetailContent({
             )}
           />
         ) : null}
-        {snapshot.lastUsedAt ? (
+        {subscription.isMandatory ? null : snapshot.lastUsedAt ? (
           <p className="text-muted-foreground text-sm">
             {t("Son kullanım {zaman}", {
               zaman: `${formatDate(snapshot.lastUsedAt, t.locale)} (${formatRelative(snapshot.lastUsedAt, undefined, t.locale)})`,
@@ -286,13 +325,16 @@ async function SubscriptionDetailContent({
         />
       </div>
 
-      <UsageEstimateForm
-        subscriptionId={subscription.id}
-        frequency={snapshot.frequency as UsageFrequencyValue | null}
-        importance={snapshot.importance}
-      />
-
-      <UsageStrip days={strip} />
+      {subscription.isMandatory ? null : (
+        <>
+          <UsageEstimateForm
+            subscriptionId={subscription.id}
+            frequency={snapshot.frequency as UsageFrequencyValue | null}
+            importance={snapshot.importance}
+          />
+          <UsageStrip days={strip} />
+        </>
+      )}
 
       {subscription.service?.cancelUrl || subscription.service?.cancelSteps ? (
         <section className="bg-card ring-foreground/10 flex flex-col gap-3 rounded-xl p-4 ring-1">
@@ -417,6 +459,10 @@ async function SubscriptionDetailContent({
               ? toIsoDateUtc(subscription.trialEndsAt)
               : ""
           }
+          amountKind={subscription.amountKind}
+          isMandatory={subscription.isMandatory}
+          installmentCount={subscription.installmentCount}
+          installmentPaid={subscription.installmentPaid}
         />
       </section>
     </div>

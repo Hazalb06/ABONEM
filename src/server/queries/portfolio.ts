@@ -15,6 +15,11 @@ import {
   getCountOwnShareOnly,
 } from "@/server/queries/own-share";
 import { getUsageSnapshots, snapshotFor } from "@/server/queries/usage";
+import {
+  currentPaymentMonthKey,
+  isInstallmentFinished,
+  resolveMonthAmount,
+} from "@/lib/payment";
 
 const portfolioSelect = {
   id: true,
@@ -42,6 +47,11 @@ const portfolioSelect = {
     },
   },
   category: { select: { slug: true, name: true } },
+  amountKind: true,
+  isMandatory: true,
+  installmentCount: true,
+  installmentPaid: true,
+  monthlyAmounts: { select: { monthKey: true, amountMinor: true } },
   priceHistory: {
     orderBy: { changedAt: "asc" as const },
     select: {
@@ -132,13 +142,23 @@ export async function loadPortfolio(userId: string, now: Date = new Date()) {
 
   for (const row of rows) {
     const category = subscriptionCategory(row);
-    const counted = countedSubscriptionPrice({
+    const resolved = resolveMonthAmount({
+      amountKind: row.amountKind,
       priceMinor: row.priceMinor,
+      monthlyAmounts: row.monthlyAmounts,
+      monthKey: currentPaymentMonthKey(),
+    });
+    const counted = countedSubscriptionPrice({
+      priceMinor: resolved.amountMinor,
       isShared: row.isShared,
       memberShareMinors: row.sharedMembers.map((member) => member.shareMinor),
       countOwnShareOnly,
     });
-    countedById.set(row.id, { full: row.priceMinor, counted });
+    countedById.set(row.id, { full: resolved.amountMinor, counted });
+    const finished = isInstallmentFinished({
+      installmentCount: row.installmentCount,
+      installmentPaid: row.installmentPaid,
+    });
     const displayName = row.customName ?? row.service?.name ?? row.planName;
     const snapshot = snapshotFor(snapshots, row.id);
     const usage = resolveMonthlyUsage({
@@ -155,10 +175,13 @@ export async function loadPortfolio(userId: string, now: Date = new Date()) {
       startDate: row.startDate,
       status: row.status,
       endedAt: endedAt(row),
-      autoRenew: row.autoRenew,
+      autoRenew: finished ? false : row.autoRenew,
       trialEndsAt: row.trialEndsAt,
       categorySlug: categorySlugOf(category.slug),
       categoryName: categoryNameOf(category.slug, category.name),
+      amountKind: row.amountKind,
+      monthlyAmounts: row.monthlyAmounts,
+      installmentFinished: finished,
     });
 
     if (row.status === "ACTIVE" || row.status === "TRIAL") {
@@ -180,6 +203,7 @@ export async function loadPortfolio(userId: string, now: Date = new Date()) {
         checkInCount30: snapshot.checkInCount30,
         plans: row.serviceId ? (plansByService.get(row.serviceId) ?? []) : [],
         alreadyShared: row.isShared && row.sharedMembers.length > 0,
+        isMandatory: row.isMandatory,
       });
     }
 

@@ -77,7 +77,7 @@ Hazal'ın kararı (27.12.2026): Önce insanlar uygulamayı kullansın, Premium'a
 
 ## Faz 21: Her düzenli ödeme
 
-- [ ] Her düzenli ödeme: yalnızca uygulama abonelikleri değil, hayattaki bütün düzenli ödemeler eklenebilsin. Her ay değişen tutar ve taksit sayısı da girilebilsin. Uydurma fiyat yazılmaz. Hazır seçenekler (bir kısmı, ör. MACFit, Turkcell ve Superonline, listede zaten var):
+- [x] Her düzenli ödeme: yalnızca uygulama abonelikleri değil, hayattaki bütün düzenli ödemeler eklenebilsin. Her ay değişen tutar ve taksit sayısı da girilebilsin. Uydurma fiyat yazılmaz. Hazır seçenekler (bir kısmı, ör. MACFit, Turkcell ve Superonline, listede zaten var):
   - Ev: kira, aidat, elektrik, su, doğal gaz, internet, ev telefonu, damacana su, temizlik, güvenlik/alarm
   - Telefon ve TV: cep telefonu faturası, ek paket, uydu/kablo TV, telefon taksiti
   - Ulaşım: aylık akbil/öğrenci kartı, HGS/OGS yüklemesi, otopark, servis, araç kiralama, scooter üyeliği
@@ -91,7 +91,7 @@ Hazal'ın kararı (27.12.2026): Önce insanlar uygulamayı kullansın, Premium'a
   - Üyelik ve bağış: dernek, kulüp, taraftar kartı, meslek odası, düzenli bağış
   - İş ve site: alan adı, sunucu, ortak çalışma alanı, muhasebeci
   - Listede yoksa: kendi adıyla ekleme
-- [ ] Son taksitten sonra ödeme beklenmesin; toplam, takvim, bütçe ve hatırlatmalar buna uysun
+- [x] Son taksitten sonra ödeme beklenmesin; toplam, takvim, bütçe ve hatırlatmalar buna uysun
 
 ## Faz 22: Kart takibi ve hesaplar
 

@@ -815,9 +815,11 @@
   {
     "slug": "su-aboneligi",
     "name": "Damacana su",
-    "categorySlug": "yemek",
+    "categorySlug": "ev",
     "brandColor": "#0288D1",
-    "cancelSteps": "Damacana su işletmesine başvur, sözleşmendeki iptal şartına bak. Düzenli teslimatı durdurmak için yazılı talep ilet ve onayını sakla."
+    "cancelSteps": "Damacana su işletmesine başvur, sözleşmendeki iptal şartına bak. Düzenli teslimatı durdurmak için yazılı talep ilet ve onayını sakla.",
+    "isMandatory": true,
+    "amountKind": "VARIABLE"
   },
   {
     "slug": "turkcell",
@@ -826,7 +828,9 @@
     "website": "https://www.turkcell.com.tr",
     "brandColor": "#B38600",
     "cancelSteps": "Turkcell hattını 532'yi arayarak, Turkcell uygulamasında Yardım > Evraklı Talepler > Hat İptali yolundan, e-Devlet'ten veya Turkcell mağazasından iptal edebilirsin. Taahhüt varsa cayma bedeline bak.",
-    "cancelUrl": "https://www.turkcell.com.tr"
+    "cancelUrl": "https://www.turkcell.com.tr",
+    "isMandatory": true,
+    "amountKind": "VARIABLE"
   },
   {
     "slug": "vodafone",
@@ -835,7 +839,9 @@
     "website": "https://www.vodafone.com.tr",
     "brandColor": "#E60000",
     "cancelSteps": "Vodafone hattını müşteri hizmetlerinden, Vodafone mağazasından, e-Devlet'ten, siteden veya TOBi üzerinden iptal edebilirsin. Taahhüt varsa cayma bedeline bak.",
-    "cancelUrl": "https://www.vodafone.com.tr"
+    "cancelUrl": "https://www.vodafone.com.tr",
+    "isMandatory": true,
+    "amountKind": "VARIABLE"
   },
   {
     "slug": "turk-telekom",
@@ -844,7 +850,9 @@
     "website": "https://www.turktelekom.com.tr",
     "brandColor": "#003D7D",
     "cancelSteps": "Türk Telekom internet aboneliğini Online İşlem Merkezi'nden, ofisten, e-Devlet'ten veya 444 1 444'ü arayarak feshedebilirsin. Taahhüt varsa cayma bedeline bak.",
-    "cancelUrl": "https://www.turktelekom.com.tr"
+    "cancelUrl": "https://www.turktelekom.com.tr",
+    "isMandatory": true,
+    "amountKind": "VARIABLE"
   },
   {
     "slug": "superonline",
@@ -862,7 +870,9 @@
     "website": "https://turk.net",
     "brandColor": "#D81E5B",
     "cancelSteps": "TurkNet iptal sayfasından veya müşteri hizmetlerinden abonelik iptal talebi oluştur. Taahhüt varsa sözleşmedeki cayma şartına bak.",
-    "cancelUrl": "https://www.turk.net/iptal"
+    "cancelUrl": "https://www.turk.net/iptal",
+    "isMandatory": true,
+    "amountKind": "VARIABLE"
   },
   {
     "slug": "millenicom",
@@ -871,7 +881,9 @@
     "website": "https://www.milleni.com.tr",
     "brandColor": "#E2571E",
     "cancelSteps": "Millenicom hattını 0850 333 0 333'ü arayarak, Online İşlem Merkezi'nden, e-Devlet'ten veya info@milleni.com.tr adresine yazarak iptal edebilirsin. Taahhütsüz pakette cayma bedeli yoktur.",
-    "cancelUrl": "https://www.milleni.com.tr/eviniz-icin/destek"
+    "cancelUrl": "https://www.milleni.com.tr/eviniz-icin/destek",
+    "isMandatory": true,
+    "amountKind": "VARIABLE"
   },
   {
     "slug": "kablonet",
@@ -880,7 +892,9 @@
     "website": "https://www.turksatkablo.com.tr",
     "brandColor": "#00578A",
     "cancelSteps": "Kablonet aboneliğini Türksat il müdürlüğüne veya iş ortağı noktasına giderek ya da dilekçe ve kimlik fotokopisini faks ile göndererek feshedebilirsin. Çağrı merkezi 0850 804 4444. Taahhüt varsa cayma bedeline bak.",
-    "cancelUrl": "https://www.turksatkablo.com.tr/Fesih-islemleri"
+    "cancelUrl": "https://www.turksatkablo.com.tr/Fesih-islemleri",
+    "isMandatory": true,
+    "amountKind": "VARIABLE"
   },
   {
     "slug": "pttcell",
@@ -889,7 +903,9 @@
     "website": "https://www.pttcell.com.tr",
     "brandColor": "#00838F",
     "cancelSteps": "Pttcell hat iptali için 444 6 788 müşteri hizmetlerini ara. Kimliğinle yazılı fesih talebi de iletebilirsin. Taahhüt varsa cayma bedeline bak.",
-    "cancelUrl": "https://pttcell.com.tr/sikca-sorulan-sorular"
+    "cancelUrl": "https://pttcell.com.tr/sikca-sorulan-sorular",
+    "isMandatory": true,
+    "amountKind": "VARIABLE"
   },
   {
     "slug": "bimcell",
@@ -898,7 +914,9 @@
     "website": "https://www.bimcell.com.tr",
     "brandColor": "#C62828",
     "cancelSteps": "BİMcell hat iptalini BİM mağazaları aracılığıyla yaptırabilirsin. Hat sahibinin kimliğiyle mağazaya git ve fesih formunu doldur.",
-    "cancelUrl": "https://www.bimcell.com.tr/Content/230/sikca-sorulan-sorular.aspx"
+    "cancelUrl": "https://www.bimcell.com.tr/Content/230/sikca-sorulan-sorular.aspx",
+    "isMandatory": true,
+    "amountKind": "VARIABLE"
   },
   {
     "slug": "digiturk",
@@ -1664,5 +1682,527 @@
     "categorySlug": "ulasim",
     "brandColor": "#546E7A",
     "cancelSteps": "Otopark işletmesine başvur, sözleşmendeki iptal şartına bak. Aylık abonelik varsa yazılı iptal talebi ilet ve onayını sakla."
+  },
+  {
+    "slug": "kira",
+    "name": "Kira",
+    "categorySlug": "ev",
+    "brandColor": "#6D4C41",
+    "cancelSteps": "Kira ödemesini aldığın kurum veya işletmeye başvur, sözleşmedeki iptal veya durdurma şartına bak. Yazılı talebi ve onayını sakla.",
+    "amountKind": "FIXED",
+    "isMandatory": true
+  },
+  {
+    "slug": "aidat",
+    "name": "Aidat",
+    "categorySlug": "ev",
+    "brandColor": "#5D4037",
+    "cancelSteps": "Aidat ödemesini aldığın kurum veya işletmeye başvur, sözleşmedeki iptal veya durdurma şartına bak. Yazılı talebi ve onayını sakla.",
+    "amountKind": "VARIABLE",
+    "isMandatory": true
+  },
+  {
+    "slug": "elektrik",
+    "name": "Elektrik",
+    "categorySlug": "ev",
+    "brandColor": "#F9A825",
+    "cancelSteps": "Elektrik ödemesini aldığın kurum veya işletmeye başvur, sözleşmedeki iptal veya durdurma şartına bak. Yazılı talebi ve onayını sakla.",
+    "amountKind": "VARIABLE",
+    "isMandatory": true
+  },
+  {
+    "slug": "su-faturasi",
+    "name": "Su faturası",
+    "categorySlug": "ev",
+    "brandColor": "#0277BD",
+    "cancelSteps": "Su faturası ödemesini aldığın kurum veya işletmeye başvur, sözleşmedeki iptal veya durdurma şartına bak. Yazılı talebi ve onayını sakla.",
+    "amountKind": "VARIABLE",
+    "isMandatory": true
+  },
+  {
+    "slug": "dogal-gaz",
+    "name": "Doğal gaz",
+    "categorySlug": "ev",
+    "brandColor": "#EF6C00",
+    "cancelSteps": "Doğal gaz ödemesini aldığın kurum veya işletmeye başvur, sözleşmedeki iptal veya durdurma şartına bak. Yazılı talebi ve onayını sakla.",
+    "amountKind": "VARIABLE",
+    "isMandatory": true
+  },
+  {
+    "slug": "internet-faturasi",
+    "name": "İnternet faturası",
+    "categorySlug": "iletisim",
+    "brandColor": "#00695C",
+    "cancelSteps": "İnternet faturası ödemesini aldığın kurum veya işletmeye başvur, sözleşmedeki iptal veya durdurma şartına bak. Yazılı talebi ve onayını sakla.",
+    "amountKind": "VARIABLE",
+    "isMandatory": true
+  },
+  {
+    "slug": "ev-telefonu",
+    "name": "Ev telefonu",
+    "categorySlug": "iletisim",
+    "brandColor": "#455A64",
+    "cancelSteps": "Ev telefonu ödemesini aldığın kurum veya işletmeye başvur, sözleşmedeki iptal veya durdurma şartına bak. Yazılı talebi ve onayını sakla.",
+    "amountKind": "VARIABLE",
+    "isMandatory": true
+  },
+  {
+    "slug": "temizlik",
+    "name": "Temizlik",
+    "categorySlug": "ev",
+    "brandColor": "#00838F",
+    "cancelSteps": "Temizlik ödemesini aldığın kurum veya işletmeye başvur, sözleşmedeki iptal veya durdurma şartına bak. Yazılı talebi ve onayını sakla.",
+    "amountKind": "FIXED",
+    "isMandatory": false
+  },
+  {
+    "slug": "guvenlik-alarm",
+    "name": "Güvenlik ve alarm",
+    "categorySlug": "ev",
+    "brandColor": "#37474F",
+    "cancelSteps": "Güvenlik ve alarm ödemesini aldığın kurum veya işletmeye başvur, sözleşmedeki iptal veya durdurma şartına bak. Yazılı talebi ve onayını sakla.",
+    "amountKind": "FIXED",
+    "isMandatory": true
+  },
+  {
+    "slug": "cep-telefonu-faturasi",
+    "name": "Cep telefonu faturası",
+    "categorySlug": "iletisim",
+    "brandColor": "#1565C0",
+    "cancelSteps": "Cep telefonu faturası ödemesini aldığın kurum veya işletmeye başvur, sözleşmedeki iptal veya durdurma şartına bak. Yazılı talebi ve onayını sakla.",
+    "amountKind": "VARIABLE",
+    "isMandatory": true
+  },
+  {
+    "slug": "ek-paket",
+    "name": "Ek paket",
+    "categorySlug": "iletisim",
+    "brandColor": "#283593",
+    "cancelSteps": "Ek paket ödemesini aldığın kurum veya işletmeye başvur, sözleşmedeki iptal veya durdurma şartına bak. Yazılı talebi ve onayını sakla.",
+    "amountKind": "FIXED",
+    "isMandatory": false
+  },
+  {
+    "slug": "telefon-taksiti",
+    "name": "Telefon taksiti",
+    "categorySlug": "iletisim",
+    "brandColor": "#4527A0",
+    "cancelSteps": "Telefon taksiti ödemesini aldığın kurum veya işletmeye başvur, sözleşmedeki iptal veya durdurma şartına bak. Yazılı talebi ve onayını sakla.",
+    "amountKind": "FIXED",
+    "isMandatory": false
+  },
+  {
+    "slug": "hgs-ogs",
+    "name": "HGS ve OGS yüklemesi",
+    "categorySlug": "ulasim",
+    "brandColor": "#2E7D32",
+    "cancelSteps": "HGS ve OGS yüklemesi ödemesini aldığın kurum veya işletmeye başvur, sözleşmedeki iptal veya durdurma şartına bak. Yazılı talebi ve onayını sakla.",
+    "amountKind": "VARIABLE",
+    "isMandatory": false
+  },
+  {
+    "slug": "servis-ulasim",
+    "name": "Servis",
+    "categorySlug": "ulasim",
+    "brandColor": "#00695C",
+    "cancelSteps": "Servis ödemesini aldığın kurum veya işletmeye başvur, sözleşmedeki iptal veya durdurma şartına bak. Yazılı talebi ve onayını sakla.",
+    "amountKind": "FIXED",
+    "isMandatory": false
+  },
+  {
+    "slug": "arac-kiralama",
+    "name": "Araç kiralama",
+    "categorySlug": "ulasim",
+    "brandColor": "#455A64",
+    "cancelSteps": "Araç kiralama ödemesini aldığın kurum veya işletmeye başvur, sözleşmedeki iptal veya durdurma şartına bak. Yazılı talebi ve onayını sakla.",
+    "amountKind": "FIXED",
+    "isMandatory": false
+  },
+  {
+    "slug": "scooter-uyeligi",
+    "name": "Scooter üyeliği",
+    "categorySlug": "ulasim",
+    "brandColor": "#00897B",
+    "cancelSteps": "Scooter üyeliği ödemesini aldığın kurum veya işletmeye başvur, sözleşmedeki iptal veya durdurma şartına bak. Yazılı talebi ve onayını sakla.",
+    "amountKind": "FIXED",
+    "isMandatory": false
+  },
+  {
+    "slug": "trafik-sigortasi",
+    "name": "Trafik sigortası",
+    "categorySlug": "arac",
+    "brandColor": "#C62828",
+    "cancelSteps": "Trafik sigortası ödemesini aldığın kurum veya işletmeye başvur, sözleşmedeki iptal veya durdurma şartına bak. Yazılı talebi ve onayını sakla.",
+    "amountKind": "FIXED",
+    "isMandatory": true
+  },
+  {
+    "slug": "kasko",
+    "name": "Kasko",
+    "categorySlug": "arac",
+    "brandColor": "#AD1457",
+    "cancelSteps": "Kasko ödemesini aldığın kurum veya işletmeye başvur, sözleşmedeki iptal veya durdurma şartına bak. Yazılı talebi ve onayını sakla.",
+    "amountKind": "FIXED",
+    "isMandatory": false
+  },
+  {
+    "slug": "mtv",
+    "name": "MTV",
+    "categorySlug": "arac",
+    "brandColor": "#6A1B9A",
+    "cancelSteps": "MTV ödemesini aldığın kurum veya işletmeye başvur, sözleşmedeki iptal veya durdurma şartına bak. Yazılı talebi ve onayını sakla.",
+    "amountKind": "FIXED",
+    "isMandatory": true
+  },
+  {
+    "slug": "arac-muayene",
+    "name": "Araç muayenesi",
+    "categorySlug": "arac",
+    "brandColor": "#283593",
+    "cancelSteps": "Araç muayenesi ödemesini aldığın kurum veya işletmeye başvur, sözleşmedeki iptal veya durdurma şartına bak. Yazılı talebi ve onayını sakla.",
+    "amountKind": "FIXED",
+    "isMandatory": true
+  },
+  {
+    "slug": "arac-bakim",
+    "name": "Araç bakımı",
+    "categorySlug": "arac",
+    "brandColor": "#37474F",
+    "cancelSteps": "Araç bakımı ödemesini aldığın kurum veya işletmeye başvur, sözleşmedeki iptal veya durdurma şartına bak. Yazılı talebi ve onayını sakla.",
+    "amountKind": "FIXED",
+    "isMandatory": false
+  },
+  {
+    "slug": "ozel-saglik-sigortasi",
+    "name": "Özel sağlık sigortası",
+    "categorySlug": "spor",
+    "brandColor": "#00838F",
+    "cancelSteps": "Özel sağlık sigortası ödemesini aldığın kurum veya işletmeye başvur, sözleşmedeki iptal veya durdurma şartına bak. Yazılı talebi ve onayını sakla.",
+    "amountKind": "FIXED",
+    "isMandatory": false
+  },
+  {
+    "slug": "lens",
+    "name": "Lens",
+    "categorySlug": "spor",
+    "brandColor": "#0277BD",
+    "cancelSteps": "Lens ödemesini aldığın kurum veya işletmeye başvur, sözleşmedeki iptal veya durdurma şartına bak. Yazılı talebi ve onayını sakla.",
+    "amountKind": "FIXED",
+    "isMandatory": false
+  },
+  {
+    "slug": "duzenli-ilac",
+    "name": "Düzenli ilaç",
+    "categorySlug": "spor",
+    "brandColor": "#2E7D32",
+    "cancelSteps": "Düzenli ilaç ödemesini aldığın kurum veya işletmeye başvur, sözleşmedeki iptal veya durdurma şartına bak. Yazılı talebi ve onayını sakla.",
+    "amountKind": "FIXED",
+    "isMandatory": false
+  },
+  {
+    "slug": "diyetisyen",
+    "name": "Diyetisyen",
+    "categorySlug": "spor",
+    "brandColor": "#558B2F",
+    "cancelSteps": "Diyetisyen ödemesini aldığın kurum veya işletmeye başvur, sözleşmedeki iptal veya durdurma şartına bak. Yazılı talebi ve onayını sakla.",
+    "amountKind": "FIXED",
+    "isMandatory": false
+  },
+  {
+    "slug": "yurt-ucreti",
+    "name": "Yurt ücreti",
+    "categorySlug": "egitim",
+    "brandColor": "#5D4037",
+    "cancelSteps": "Yurt ücreti ödemesini aldığın kurum veya işletmeye başvur, sözleşmedeki iptal veya durdurma şartına bak. Yazılı talebi ve onayını sakla.",
+    "amountKind": "FIXED",
+    "isMandatory": true
+  },
+  {
+    "slug": "okul-taksiti",
+    "name": "Okul taksiti",
+    "categorySlug": "egitim",
+    "brandColor": "#4E342E",
+    "cancelSteps": "Okul taksiti ödemesini aldığın kurum veya işletmeye başvur, sözleşmedeki iptal veya durdurma şartına bak. Yazılı talebi ve onayını sakla.",
+    "amountKind": "FIXED",
+    "isMandatory": true
+  },
+  {
+    "slug": "kurs",
+    "name": "Kurs",
+    "categorySlug": "egitim",
+    "brandColor": "#6A1B9A",
+    "cancelSteps": "Kurs ödemesini aldığın kurum veya işletmeye başvur, sözleşmedeki iptal veya durdurma şartına bak. Yazılı talebi ve onayını sakla.",
+    "amountKind": "FIXED",
+    "isMandatory": false
+  },
+  {
+    "slug": "ozel-ders",
+    "name": "Özel ders",
+    "categorySlug": "egitim",
+    "brandColor": "#4527A0",
+    "cancelSteps": "Özel ders ödemesini aldığın kurum veya işletmeye başvur, sözleşmedeki iptal veya durdurma şartına bak. Yazılı talebi ve onayını sakla.",
+    "amountKind": "FIXED",
+    "isMandatory": false
+  },
+  {
+    "slug": "kres",
+    "name": "Kreş",
+    "categorySlug": "egitim",
+    "brandColor": "#AD1457",
+    "cancelSteps": "Kreş ödemesini aldığın kurum veya işletmeye başvur, sözleşmedeki iptal veya durdurma şartına bak. Yazılı talebi ve onayını sakla.",
+    "amountKind": "FIXED",
+    "isMandatory": true
+  },
+  {
+    "slug": "sinav-hazirlik",
+    "name": "Sınav hazırlık",
+    "categorySlug": "egitim",
+    "brandColor": "#283593",
+    "cancelSteps": "Sınav hazırlık ödemesini aldığın kurum veya işletmeye başvur, sözleşmedeki iptal veya durdurma şartına bak. Yazılı talebi ve onayını sakla.",
+    "amountKind": "FIXED",
+    "isMandatory": false
+  },
+  {
+    "slug": "yemekhane",
+    "name": "Yemekhane",
+    "categorySlug": "egitim",
+    "brandColor": "#EF6C00",
+    "cancelSteps": "Yemekhane ödemesini aldığın kurum veya işletmeye başvur, sözleşmedeki iptal veya durdurma şartına bak. Yazılı talebi ve onayını sakla.",
+    "amountKind": "FIXED",
+    "isMandatory": false
+  },
+  {
+    "slug": "dask",
+    "name": "DASK",
+    "categorySlug": "sigorta",
+    "brandColor": "#1565C0",
+    "cancelSteps": "DASK ödemesini aldığın kurum veya işletmeye başvur, sözleşmedeki iptal veya durdurma şartına bak. Yazılı talebi ve onayını sakla.",
+    "amountKind": "FIXED",
+    "isMandatory": true
+  },
+  {
+    "slug": "konut-sigortasi",
+    "name": "Konut sigortası",
+    "categorySlug": "sigorta",
+    "brandColor": "#0277BD",
+    "cancelSteps": "Konut sigortası ödemesini aldığın kurum veya işletmeye başvur, sözleşmedeki iptal veya durdurma şartına bak. Yazılı talebi ve onayını sakla.",
+    "amountKind": "FIXED",
+    "isMandatory": false
+  },
+  {
+    "slug": "hayat-sigortasi",
+    "name": "Hayat sigortası",
+    "categorySlug": "sigorta",
+    "brandColor": "#00695C",
+    "cancelSteps": "Hayat sigortası ödemesini aldığın kurum veya işletmeye başvur, sözleşmedeki iptal veya durdurma şartına bak. Yazılı talebi ve onayını sakla.",
+    "amountKind": "FIXED",
+    "isMandatory": false
+  },
+  {
+    "slug": "bireysel-emeklilik",
+    "name": "Bireysel emeklilik",
+    "categorySlug": "sigorta",
+    "brandColor": "#2E7D32",
+    "cancelSteps": "Bireysel emeklilik ödemesini aldığın kurum veya işletmeye başvur, sözleşmedeki iptal veya durdurma şartına bak. Yazılı talebi ve onayını sakla.",
+    "amountKind": "FIXED",
+    "isMandatory": false
+  },
+  {
+    "slug": "kredi-taksiti",
+    "name": "Kredi taksiti",
+    "categorySlug": "sigorta",
+    "brandColor": "#37474F",
+    "cancelSteps": "Kredi taksiti ödemesini aldığın kurum veya işletmeye başvur, sözleşmedeki iptal veya durdurma şartına bak. Yazılı talebi ve onayını sakla.",
+    "amountKind": "FIXED",
+    "isMandatory": true
+  },
+  {
+    "slug": "kart-yillik-ucreti",
+    "name": "Kart yıllık ücreti",
+    "categorySlug": "sigorta",
+    "brandColor": "#455A64",
+    "cancelSteps": "Kart yıllık ücreti ödemesini aldığın kurum veya işletmeye başvur, sözleşmedeki iptal veya durdurma şartına bak. Yazılı talebi ve onayını sakla.",
+    "amountKind": "FIXED",
+    "isMandatory": false
+  },
+  {
+    "slug": "cilt-bakimi",
+    "name": "Cilt bakımı",
+    "categorySlug": "guzellik",
+    "brandColor": "#C2185B",
+    "cancelSteps": "Cilt bakımı ödemesini aldığın kurum veya işletmeye başvur, sözleşmedeki iptal veya durdurma şartına bak. Yazılı talebi ve onayını sakla.",
+    "amountKind": "FIXED",
+    "isMandatory": false
+  },
+  {
+    "slug": "manikur",
+    "name": "Manikür",
+    "categorySlug": "guzellik",
+    "brandColor": "#AD1457",
+    "cancelSteps": "Manikür ödemesini aldığın kurum veya işletmeye başvur, sözleşmedeki iptal veya durdurma şartına bak. Yazılı talebi ve onayını sakla.",
+    "amountKind": "FIXED",
+    "isMandatory": false
+  },
+  {
+    "slug": "lazer-epilasyon",
+    "name": "Lazer epilasyon paketi",
+    "categorySlug": "guzellik",
+    "brandColor": "#6A1B9A",
+    "cancelSteps": "Lazer epilasyon paketi ödemesini aldığın kurum veya işletmeye başvur, sözleşmedeki iptal veya durdurma şartına bak. Yazılı talebi ve onayını sakla.",
+    "amountKind": "FIXED",
+    "isMandatory": false
+  },
+  {
+    "slug": "evcil-mama",
+    "name": "Evcil hayvan maması",
+    "categorySlug": "evcil",
+    "brandColor": "#6D4C41",
+    "cancelSteps": "Evcil hayvan maması ödemesini aldığın kurum veya işletmeye başvur, sözleşmedeki iptal veya durdurma şartına bak. Yazılı talebi ve onayını sakla.",
+    "amountKind": "FIXED",
+    "isMandatory": false
+  },
+  {
+    "slug": "evcil-kum",
+    "name": "Kedi kumu",
+    "categorySlug": "evcil",
+    "brandColor": "#5D4037",
+    "cancelSteps": "Kedi kumu ödemesini aldığın kurum veya işletmeye başvur, sözleşmedeki iptal veya durdurma şartına bak. Yazılı talebi ve onayını sakla.",
+    "amountKind": "FIXED",
+    "isMandatory": false
+  },
+  {
+    "slug": "veteriner",
+    "name": "Veteriner",
+    "categorySlug": "evcil",
+    "brandColor": "#00838F",
+    "cancelSteps": "Veteriner ödemesini aldığın kurum veya işletmeye başvur, sözleşmedeki iptal veya durdurma şartına bak. Yazılı talebi ve onayını sakla.",
+    "amountKind": "FIXED",
+    "isMandatory": false
+  },
+  {
+    "slug": "evcil-asi",
+    "name": "Evcil hayvan aşısı",
+    "categorySlug": "evcil",
+    "brandColor": "#2E7D32",
+    "cancelSteps": "Evcil hayvan aşısı ödemesini aldığın kurum veya işletmeye başvur, sözleşmedeki iptal veya durdurma şartına bak. Yazılı talebi ve onayını sakla.",
+    "amountKind": "FIXED",
+    "isMandatory": false
+  },
+  {
+    "slug": "evcil-sigorta",
+    "name": "Evcil hayvan sigortası",
+    "categorySlug": "evcil",
+    "brandColor": "#1565C0",
+    "cancelSteps": "Evcil hayvan sigortası ödemesini aldığın kurum veya işletmeye başvur, sözleşmedeki iptal veya durdurma şartına bak. Yazılı talebi ve onayını sakla.",
+    "amountKind": "FIXED",
+    "isMandatory": false
+  },
+  {
+    "slug": "kitap-kutusu",
+    "name": "Kitap kutusu",
+    "categorySlug": "yemek",
+    "brandColor": "#5D4037",
+    "cancelSteps": "Kitap kutusu ödemesini aldığın kurum veya işletmeye başvur, sözleşmedeki iptal veya durdurma şartına bak. Yazılı talebi ve onayını sakla.",
+    "amountKind": "FIXED",
+    "isMandatory": false
+  },
+  {
+    "slug": "cicek-kutusu",
+    "name": "Çiçek kutusu",
+    "categorySlug": "alisveris",
+    "brandColor": "#C2185B",
+    "cancelSteps": "Çiçek kutusu ödemesini aldığın kurum veya işletmeye başvur, sözleşmedeki iptal veya durdurma şartına bak. Yazılı talebi ve onayını sakla.",
+    "amountKind": "FIXED",
+    "isMandatory": false
+  },
+  {
+    "slug": "atistirmalik-kutusu",
+    "name": "Atıştırmalık kutusu",
+    "categorySlug": "yemek",
+    "brandColor": "#EF6C00",
+    "cancelSteps": "Atıştırmalık kutusu ödemesini aldığın kurum veya işletmeye başvur, sözleşmedeki iptal veya durdurma şartına bak. Yazılı talebi ve onayını sakla.",
+    "amountKind": "FIXED",
+    "isMandatory": false
+  },
+  {
+    "slug": "market-uyeligi",
+    "name": "Market üyeliği",
+    "categorySlug": "yemek",
+    "brandColor": "#2E7D32",
+    "cancelSteps": "Market üyeliği ödemesini aldığın kurum veya işletmeye başvur, sözleşmedeki iptal veya durdurma şartına bak. Yazılı talebi ve onayını sakla.",
+    "amountKind": "FIXED",
+    "isMandatory": false
+  },
+  {
+    "slug": "dernek-uyeligi",
+    "name": "Dernek üyeliği",
+    "categorySlug": "uyelik",
+    "brandColor": "#4527A0",
+    "cancelSteps": "Dernek üyeliği ödemesini aldığın kurum veya işletmeye başvur, sözleşmedeki iptal veya durdurma şartına bak. Yazılı talebi ve onayını sakla.",
+    "amountKind": "FIXED",
+    "isMandatory": false
+  },
+  {
+    "slug": "kulup-uyeligi",
+    "name": "Kulüp üyeliği",
+    "categorySlug": "uyelik",
+    "brandColor": "#283593",
+    "cancelSteps": "Kulüp üyeliği ödemesini aldığın kurum veya işletmeye başvur, sözleşmedeki iptal veya durdurma şartına bak. Yazılı talebi ve onayını sakla.",
+    "amountKind": "FIXED",
+    "isMandatory": false
+  },
+  {
+    "slug": "taraftar-karti",
+    "name": "Taraftar kartı",
+    "categorySlug": "uyelik",
+    "brandColor": "#C62828",
+    "cancelSteps": "Taraftar kartı ödemesini aldığın kurum veya işletmeye başvur, sözleşmedeki iptal veya durdurma şartına bak. Yazılı talebi ve onayını sakla.",
+    "amountKind": "FIXED",
+    "isMandatory": false
+  },
+  {
+    "slug": "meslek-odasi",
+    "name": "Meslek odası",
+    "categorySlug": "uyelik",
+    "brandColor": "#37474F",
+    "cancelSteps": "Meslek odası ödemesini aldığın kurum veya işletmeye başvur, sözleşmedeki iptal veya durdurma şartına bak. Yazılı talebi ve onayını sakla.",
+    "amountKind": "FIXED",
+    "isMandatory": false
+  },
+  {
+    "slug": "duzenli-bagis",
+    "name": "Düzenli bağış",
+    "categorySlug": "uyelik",
+    "brandColor": "#00695C",
+    "cancelSteps": "Düzenli bağış ödemesini aldığın kurum veya işletmeye başvur, sözleşmedeki iptal veya durdurma şartına bak. Yazılı talebi ve onayını sakla.",
+    "amountKind": "FIXED",
+    "isMandatory": false
+  },
+  {
+    "slug": "sunucu",
+    "name": "Sunucu",
+    "categorySlug": "is",
+    "brandColor": "#455A64",
+    "cancelSteps": "Sunucu ödemesini aldığın kurum veya işletmeye başvur, sözleşmedeki iptal veya durdurma şartına bak. Yazılı talebi ve onayını sakla.",
+    "amountKind": "FIXED",
+    "isMandatory": false
+  },
+  {
+    "slug": "ortak-calisma",
+    "name": "Ortak çalışma alanı",
+    "categorySlug": "is",
+    "brandColor": "#5D4037",
+    "cancelSteps": "Ortak çalışma alanı ödemesini aldığın kurum veya işletmeye başvur, sözleşmedeki iptal veya durdurma şartına bak. Yazılı talebi ve onayını sakla.",
+    "amountKind": "FIXED",
+    "isMandatory": false
+  },
+  {
+    "slug": "muhasebeci",
+    "name": "Muhasebeci",
+    "categorySlug": "is",
+    "brandColor": "#37474F",
+    "cancelSteps": "Muhasebeci ödemesini aldığın kurum veya işletmeye başvur, sözleşmedeki iptal veya durdurma şartına bak. Yazılı talebi ve onayını sakla.",
+    "amountKind": "FIXED",
+    "isMandatory": false
   }
 ]
