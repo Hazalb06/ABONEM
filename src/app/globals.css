@@ -38,6 +38,12 @@
   --color-category-iletisim: var(--category-iletisim);
   --color-category-sosyal: var(--category-sosyal);
   --color-category-ulasim: var(--category-ulasim);
+  --color-category-ev: var(--category-ev);
+  --color-category-arac: var(--category-arac);
+  --color-category-sigorta: var(--category-sigorta);
+  --color-category-evcil: var(--category-evcil);
+  --color-category-uyelik: var(--category-uyelik);
+  --color-category-is: var(--category-is);
   --color-category-diger: var(--category-diger);
   --color-ring: var(--ring);
   --color-input: var(--input);
@@ -138,6 +144,12 @@
   --category-iletisim: #00707a;
   --category-sosyal: #4a55b8;
   --category-ulasim: #5a6b1a;
+  --category-ev: #6b4c2a;
+  --category-arac: #3d5c4a;
+  --category-sigorta: #2f5d8a;
+  --category-evcil: #8a4b2f;
+  --category-uyelik: #5c3d6e;
+  --category-is: #3a4f6b;
   --category-diger: #63524d;
   --radius: 0.75rem;
   --sidebar: var(--card);
@@ -197,6 +209,12 @@
   --category-iletisim: #5fd0da;
   --category-sosyal: #a3adff;
   --category-ulasim: #c9d873;
+  --category-ev: #d4b48a;
+  --category-arac: #9dccb0;
+  --category-sigorta: #8eb6e0;
+  --category-evcil: #e0a888;
+  --category-uyelik: #c9a8dc;
+  --category-is: #a8bdd8;
   --category-diger: #cfc0b4;
   --sidebar: var(--card);
   --sidebar-foreground: var(--card-foreground);
@@ -231,6 +249,12 @@
   --category-iletisim: #00707a;
   --category-sosyal: #4a55b8;
   --category-ulasim: #5a6b1a;
+  --category-ev: #6b4c2a;
+  --category-arac: #3d5c4a;
+  --category-sigorta: #2f5d8a;
+  --category-evcil: #8a4b2f;
+  --category-uyelik: #5c3d6e;
+  --category-is: #3a4f6b;
   --category-diger: #63524d;
 }
 
@@ -257,6 +281,12 @@
   --category-iletisim: #5fd0da;
   --category-sosyal: #a3adff;
   --category-ulasim: #c9d873;
+  --category-ev: #d4b48a;
+  --category-arac: #9dccb0;
+  --category-sigorta: #8eb6e0;
+  --category-evcil: #e0a888;
+  --category-uyelik: #c9a8dc;
+  --category-is: #a8bdd8;
   --category-diger: #cfc0b4;
 }
 

@@ -216,6 +216,22 @@ export function countedPriceMinor(options: {
   return ownerShareMinor(options.priceMinor, options.memberShareMinors);
 }
 
+/** Değişen tutarın her ayını, güncel kendi payı oranına göre ölçekler. */
+export function countedMonthlyAmounts(
+  rows: { monthKey: string; amountMinor: number }[],
+  fullPriceMinor: number,
+  countedMinor: number,
+): { monthKey: string; amountMinor: number }[] {
+  return rows.map((row) => ({
+    monthKey: row.monthKey,
+    amountMinor: scaleMinorByShare(
+      row.amountMinor,
+      fullPriceMinor,
+      countedMinor,
+    ),
+  }));
+}
+
 /** Geçmiş tutarı, güncel kendi payı oranına göre ölçekler. */
 export function scaleMinorByShare(
   amountMinor: number,

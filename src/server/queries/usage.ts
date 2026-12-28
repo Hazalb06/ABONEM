@@ -146,6 +146,7 @@ export async function getWeeklySurveyItems(
         customName: true,
         planName: true,
         status: true,
+        isMandatory: true,
         service: { select: { name: true, brandColor: true } },
       },
       orderBy: { nextRenewalDate: "asc" },
@@ -154,7 +155,10 @@ export async function getWeeklySurveyItems(
   ]);
 
   return rows
-    .filter((row) => isTrackableStatus(row.status as UsageStatus))
+    .filter(
+      (row) =>
+        isTrackableStatus(row.status as UsageStatus) && row.isMandatory !== true,
+    )
     .map((row) => ({
       id: row.id,
       name: displayName(row),

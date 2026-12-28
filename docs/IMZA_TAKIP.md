@@ -25,7 +25,7 @@
 | 18 | Güvenlik ve Performans Sertleştirme | 27.12.2026 | Faz 18 ayrı sohbet | `aabcdee` · [PR #11](https://github.com/Hazalb06/ABONEM/pull/11) | lint, typecheck, 293 test ve build geçti; başlıklar, 6. giriş 429, check-in yük testi, 404, süresi dolmuş oturum, 10.000 karakter, cron 401 ve Lighthouse kabul skorları doğrulandı; ana sayfa CLS 0,126 ve INP ölçülemedi | ☐ |
 | 19 | Test ve Production Hazırlığı | 27.12.2026 | Faz 19 ayrı sohbet | [PR #12](https://github.com/Hazalb06/ABONEM/pull/12) · `dev`'e birleştirildi, CI yeşil | lint, typecheck, 310 test, 7 E2E ve build geçti; uç durumlar `docs/TEST_RAPORU.md` içinde; production Neon henüz açılmadı | ☐ |
 | 20 | Ücretsiz Sürümü Genişletme | 28.12.2026 | Faz 20 ayrı sohbet | [PR #15](https://github.com/Hazalb06/ABONEM/pull/15) | lint, typecheck, 315 test ve build geçti; ücretsiz hesapta 7 abonelik, bütçe, CSV, paylaşım, aylık rapor ve kilitli asistan/senaryo tarayıcıda denendi | ☐ |
-| 21 | Her Düzenli Ödeme | | | | ☐ | ☐ |
+| 21 | Her Düzenli Ödeme | 28.12.2026 | Faz 21 ayrı sohbet | `b4037bc` · [PR #16](https://github.com/Hazalb06/ABONEM/pull/16) | lint, typecheck, 324 test ve build geçti; kira, elektrik, taksit 3/12, kendi adıyla ekleme, kâr/zarar dışı zorunlu ödeme, 360 px açık ve koyu tema tarayıcıda denendi | ☐ |
 | 22 | Kart Takibi ve Hesaplar | | | | ☐ | ☐ |
 | 23 | Bekçi Kedi, Rozetler ve Davet | | | | ☐ | ☐ |
 | 24 | Canlı Yayın (Sunucu, Alan Adı, SSL) | | | | ☐ | ☐ |

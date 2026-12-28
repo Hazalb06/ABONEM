@@ -19,6 +19,12 @@ import { canSendEmail, sendAppEmail } from "@/server/email";
 import { DEFAULT_LOCALE } from "@/lib/i18n/config";
 import { getTranslator, getUserLocales } from "@/server/i18n";
 import { canSendPush, sendPushToUser } from "@/server/push";
+import {
+  currentPaymentMonthKey,
+  installmentPaidAfterAdvance,
+  isInstallmentFinished,
+  resolveMonthAmount,
+} from "@/lib/payment";
 
 type QueuedEmail = {
   to: string;
@@ -77,7 +83,11 @@ export async function runReminderJob(now: Date = new Date()): Promise<{
       status: true,
       trialEndsAt: true,
       autoRenew: true,
+      installmentCount: true,
+      installmentPaid: true,
+      amountKind: true,
       service: { select: { name: true } },
+      monthlyAmounts: { select: { monthKey: true, amountMinor: true } },
       user: {
         select: {
           email: true,
@@ -128,10 +138,16 @@ export async function runReminderJob(now: Date = new Date()): Promise<{
       ),
       items: [],
     };
+    const resolved = resolveMonthAmount({
+      amountKind: row.amountKind,
+      priceMinor: row.priceMinor,
+      monthlyAmounts: row.monthlyAmounts,
+      monthKey: currentPaymentMonthKey(now),
+    });
     current.items.push({
       id: row.id,
       name: displayName(row),
-      priceMinor: row.priceMinor,
+      priceMinor: resolved.amountMinor,
       currency: row.currency,
       billingCycle: row.billingCycle,
       startDate: row.startDate,
@@ -139,6 +155,8 @@ export async function runReminderJob(now: Date = new Date()): Promise<{
       status: row.status,
       trialEndsAt: row.trialEndsAt,
       autoRenew: row.autoRenew,
+      installmentCount: row.installmentCount,
+      installmentPaid: row.installmentPaid,
     });
     byUser.set(row.userId, current);
   }
@@ -273,7 +291,11 @@ export async function runReminderJob(now: Date = new Date()): Promise<{
     (row) =>
       row.autoRenew &&
       (row.status === "ACTIVE" || row.status === "TRIAL") &&
-      row.nextRenewalDate.getTime() < today.getTime(),
+      row.nextRenewalDate.getTime() < today.getTime() &&
+      !isInstallmentFinished({
+        installmentCount: row.installmentCount,
+        installmentPaid: row.installmentPaid,
+      }),
   );
 
   let advanced = 0;
@@ -287,10 +309,33 @@ export async function runReminderJob(now: Date = new Date()): Promise<{
     if (next.getTime() === row.nextRenewalDate.getTime()) {
       continue;
     }
-    await prisma.subscription.update({
-      where: { id: row.id },
-      data: { nextRenewalDate: next },
+    const installmentCount = row.installmentCount;
+    const nextPaid = installmentPaidAfterAdvance({
+      installmentCount,
+      installmentPaid: row.installmentPaid,
+      previousRenewalDate: row.nextRenewalDate,
+      nextRenewalDate: next,
+      billingCycle: row.billingCycle,
+      anchorDay: renewalAnchorDay(row.startDate, row.nextRenewalDate),
     });
+    const finished =
+      installmentCount !== null && nextPaid >= installmentCount;
+
+    const updated = await prisma.subscription.updateMany({
+      where: {
+        id: row.id,
+        nextRenewalDate: row.nextRenewalDate,
+        installmentPaid: row.installmentPaid,
+      },
+      data: {
+        nextRenewalDate: next,
+        installmentPaid: installmentCount === null ? row.installmentPaid : nextPaid,
+        autoRenew: finished ? false : row.autoRenew,
+      },
+    });
+    if (updated.count === 0) {
+      continue;
+    }
     advanced += 1;
   }
 

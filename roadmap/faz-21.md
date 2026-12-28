@@ -21,33 +21,33 @@ Ana ekran widget'ı, telefon uygulaması, ülkeye göre fiyatlar. Kart takibi (F
 
 ## ✅ Yapılacaklar (TODO)
 
-- [ ] `docs/YAPILACAKLAR.md` içindeki "Faz 21" maddelerini de yap ve orada işaretle
+- [x] `docs/YAPILACAKLAR.md` içindeki "Faz 21" maddelerini de yap ve orada işaretle
 
 ### Katalog ve kayıt
-- [ ] `docs/YAPILACAKLAR.md` içindeki kategoriler ve hazır seçenekler eklensin
-- [ ] Listede yoksa kendi adıyla eklenebilsin
-- [ ] Uydurma fiyat yazılmasın; doğrulanamayan tutar boş kalsın
+- [x] `docs/YAPILACAKLAR.md` içindeki kategoriler ve hazır seçenekler eklensin
+- [x] Listede yoksa kendi adıyla eklenebilsin
+- [x] Uydurma fiyat yazılmasın; doğrulanamayan tutar boş kalsın
 
 ### Değişen tutar ve taksit
-- [ ] Her ay değişen tutar girilebilsin
-- [ ] Taksit sayısı girilebilsin; son taksitten sonra ödeme beklenmesin
-- [ ] Toplam, takvim, bütçe ve hatırlatmalar değişen tutara ve taksite uysun
+- [x] Her ay değişen tutar girilebilsin
+- [x] Taksit sayısı girilebilsin; son taksitten sonra ödeme beklenmesin
+- [x] Toplam, takvim, bütçe ve hatırlatmalar değişen tutara ve taksite uysun
 
 ## 🔐 4 İlke Kontrolü
 | İlke | Bu fazdaki zorunluluk | ✓ |
 |---|---|---|
-| **(i) Güvenlik** | Yeni kayıtlar `requireUser()` ve `userId` ile korunur; tutar ve taksit Zod ile sınırlanır; ham SQL yok. | ☐ |
-| **(ii) Performans ve Hız** | Katalog önbelleği korunur; taksit ve değişken tutar sorguları N+1 üretmez. | ☐ |
-| **(iii) Kullanıcı Deneyimi (UX)** | Ekleme en fazla 3 adım kalır; listede yoksa kendi adıyla ekleme görünür; son taksitten sonra hatırlatma gelmez. | ☐ |
-| **(iv) Front-End Tasarım Kalitesi** | Yeni kategoriler mevcut kategori renk haritasını kullanır; 360 px, açık ve koyu tema kontrol edilir. | ☐ |
+| **(i) Güvenlik** | Yeni kayıtlar `requireUser()` ve `userId` ile korunur; tutar ve taksit Zod ile sınırlanır; ham SQL yok. | ☑ |
+| **(ii) Performans ve Hız** | Katalog önbelleği korunur; taksit ve değişken tutar sorguları N+1 üretmez. | ☑ |
+| **(iii) Kullanıcı Deneyimi (UX)** | Ekleme en fazla 3 adım kalır; listede yoksa kendi adıyla ekleme görünür; son taksitten sonra hatırlatma gelmez. | ☑ |
+| **(iv) Front-End Tasarım Kalitesi** | Yeni kategoriler mevcut kategori renk haritasını kullanır; 360 px, açık ve koyu tema kontrol edilir. | ☑ |
 
 ## 🧪 Kabul Kriterleri ve Testler
-- [ ] Kira, fatura ve listedeki diğer hazır seçenekler eklenebilir
-- [ ] Listede olmayan ödeme kendi adıyla kaydedilir
-- [ ] Fiyatı bilinmeyen hazır seçenekte uydurma tutar görünmez
-- [ ] Değişen tutar kaydedilince aylık toplam güncellenir
-- [ ] Son taksitten sonra takvim ve hatırlatmada ödeme beklenmez
-- [ ] Uç durumlar: taksit sayısı 0 veya negatif reddedilir; başka kullanıcının ödemesi 404; 0 ₺ kayıt bozulmaz; 360 px'te form taşmaz
+- [x] Kira, fatura ve listedeki diğer hazır seçenekler eklenebilir
+- [x] Listede olmayan ödeme kendi adıyla kaydedilir
+- [x] Fiyatı bilinmeyen hazır seçenekte uydurma tutar görünmez
+- [x] Değişen tutar kaydedilince aylık toplam güncellenir
+- [x] Son taksitten sonra takvim ve hatırlatmada ödeme beklenmez
+- [x] Uç durumlar: taksit sayısı 0 veya negatif reddedilir; başka kullanıcının ödemesi 404; 0 ₺ kayıt bozulmaz; 360 px'te form taşmaz
 
 ## 🤖 Sohbet Başlangıç Promptu
 ```
@@ -59,8 +59,8 @@ Sonunda kabul kriterlerini tek tek doğrula ve bir commit mesajı öner.
 ```
 
 ## 🏁 Faz Sonu
-- [ ] Tüm TODO ve kabul kriterleri işaretlendi
-- [ ] `npm run lint && npm run typecheck && npm test && npm run build` hatasız
-- [ ] `CHANGELOG.md` güncellendi ve `docs/IMZA_TAKIP.md` faz kaydı dolduruldu
-- [ ] Commit + push: `git commit -m "feat(faz-21): her düzenli ödeme"` → `dev` dalına Pull Request ile birleştir
-- [ ] **Çıktı:** Aboneliklerin yanında her düzenli ödeme, değişen tutar ve taksit takibi.
+- [x] Tüm TODO ve kabul kriterleri işaretlendi
+- [x] `npm run lint && npm run typecheck && npm test && npm run build` hatasız
+- [x] `CHANGELOG.md` güncellendi ve `docs/IMZA_TAKIP.md` faz kaydı dolduruldu
+- [x] Commit + push: `git commit -m "feat(faz-21): her düzenli ödeme"` → `dev` dalına Pull Request ile birleştir
+- [x] **Çıktı:** Aboneliklerin yanında her düzenli ödeme, değişen tutar ve taksit takibi.

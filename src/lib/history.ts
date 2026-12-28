@@ -3,6 +3,7 @@ import {
   byCategory,
   istanbulTodayUtc,
   monthlyTotal,
+  renewalAnchorDay,
   toBase,
   toMonthly,
   type BillingCycleValue,
@@ -12,6 +13,13 @@ import {
   type MoneyTotal,
 } from "@/lib/calc";
 import { categoryNameOf, categorySlugOf } from "@/lib/category-chart";
+import {
+  monthKeyFromUtc,
+  remainingInstallmentPayments,
+  resolveMonthAmount,
+  type AmountKindValue,
+  type MonthlyAmountRow,
+} from "@/lib/payment";
 
 export const HISTORY_MONTHS = 12;
 export const PROJECTION_MONTHS = 12;
@@ -32,6 +40,12 @@ export type HistorySubscription = {
   trialEndsAt?: Date | null;
   categorySlug?: string;
   categoryName?: string;
+  amountKind?: AmountKindValue;
+  monthlyAmounts?: MonthlyAmountRow[];
+  installmentFinished?: boolean;
+  installmentCount?: number | null;
+  installmentPaid?: number;
+  nextRenewalDate?: Date;
 };
 
 export type PriceHistoryEntry = {
@@ -145,6 +159,15 @@ export function priceAtDate(
   priceHistory: PriceHistoryEntry[],
   date: Date,
 ): number {
+  if (subscription.amountKind === "VARIABLE") {
+    return resolveMonthAmount({
+      amountKind: "VARIABLE",
+      priceMinor: subscription.priceMinor,
+      monthlyAmounts: subscription.monthlyAmounts ?? [],
+      monthKey: monthKeyFromUtc(date),
+    }).amountMinor;
+  }
+
   const rows = priceHistory
     .filter((entry) => entry.subscriptionId === subscription.id)
     .sort(
@@ -184,6 +207,54 @@ export function cycleAtDate(
   return cycle;
 }
 
+function lastInstallmentBillingDate(
+  subscription: HistorySubscription,
+): Date | null {
+  if (
+    subscription.installmentCount == null ||
+    !Number.isInteger(subscription.installmentCount)
+  ) {
+    return null;
+  }
+
+  const remaining =
+    remainingInstallmentPayments({
+      installmentCount: subscription.installmentCount,
+      installmentPaid: subscription.installmentPaid ?? 0,
+    }) ?? 0;
+  const cycle = subscription.billingCycle;
+  const anchor = subscription.nextRenewalDate
+    ? renewalAnchorDay(subscription.startDate, subscription.nextRenewalDate)
+    : subscription.startDate.getUTCDate();
+
+  if (remaining <= 0) {
+    const next = subscription.nextRenewalDate;
+    if (next) {
+      let cursor = subscription.startDate;
+      let previous = cursor;
+      let steps = 0;
+      while (utcDay(cursor) < utcDay(next) && steps < MAX_BILLING_STEPS) {
+        previous = cursor;
+        cursor = addBillingCycle(cursor, cycle, anchor);
+        steps += 1;
+      }
+      return previous;
+    }
+
+    let last = subscription.startDate;
+    for (let index = 1; index < subscription.installmentCount; index += 1) {
+      last = addBillingCycle(last, cycle, anchor);
+    }
+    return last;
+  }
+
+  let last = subscription.nextRenewalDate ?? subscription.startDate;
+  for (let index = 1; index < remaining; index += 1) {
+    last = addBillingCycle(last, cycle, anchor);
+  }
+  return last;
+}
+
 function isActiveOn(subscription: HistorySubscription, date: Date): boolean {
   if (utcDay(date) < utcDay(subscription.startDate)) {
     return false;
@@ -195,6 +266,13 @@ function isActiveOn(subscription: HistorySubscription, date: Date): boolean {
     return false;
   }
   if (subscription.endedAt && utcDay(date) > utcDay(subscription.endedAt)) {
+    return false;
+  }
+  const lastInstallment = lastInstallmentBillingDate(subscription);
+  if (lastInstallment && utcDay(date) > utcDay(lastInstallment)) {
+    return false;
+  }
+  if (subscription.installmentFinished && lastInstallment === null) {
     return false;
   }
   return true;
@@ -375,7 +453,9 @@ export function hasPastSpendHistory(
 function spendingCalcItems(subs: HistorySubscription[]): CalcSubscription[] {
   // Panel toplamıyla aynı kural: ücretsiz deneme harcama sayılmaz.
   return subs
-    .filter((item) => item.status === "ACTIVE")
+    .filter(
+      (item) => item.status === "ACTIVE" && item.installmentFinished !== true,
+    )
     .map((item) => ({
       priceMinor: item.priceMinor,
       currency: item.currency,

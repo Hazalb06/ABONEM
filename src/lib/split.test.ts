@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   comparePlanCosts,
+  countedMonthlyAmounts,
   countedPriceMinor,
   exceedsPlanLimit,
   isIndividualShare,
@@ -129,6 +130,21 @@ describe("panel payı ve alacak", () => {
       }),
     ).toBe(10_000);
     expect(scaleMinorByShare(20_000, 10_000, 3334)).toBe(6668);
+  });
+
+  it("ortak değişen tutarda her ayın tutarını kişi payına çevirir", () => {
+    const rows = countedMonthlyAmounts(
+      [
+        { monthKey: "2026-10", amountMinor: 8_000 },
+        { monthKey: "2026-11", amountMinor: 12_000 },
+      ],
+      10_000,
+      5_000,
+    );
+    expect(rows).toEqual([
+      { monthKey: "2026-10", amountMinor: 4_000 },
+      { monthKey: "2026-11", amountMinor: 6_000 },
+    ]);
   });
 
   it("ödenmeyen payları alacak olarak toplar", () => {

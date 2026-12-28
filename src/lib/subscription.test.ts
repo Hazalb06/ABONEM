@@ -26,6 +26,21 @@ const valid = {
 };
 
 describe("subscriptionWriteSchema", () => {
+  it("taksit sayısı 0 veya negatifse reddeder", () => {
+    expect(
+      subscriptionWriteSchema.safeParse({ ...valid, installmentCount: 0 })
+        .success,
+    ).toBe(false);
+    expect(
+      subscriptionWriteSchema.safeParse({ ...valid, installmentCount: -2 })
+        .success,
+    ).toBe(false);
+    expect(
+      subscriptionWriteSchema.safeParse({ ...valid, installmentCount: 12 })
+        .success,
+    ).toBe(true);
+  });
+
   it("ücretsiz planı kabul eder", () => {
     const result = subscriptionWriteSchema.safeParse({
       ...valid,

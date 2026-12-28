@@ -4,6 +4,12 @@ import { cache } from "react";
 
 import type { CurrencyCode } from "@/lib/calc";
 import { countedSubscriptionPrice } from "@/server/queries/own-share";
+import {
+  currentPaymentMonthKey,
+  installmentProgressLabel,
+  isInstallmentFinished,
+  resolveMonthAmount,
+} from "@/lib/payment";
 import { POPULAR_SERVICE_SLUGS } from "@/lib/subscription";
 import { prisma } from "@/server/db";
 import { getCatalog, type CatalogService } from "@/server/queries/catalog";
@@ -22,6 +28,11 @@ const dashboardSelect = {
   status: true,
   trialEndsAt: true,
   isShared: true,
+  amountKind: true,
+  isMandatory: true,
+  installmentCount: true,
+  installmentPaid: true,
+  monthlyAmounts: { select: { monthKey: true, amountMinor: true } },
   sharedMembers: { select: { shareMinor: true } },
   service: {
     select: {
@@ -46,6 +57,13 @@ export type DashboardSubscription = {
   trialEndsAt: Date | null;
   lastUsedAt: Date | null;
   frequency: "DAILY" | "WEEKLY_FEW" | "MONTHLY_FEW" | "RARELY" | "NEVER" | null;
+  amountKind: "FIXED" | "VARIABLE";
+  amountEstimated: boolean;
+  isMandatory: boolean;
+  installmentCount: number | null;
+  installmentPaid: number;
+  installmentFinished: boolean;
+  installmentLabel: string | null;
 };
 
 export type DashboardData = {
@@ -86,27 +104,51 @@ export const getDashboardData = cache(
     const countOwnShareOnly = settings?.countOwnShareOnly ?? true;
 
     return {
-      subscriptions: rows.map((row) => ({
-        id: row.id,
-        name: displayName(row),
-        brandColor: row.service?.brandColor ?? null,
-        planName: row.planName,
-        priceMinor: countedSubscriptionPrice({
+      subscriptions: rows.map((row) => {
+        const resolved = resolveMonthAmount({
+          amountKind: row.amountKind,
           priceMinor: row.priceMinor,
-          isShared: row.isShared,
-          memberShareMinors: row.sharedMembers.map((member) => member.shareMinor),
-          countOwnShareOnly,
-        }),
-        currency: row.currency,
-        billingCycle: row.billingCycle,
-        startDate: row.startDate,
-        nextRenewalDate: row.nextRenewalDate,
-        autoRenew: row.autoRenew,
-        status: row.status,
-        trialEndsAt: row.trialEndsAt,
-        lastUsedAt: null,
-        frequency: null,
-      })),
+          monthlyAmounts: row.monthlyAmounts,
+          monthKey: currentPaymentMonthKey(),
+        });
+        const finished = isInstallmentFinished({
+          installmentCount: row.installmentCount,
+          installmentPaid: row.installmentPaid,
+        });
+        return {
+          id: row.id,
+          name: displayName(row),
+          brandColor: row.service?.brandColor ?? null,
+          planName: row.planName,
+          priceMinor: countedSubscriptionPrice({
+            priceMinor: resolved.amountMinor,
+            isShared: row.isShared,
+            memberShareMinors: row.sharedMembers.map(
+              (member) => member.shareMinor,
+            ),
+            countOwnShareOnly,
+          }),
+          currency: row.currency,
+          billingCycle: row.billingCycle,
+          startDate: row.startDate,
+          nextRenewalDate: row.nextRenewalDate,
+          autoRenew: finished ? false : row.autoRenew,
+          status: row.status,
+          trialEndsAt: row.trialEndsAt,
+          lastUsedAt: null,
+          frequency: null,
+          amountKind: row.amountKind,
+          amountEstimated: resolved.estimated,
+          isMandatory: row.isMandatory,
+          installmentCount: row.installmentCount,
+          installmentPaid: row.installmentPaid,
+          installmentFinished: finished,
+          installmentLabel: installmentProgressLabel({
+            installmentCount: row.installmentCount,
+            installmentPaid: row.installmentPaid,
+          }),
+        };
+      }),
       monthlyBudgetMinor: settings?.monthlyBudgetMinor ?? null,
       countOwnShareOnly,
       rates,

@@ -174,6 +174,7 @@ export type ValueInput = {
   checkInCount30: number;
   plans: CatalogPlanHint[];
   alreadyShared: boolean;
+  isMandatory?: boolean;
 };
 
 export type ScoreBreakdown = {
@@ -938,7 +939,9 @@ export function buildValueReport(
   now: Date = new Date(),
 ): ValueReport {
   const active = inputs.filter(
-    (item) => item.status === "ACTIVE" || item.status === "TRIAL",
+    (item) =>
+      (item.status === "ACTIVE" || item.status === "TRIAL") &&
+      item.isMandatory !== true,
   );
   const substitutes = findSubstituteIds(active);
   const highCostMinor = highCostThreshold(rates);

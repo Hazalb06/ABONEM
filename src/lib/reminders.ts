@@ -7,6 +7,7 @@ import {
 } from "@/lib/calc";
 import { formatMoney, formatRelative } from "@/lib/format";
 import { turkish, type Translator } from "@/lib/i18n/translate";
+import { isInstallmentFinished } from "@/lib/payment";
 
 export const REMINDER_DAY_OPTIONS = [1, 3, 7] as const;
 export type ReminderDayOption = (typeof REMINDER_DAY_OPTIONS)[number];
@@ -36,6 +37,8 @@ export type ReminderSubscription = {
   status: "ACTIVE" | "TRIAL" | "PAUSED" | "CANCELLED";
   trialEndsAt: Date | null;
   autoRenew: boolean;
+  installmentCount?: number | null;
+  installmentPaid?: number;
 };
 
 export type DueReminder = {
@@ -176,7 +179,15 @@ function occurrencesInWindow(
     steps += 1;
   }
 
+  const remaining =
+    item.installmentCount == null
+      ? null
+      : Math.max(0, item.installmentCount - (item.installmentPaid ?? 0));
+
   while (next.getTime() <= to.getTime() && steps < MAX_OCCURRENCE_STEPS) {
+    if (remaining !== null && dates.length >= remaining) {
+      break;
+    }
     dates.push(next);
     next = addBillingCycle(next, item.billingCycle, anchorDay);
     steps += 1;
@@ -203,6 +214,14 @@ export function collectDueReminders(options: {
 
   for (const item of options.subscriptions) {
     if (item.status !== "ACTIVE" && item.status !== "TRIAL") {
+      continue;
+    }
+    if (
+      isInstallmentFinished({
+        installmentCount: item.installmentCount ?? null,
+        installmentPaid: item.installmentPaid ?? 0,
+      })
+    ) {
       continue;
     }
 

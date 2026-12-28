@@ -65,6 +65,7 @@ async function loadSubscriptions(
         currency: true,
         billingCycle: true,
         status: true,
+        isMandatory: true,
         serviceId: true,
         isShared: true,
         sharedMembers: { select: { id: true } },
@@ -87,7 +88,7 @@ async function loadSubscriptions(
     catalog.services.map((service) => [service.id, service.plans]),
   );
 
-  return rows.map((row) => {
+  return rows.filter((row) => row.isMandatory !== true).map((row) => {
     const snapshot = snapshotFor(snapshots, row.id);
     const usage = resolveMonthlyUsage({
       checkInCount30: snapshot.checkInCount30,

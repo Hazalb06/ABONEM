@@ -71,6 +71,11 @@ function emptyDetails(defaultCurrency: CurrencyCode): SubscriptionDetailsValue {
     trialEndsAt: "",
     priceInput: "",
     planName: "",
+    amountKind: "FIXED",
+    isMandatory: false,
+    installmentEnabled: false,
+    installmentCount: "12",
+    installmentCurrent: "1",
   };
 }
 
@@ -185,6 +190,11 @@ function WizardForm({
     }
     setCustom(false);
     setService(next);
+    setDetails((current) => ({
+      ...current,
+      amountKind: next.amountKind,
+      isMandatory: next.isMandatory,
+    }));
     setError(null);
     setStep(2);
   }
@@ -293,6 +303,14 @@ function WizardForm({
       notes: details.notes,
       isTrial: details.isTrial,
       trialEndsAt: details.trialEndsAt,
+      amountKind: details.amountKind,
+      isMandatory: details.isMandatory,
+      installmentCount: details.installmentEnabled
+        ? Number(details.installmentCount)
+        : null,
+      installmentCurrent: details.installmentEnabled
+        ? Number(details.installmentCurrent)
+        : undefined,
     });
 
     setPending(false);
@@ -406,7 +424,7 @@ function WizardForm({
           </section>
 
           <Button type="button" variant="secondary" onClick={chooseCustom}>
-            {t("Listede yok → Özel abonelik")}
+            {t("Listede yok → Kendi adınla ekle")}
           </Button>
         </div>
       ) : null}
