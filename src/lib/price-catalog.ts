@@ -32,10 +32,23 @@ const planSchema = z
     maxMembers: z.number().int().min(1).max(20).default(1),
     isStudent: z.boolean().default(false),
     checkedAt: checkedAtSchema,
+    source: z
+      .url({ protocol: /^https$/ })
+      .max(300)
+      .nullable()
+      .default(null),
+    isClosed: z.boolean().default(false),
+    isStartingPrice: z.boolean().default(false),
+    /** Elle doğrulanmış düzeltme; şüpheli değişim kontrolünü atlar. */
+    correction: z.boolean().default(false),
   })
   .refine(
     (plan) => plan.price !== null || plan.checkedAt === null,
     "Fiyatsız plan doğrulanmış sayılamaz.",
+  )
+  .refine(
+    (plan) => !plan.isStartingPrice || plan.checkedAt !== null,
+    "Başlangıç fiyatı doğrulanmış olmalı.",
   );
 
 const catalogSchema = z.object({
@@ -44,6 +57,7 @@ const catalogSchema = z.object({
     .array(
       z.object({
         slug: z.string().trim().min(1).max(60),
+        directAmount: z.boolean().default(false),
         plans: z.array(planSchema).min(1).max(20),
       }),
     )
@@ -59,20 +73,38 @@ export type PricePlan = {
   maxMembers: number;
   isStudent: boolean;
   checkedAt: string | null;
+  source: string | null;
+  isClosed: boolean;
+  isStartingPrice: boolean;
+  correction: boolean;
 };
 
-export type PriceService = { slug: string; plans: PricePlan[] };
+export type PriceService = {
+  slug: string;
+  directAmount: boolean;
+  plans: PricePlan[];
+};
 
 export function parsePriceCatalog(input: unknown): PriceService[] {
   const parsed = catalogSchema.parse(input);
 
   return parsed.services.map((service) => ({
     slug: service.slug,
+    directAmount: service.directAmount,
     plans: service.plans.map(({ price, ...plan }) => ({
       ...plan,
       priceMinor: priceMinorSchema.parse(Math.round((price ?? 0) * 100)),
     })),
   }));
+}
+
+/** Fiyattan bağımsız katalog işaretleri. */
+export function catalogPlanFlags(plan: PricePlan) {
+  return {
+    sourceUrl: plan.source,
+    isClosed: plan.isClosed,
+    isStartingPrice: plan.isStartingPrice,
+  };
 }
 
 export function checkedAtDate(checkedAt: string | null): Date {
@@ -159,11 +191,7 @@ export function priceChangeCopy(options: {
     ? toYearly(options.newPriceMinor, options.billingCycle) -
       toYearly(options.userPriceMinor, options.billingCycle)
     : 0;
-  const yearly = formatMoney(
-    Math.abs(yearlyDelta),
-    options.currency,
-    t.locale,
-  );
+  const yearly = formatMoney(Math.abs(yearlyDelta), options.currency, t.locale);
   const yearlyText =
     yearlyDelta > 0
       ? t(" Yılda {tutar} fazla ödeyeceksin.", { tutar: yearly })
@@ -243,8 +271,7 @@ export function priceUpdateCopy(options: {
     options.newPriceMinor,
   );
   const increased = options.newPriceMinor > options.oldPriceMinor;
-  const percentLabel =
-    percent === null ? "" : ` (%${Math.abs(percent)})`;
+  const percentLabel = percent === null ? "" : ` (%${Math.abs(percent)})`;
   const title = increased
     ? t("{servis} fiyatı {eski} → {yeni}{yuzde}", {
         servis: t(options.serviceName),

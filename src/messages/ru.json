@@ -1102,5 +1102,15 @@
   "Evet": "Да",
   "Hayır": "Нет",
   "Atla": "Пропустить",
-  "Öğrenciysen öğrenci planlarını en üstte görürsün. Sonra profilden değiştirebilirsin.": "Если ты студент, студенческие тарифы будут наверху. Это можно изменить позже в профиле."
+  "Öğrenciysen öğrenci planlarını en üstte görürsün. Sonra profilden değiştirebilirsin.": "Если ты студент, студенческие тарифы будут наверху. Это можно изменить позже в профиле.",
+  "Bu plan artık yeni eklemeye kapalı.": "Этот тариф больше нельзя добавить.",
+  "{tutar} / {donem} fiyatından başlayan": "От {tutar} / {donem}",
+  "Seç ve tutarını yaz": "Выбери и введи сумму",
+  "Bu ödeme kişiye göre değişir. Kendi tutarını yaz.": "Этот платёж у всех разный. Введи свою сумму.",
+  "Ödediğin tutarı yaz.": "Введи сумму, которую платишь.",
+  "Ödeme türü": "Тип платежа",
+  "Türkiye'de Apple TV ve Apple Arcade iCloud+ ile birlikte gelir.": "В Турции Apple TV и Apple Arcade входят в iCloud+.",
+  "Fiyatlar {tarih} tarihinde kontrol edildi.": "Цены проверены {tarih}.",
+  "GO Süper": "GO Супер",
+  "GO Sinema": "GO Кино"
 }

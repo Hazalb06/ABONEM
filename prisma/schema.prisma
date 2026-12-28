@@ -117,6 +117,8 @@ model Service {
   brandColor    String
   amountKind    AmountKind     @default(FIXED)
   isMandatory   Boolean        @default(false)
+  /// Kişiye göre değişen ödemelerde plan seçimi atlanır.
+  directAmount  Boolean        @default(false)
   plans         ServicePlan[]
   subscriptions Subscription[]
 
@@ -134,6 +136,9 @@ model ServicePlan {
   maxMembers     Int          @default(1)
   isStudent      Boolean      @default(false)
   priceUpdatedAt DateTime
+  sourceUrl      String?
+  isClosed       Boolean      @default(false)
+  isStartingPrice Boolean     @default(false)
 
   @@unique([serviceId, name])
   @@index([serviceId])

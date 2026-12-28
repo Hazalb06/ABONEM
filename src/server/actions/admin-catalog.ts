@@ -117,6 +117,8 @@ export async function updateCatalogPlanPrice(
       currency: true,
       billingCycle: true,
       priceUpdatedAt: true,
+      isClosed: true,
+      isStartingPrice: true,
       serviceId: true,
       service: { select: { name: true } },
     },
@@ -149,17 +151,20 @@ export async function updateCatalogPlanPrice(
     data: {
       priceMinor,
       priceUpdatedAt: istanbulTodayUtc(),
+      sourceUrl: null,
     },
   });
 
-  await notifyPlanUsers({
-    serviceId: plan.serviceId,
-    serviceName: plan.service.name,
-    planName: plan.name,
-    currency: plan.currency,
-    billingCycle: plan.billingCycle,
-    priceMinor,
-  });
+  if (!plan.isClosed && !plan.isStartingPrice) {
+    await notifyPlanUsers({
+      serviceId: plan.serviceId,
+      serviceName: plan.service.name,
+      planName: plan.name,
+      currency: plan.currency,
+      billingCycle: plan.billingCycle,
+      priceMinor,
+    });
+  }
 
   revalidateTag(CATALOG_CACHE_TAG, { expire: 0 });
   revalidatePath("/yonetim/katalog");

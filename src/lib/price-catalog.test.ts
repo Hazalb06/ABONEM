@@ -49,6 +49,71 @@ describe("data/fiyatlar.json", () => {
     }
   });
 
+  it("yeni doğrulanan her fiyatın kaynağı vardır", () => {
+    for (const service of catalog) {
+      for (const plan of service.plans) {
+        if (plan.checkedAt && plan.checkedAt >= "2026-12-29") {
+          expect(plan.source, `${service.slug} ${plan.name}`).toMatch(
+            /^https:\/\//,
+          );
+        }
+      }
+    }
+  });
+
+  it("kişiye göre değişen ödemelerde sabit fiyat tutmaz", () => {
+    const direct = catalog.filter((service) => service.directAmount);
+    expect(direct.map((service) => service.slug)).toContain("kira");
+    for (const service of direct) {
+      for (const plan of service.plans) {
+        expect(
+          plan.checkedAt === null || plan.isStartingPrice,
+          `${service.slug} ${plan.name}`,
+        ).toBe(true);
+      }
+    }
+  });
+
+  it("üyeliği olmayan mağazaları ve iCloud+ içindeki servisleri kapatır", () => {
+    for (const slug of ["ikea", "sephora", "apple-tv-plus", "apple-arcade"]) {
+      const service = catalog.find((item) => item.slug === slug);
+      expect(
+        service?.plans.every((plan) => plan.isClosed),
+        slug,
+      ).toBe(true);
+    }
+  });
+
+  it("Deezer fiyatlarını TL olarak tutar", () => {
+    const deezer = catalog.find((service) => service.slug === "deezer");
+    const priced = deezer?.plans.filter((plan) => plan.checkedAt) ?? [];
+    expect(priced.length).toBeGreaterThan(0);
+    expect(priced.every((plan) => plan.currency === "TRY")).toBe(true);
+  });
+
+  it("doğrulanmamış başlangıç fiyatını reddeder", () => {
+    expect(() =>
+      parsePriceCatalog({
+        updatedAt: "2026-12-29",
+        services: [
+          {
+            slug: "ornek",
+            plans: [
+              {
+                name: "Aylık",
+                price: null,
+                currency: "TRY",
+                billingCycle: "MONTHLY",
+                checkedAt: null,
+                isStartingPrice: true,
+              },
+            ],
+          },
+        ],
+      }),
+    ).toThrow();
+  });
+
   it("kuruşlu fiyatı doğru çevirir", () => {
     const netflix = catalog.find((service) => service.slug === "netflix");
     expect(netflix?.plans[0]?.priceMinor).toBe(25999);

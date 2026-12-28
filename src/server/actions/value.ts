@@ -112,6 +112,8 @@ export async function applyValueDecision(
     where: {
       serviceId: existing.serviceId,
       name: item.yearlyOffer?.planName,
+      isClosed: false,
+      isStartingPrice: false,
     },
     select: {
       name: true,
