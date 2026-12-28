@@ -911,5 +911,10 @@
   "Telefon bildirimlerini aç": "Turn on phone notifications",
   "Telefon bildirimini açarsan cihazının bildirim adresi saklanır. Hatırlatma, tarayıcının bildirim servisi (Google, Apple, Mozilla veya Microsoft) üzerinden şifreli gider. Bildirimi kapatınca ya da çıkış yapınca bu adres silinir.": "If you turn on phone notifications, your device's notification address is stored. Reminders are sent encrypted through your browser's notification service (Google, Apple, Mozilla or Microsoft). The address is deleted when you turn notifications off or sign out.",
   "Çok fazla deneme, 1 dakika sonra tekrar dene": "Too many attempts, try again in 1 minute",
-  "Yalnızca zorunlu çerezler kullanılır: oturum ve dil tercihi. Reklam veya izleme çerezi yoktur. Oturum çerezi httpOnly olur; tarayıcı betikleri bu çerezi okuyamaz. Tema tercihi tarayıcıda saklanır.": "Only essential cookies are used: session and language preference. There are no advertising or tracking cookies. The session cookie is httpOnly, so browser scripts cannot read it. Theme preference is stored in the browser."
+  "Yalnızca zorunlu çerezler kullanılır: oturum ve dil tercihi. Reklam veya izleme çerezi yoktur. Oturum çerezi httpOnly olur; tarayıcı betikleri bu çerezi okuyamaz. Tema tercihi tarayıcıda saklanır.": "Only essential cookies are used: session and language preference. There are no advertising or tracking cookies. The session cookie is httpOnly, so browser scripts cannot read it. Theme preference is stored in the browser.",
+  "Aylık sade rapor": "Simple monthly report",
+  "Yapay zekâ rapor yorumu": "AI report comment",
+  "Ayda bir": "Once a month",
+  "Asistan": "Assistant",
+  "Bu ayın ücretsiz yapay zekâ yorumu kullanıldı. Yeni yorum Premium ile açılır.": "This month's free AI comment has been used. A new comment unlocks with Premium."
 }

@@ -9,6 +9,15 @@ Her faz bitince buraya bir kayıt eklenir. En yeni kayıt en üstte.
 - Yeni Faz 20 ücretsiz sürümü genişletir; Faz 21 her düzenli ödemeyi, Faz 22 kart takibini, Faz 23 bekçi kedi, rozet ve daveti kapsar
 - Ana ekran widget'ı, telefon uygulaması ve ülkeye göre fiyatlar kapsam dışında kaldı
 
+## [Faz 20] Ücretsiz sürümü genişletme (28.12.2026)
+
+- Ücretsiz planda 5 abonelik sınırı kalktı
+- Bütçe uyarıları, CSV dışa aktarma ve ortak abonelik herkese açık
+- Aylık sade rapor ücretsiz; ayda bir yapay zekâ rapor yorumu ücretsiz, fazlası Premium
+- Ücretsiz yorum hakkı sunucuda sayılır; eşzamanlı istek hakkı aşamaz, hata olursa hak yanmaz
+- Yapay zekâ önerileri, asistan ve senaryo Premium kaldı
+- Premium karşılaştırma tablosu yeni ayrıma göre güncellendi
+
 ## [Faz 19] Test ve production hazırlığı (27.12.2026)
 
 - 160 hazır servise servise özel iptal adımı eklendi; doğrulanamayan iptal adresleri boş bırakıldı

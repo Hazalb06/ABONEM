@@ -64,16 +64,16 @@ Hazal'ın istekleri ve fikirleri (23.12.2026). Her madde, yanında yazan fazda y
 
 Hazal'ın kararı (27.12.2026): Önce insanlar uygulamayı kullansın, Premium'a sonra ağırlık verilir.
 
-- [ ] 5 abonelik sınırını tamamen kaldırma (Faz 14'teki sınırın yerine geçer)
-- [ ] Bütçe uyarıları herkese açık (şu an Premium)
-- [ ] Excel'e aktarma herkese açık (şu an Premium)
-- [ ] Ortak abonelik herkese açık (şu an Premium)
-- [ ] Aylık sade rapor: yalnızca rakamlar
-- [ ] Ayda bir tane yapay zekâ rapor yorumu; fazlası Premium
-- [ ] Yapay zekâ önerileri Premium kalır
-- [ ] Asistan ve senaryo Premium kalır
-- [ ] Premium sayfası ve karşılaştırma tablosu yeni duruma göre düzelir
-- [ ] Ödeme gününden önce hatırlatma (şu an ücretsiz, öyle kalacak)
+- [x] 5 abonelik sınırını tamamen kaldırma (Faz 14'teki sınırın yerine geçer)
+- [x] Bütçe uyarıları herkese açık (şu an Premium)
+- [x] Excel'e aktarma herkese açık (şu an Premium)
+- [x] Ortak abonelik herkese açık (şu an Premium)
+- [x] Aylık sade rapor: yalnızca rakamlar
+- [x] Ayda bir tane yapay zekâ rapor yorumu; fazlası Premium
+- [x] Yapay zekâ önerileri Premium kalır
+- [x] Asistan ve senaryo Premium kalır
+- [x] Premium sayfası ve karşılaştırma tablosu yeni duruma göre düzelir
+- [x] Ödeme gününden önce hatırlatma (şu an ücretsiz, öyle kalacak)
 
 ## Faz 21: Her düzenli ödeme
 

@@ -12,12 +12,17 @@ export const PREMIUM_FEATURES = [
 
 export type PremiumFeature = (typeof PREMIUM_FEATURES)[number];
 
+/** Herkese açık özellikler; Premium gerektirmez. */
+export const FREE_FEATURES = ["export", "shared", "budget_alerts"] as const;
+
+export type FreeFeature = (typeof FREE_FEATURES)[number];
+
 export const PREMIUM_MONTHLY_MINOR = 4999;
 export const PREMIUM_YEARLY_MINOR = 49999;
 export const STUDENT_DISCOUNT_PERCENT = 50;
 export const TRIAL_DAYS = 7;
-/** Ücretsiz planda sayılan (iptal edilmemiş) abonelik üst sınırı. */
-export const FREE_SUBSCRIPTION_LIMIT = 5;
+/** Ücretsiz planda ayda bir yapay zekâ rapor yorumu. */
+export const FREE_AI_REPORT_COMMENTS_PER_MONTH = 1;
 export const IYZICO_SANDBOX_BASE_URL = "https://sandbox-api.iyzipay.com";
 
 export type PlanKindValue = "FREE" | "PREMIUM";
@@ -30,12 +35,6 @@ export type PlanSnapshot = {
   currentPeriodEnd: Date | null;
   provider?: string | null;
 };
-
-export type SubscriptionCountStatus =
-  | "ACTIVE"
-  | "TRIAL"
-  | "PAUSED"
-  | "CANCELLED";
 
 export function isVerifiedStudentEmail(
   email: string,
@@ -97,31 +96,33 @@ export function isPremiumActive(
   return snapshot.currentPeriodEnd.getTime() > now.getTime();
 }
 
+export function isFreeFeature(feature: PremiumFeature): feature is FreeFeature {
+  return (FREE_FEATURES as readonly string[]).includes(feature);
+}
+
 export function featureAllowed(
   snapshot: PlanSnapshot,
   feature: PremiumFeature,
   now: Date = new Date(),
 ): boolean {
-  void feature;
+  if (isFreeFeature(feature)) {
+    return true;
+  }
+
   return isPremiumActive(snapshot, now);
 }
 
-/** İptal edilen abonelik ücretsiz sınıra dahil edilmez. */
-export function countsTowardFreeLimit(
-  status: SubscriptionCountStatus,
-): boolean {
-  return status !== "CANCELLED";
-}
-
+/** Ücretsiz planda abonelik sayısı sınırı yoktur. */
 export function canAddCountedSubscription(input: {
   premiumActive: boolean;
   countedCount: number;
 }): boolean {
-  if (input.premiumActive) {
-    return true;
-  }
+  void input;
+  return true;
+}
 
-  return input.countedCount < FREE_SUBSCRIPTION_LIMIT;
+export function canUseFreeAiReportComment(usedCount: number): boolean {
+  return usedCount < FREE_AI_REPORT_COMMENTS_PER_MONTH;
 }
 
 /** iyzico ile ödenmiş ve süresi dolmamış Premium. Deneme ve demo buna girmez. */

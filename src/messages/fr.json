@@ -911,5 +911,10 @@
   "Telefon bildirimlerini aç": "Activer les notifications du téléphone",
   "Telefon bildirimini açarsan cihazının bildirim adresi saklanır. Hatırlatma, tarayıcının bildirim servisi (Google, Apple, Mozilla veya Microsoft) üzerinden şifreli gider. Bildirimi kapatınca ya da çıkış yapınca bu adres silinir.": "Si tu actives les notifications sur le téléphone, l'adresse de notification de ton appareil est enregistrée. Les rappels sont envoyés chiffrés via le service de notification de ton navigateur (Google, Apple, Mozilla ou Microsoft). L'adresse est supprimée quand tu désactives les notifications ou te déconnectes.",
   "Çok fazla deneme, 1 dakika sonra tekrar dene": "Trop de tentatives, réessaie dans 1 minute",
-  "Yalnızca zorunlu çerezler kullanılır: oturum ve dil tercihi. Reklam veya izleme çerezi yoktur. Oturum çerezi httpOnly olur; tarayıcı betikleri bu çerezi okuyamaz. Tema tercihi tarayıcıda saklanır.": "Seuls les cookies nécessaires sont utilisés : session et langue. Il n y a pas de cookie publicitaire ou de suivi. Le cookie de session est httpOnly, les scripts du navigateur ne peuvent pas le lire. Le thème est enregistré dans le navigateur."
+  "Yalnızca zorunlu çerezler kullanılır: oturum ve dil tercihi. Reklam veya izleme çerezi yoktur. Oturum çerezi httpOnly olur; tarayıcı betikleri bu çerezi okuyamaz. Tema tercihi tarayıcıda saklanır.": "Seuls les cookies nécessaires sont utilisés : session et langue. Il n y a pas de cookie publicitaire ou de suivi. Le cookie de session est httpOnly, les scripts du navigateur ne peuvent pas le lire. Le thème est enregistré dans le navigateur.",
+  "Aylık sade rapor": "Rapport mensuel simple",
+  "Yapay zekâ rapor yorumu": "Commentaire IA du rapport",
+  "Ayda bir": "Une fois par mois",
+  "Asistan": "Assistant",
+  "Bu ayın ücretsiz yapay zekâ yorumu kullanıldı. Yeni yorum Premium ile açılır.": "Le commentaire IA gratuit de ce mois a été utilisé. Un nouveau commentaire s'ouvre avec Premium."
 }

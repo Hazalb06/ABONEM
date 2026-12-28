@@ -21,33 +21,33 @@ Ana ekran widget'ı, telefon uygulaması, ülkeye göre fiyatlar. Her düzenli �
 
 ## ✅ Yapılacaklar (TODO)
 
-- [ ] `docs/YAPILACAKLAR.md` içindeki "Faz 20" maddelerini de yap ve orada işaretle
+- [x] `docs/YAPILACAKLAR.md` içindeki "Faz 20" maddelerini de yap ve orada işaretle
 
 ### Sınır ve özellik izni
-- [ ] 5 abonelik sınırı tamamen kalksın (ekleme, yeniden açma, arayüz kilidi)
-- [ ] Özellik izni özelliğe göre verilsin: `budget_alerts`, `export` ve `shared` herkese açık; `ai_suggestions` Premium
-- [ ] Aylık sade rapor (yalnızca rakamlar) ücretsiz olsun
-- [ ] Ayda bir yapay zekâ rapor yorumu ücretsiz; fazlası Premium
-- [ ] Ücretsiz yorum hakkı sunucuda sayılsın, eşzamanlı isteklerle aşılamasın, hata olursa yanmasın
-- [ ] Asistan ve senaryo Premium kalsın
-- [ ] Premium sayfası ve karşılaştırma tablosu yeni duruma göre düzelsin
+- [x] 5 abonelik sınırı tamamen kalksın (ekleme, yeniden açma, arayüz kilidi)
+- [x] Özellik izni özelliğe göre verilsin: `budget_alerts`, `export` ve `shared` herkese açık; `ai_suggestions` Premium
+- [x] Aylık sade rapor (yalnızca rakamlar) ücretsiz olsun
+- [x] Ayda bir yapay zekâ rapor yorumu ücretsiz; fazlası Premium
+- [x] Ücretsiz yorum hakkı sunucuda sayılsın, eşzamanlı isteklerle aşılamasın, hata olursa yanmasın
+- [x] Asistan ve senaryo Premium kalsın
+- [x] Premium sayfası ve karşılaştırma tablosu yeni duruma göre düzelsin
 
 ## 🔐 4 İlke Kontrolü
 | İlke | Bu fazdaki zorunluluk | ✓ |
 |---|---|---|
-| **(i) Güvenlik** | Özellik izni sunucuda `hasFeature()` ile kontrol edilir; ücretsiz yorum hakkı istemciden değil veritabanından sayılır; başka kullanıcının hakkı tüketilemez. | ☐ |
-| **(ii) Performans ve Hız** | Yetki kontrolü mevcut plan sorgusunu kullanır; rapor rakamları her açılışta hesaplanır, yapay zekâ yorumu ayda bir üretilir. | ☐ |
-| **(iii) Kullanıcı Deneyimi (UX)** | Kilitli özellik gizlenmez; ücretsiz kullanıcı sade raporu ve kalan yorum hakkını görür; asistan/senaryo için "Premium ile aç" durur. | ☐ |
-| **(iv) Front-End Tasarım Kalitesi** | Premium karşılaştırma tablosu ve rapor ekranı 360 / 768 / 1280 px ile açık ve koyu temada kontrol edilir. | ☐ |
+| **(i) Güvenlik** | Özellik izni sunucuda `hasFeature()` ile kontrol edilir; ücretsiz yorum hakkı istemciden değil veritabanından sayılır; başka kullanıcının hakkı tüketilemez. | ☑ |
+| **(ii) Performans ve Hız** | Yetki kontrolü mevcut plan sorgusunu kullanır; rapor rakamları her açılışta hesaplanır, yapay zekâ yorumu ayda bir üretilir. | ☑ |
+| **(iii) Kullanıcı Deneyimi (UX)** | Kilitli özellik gizlenmez; ücretsiz kullanıcı sade raporu ve kalan yorum hakkını görür; asistan/senaryo için "Premium ile aç" durur. | ☑ |
+| **(iv) Front-End Tasarım Kalitesi** | Premium karşılaştırma tablosu ve rapor ekranı 360 / 768 / 1280 px ile açık ve koyu temada kontrol edilir. | ☑ |
 
 ## 🧪 Kabul Kriterleri ve Testler
-- [ ] Ücretsiz hesap 5'ten fazla abonelik ekleyebilir
-- [ ] Ücretsiz hesap bütçe uyarısı, CSV dışa aktarma ve ortak aboneliği kullanabilir
-- [ ] Ücretsiz hesap aylık raporda rakamları görür; asistan ve senaryo kilitli kalır
-- [ ] Ücretsiz hesap ayda bir yapay zekâ rapor yorumu alır; ikinci istek Premium ister
-- [ ] Yapay zekâ hata verirse ücretsiz hak yanmaz; iki eşzamanlı istek hakkı iki kez kullanamaz
-- [ ] Premium sayfasındaki tablo yeni ücretsiz/Premium ayrımını gösterir
-- [ ] Uç durumlar: oturumsuz CSV isteği 401; başka kullanıcının raporu görünmez; ay değişince yeni ücretsiz hak açılır; 360 px'te tablo yatay taşmaz
+- [x] Ücretsiz hesap 5'ten fazla abonelik ekleyebilir
+- [x] Ücretsiz hesap bütçe uyarısı, CSV dışa aktarma ve ortak aboneliği kullanabilir
+- [x] Ücretsiz hesap aylık raporda rakamları görür; asistan ve senaryo kilitli kalır
+- [x] Ücretsiz hesap ayda bir yapay zekâ rapor yorumu alır; ikinci istek Premium ister
+- [x] Yapay zekâ hata verirse ücretsiz hak yanmaz; iki eşzamanlı istek hakkı iki kez kullanamaz
+- [x] Premium sayfasındaki tablo yeni ücretsiz/Premium ayrımını gösterir
+- [x] Uç durumlar: oturumsuz CSV isteği 401; başka kullanıcının raporu görünmez; ay değişince yeni ücretsiz hak açılır; 360 px'te tablo yatay taşmaz
 
 ## 🤖 Sohbet Başlangıç Promptu
 ```
@@ -59,8 +59,8 @@ Sonunda kabul kriterlerini tek tek doğrula ve bir commit mesajı öner.
 ```
 
 ## 🏁 Faz Sonu
-- [ ] Tüm TODO ve kabul kriterleri işaretlendi
-- [ ] `npm run lint && npm run typecheck && npm test && npm run build` hatasız
-- [ ] `CHANGELOG.md` güncellendi ve `docs/IMZA_TAKIP.md` faz kaydı dolduruldu
+- [x] Tüm TODO ve kabul kriterleri işaretlendi
+- [x] `npm run lint && npm run typecheck && npm test && npm run build` hatasız
+- [x] `CHANGELOG.md` güncellendi ve `docs/IMZA_TAKIP.md` faz kaydı dolduruldu
 - [ ] Commit + push: `git commit -m "feat(faz-20): ücretsiz sürümü genişletme"` → `dev` dalına Pull Request (birleştirilmez)
-- [ ] **Çıktı:** Sınırsız ücretsiz abonelik, açık bütçe/dışa aktarma/ortak kullanım, aylık sade rapor ve ayda bir ücretsiz YZ yorumu.
+- [x] **Çıktı:** Sınırsız ücretsiz abonelik, açık bütçe/dışa aktarma/ortak kullanım, aylık sade rapor ve ayda bir ücretsiz YZ yorumu.
