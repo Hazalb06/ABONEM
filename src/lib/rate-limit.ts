@@ -112,7 +112,8 @@ export type AuthRateLimitRule = {
   ip: LimitWindow;
 };
 
-export function authRateLimitRule(pathname: string): AuthRateLimitRule | null {
+export function authRateLimitRule(rawPathname: string): AuthRateLimitRule | null {
+  const pathname = rawPathname.replace(/\/+$/, "");
   if (
     pathname.endsWith("/sign-in/email") ||
     pathname.endsWith("/sign-in/social")

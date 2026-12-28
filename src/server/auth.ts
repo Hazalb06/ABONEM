@@ -9,6 +9,7 @@ import {
   AUTH_IP_RESET_LIMIT,
   AUTH_IP_SIGN_IN_LIMIT,
   AUTH_IP_SIGN_UP_LIMIT,
+  consumeMemoryRateLimit,
 } from "@/lib/rate-limit";
 import { normalizeEmail, passwordIssues } from "@/lib/auth-rules";
 import { REQUIRE_EMAIL_VERIFICATION_TO_SIGN_IN } from "@/lib/email-verification";
@@ -17,11 +18,23 @@ import { readInviteCodeFromCookieHeader } from "@/lib/invite";
 import { getPrismaClient } from "@/server/db";
 import { sendAppEmail } from "@/server/email";
 import { getT } from "@/server/i18n";
+import { consumeRateLimit } from "@/server/rate-limit";
 import {
   attachInviteFromCode,
   ensureInviteCode,
   grantInviteRewardIfEligible,
 } from "@/server/invite";
+
+const PERSISTENT_AUTH_PATHS = [
+  "/sign-in",
+  "/sign-up",
+  "/request-password-reset",
+  "/send-verification-email",
+  "/change-password",
+  "/reset-password",
+  "/delete-user",
+  "/verify-password",
+];
 
 function readSecret(): string {
   const secret = process.env.BETTER_AUTH_SECRET;
@@ -65,6 +78,8 @@ export const auth = betterAuth({
   secret: readSecret(),
   baseURL: appUrl(),
   trustedOrigins: [appUrl()],
+  // Hesap silme ve profil güncelleme yalnızca sunucu işlemlerinden yapılır.
+  disabledPaths: ["/delete-user", "/verify-password", "/update-user"],
   database: prismaAdapter(getPrismaClient(), {
     provider: "postgresql",
     transaction: true,
@@ -124,6 +139,16 @@ export const auth = betterAuth({
   },
   rateLimit: {
     enabled: true,
+    customStorage: {
+      consume: async (key, rule) => {
+        const windowMs = rule.window * 1000;
+        // Hassas uçlar kalıcı sayılır; oturum okuma gibi sık istekler bellekte kalır.
+        const allowed = PERSISTENT_AUTH_PATHS.some((path) => key.includes(path))
+          ? await consumeRateLimit(`auth:${key}`, rule.max, windowMs)
+          : consumeMemoryRateLimit(`auth:${key}`, rule.max, windowMs);
+        return { allowed, retryAfter: allowed ? null : rule.window };
+      },
+    },
     window: 60,
     max: 100,
     // IP başına üst sınır; hesap başına dar sınır api/auth rotasındadır.
@@ -152,6 +177,8 @@ export const auth = betterAuth({
       const body = ctx.body as
         | {
             email?: unknown;
+            name?: unknown;
+            image?: unknown;
             password?: unknown;
             newPassword?: unknown;
             role?: unknown;
@@ -167,6 +194,19 @@ export const auth = betterAuth({
         throw new APIError("BAD_REQUEST", {
           message: "Bu bilgi değiştirilemez.",
         });
+      }
+
+      if (ctx.path === "/sign-up/email") {
+        if (typeof body.name !== "string" || body.name.trim().length > 80) {
+          throw new APIError("BAD_REQUEST", {
+            message: "Ad en fazla 80 karakter olabilir.",
+          });
+        }
+        if (body.image !== undefined) {
+          throw new APIError("BAD_REQUEST", {
+            message: "Bu bilgi değiştirilemez.",
+          });
+        }
       }
 
       if (typeof body.email === "string") {

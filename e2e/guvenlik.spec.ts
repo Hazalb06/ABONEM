@@ -77,3 +77,28 @@ test("yönetici olmayan Premium yönetimini göremez", async ({ page }) => {
   );
   await deleteAccount(page, email);
 });
+
+test("hesap silme ucu dışarıya kapalıdır ve form gövdesi sınırı atlatamaz", async ({
+  page,
+  baseURL,
+}) => {
+  const email = uniqueEmail("e2e-uc");
+  await register(page, email);
+  const headers = { origin: baseURL ?? "" };
+
+  const removed = await page.request.post("/api/auth/delete-user", {
+    headers,
+    data: {},
+  });
+  expect(removed.status()).toBe(404);
+
+  const form = await page.request.post("/api/auth/sign-in/email", {
+    headers,
+    form: { email, password: "YanlisSifre1" },
+  });
+  expect(form.status()).toBe(415);
+
+  await page.goto("/panel");
+  await expect(page).toHaveURL(/\/panel/);
+  await deleteAccount(page, email);
+});

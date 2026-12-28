@@ -72,10 +72,13 @@ export function safeNextPath(value: string | null | undefined): string {
     return "/panel";
   }
 
+  // Tarayıcılar ters eğik çizgiyi "/" sayar ve sekme/satır sonunu yok sayar.
   if (
     !value.startsWith("/") ||
     value.startsWith("//") ||
-    value.includes("://")
+    value.includes("://") ||
+    value.includes("\\") ||
+    /[\u0000-\u001f\u007f]/.test(value)
   ) {
     return "/panel";
   }
