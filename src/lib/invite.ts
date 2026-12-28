@@ -11,6 +11,15 @@ export const INVITE_COOKIE = "abonem-davet";
 export const INVITE_CODE_PATTERN = /^[A-Z0-9]{8,12}$/;
 export const INVITE_REWARD_MONTHS = 1;
 export const INVITE_PROVIDER = "invite";
+export const INVITE_ATTACH_MAX_AGE_MS = 24 * 60 * 60 * 1000;
+
+/** Davet yalnızca son 24 saatte açılmış hesaba bağlanır. */
+export function isNewInviteAccount(
+  createdAt: Date,
+  now: Date = new Date(),
+): boolean {
+  return now.getTime() - createdAt.getTime() <= INVITE_ATTACH_MAX_AGE_MS;
+}
 
 export type InvitePlanState = PlanSnapshot & {
   providerRef?: string | null;
@@ -57,9 +66,16 @@ export function canAttachInvite(input: {
   inviterEmail: string;
   inviteeEmail: string;
   inviteeAlreadyInvited: boolean;
-}): { ok: true } | { ok: false; reason: "self" | "taken" | "same-email" } {
+  inviteeCreatedAt: Date;
+  now?: Date;
+}):
+  | { ok: true }
+  | { ok: false; reason: "self" | "taken" | "same-email" | "too-old" } {
   if (input.inviteeAlreadyInvited) {
     return { ok: false, reason: "taken" };
+  }
+  if (!isNewInviteAccount(input.inviteeCreatedAt, input.now ?? new Date())) {
+    return { ok: false, reason: "too-old" };
   }
   if (input.inviterId === input.inviteeId) {
     return { ok: false, reason: "self" };
@@ -74,10 +90,15 @@ export function canAttachInvite(input: {
 export function canGrantInviteReward(input: {
   inviteeVerified: boolean;
   alreadyRewarded: boolean;
+  emailAlreadyRewarded: boolean;
   inviterId: string;
   inviteeId: string;
 }): boolean {
-  if (!input.inviteeVerified || input.alreadyRewarded) {
+  if (
+    !input.inviteeVerified ||
+    input.alreadyRewarded ||
+    input.emailAlreadyRewarded
+  ) {
     return false;
   }
   return input.inviterId !== input.inviteeId;

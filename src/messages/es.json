@@ -1052,5 +1052,8 @@
   "Ödül kazanan davet: {adet}": "Invitaciones premiadas: {adet}",
   "İlk aboneliğini ekledin.": "Añadiste tu primera suscripción.",
   "İlk adım": "Primer paso",
-  "İsteğe bağlı. Girersen aboneliklerin kaç saatlik emeğine mal olduğunu gösteririm. Maaşın yalnızca sana görünür.": "Opcional. Si lo escribes, muestro cuántas horas de trabajo cuestan tus suscripciones. Tu salario solo lo ves tú."
+  "İsteğe bağlı. Girersen aboneliklerin kaç saatlik emeğine mal olduğunu gösteririm. Maaşın yalnızca sana görünür.": "Opcional. Si lo escribes, muestro cuántas horas de trabajo cuestan tus suscripciones. Tu salario solo lo ves tú.",
+  "Davet ödülünün aynı e-postayla ikinci kez alınmasını önlemek için e-postanın geri çevrilemez bir özeti hesap silinse de tutulur. Bu özetten e-posta adresi okunamaz.": "Para evitar cobrar dos veces la recompensa de invitación con el mismo correo, se guarda un resumen irreversible del correo aunque se borre la cuenta. Desde ese resumen no se puede leer el correo.",
+  "Ad, e-posta, şifrenin özeti, oturum bilgisi, abonelik kayıtların, kullanım işaretlerin ve tercihlerin. Kart numarası, IBAN veya CVV istenmez ve saklanmaz. Davet ödülü için e-postanın geri çevrilemez özeti de tutulur.": "Nombre, correo, resumen de la contraseña, sesión, tus suscripciones, marcas de uso y preferencias. No se pide ni se guarda número de tarjeta, IBAN o CVV. También se guarda un resumen irreversible del correo para la recompensa de invitación.",
+  "Verilerine erişebilir, düzeltebilir, silebilir, JSON olarak indirebilir ve hesabını profilden kapatabilirsin. Hesap silinince sana ait kayıtlar da silinir. Davet ödülünün kötüye kullanılmasını önlemek için e-posta özeti kalır.": "Puedes ver, corregir, borrar y descargar tus datos en JSON, y cerrar la cuenta desde el perfil. Al borrar la cuenta también se borran tus registros. El resumen del correo se queda para evitar el abuso de la recompensa de invitación."
 }

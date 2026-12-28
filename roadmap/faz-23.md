@@ -21,7 +21,7 @@ Ana ekran widget'ı, telefon uygulaması, ülkeye göre fiyatlar. Canlı yayın 
 
 ## ✅ Yapılacaklar (TODO)
 
-- [ ] `docs/YAPILACAKLAR.md` içindeki "Faz 23" maddelerini de yap ve orada işaretle
+- [x] `docs/YAPILACAKLAR.md` içindeki "Faz 23" maddelerini de yap ve orada işaretle
 
 ### Bekçi kedi ve özet
 - [x] Deneme bitmeden bir gün önce uyarı
@@ -32,9 +32,9 @@ Ana ekran widget'ı, telefon uygulaması, ülkeye göre fiyatlar. Canlı yayın 
 - [x] Uydurma kesin fiyatla karşılaştırma yapılmasın
 
 ### Davet
-- [ ] Arkadaş daveti: davet edilen e-postasını doğrulayınca davet edene bir ay Premium
-- [ ] Aynı kişi bir kez sayılsın, kendini davet edemesin
-- [ ] Ödemeli Premium'da süre uzasın; `provider` ve ödeme bilgileri ezilmesin
+- [x] Arkadaş daveti: davet edilen e-postasını doğrulayınca davet edene bir ay Premium
+- [x] Aynı kişi bir kez sayılsın, kendini davet edemesin
+- [x] Ödemeli Premium'da süre uzasın; `provider` ve ödeme bilgileri ezilmesin
 
 ### Maaş
 - [x] Maaşa göre "kaç saatlik emek" hesabı
@@ -44,9 +44,9 @@ Ana ekran widget'ı, telefon uygulaması, ülkeye göre fiyatlar. Canlı yayın 
 ## 🔐 4 İlke Kontrolü
 | İlke | Bu fazdaki zorunluluk | ✓ |
 |---|---|---|
-| **(i) Güvenlik** | Davet kendi kendini ve aynı kişiyi ikinci kez saymaz; Premium uzatılırken ödeme `provider` bilgisi korunur; maaş yalnızca sahibine görünür. | ☐ |
+| **(i) Güvenlik** | Davet kendi kendini ve aynı kişiyi ikinci kez saymaz; Premium uzatılırken ödeme `provider` bilgisi korunur; maaş yalnızca sahibine görünür. | ☑ |
 | **(ii) Performans ve Hız** | Aylık soru ve rozetler mevcut kullanım kayıtlarından hesaplanır; yıl özeti gereksiz YZ çağrısı yapmaz. | ☑ |
-| **(iii) Kullanıcı Deneyimi (UX)** | Bekçi kedi yargılamadan sorar; davet ödülü e-posta doğrulanınca gelir; maaş boş bırakılabilir ve silinebilir. | ☐ |
+| **(iii) Kullanıcı Deneyimi (UX)** | Bekçi kedi yargılamadan sorar; davet ödülü e-posta doğrulanınca gelir; maaş boş bırakılabilir ve silinebilir. | ☑ |
 | **(iv) Front-End Tasarım Kalitesi** | Rozetler ve yıl sonu kartları token renkleriyle; 360 px, açık ve koyu tema kontrol edilir. | ☑ |
 
 ## 🧪 Kabul Kriterleri ve Testler
@@ -54,11 +54,11 @@ Ana ekran widget'ı, telefon uygulaması, ülkeye göre fiyatlar. Canlı yayın 
 - [x] Ayda bir kullanım sorusu sorulur; hayır cevabında boşa giden para görünür
 - [x] "Bu yıl ne kadar verdin" kartı ve renkli yıl sonu özeti açılır
 - [x] Rozetler gerçek eyleme göre verilir
-- [ ] Davet edilen e-postasını doğrulayınca davet eden bir ay Premium alır
-- [ ] Aynı kişi ikinci kez sayılmaz; kullanıcı kendini davet edemez
-- [ ] Ödemeli Premium'da süre uzar; `provider` ve ödeme bilgileri durur
+- [x] Davet edilen e-postasını doğrulayınca davet eden bir ay Premium alır
+- [x] Aynı kişi ikinci kez sayılmaz; kullanıcı kendini davet edemez
+- [x] Ödemeli Premium'da süre uzar; `provider` ve ödeme bilgileri durur
 - [x] Maaş girilince saatlik emek görünür; maaş silinebilir
-- [ ] Uç durumlar: doğrulanmamış davet ödül vermez; başka kullanıcının daveti kullanılamaz; maaş 0 iken hesap yapılmaz; 360 px'te yıl sonu kartları taşmaz
+- [x] Uç durumlar: doğrulanmamış davet ödül vermez; başka kullanıcının daveti kullanılamaz; maaş 0 iken hesap yapılmaz; 360 px'te yıl sonu kartları taşmaz
 
 ## 🤖 Sohbet Başlangıç Promptu
 ```

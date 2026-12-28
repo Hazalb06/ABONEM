@@ -37,7 +37,7 @@ export default async function KvkkPage() {
         <h2 className="text-xl font-semibold">{t("İşlenen veriler")}</h2>
         <p className="text-sm text-pretty">
           {t(
-            "Ad, e-posta, şifrenin özeti, oturum bilgisi, abonelik kayıtların, kullanım işaretlerin ve tercihlerin. Kart numarası, IBAN veya CVV istenmez ve saklanmaz.",
+            "Ad, e-posta, şifrenin özeti, oturum bilgisi, abonelik kayıtların, kullanım işaretlerin ve tercihlerin. Kart numarası, IBAN veya CVV istenmez ve saklanmaz. Davet ödülü için e-postanın geri çevrilemez özeti de tutulur.",
           )}
         </p>
         <h2 className="text-xl font-semibold">{t("Amaç")}</h2>
@@ -67,7 +67,7 @@ export default async function KvkkPage() {
         <h2 className="text-xl font-semibold">{t("Hakların")}</h2>
         <p className="text-sm text-pretty">
           {t(
-            "Verilerine erişebilir, düzeltebilir, silebilir, JSON olarak indirebilir ve hesabını profilden kapatabilirsin. Hesap silinince sana ait kayıtlar da silinir.",
+            "Verilerine erişebilir, düzeltebilir, silebilir, JSON olarak indirebilir ve hesabını profilden kapatabilirsin. Hesap silinince sana ait kayıtlar da silinir. Davet ödülünün kötüye kullanılmasını önlemek için e-posta özeti kalır.",
           )}
         </p>
         <p className="text-sm">

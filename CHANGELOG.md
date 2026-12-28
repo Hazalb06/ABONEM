@@ -2,6 +2,14 @@
 
 Her faz bitince buraya bir kayıt eklenir. En yeni kayıt en üstte.
 
+## [Faz 23] Davet ödülü düzeltmesi (28.12.2026)
+
+- Hesap silinip aynı e-postayla yeniden kayıt olununca davet ödülü ikinci kez verilmez
+- Ödül için düz e-posta yerine geri çevrilemez özet tutulur; hesap silinse de bu özet kalır
+- Davet yalnızca son 24 saatte açılmış hesaba bağlanır; eski üye davet linkiyle yeni davetli sayılmaz
+- Google ile yeni kayıt olan kullanıcıda davet çalışmaya devam eder
+- Davet ödülünün canlı e-posta kutusuyla denemesi canlıda denenecek
+
 ## [Faz 23] Bekçi kedi, rozetler ve davet (28.12.2026)
 
 - Deneme bitmeden bir gün önce mevcut uyarı Bekçi kedi diliyle yazıldı; ikinci bildirim eklenmedi

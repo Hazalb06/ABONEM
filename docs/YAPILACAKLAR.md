@@ -110,7 +110,7 @@ Hazal'ın kararı (27.12.2026): Önce insanlar uygulamayı kullansın, Premium'a
 - [x] "Bu yıl aboneliklere ne kadar verdin": büyük sayı. Uydurma kesin fiyatla karşılaştırma yapılmaz
 - [x] Rozetler (ör. bir aboneliği iptal edince "Para Avcısı")
 - [x] Yıl sonu özeti: aralıkta renkli kartlarla ("Yılın aboneliği" sayfası buna dönüşür)
-- [ ] Arkadaşını davet edene bir ay Premium hediye; davet edilen e-postasını doğrulayınca. Aynı kişi bir kez sayılır, kendini davet edemez. Ödemeli Premium'da süre uzar; provider ve ödeme bilgileri ezilmez
+- [x] Arkadaşını davet edene bir ay Premium hediye; davet edilen e-postasını doğrulayınca. Aynı kişi bir kez sayılır, kendini davet edemez. Ödemeli Premium'da süre uzar; provider ve ödeme bilgileri ezilmez. Canlı e-posta kutusuyla deneme canlıda denenecek
 - [x] Maaşa göre hesap: "Bu abonelik ayda şu kadar saatlik emeğine mal oluyor". Maaş isteğe bağlı ve silinebilir
 - [x] Abonelik eklenince kısa bir para sesi çalsın; ayarlarda sesi kapatma düğmesi olsun.
 

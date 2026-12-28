@@ -1052,5 +1052,8 @@
   "Ödül kazanan davet: {adet}": "Приглашения с наградой: {adet}",
   "İlk aboneliğini ekledin.": "Ты добавил первую подписку.",
   "İlk adım": "Первый шаг",
-  "İsteğe bağlı. Girersen aboneliklerin kaç saatlik emeğine mal olduğunu gösteririm. Maaşın yalnızca sana görünür.": "По желанию. Если укажешь, я покажу, сколько часов работы стоят подписки. Зарплату видишь только ты."
+  "İsteğe bağlı. Girersen aboneliklerin kaç saatlik emeğine mal olduğunu gösteririm. Maaşın yalnızca sana görünür.": "По желанию. Если укажешь, я покажу, сколько часов работы стоят подписки. Зарплату видишь только ты.",
+  "Davet ödülünün aynı e-postayla ikinci kez alınmasını önlemek için e-postanın geri çevrilemez bir özeti hesap silinse de tutulur. Bu özetten e-posta adresi okunamaz.": "Чтобы награду за приглашение нельзя было получить дважды с той же почтой, необратимый отпечаток адреса хранится даже после удаления аккаунта. По этому отпечатку нельзя прочитать адрес почты.",
+  "Ad, e-posta, şifrenin özeti, oturum bilgisi, abonelik kayıtların, kullanım işaretlerin ve tercihlerin. Kart numarası, IBAN veya CVV istenmez ve saklanmaz. Davet ödülü için e-postanın geri çevrilemez özeti de tutulur.": "Имя, почта, отпечаток пароля, данные сеанса, твои подписки, отметки использования и настройки. Номер карты, IBAN или CVV не запрашиваются и не хранятся. Для награды за приглашение также хранится необратимый отпечаток почты.",
+  "Verilerine erişebilir, düzeltebilir, silebilir, JSON olarak indirebilir ve hesabını profilden kapatabilirsin. Hesap silinince sana ait kayıtlar da silinir. Davet ödülünün kötüye kullanılmasını önlemek için e-posta özeti kalır.": "Ты можешь смотреть, исправлять, удалять и скачивать данные в JSON, а также закрыть аккаунт в профиле. При удалении аккаунта твои записи тоже удаляются. Отпечаток почты остаётся, чтобы награду за приглашение нельзя было использовать повторно."
 }

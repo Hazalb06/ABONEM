@@ -410,6 +410,13 @@ model InviteReward {
   @@index([inviterId])
 }
 
+/// Hesap silinse de kalır. Kullanıcıya foreign key yoktur.
+model InviteRewardedEmail {
+  id        String   @id @default(cuid())
+  emailHash String   @unique
+  createdAt DateTime @default(now())
+}
+
 model UserBadge {
   id        String   @id @default(cuid())
   userId    String

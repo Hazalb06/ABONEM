@@ -1052,5 +1052,8 @@
   "Ödül kazanan davet: {adet}": "Rewarded invites: {adet}",
   "İlk aboneliğini ekledin.": "You added your first subscription.",
   "İlk adım": "First step",
-  "İsteğe bağlı. Girersen aboneliklerin kaç saatlik emeğine mal olduğunu gösteririm. Maaşın yalnızca sana görünür.": "Optional. If you enter it, I show how many hours of work your subscriptions cost. Your salary is visible only to you."
+  "İsteğe bağlı. Girersen aboneliklerin kaç saatlik emeğine mal olduğunu gösteririm. Maaşın yalnızca sana görünür.": "Optional. If you enter it, I show how many hours of work your subscriptions cost. Your salary is visible only to you.",
+  "Davet ödülünün aynı e-postayla ikinci kez alınmasını önlemek için e-postanın geri çevrilemez bir özeti hesap silinse de tutulur. Bu özetten e-posta adresi okunamaz.": "To stop the invite reward being taken twice with the same email, an irreversible digest of the email is kept even after the account is deleted. The email address cannot be read from this digest.",
+  "Ad, e-posta, şifrenin özeti, oturum bilgisi, abonelik kayıtların, kullanım işaretlerin ve tercihlerin. Kart numarası, IBAN veya CVV istenmez ve saklanmaz. Davet ödülü için e-postanın geri çevrilemez özeti de tutulur.": "Name, email, password digest, session data, your subscriptions, usage marks and preferences. Card number, IBAN or CVV are never asked or stored. An irreversible email digest is also kept for the invite reward.",
+  "Verilerine erişebilir, düzeltebilir, silebilir, JSON olarak indirebilir ve hesabını profilden kapatabilirsin. Hesap silinince sana ait kayıtlar da silinir. Davet ödülünün kötüye kullanılmasını önlemek için e-posta özeti kalır.": "You can access, correct, delete and download your data as JSON, and close your account from the profile. When the account is deleted, your records are deleted too. The email digest remains to prevent abuse of the invite reward."
 }

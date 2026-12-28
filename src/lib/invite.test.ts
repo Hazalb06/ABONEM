@@ -3,10 +3,12 @@ import { describe, expect, it } from "vitest";
 import {
   canAttachInvite,
   canGrantInviteReward,
+  isNewInviteAccount,
   normalizeInviteCode,
   planAfterInviteReward,
   readInviteCodeFromCookieHeader,
 } from "@/lib/invite";
+import { hashInviteEmail } from "@/lib/invite-email";
 
 const paid = {
   plan: "PREMIUM" as const,
@@ -17,6 +19,10 @@ const paid = {
   interval: "YEARLY" as const,
   cancelAtPeriodEnd: true,
 };
+
+const now = new Date("2026-12-28T12:00:00.000Z");
+const freshAccount = new Date("2026-12-28T10:00:00.000Z");
+const oldAccount = new Date("2026-12-26T10:00:00.000Z");
 
 describe("davet kuralları", () => {
   it("kodu büyük harfe çevirir ve geçersiz kodu atar", () => {
@@ -40,6 +46,8 @@ describe("davet kuralları", () => {
         inviterEmail: "a@ornek.com",
         inviteeEmail: "a@ornek.com",
         inviteeAlreadyInvited: false,
+        inviteeCreatedAt: freshAccount,
+        now,
       }),
     ).toEqual({ ok: false, reason: "self" });
   });
@@ -52,6 +60,8 @@ describe("davet kuralları", () => {
         inviterEmail: "Ali@Ornek.com",
         inviteeEmail: "ali@ornek.com",
         inviteeAlreadyInvited: false,
+        inviteeCreatedAt: freshAccount,
+        now,
       }),
     ).toEqual({ ok: false, reason: "same-email" });
   });
@@ -64,8 +74,40 @@ describe("davet kuralları", () => {
         inviterEmail: "a@ornek.com",
         inviteeEmail: "b@ornek.com",
         inviteeAlreadyInvited: true,
+        inviteeCreatedAt: freshAccount,
+        now,
       }),
     ).toEqual({ ok: false, reason: "taken" });
+  });
+
+  it("eski üye davetli sayılmaz", () => {
+    expect(isNewInviteAccount(oldAccount, now)).toBe(false);
+    expect(
+      canAttachInvite({
+        inviterId: "u1",
+        inviteeId: "u2",
+        inviterEmail: "a@ornek.com",
+        inviteeEmail: "b@ornek.com",
+        inviteeAlreadyInvited: false,
+        inviteeCreatedAt: oldAccount,
+        now,
+      }),
+    ).toEqual({ ok: false, reason: "too-old" });
+  });
+
+  it("yeni üye davete bağlanabilir", () => {
+    expect(isNewInviteAccount(freshAccount, now)).toBe(true);
+    expect(
+      canAttachInvite({
+        inviterId: "u1",
+        inviteeId: "u2",
+        inviterEmail: "a@ornek.com",
+        inviteeEmail: "b@ornek.com",
+        inviteeAlreadyInvited: false,
+        inviteeCreatedAt: freshAccount,
+        now,
+      }),
+    ).toEqual({ ok: true });
   });
 
   it("doğrulanmamış davet ödül vermez", () => {
@@ -73,29 +115,54 @@ describe("davet kuralları", () => {
       canGrantInviteReward({
         inviteeVerified: false,
         alreadyRewarded: false,
+        emailAlreadyRewarded: false,
         inviterId: "u1",
         inviteeId: "u2",
       }),
     ).toBe(false);
   });
 
-  it("ödül bir kez verilir", () => {
-    expect(
-      canGrantInviteReward({
-        inviteeVerified: true,
-        alreadyRewarded: true,
-        inviterId: "u1",
-        inviteeId: "u2",
-      }),
-    ).toBe(false);
+  it("yeni üye doğrulayınca bir kez ödül gelir", () => {
     expect(
       canGrantInviteReward({
         inviteeVerified: true,
         alreadyRewarded: false,
+        emailAlreadyRewarded: false,
         inviterId: "u1",
         inviteeId: "u2",
       }),
     ).toBe(true);
+    expect(
+      canGrantInviteReward({
+        inviteeVerified: true,
+        alreadyRewarded: true,
+        emailAlreadyRewarded: false,
+        inviterId: "u1",
+        inviteeId: "u2",
+      }),
+    ).toBe(false);
+  });
+
+  it("silip yeniden kayıt ödül vermez", () => {
+    expect(
+      canGrantInviteReward({
+        inviteeVerified: true,
+        alreadyRewarded: false,
+        emailAlreadyRewarded: true,
+        inviterId: "u1",
+        inviteeId: "u3",
+      }),
+    ).toBe(false);
+  });
+
+  it("e-posta özeti düz adresi saklamaz ve büyük harfi yok sayar", () => {
+    const secret = "test-secret-for-invite-hash-only";
+    const first = hashInviteEmail("Ali@Ornek.com", secret);
+    const second = hashInviteEmail(" ali@ornek.com ", secret);
+    expect(first).toBe(second);
+    expect(first).toHaveLength(64);
+    expect(first.includes("ornek")).toBe(false);
+    expect(first.includes("ali")).toBe(false);
   });
 
   it("ödemeli Premium'da bir ay ekler, provider ve ödeme bilgisi durur", () => {

@@ -1052,5 +1052,8 @@
   "Ödül kazanan davet: {adet}": "Convites premiados: {adet}",
   "İlk aboneliğini ekledin.": "Você adicionou sua primeira assinatura.",
   "İlk adım": "Primeiro passo",
-  "İsteğe bağlı. Girersen aboneliklerin kaç saatlik emeğine mal olduğunu gösteririm. Maaşın yalnızca sana görünür.": "Opcional. Se você informar, mostro quantas horas de trabalho suas assinaturas custam. Seu salário só você vê."
+  "İsteğe bağlı. Girersen aboneliklerin kaç saatlik emeğine mal olduğunu gösteririm. Maaşın yalnızca sana görünür.": "Opcional. Se você informar, mostro quantas horas de trabalho suas assinaturas custam. Seu salário só você vê.",
+  "Davet ödülünün aynı e-postayla ikinci kez alınmasını önlemek için e-postanın geri çevrilemez bir özeti hesap silinse de tutulur. Bu özetten e-posta adresi okunamaz.": "Para impedir que o prémio de convite seja obtido duas vezes com o mesmo e-mail, um resumo irreversível do e-mail fica guardado mesmo depois de apagar a conta. Deste resumo não se consegue ler o e-mail.",
+  "Ad, e-posta, şifrenin özeti, oturum bilgisi, abonelik kayıtların, kullanım işaretlerin ve tercihlerin. Kart numarası, IBAN veya CVV istenmez ve saklanmaz. Davet ödülü için e-postanın geri çevrilemez özeti de tutulur.": "Nome, e-mail, resumo da palavra-passe, sessão, as tuas subscrições, marcas de uso e preferências. Número de cartão, IBAN ou CVV não são pedidos nem guardados. Também se guarda um resumo irreversível do e-mail para o prémio de convite.",
+  "Verilerine erişebilir, düzeltebilir, silebilir, JSON olarak indirebilir ve hesabını profilden kapatabilirsin. Hesap silinince sana ait kayıtlar da silinir. Davet ödülünün kötüye kullanılmasını önlemek için e-posta özeti kalır.": "Podes aceder, corrigir, apagar e descarregar os teus dados em JSON, e fechar a conta no perfil. Ao apagar a conta, os teus registos também são apagados. O resumo do e-mail fica para impedir o abuso do prémio de convite."
 }

@@ -9,6 +9,7 @@ import {
   normalizeInviteCode,
   planAfterInviteReward,
 } from "@/lib/invite";
+import { hashInviteEmail } from "@/lib/invite-email";
 import { isUniqueConstraintError } from "@/lib/unique-create";
 import { prisma } from "@/server/db";
 import { awardBadge } from "@/server/badges";
@@ -22,6 +23,17 @@ function randomInviteCode(): string {
     code += CODE_ALPHABET[byte % CODE_ALPHABET.length];
   }
   return code;
+}
+
+function inviteEmailSecret(): string | null {
+  const secret = process.env.BETTER_AUTH_SECRET;
+  if (secret && secret.length >= 32) {
+    return secret;
+  }
+  if (process.env.SKIP_ENV_VALIDATION === "true") {
+    return "ci-build-placeholder-secret-not-for-prod";
+  }
+  return null;
 }
 
 export async function ensureInviteCode(userId: string): Promise<string> {
@@ -70,6 +82,7 @@ export async function attachInviteFromCode(options: {
         id: true,
         email: true,
         emailVerified: true,
+        createdAt: true,
         inviteReceived: { select: { id: true } },
       },
     }),
@@ -89,6 +102,7 @@ export async function attachInviteFromCode(options: {
     inviterEmail: inviter.email,
     inviteeEmail: invitee.email,
     inviteeAlreadyInvited: Boolean(invitee.inviteReceived),
+    inviteeCreatedAt: invitee.createdAt,
   });
   if (!allowed.ok) {
     return;
@@ -117,8 +131,25 @@ export async function attachInviteFromCode(options: {
 export async function grantInviteRewardIfEligible(
   inviteeId: string,
 ): Promise<boolean> {
+  const secret = inviteEmailSecret();
+  if (!secret) {
+    return false;
+  }
+
   return prisma.$transaction(async (tx) => {
-    await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${`invite:${inviteeId}`}))`;
+    const preview = await tx.invite.findUnique({
+      where: { inviteeId },
+      select: {
+        invitee: { select: { email: true } },
+      },
+    });
+
+    if (!preview) {
+      return false;
+    }
+
+    const emailHash = hashInviteEmail(preview.invitee.email, secret);
+    await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${`invite-email:${emailHash}`}))`;
 
     const invite = await tx.invite.findUnique({
       where: { inviteeId },
@@ -127,7 +158,7 @@ export async function grantInviteRewardIfEligible(
         inviterId: true,
         inviteeId: true,
         reward: { select: { id: true } },
-        invitee: { select: { emailVerified: true } },
+        invitee: { select: { email: true, emailVerified: true } },
       },
     });
 
@@ -135,15 +166,32 @@ export async function grantInviteRewardIfEligible(
       return false;
     }
 
+    const rewardedEmail = await tx.inviteRewardedEmail.findUnique({
+      where: { emailHash },
+      select: { id: true },
+    });
+
     if (
       !canGrantInviteReward({
         inviteeVerified: invite.invitee.emailVerified,
         alreadyRewarded: Boolean(invite.reward),
+        emailAlreadyRewarded: Boolean(rewardedEmail),
         inviterId: invite.inviterId,
         inviteeId: invite.inviteeId,
       })
     ) {
       return false;
+    }
+
+    try {
+      await tx.inviteRewardedEmail.create({
+        data: { emailHash },
+      });
+    } catch (error) {
+      if (isUniqueConstraintError(error)) {
+        return false;
+      }
+      throw error;
     }
 
     try {

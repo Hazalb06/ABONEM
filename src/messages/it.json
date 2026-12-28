@@ -1052,5 +1052,8 @@
   "Ödül kazanan davet: {adet}": "Inviti premiati: {adet}",
   "İlk aboneliğini ekledin.": "Hai aggiunto il tuo primo abbonamento.",
   "İlk adım": "Primo passo",
-  "İsteğe bağlı. Girersen aboneliklerin kaç saatlik emeğine mal olduğunu gösteririm. Maaşın yalnızca sana görünür.": "Facoltativo. Se lo inserisci, mostro quante ore di lavoro costano gli abbonamenti. Lo stipendio lo vedi solo tu."
+  "İsteğe bağlı. Girersen aboneliklerin kaç saatlik emeğine mal olduğunu gösteririm. Maaşın yalnızca sana görünür.": "Facoltativo. Se lo inserisci, mostro quante ore di lavoro costano gli abbonamenti. Lo stipendio lo vedi solo tu.",
+  "Davet ödülünün aynı e-postayla ikinci kez alınmasını önlemek için e-postanın geri çevrilemez bir özeti hesap silinse de tutulur. Bu özetten e-posta adresi okunamaz.": "Per impedire di prendere due volte il premio invito con la stessa email, resta un'impronta irreversibile dell'email anche dopo l'eliminazione dell'account. Da questa impronta non si può leggere l'indirizzo email.",
+  "Ad, e-posta, şifrenin özeti, oturum bilgisi, abonelik kayıtların, kullanım işaretlerin ve tercihlerin. Kart numarası, IBAN veya CVV istenmez ve saklanmaz. Davet ödülü için e-postanın geri çevrilemez özeti de tutulur.": "Nome, email, impronta della password, sessione, i tuoi abbonamenti, segni di utilizzo e preferenze. Numero di carta, IBAN o CVV non vengono chiesti né salvati. Per il premio invito si conserva anche un'impronta irreversibile dell'email.",
+  "Verilerine erişebilir, düzeltebilir, silebilir, JSON olarak indirebilir ve hesabını profilden kapatabilirsin. Hesap silinince sana ait kayıtlar da silinir. Davet ödülünün kötüye kullanılmasını önlemek için e-posta özeti kalır.": "Puoi accedere ai tuoi dati, correggerli, cancellarli, scaricarli in JSON e chiudere l'account dal profilo. Eliminando l'account si cancellano anche i tuoi record. L'impronta email resta per impedire l'abuso del premio invito."
 }
