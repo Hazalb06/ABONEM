@@ -39,6 +39,7 @@ Ana ekran widget'ı, telefon uygulaması, ülkeye göre fiyatlar. Canlı yayın 
 ### Maaş
 - [ ] Maaşa göre "kaç saatlik emek" hesabı
 - [ ] Maaş isteğe bağlı ve silinebilir
+- [ ] Abonelik eklenince kısa bir para sesi çalsın; ayarlarda sesi kapatma düğmesi olsun.
 
 ## 🔐 4 İlke Kontrolü
 | İlke | Bu fazdaki zorunluluk | ✓ |

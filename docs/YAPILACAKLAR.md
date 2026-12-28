@@ -112,6 +112,7 @@ Hazal'ın kararı (27.12.2026): Önce insanlar uygulamayı kullansın, Premium'a
 - [ ] Yıl sonu özeti: aralıkta renkli kartlarla ("Yılın aboneliği" sayfası buna dönüşür)
 - [ ] Arkadaşını davet edene bir ay Premium hediye; davet edilen e-postasını doğrulayınca. Aynı kişi bir kez sayılır, kendini davet edemez. Ödemeli Premium'da süre uzar; provider ve ödeme bilgileri ezilmez
 - [ ] Maaşa göre hesap: "Bu abonelik ayda şu kadar saatlik emeğine mal oluyor". Maaş isteğe bağlı ve silinebilir
+- [ ] Abonelik eklenince kısa bir para sesi çalsın; ayarlarda sesi kapatma düğmesi olsun.
 
 ## Faz 24: Yayın
 
@@ -123,3 +124,9 @@ Hazal'ın kararı (27.12.2026): Önce insanlar uygulamayı kullansın, Premium'a
 - [ ] Ülkeye göre farklı hazır fiyatlar
 - [ ] Ana ekran widget'ı: telefonu açınca bu ayki toplam görünür (telefon uygulamasıyla birlikte yapılır)
 - [ ] Abonem hem web sitesi hem gerçek telefon uygulaması olacak (Hazal'ın kararı, 27.12.2026). Öneri: mevcut site Capacitor ile uygulamaya çevrilir, baştan yazılmaz
+
+## Fazlar bitince: hocanın kontrol listesi
+
+1. Sistem senaryosu admin ve kullanıcı tarafında hedeflendiği gibi çalışıyor mu?
+2. Arayüz istendiği gibi mi?
+3. Güvenlik açıklarını tara, kritik ve orta seviyedekileri listele ve gider.
