@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import {
   accountKeyFromBody,
   AUTH_SIGN_IN_LIMIT,
+  ADMIN_GIFT_LIMIT,
   CHECKIN_LIMIT,
   consumeMemoryRateLimit,
   RATE_LIMIT_MESSAGE,
@@ -59,6 +60,25 @@ describe("bellek içi hız sınırı", () => {
         "checkin:abot",
         CHECKIN_LIMIT.max,
         CHECKIN_LIMIT.windowMs,
+      ),
+    ).toBe(false);
+  });
+
+  it("yönetici hediye işleminde 20 denemeye izin verir", () => {
+    for (let i = 0; i < ADMIN_GIFT_LIMIT.max; i += 1) {
+      expect(
+        consumeMemoryRateLimit(
+          "admin-gift:yonetici",
+          ADMIN_GIFT_LIMIT.max,
+          ADMIN_GIFT_LIMIT.windowMs,
+        ),
+      ).toBe(true);
+    }
+    expect(
+      consumeMemoryRateLimit(
+        "admin-gift:yonetici",
+        ADMIN_GIFT_LIMIT.max,
+        ADMIN_GIFT_LIMIT.windowMs,
       ),
     ).toBe(false);
   });

@@ -40,12 +40,18 @@ const freeItems = [
   "Aboneliklerini ekle ve düzenle",
   "Aylık toplamı gör",
   "Kullanımını işaretle",
+  "Raporunu indir",
+  "Paylaşılan abonelik",
+  "Bütçe uyarıları",
+  "Ayda bir yapay zekâ rapor yorumu",
 ];
 
 const premiumItems = [
   "Daha uygun alternatif önerisi",
   "Nedenini ve tasarruf tutarını gör",
-  "Raporunu indir",
+  "Sınırsız yapay zekâ rapor yorumu",
+  "Asistan",
+  "Ne olurdu?",
 ];
 
 export default async function Home() {
@@ -133,7 +139,9 @@ export default async function Home() {
               <CardHeader>
                 <CardTitle>{t("Ücretsiz")}</CardTitle>
                 <CardDescription>
-                  {t("Aboneliklerini toplamaya yeter.")}
+                  {t(
+                    "Takip, rapor indirme, paylaşım ve bütçe uyarıları ücretsiz.",
+                  )}
                 </CardDescription>
               </CardHeader>
               <CardContent>
@@ -151,7 +159,9 @@ export default async function Home() {
                   <Badge variant="outline">{t("Premium ile aç")}</Badge>
                 </div>
                 <CardDescription>
-                  {t("Öneriler gizlenmez; kilidi açınca kullanılır.")}
+                  {t(
+                    "Yapay zekâ önerileri gizlenmez; kilidi açınca kullanılır.",
+                  )}
                 </CardDescription>
               </CardHeader>
               <CardContent>

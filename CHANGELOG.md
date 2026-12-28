@@ -2,6 +2,13 @@
 
 Her faz bitince buraya bir kayıt eklenir. En yeni kayıt en üstte.
 
+## Hediye Premium ve ana sayfa karşılaştırması (28.12.2026)
+
+- Yönetici `/yonetim/premium` sayfasından kayıtlı kullanıcıya 1 ay, 3 ay veya 1 yıl hediye Premium verebilir
+- Hediye Premium geri alınabilir; ödemeli iyzico Premium'da yalnızca süre uzar, ödeme bilgisi durur
+- Kim, kime, ne zaman verdiği kayıt altına alınır
+- Ana sayfadaki Ücretsiz ve Premium listesi güncel kurallara çekildi; rapor indirme ücretsizdir
+
 ## [Faz 23] Davet ödülü düzeltmesi (28.12.2026)
 
 - Hesap silinip aynı e-postayla yeniden kayıt olununca davet ödülü ikinci kez verilmez
