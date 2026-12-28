@@ -230,6 +230,18 @@ export type RankedExpense<T extends DashboardCalcItem> = T & {
   monthlyBaseMinor: number | null;
 };
 
+export function dueResumeItems<
+  T extends { status: DashboardStatus; resumeDate?: Date | null },
+>(items: T[], now: Date = new Date()): T[] {
+  const today = istanbulTodayUtc(now).getTime();
+  return items.filter(
+    (item) =>
+      item.status === "PAUSED" &&
+      item.resumeDate != null &&
+      item.resumeDate.getTime() <= today,
+  );
+}
+
 export function topExpensive<T extends DashboardCalcItem>(
   items: T[],
   rates: FxRates,

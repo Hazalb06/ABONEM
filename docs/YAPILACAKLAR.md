@@ -95,13 +95,13 @@ Hazal'ın kararı (27.12.2026): Önce insanlar uygulamayı kullansın, Premium'a
 
 ## Faz 22: Kart takibi ve hesaplar
 
-- [ ] Kart takibi: hangi abonelik hangi karttan çekiliyor. Kart değişince veya süresi dolunca bağlı abonelikler gösterilir. Kart numarası istenmez; yalnızca karta verilen ad ve son kullanma ayı. Kart numarasına benzeyen giriş reddedilir
-- [ ] Harcama hedefi: "Ayda 500 lirayı geçmesin"; yaklaşınca uyarı (aylık bütçe alanı zaten var, onun üstüne kurulur)
-- [ ] Aboneliği dondurma notu: "Yazın Netflix'e ara veriyorum" (duraklatma durumu zaten var; not ve geri dönüş tarihi eklenir)
-- [ ] Yıllık mı, aylık mı hesabı: "Yıllık alsan şu kadar tasarruf edersin"
-- [ ] Zam uyarısına yıllık farkı ekleme: "Spotify zamlandı, yılda şu kadar fazla ödeyeceksin" ("fiyat değişti" bildirimi zaten var)
-- [ ] Para birimi çevirici: dolar veya euro ile ödenenin lira karşılığı (toplamlarda çevirme zaten var; abonelikte de açıkça gösterilir)
-- [ ] Ortak abonelikte kişi başı düşen tutar
+- [x] Kart takibi: hangi abonelik hangi karttan çekiliyor. Kart değişince veya süresi dolunca bağlı abonelikler gösterilir. Kart numarası istenmez; yalnızca karta verilen ad ve son kullanma ayı. Kart numarasına benzeyen giriş reddedilir
+- [x] Harcama hedefi: "Ayda 500 lirayı geçmesin"; yaklaşınca uyarı (aylık bütçe alanı zaten var, onun üstüne kurulur)
+- [x] Aboneliği dondurma notu: "Yazın Netflix'e ara veriyorum" (duraklatma durumu zaten var; not ve geri dönüş tarihi eklenir)
+- [x] Yıllık mı, aylık mı hesabı: "Yıllık alsan şu kadar tasarruf edersin"
+- [x] Zam uyarısına yıllık farkı ekleme: "Spotify zamlandı, yılda şu kadar fazla ödeyeceksin" ("fiyat değişti" bildirimi zaten var)
+- [x] Para birimi çevirici: dolar veya euro ile ödenenin lira karşılığı (toplamlarda çevirme zaten var; abonelikte de açıkça gösterilir)
+- [x] Ortak abonelikte kişi başı düşen tutar
 
 ## Faz 23: Bekçi kedi, rozetler ve davet
 

@@ -1,6 +1,12 @@
 import { z } from "zod";
 
-import { CURRENCY_CODES, parseIsoDateUtc, type CurrencyCode } from "@/lib/calc";
+import {
+  CURRENCY_CODES,
+  parseIsoDateUtc,
+  toYearly,
+  type BillingCycleValue,
+  type CurrencyCode,
+} from "@/lib/calc";
 import { formatMoney } from "@/lib/format";
 import { priceMinorSchema } from "@/lib/money";
 import { planLabel, turkish, type Translator } from "@/lib/i18n/translate";
@@ -143,21 +149,38 @@ export function priceChangeCopy(options: {
   currency: string;
   newPriceMinor: number;
   userPriceMinor: number;
+  billingCycle?: BillingCycleValue;
   t?: Translator;
 }): { title: string; body: string } {
   const t = options.t ?? turkish;
   const price = formatMoney(options.newPriceMinor, options.currency, t.locale);
   const own = formatMoney(options.userPriceMinor, options.currency, t.locale);
+  const yearlyDelta = options.billingCycle
+    ? toYearly(options.newPriceMinor, options.billingCycle) -
+      toYearly(options.userPriceMinor, options.billingCycle)
+    : 0;
+  const yearly = formatMoney(
+    Math.abs(yearlyDelta),
+    options.currency,
+    t.locale,
+  );
+  const yearlyText =
+    yearlyDelta > 0
+      ? t(" Yılda {tutar} fazla ödeyeceksin.", { tutar: yearly })
+      : yearlyDelta < 0
+        ? t(" Yılda {tutar} daha az ödeyeceksin.", { tutar: yearly })
+        : "";
   return {
     title: t("{servis} {plan} fiyatı {tutar} oldu", {
       servis: t(options.serviceName),
       plan: planLabel(t, options.planName),
       tutar: price,
     }),
-    body: t(
-      "Senin kaydında {tutar} yazıyor. Aboneliği açıp tek dokunuşla güncelleyebilirsin.",
-      { tutar: own },
-    ),
+    body:
+      t(
+        "Senin kaydında {tutar} yazıyor. Aboneliği açıp tek dokunuşla güncelleyebilirsin.",
+        { tutar: own },
+      ) + yearlyText,
   };
 }
 

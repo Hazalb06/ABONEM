@@ -16,6 +16,7 @@ import { FxRateNote } from "@/components/features/fx-rate-note";
 import {
   dashboardMonthlyTotal,
   dashboardYearlyTotal,
+  dueResumeItems,
   endingTrials,
   remainingThisMonth,
   spendingItems,
@@ -116,7 +117,7 @@ async function PanelContent() {
           />
         ) : (
           <p className="text-muted-foreground text-sm">
-            {t("Aylık bütçe isteğe bağlı. Profilden belirleyebilirsin.")}
+            {t("Harcama hedefi isteğe bağlı. Profilden aylık bütçe olarak belirleyebilirsin.")}
           </p>
         )
       ) : (
@@ -142,6 +143,7 @@ async function PanelContent() {
         <AttentionBox
           trials={endingTrials(subscriptions)}
           unused={unusedSubscriptions(subscriptions)}
+          resumes={dueResumeItems(subscriptions)}
         />
       </div>
       <ExpensiveList

@@ -42,6 +42,23 @@ function refreshSubscriptionPages(id?: string) {
   }
 }
 
+async function ownedCardId(
+  userId: string,
+  paymentCardId: string | null | undefined,
+): Promise<{ ok: true; id: string | null } | { ok: false }> {
+  if (!paymentCardId) {
+    return { ok: true, id: null };
+  }
+  const card = await prisma.paymentCard.findFirst({
+    where: { id: paymentCardId, userId },
+    select: { id: true },
+  });
+  if (!card) {
+    return { ok: false };
+  }
+  return { ok: true, id: card.id };
+}
+
 function parseWriteInput(
   input: unknown,
 ): { ok: true; data: SubscriptionWriteInput } | { ok: false; error: string } {
@@ -193,6 +210,11 @@ export async function createSubscription(
     return { error: "Tarihleri kontrol et." };
   }
 
+  const card = await ownedCardId(user.id, parsed.data.paymentCardId || null);
+  if (!card.ok) {
+    return { error: "Kart bulunamadı." };
+  }
+
   const created = await prisma.$transaction(async (tx) => {
     await lockUserSubscriptions(tx, user.id);
     const duplicate = await findDuplicate(tx, {
@@ -221,6 +243,7 @@ export async function createSubscription(
         trialEndsAt: dates.trialEndsAt,
         autoRenew: parsed.data.autoRenew,
         paymentLabel: parsed.data.paymentLabel || null,
+        paymentCardId: card.id,
         notes: parsed.data.notes || null,
         amountKind: parsed.data.amountKind,
         isMandatory: parsed.data.isMandatory,
@@ -301,6 +324,11 @@ export async function updateSubscription(
     return { error: "Tarihleri kontrol et." };
   }
 
+  const card = await ownedCardId(user.id, parsed.data.paymentCardId || null);
+  if (!card.ok) {
+    return { error: "Kart bulunamadı." };
+  }
+
   const nextStatus = parsed.data.isTrial
     ? "TRIAL"
     : existing.status === "TRIAL"
@@ -369,6 +397,7 @@ export async function updateSubscription(
         trialEndsAt: dates.trialEndsAt,
         autoRenew: parsed.data.autoRenew,
         paymentLabel: parsed.data.paymentLabel || null,
+        paymentCardId: card.id,
         notes: parsed.data.notes || null,
         amountKind: nextAmountKind,
         isMandatory: parsed.data.isMandatory,
@@ -447,9 +476,24 @@ export async function deleteSubscription(
   return { success: "Abonelik silindi." };
 }
 
+const pauseSchema = z.object({
+  pauseNote: z
+    .string()
+    .trim()
+    .max(200, "Dondurma notu en fazla 200 karakter olabilir.")
+    .optional()
+    .default(""),
+  resumeDate: z
+    .string()
+    .trim()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, "Dönüş tarihini takvimden seç.")
+    .refine((value) => parseIsoDateUtc(value) !== null, "Geçerli bir dönüş tarihi seç."),
+});
+
 export async function setStatus(
   id: string,
   status: unknown,
+  pause?: unknown,
 ): Promise<SubscriptionActionState> {
   const user = await requireUser();
   const parsedId = subscriptionIdSchema.safeParse(id);
@@ -481,6 +525,20 @@ export async function setStatus(
       ? "TRIAL"
       : parsedStatus.data;
 
+  let pauseNote: string | null = null;
+  let resumeDate: Date | null = null;
+  if (nextStatus === "PAUSED") {
+    const parsedPause = pauseSchema.safeParse(pause ?? {});
+    if (!parsedPause.success) {
+      return { error: firstZodError(parsedPause.error) };
+    }
+    resumeDate = parseIsoDateUtc(parsedPause.data.resumeDate);
+    if (!resumeDate) {
+      return { error: "Geçerli bir dönüş tarihi seç." };
+    }
+    pauseNote = parsedPause.data.pauseNote || null;
+  }
+
   const name = existing.service?.name ?? existing.customName ?? "";
   const reopening =
     existing.status === "CANCELLED" && nextStatus !== "CANCELLED";
@@ -500,7 +558,11 @@ export async function setStatus(
 
     return tx.subscription.updateMany({
       where: { id: existing.id, userId: user.id },
-      data: { status: nextStatus },
+      data: {
+        status: nextStatus,
+        pauseNote: nextStatus === "PAUSED" ? pauseNote : null,
+        resumeDate: nextStatus === "PAUSED" ? resumeDate : null,
+      },
     });
   });
 

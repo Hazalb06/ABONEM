@@ -38,9 +38,14 @@ async function SubscriptionsContent() {
           "Eklediğin servisler burada durur. Filtrele, sırala veya yenisini ekle.",
         )}
         action={
-          <Link href="/abonelikler/ekle" className={buttonVariants()}>
-            {t("Abonelik ekle")}
-          </Link>
+          <div className="flex flex-wrap gap-2">
+            <Link href="/kartlar" className={buttonVariants({ variant: "outline" })}>
+              {t("Kartlar")}
+            </Link>
+            <Link href="/abonelikler/ekle" className={buttonVariants()}>
+              {t("Abonelik ekle")}
+            </Link>
+          </div>
         }
       />
       <FxRateNote

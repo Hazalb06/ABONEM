@@ -158,7 +158,11 @@ model Subscription {
   trialEndsAt     DateTime?
   autoRenew       Boolean            @default(true)
   paymentLabel    String?
+  paymentCardId   String?
+  paymentCard     PaymentCard?       @relation(fields: [paymentCardId], references: [id], onDelete: SetNull)
   notes           String?
+  pauseNote       String?
+  resumeDate      DateTime?
   isShared        Boolean            @default(false)
   shareMode       ShareMode          @default(EQUAL)
   amountKind      AmountKind         @default(FIXED)
@@ -178,6 +182,21 @@ model Subscription {
   @@index([trialEndsAt])
   @@index([serviceId])
   @@index([categoryId])
+  @@index([paymentCardId])
+  @@index([resumeDate])
+}
+
+model PaymentCard {
+  id            String         @id @default(cuid())
+  userId        String
+  user          User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name          String
+  expiryMonth   String
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  subscriptions Subscription[]
+
+  @@index([userId])
 }
 
 model UsageLog {
@@ -374,6 +393,7 @@ model User {
   sessions      Session[]
   accounts      Account[]
   subscriptions    Subscription[]
+  paymentCards     PaymentCard[]
   settings         UserSettings?
   notifications    Notification[]
   aiInsights       AiInsight[]

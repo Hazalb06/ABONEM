@@ -153,6 +153,9 @@ async function ProfileContent() {
           </p>
         )}
       </section>
+      <Link href="/kartlar" className={buttonVariants({ variant: "outline" })}>
+        {t("Kartlar")}
+      </Link>
       <ColorblindToggle />
       <section className="bg-card ring-foreground/10 flex flex-col gap-3 rounded-xl p-4 ring-1">
         <h2 className="text-lg font-semibold">{t("Hesabı sil")}</h2>

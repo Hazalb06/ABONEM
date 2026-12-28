@@ -32,6 +32,8 @@ const dashboardSelect = {
   isMandatory: true,
   installmentCount: true,
   installmentPaid: true,
+  resumeDate: true,
+  pauseNote: true,
   monthlyAmounts: { select: { monthKey: true, amountMinor: true } },
   sharedMembers: { select: { shareMinor: true } },
   service: {
@@ -64,6 +66,8 @@ export type DashboardSubscription = {
   installmentPaid: number;
   installmentFinished: boolean;
   installmentLabel: string | null;
+  resumeDate: Date | null;
+  pauseNote: string | null;
 };
 
 export type DashboardData = {
@@ -147,6 +151,8 @@ export const getDashboardData = cache(
             installmentCount: row.installmentCount,
             installmentPaid: row.installmentPaid,
           }),
+          resumeDate: row.resumeDate,
+          pauseNote: row.pauseNote,
         };
       }),
       monthlyBudgetMinor: settings?.monthlyBudgetMinor ?? null,

@@ -11,7 +11,8 @@ Her Server Action ve API rotası oturum, girdi doğrulama ve sahiplik açısınd
 | `createSubscription` | `requireUser()` | `subscriptionWriteSchema` | yeni kayıt `userId` ile yazılır | ✅ |
 | `updateSubscription` | `requireUser()` | id + yazma şeması | `findFirst({ id, userId })` | ✅ |
 | `deleteSubscription` | `requireUser()` | `subscriptionIdSchema` | `deleteMany({ id, userId })` | ✅ |
-| `setStatus` | `requireUser()` | id + `statusSchema` | `findFirst({ id, userId })` | ✅ |
+| `setStatus` | `requireUser()` | id + `statusSchema` + dondurma notu/tarih | `findFirst({ id, userId })` | ✅ |
+| `createCard` / `updateCard` / `deleteCard` | `requireUser()` | `cardWriteSchema` | `userId` filtresi; başka kart 404; silince abonelik kalır | ✅ |
 | `applyCatalogPrice` | `requireUser()` | `subscriptionIdSchema` | `findFirst({ id, userId })` | ✅ |
 | `checkInToday` | `requireUser()` | `checkInSchema` | `ownedTrackableSubscription` | ✅ |
 | `saveUsageEstimate` | `requireUser()` | `usageEstimateSchema` | `ownedTrackableSubscription` | ✅ |
