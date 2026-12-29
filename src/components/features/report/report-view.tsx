@@ -57,6 +57,8 @@ export async function ReportView({
         <PageHeader
           title={t("Tasarruf raporu")}
           description={t("Abonelik ekleyince aylık rapor burada açılacak.")}
+          backHref="/analiz"
+          backLabel={t("Analize dön")}
         />
         <EmptyState
           icon={<FileTextIcon className="size-8" />}
@@ -78,6 +80,8 @@ export async function ReportView({
         <PageHeader
           title={t("Tasarruf raporu")}
           description={t("{ay} raporu", { ay: monthName(data.monthKey) })}
+          backHref="/analiz"
+          backLabel={t("Analize dön")}
         />
         <ReportNav />
         <EmptyState
@@ -94,6 +98,8 @@ export async function ReportView({
       <PageHeader
         title={t("Tasarruf raporu")}
         description={t("{ay} raporu", { ay: monthName(data.monthKey) })}
+        backHref="/analiz"
+        backLabel={t("Analize dön")}
         action={
           <div className="flex flex-wrap gap-2 print:hidden">
             {previousKey ? (

@@ -42,6 +42,8 @@ async function AddSubscriptionContent() {
       <PageHeader
         title={t("Abonelik ekle")}
         description={t("Üç adımda servis, plan ve ödeme ayrıntısını kaydet.")}
+        backHref="/abonelikler"
+        backLabel={t("Aboneliklere dön")}
       />
       <AddSubscriptionWizard
         categories={catalog.categories}

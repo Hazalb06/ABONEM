@@ -30,6 +30,8 @@ async function CardsContent() {
         description={t(
           "Hangi ödemenin hangi karttan çekildiğini gör. Kart numarası istenmez.",
         )}
+        backHref="/abonelikler"
+        backLabel={t("Aboneliklere dön")}
       />
       <section className="bg-card ring-foreground/10 flex flex-col gap-4 rounded-xl p-4 ring-1">
         <h2 className="text-lg font-semibold">{t("Kart ekle")}</h2>

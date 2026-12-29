@@ -2,6 +2,11 @@
 
 Her faz bitince buraya bir kayıt eklenir. En yeni kayıt en üstte.
 
+## Geri bağlantısı ve oturum bölümü (29.12.2026)
+
+- Alt sayfalarda başlığın üstünde sabit adrese giden geri bağlantısı var
+- Profil sayfasında Hesabı sil bölümünün üstüne Oturum bölümü eklendi
+
 ## Katalog fiyatları (29.12.2026)
 
 - Kaynağı doğrulanan katalog fiyatları eklendi; Deezer TL'ye, TOD Süper Lig 1.990 TL'ye güncellendi

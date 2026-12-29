@@ -76,6 +76,8 @@ async function PremiumAdminContent({
         description={t(
           "Kayıtlı kullanıcıya hediye Premium ver. Ödemeli Premium'da yalnızca süre uzar.",
         )}
+        backHref="/profil"
+        backLabel={t("Profile dön")}
       />
       <GiftLookupForm defaultEmail={emailQuery} />
       {searched && !found ? (

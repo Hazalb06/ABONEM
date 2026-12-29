@@ -41,6 +41,8 @@ async function CardDetailContent({
         description={t("Son kullanma {ay}", {
           ay: formatExpiryMonth(card.expiryMonth),
         })}
+        backHref="/kartlar"
+        backLabel={t("Kartlara dön")}
       />
       {expiry === "expired" ? (
         <StatusCue tone="danger">{t("Kartın süresi dolmuş")}</StatusCue>

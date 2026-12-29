@@ -44,6 +44,8 @@ async function CatalogAdminContent({
         description={t(
           "Katalog fiyatını güncelleyince o planı kullananlara kontrol bildirimi gider.",
         )}
+        backHref="/profil"
+        backLabel={t("Profile dön")}
       />
       <form
         method="get"

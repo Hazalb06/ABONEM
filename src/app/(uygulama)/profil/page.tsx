@@ -198,6 +198,10 @@ async function ProfileContent() {
       </Link>
       <ColorblindToggle />
       <section className="bg-card ring-foreground/10 flex flex-col gap-3 rounded-xl p-4 ring-1">
+        <h2 className="text-lg font-semibold">{t("Oturum")}</h2>
+        <SignOutButton />
+      </section>
+      <section className="bg-card ring-foreground/10 flex flex-col gap-3 rounded-xl p-4 ring-1">
         <h2 className="text-lg font-semibold">{t("Hesabı sil")}</h2>
         <p className="text-muted-foreground text-sm text-pretty">
           {t("Hesabını silersen tüm verilerin kalıcı olarak kalkar.")}

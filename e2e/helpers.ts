@@ -35,7 +35,7 @@ export async function signIn(
 
 export async function signOut(page: Page): Promise<void> {
   await page.goto("/profil");
-  await page.getByRole("button", { name: "Çıkış yap" }).click();
+  await page.getByRole("button", { name: "Çıkış yap" }).first().click();
   await expect(page).toHaveURL(/\/giris/);
 }
 

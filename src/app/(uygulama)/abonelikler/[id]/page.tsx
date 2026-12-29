@@ -178,6 +178,8 @@ async function SubscriptionDetailContent({
             t.locale,
           ),
         })}
+        backHref="/abonelikler"
+        backLabel={t("Aboneliklere dön")}
       />
       <FxRateNote
         missing={rates.missing}

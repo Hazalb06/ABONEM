@@ -29,6 +29,8 @@ async function SimulatorContent() {
         <PageHeader
           title={t("Ne olurdu?")}
           description={t("Senaryo simülatörü Premium ile açılır.")}
+          backHref="/analiz"
+          backLabel={t("Analize dön")}
         />
         <PremiumLock
           title={t("Ne olurdu?")}
@@ -44,7 +46,11 @@ async function SimulatorContent() {
   if (data.items.length === 0) {
     return (
       <div className="flex flex-col gap-6">
-        <PageHeader title={t("Ne olurdu?")} />
+        <PageHeader
+          title={t("Ne olurdu?")}
+          backHref="/analiz"
+          backLabel={t("Analize dön")}
+        />
         <EmptyState
           icon={<SlidersHorizontalIcon className="size-8" />}
           title={t("Henüz senaryo yok")}
@@ -66,6 +72,8 @@ async function SimulatorContent() {
         description={t(
           "Aboneliği kapat veya planı değiştir. Toplam tarayıcıda hesaplanır.",
         )}
+        backHref="/analiz"
+        backLabel={t("Analize dön")}
       />
       <ReportNav />
       {data.countOwnShareOnly ? (

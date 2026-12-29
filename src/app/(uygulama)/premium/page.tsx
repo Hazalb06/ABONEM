@@ -60,6 +60,8 @@ async function PremiumContent() {
         description={t(
           "Aylık veya yıllık plan seç. Kilitli özellikler gizlenmez, önizlemesi durur.",
         )}
+        backHref="/profil"
+        backLabel={t("Profile dön")}
       />
 
       <PremiumCheckout

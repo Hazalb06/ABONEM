@@ -39,6 +39,8 @@ async function YearContent({ params }: { params: Promise<{ yil: string }> }) {
       <PageHeader
         title={t("Yıl sonu özeti")}
         description={t("{yil} yılı özeti", { yil: String(year) })}
+        backHref="/analiz"
+        backLabel={t("Analize dön")}
       />
       <ReportNav />
       <FxRateNote

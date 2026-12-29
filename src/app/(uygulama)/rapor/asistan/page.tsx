@@ -24,6 +24,8 @@ async function AssistantContent() {
         <PageHeader
           title={t("Abonem'e sor")}
           description={t("Mini asistan Premium ile açılır.")}
+          backHref="/analiz"
+          backLabel={t("Analize dön")}
         />
         <PremiumLock
           title={t("Abonem'e sor")}
@@ -42,6 +44,8 @@ async function AssistantContent() {
         description={t(
           "Abonelik ve harcaman hakkında sor. Konu dışı sorular yanıtlanmaz.",
         )}
+        backHref="/analiz"
+        backLabel={t("Analize dön")}
       />
       <ReportNav />
       <ReportAssistant />

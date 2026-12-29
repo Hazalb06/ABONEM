@@ -34,6 +34,8 @@ async function AlternativesContent() {
           description={t(
             "Daha uygun plan ve tasarruf önerileri Premium ile açılır.",
           )}
+          backHref="/analiz"
+          backLabel={t("Analize dön")}
         />
         <PremiumLock
           title={t("Yapay zekâ önerileri")}
@@ -56,6 +58,8 @@ async function AlternativesContent() {
           description={t(
             "Abonelik ekleyince tasarruf önerileri burada açılacak.",
           )}
+          backHref="/analiz"
+          backLabel={t("Analize dön")}
         />
         <EmptyState
           icon={<SparklesIcon className="size-8" />}

@@ -43,6 +43,8 @@ async function ValueContent() {
           description={t(
             "Abonelik ekleyince değer skoru ve kararlar burada açılacak.",
           )}
+          backHref="/analiz"
+          backLabel={t("Analize dön")}
         />
         <EmptyState
           icon={<ScaleIcon className="size-8" />}
@@ -69,6 +71,8 @@ async function ValueContent() {
         description={t(
           "Her abonelik için değer skoru ve kurala dayalı öneri. Son karar senin.",
         )}
+        backHref="/analiz"
+        backLabel={t("Analize dön")}
       />
       <FxRateNote
         missing={data.rates.missing}
