@@ -50,12 +50,12 @@ describe("buildMonthGrid", () => {
 });
 
 describe("listUpcomingPayments", () => {
-  it("bugünden sonraki ödemeleri listeler", () => {
+  it("her aboneliğin yalnızca sıradaki ödemesini listeler", () => {
     const list = listUpcomingPayments(
       [item],
       rates,
       new Date("2026-12-22T10:00:00.000Z"),
     );
-    expect(list[0]?.dateIso).toBe("2026-12-23");
+    expect(list.map((entry) => entry.dateIso)).toEqual(["2026-12-23"]);
   });
 });

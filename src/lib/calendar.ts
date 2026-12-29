@@ -275,6 +275,7 @@ export function buildMonthGrid(options: {
   return days;
 }
 
+/** Her aboneliğin yalnızca sıradaki ödemesi; sonraki aylar takvimde görünür. */
 export function listUpcomingPayments(
   items: CalendarSubscription[],
   rates: FxRates,
@@ -282,7 +283,16 @@ export function listUpcomingPayments(
   days: number = 60,
 ): CalendarPayment[] {
   const today = istanbulTodayUtc(now);
-  return paymentsInRange(items, today, addUtcDays(today, days), rates);
+  const seen = new Set<string>();
+  return paymentsInRange(items, today, addUtcDays(today, days), rates).filter(
+    (payment) => {
+      if (seen.has(payment.subscriptionId)) {
+        return false;
+      }
+      seen.add(payment.subscriptionId);
+      return true;
+    },
+  );
 }
 
 export const WEEKDAY_LABELS = [
