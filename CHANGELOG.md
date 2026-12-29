@@ -38,6 +38,13 @@ Her faz bitince buraya bir kayıt eklenir. En yeni kayıt en üstte.
 - Kim, kime, ne zaman verdiği kayıt altına alınır
 - Ana sayfadaki Ücretsiz ve Premium listesi güncel kurallara çekildi; rapor indirme ücretsizdir
 
+## [Faz 24] Canlı yayın (28.12.2026)
+
+- Site https://abonem-hazal.vercel.app adresinde SSL ile yayına alındı
+- Eski `faz-20-canli-yayin` dalındaki yayın ayarları bu faza alındı; Vercel bölgesi `fra1`
+- Yayın sırasında veritabanı migration'ları kendiliğinden çalışır
+- Paylaşım görseli (Open Graph) eklendi
+
 ## [Faz 23] Davet ödülü düzeltmesi (28.12.2026)
 
 - Hesap silinip aynı e-postayla yeniden kayıt olununca davet ödülü ikinci kez verilmez
