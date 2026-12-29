@@ -116,8 +116,8 @@ Hazal'ın kararı (27.12.2026): Önce insanlar uygulamayı kullansın, Premium'a
 
 ## Faz 24: Yayın
 
-- [ ] Vercel'e çıkarma; böylece başkaları da (ör. yurt dışındaki aile) kullanabilir
-- [ ] Eski `faz-20-canli-yayin` dalındaki yayın commit'i bu faza alınır
+- [x] Vercel'e çıkarma; böylece başkaları da (ör. yurt dışındaki aile) kullanabilir
+- [x] Eski `faz-20-canli-yayin` dalındaki yayın commit'i bu faza alınır
 
 ## Kapsam dışı
 
