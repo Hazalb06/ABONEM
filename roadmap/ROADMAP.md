@@ -67,4 +67,4 @@ Node.js 24 LTS · Next.js 16 · React 19 · TypeScript 5.9 · Tailwind CSS 4 · 
 - [x] Faz 06 · [x] Faz 07 · [x] Faz 08 · [x] Faz 09 · [x] Faz 10
 - [x] Faz 11 · [x] Faz 12 · [x] Faz 13 · [x] Faz 14 (iyzico sandbox anahtarı bekliyor) · [x] Faz 15
 - [x] Faz 16 · [x] Faz 17 · [x] Faz 18 · [x] Faz 19 · [x] Faz 20
-- [ ] Faz 21 · [ ] Faz 22 · [ ] Faz 23 · [ ] Faz 24
+- [x] Faz 21 · [x] Faz 22 · [x] Faz 23 · [x] Faz 24
