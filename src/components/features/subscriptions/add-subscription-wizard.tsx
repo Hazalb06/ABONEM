@@ -30,7 +30,7 @@ import {
 import { cn } from "@/lib/utils";
 import { BudgetAddWarning } from "@/components/features/subscriptions/budget-add-warning";
 import { createSubscription } from "@/server/actions/subscription";
-import { playGeneratedMoneySound } from "@/lib/money-sound";
+import { playGeneratedMoneySound, prepareMoneySound } from "@/lib/money-sound";
 import type { FxRates } from "@/lib/calc";
 import { directAmountPlan, orderedCatalogPlans } from "@/lib/subscription";
 import type {
@@ -357,6 +357,9 @@ function WizardForm({
       return;
     }
 
+    if (playMoneySound) {
+      prepareMoneySound();
+    }
     setPending(true);
     setError(null);
 
@@ -395,7 +398,7 @@ function WizardForm({
 
     toast.success(t(result.success ?? t("Abonelik eklendi.")));
     if (playMoneySound) {
-      playGeneratedMoneySound();
+      void playGeneratedMoneySound();
     }
     router.push("/abonelikler");
     router.refresh();
