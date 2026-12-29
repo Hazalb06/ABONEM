@@ -44,7 +44,7 @@ Better Auth 1.x ile e-posta/şifre ve Google ile giriş; korumalı sayfalar, şi
 | **(iv) Front-End Tasarım Kalitesi** | Giriş/kayıt ekranları marka renkleriyle, ortalanmış kart; mobilde tam ekran. | ☑ |
 
 ## 🧪 Kabul Kriterleri ve Testler
-- [ ] Kayıt → çıkış → giriş akışı çalışıyor; Google ile giriş — anahtar bekliyor
+- [ ] Kayıt → çıkış → giriş akışı çalışıyor; Google ile giriş — anahtar eklendi, canlıda denenecek
 - [x] Oturumsuz `/panel` isteği `/giris`'e yönlendiriyor
 - [x] Başka kullanıcının verisine URL ile erişim denemesi 404 veriyor
 - [x] Uç durumlar: aynı e-postayla ikinci kayıt reddediliyor; boşluklu/büyük harfli e-posta normalize ediliyor; 6 hatalı girişte geçici engel
@@ -63,5 +63,5 @@ Sonunda kabul kriterlerini tek tek doğrula ve bir commit mesajı öner.
 - [ ] Tüm TODO ve kabul kriterleri işaretlendi
 - [x] `npm run lint && npm run typecheck && npm run build` hatasız
 - [x] `CHANGELOG.md` güncellendi ve `docs/IMZA_TAKIP.md` faz kaydı dolduruldu
-- [ ] Commit + push: `git commit -m "feat(faz-04): kimlik doğrulama ve hesap"` → `dev` dalına Pull Request ile birleştir
-- [ ] **Çıktı:** Çalışan giriş sistemi, korumalı rotalar, profil, KVKK.
+- [x] Commit + push: `git commit -m "feat(faz-04): kimlik doğrulama ve hesap"` → `dev` dalına Pull Request ile birleştir
+- [x] **Çıktı:** Çalışan giriş sistemi, korumalı rotalar, profil, KVKK.

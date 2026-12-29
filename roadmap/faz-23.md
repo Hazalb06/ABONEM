@@ -74,4 +74,4 @@ Sonunda kabul kriterlerini tek tek doğrula ve bir commit mesajı öner.
 - [x] `npm run lint && npm run typecheck && npm test && npm run build` hatasız
 - [x] `CHANGELOG.md` güncellendi ve `docs/IMZA_TAKIP.md` faz kaydı dolduruldu
 - [x] Commit + push: `git commit -m "feat(faz-23): bekçi kedi, rozetler ve davet"` → `dev` dalına Pull Request ile birleştir
-- [ ] **Çıktı:** Bekçi kedi uyarıları, rozetler, yıl sonu özeti, davetle Premium ve isteğe bağlı emek hesabı.
+- [x] **Çıktı:** Bekçi kedi uyarıları, rozetler, yıl sonu özeti, davetle Premium ve isteğe bağlı emek hesabı.

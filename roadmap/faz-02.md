@@ -62,4 +62,4 @@ Sonunda kabul kriterlerini tek tek doğrula ve bir commit mesajı öner.
 - [x] `npm run lint && npm run typecheck && npm run build` hatasız
 - [x] `CHANGELOG.md` güncellendi ve `docs/IMZA_TAKIP.md` faz kaydı dolduruldu
 - [x] Commit + push: `git commit -m "feat(faz-02): tasarım sistemi ve ana yerleşim"` → `dev` dalına Pull Request ile birleştir
-- [ ] **Çıktı:** Tasarım sistemi, bileşen kütüphanesi, mobil + masaüstü yerleşim.
+- [x] **Çıktı:** Tasarım sistemi, bileşen kütüphanesi, mobil + masaüstü yerleşim.

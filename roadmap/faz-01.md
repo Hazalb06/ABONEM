@@ -37,13 +37,13 @@ Veritabanı, giriş sistemi ve herhangi bir sayfa tasarımı.
 
 ### CI ve güvenlik
 - [x] `.github/workflows/ci.yml` dosyasının (repoda hazır) `npm ci → lint → typecheck → build` adımlarını geçtiğini doğrula
-- [ ] GitHub → Settings → Code security → **Dependabot alerts** ve **Secret scanning** aç
+- [x] GitHub → Settings → Code security → **Dependabot alerts** ve **Secret scanning** aç
 - [x] `next.config.ts` → `poweredByHeader: false`
 
 ## 🔐 4 İlke Kontrolü
 | İlke | Bu fazdaki zorunluluk | ✓ |
 |---|---|---|
-| **(i) Güvenlik** | `.env` dosyasının `.gitignore` içinde olduğunu doğrula; Dependabot ve secret scanning açık; `poweredByHeader` kapalı. | ☐ |
+| **(i) Güvenlik** | `.env` dosyasının `.gitignore` içinde olduğunu doğrula; Dependabot ve secret scanning açık; `poweredByHeader` kapalı. | ☑ |
 | **(ii) Performans ve Hız** | Geliştirmede Turbopack (Next 16 varsayılanı) kullanılır; gereksiz paket eklenmez. | ☑ |
 | **(iii) Kullanıcı Deneyimi (UX)** | Ana sayfa Türkçe, `<html lang="tr">` ayarlı. | ☑ |
 | **(iv) Front-End Tasarım Kalitesi** | Yazı tipi `next/font` ile yüklenir (ör. Inter veya Plus Jakarta Sans), yerleşim kaymasını önler. | ☑ |
@@ -51,7 +51,7 @@ Veritabanı, giriş sistemi ve herhangi bir sayfa tasarımı.
 ## 🧪 Kabul Kriterleri ve Testler
 - [x] `npm run dev` → http://localhost:3000 açılır, konsolda hata yok
 - [x] `npm run lint`, `npm run typecheck`, `npm run build` hatasız biter
-- [ ] GitHub Actions'ta CI yeşil ✅
+- [x] GitHub Actions'ta CI yeşil ✅
 - [x] `git status` içinde `.env` veya `node_modules` görünmüyor
 - [x] Uç durumlar: `.env` dosyası yokken uygulama anlaşılır bir hata mesajıyla durur (yığın izi göstermez); Node.js 24 dışı bir sürümde `npm install` uyarı verir (`engines` alanı); `npm run build` ikinci kez çalıştırıldığında da hatasız biter
 
@@ -65,8 +65,8 @@ Sonunda kabul kriterlerini tek tek doğrula ve bir commit mesajı öner.
 ```
 
 ## 🏁 Faz Sonu
-- [ ] Tüm TODO ve kabul kriterleri işaretlendi
+- [x] Tüm TODO ve kabul kriterleri işaretlendi
 - [x] `npm run lint && npm run typecheck && npm run build` hatasız
 - [x] `CHANGELOG.md` güncellendi ve `docs/IMZA_TAKIP.md` faz kaydı dolduruldu
-- [ ] Commit + push: `git commit -m "feat(faz-01): proje kurulumu ve geliştirme ortamı"` → `dev` dalına Pull Request ile birleştir
-- [ ] **Çıktı:** Çalışan boş Next.js projesi, CI yeşil.
+- [x] Commit + push: `git commit -m "feat(faz-01): proje kurulumu ve geliştirme ortamı"` → `dev` dalına Pull Request ile birleştir
+- [x] **Çıktı:** Çalışan boş Next.js projesi, CI yeşil.
